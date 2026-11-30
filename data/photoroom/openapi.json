@@ -1111,6 +1111,23 @@
             }
           },
           {
+            "description": "Controls when the output image carries a C2PA Content Credential signed by Photoroom.\n\n- `auto` (default): the output is signed when an AI operation generated part or all of it.\n- `always`: the output is also signed when no AI operation ran, for example a background   removal or a layout-only edit.\n\nWhen the output is signed and the input image carries a C2PA record, the input's record is kept as an ingredient of the new one, except for AVIF outputs or when the input's record cannot be validated.",
+            "in": "query",
+            "name": "contentCredentials.mode",
+            "schema": {
+              "default": "auto",
+              "enum": [
+                "auto",
+                "always"
+              ],
+              "examples": [
+                "auto",
+                "always"
+              ],
+              "type": "string"
+            }
+          },
+          {
             "description": "(DEPRECATED) Use `editWithAI.mode` instead.\n\nDescribe any change mode to use on the main image used by the API.\n\nCurrently, only `ai.auto` is supported.",
             "in": "query",
             "name": "describeAnyChange.mode",
@@ -2632,6 +2649,12 @@
                   "summary": "The seed used when generating the background"
                 }
               },
+              "pr-content-credentials-result": {
+                "schema": {
+                  "description": "`signed`: the output image carries a C2PA Content Credential signed by Photoroom. `not-needed`: the request did not need one, so the image is not signed. `failed`: the request needed one but the image could not be signed (signing unavailable, or the image is too large), so the image is returned unsigned.",
+                  "summary": "Whether the output image carries a C2PA Content Credential"
+                }
+              },
               "pr-edit-further-url": {
                 "schema": {
                   "description": "If you're not fully satisfied with the result returned by the Image Editing API, it's possible to open the result image inside the Photoroom Web App, where you'll be able to adjust the result",
@@ -2764,6 +2787,10 @@
                   },
                   "colorSpace": {
                     "description": "Controls the colour space of the output image.\n\n- `sRGB` (default): the output is encoded in sRGB (current behaviour).\n- `original`: the input's embedded ICC profile is preserved in the output. Only valid when   the request is a background removal with PNG output, optionally positioned relative to   the original image box: `referenceBox: \"originalImage\"` combined with `padding` (and its   side-specific variants) and/or an explicit `outputSize` (\"widthxheight\"). Note that a   non-zero padding or a size-changing outputSize resamples the pixels (never a colour   conversion — the ICC profile and gamut are untouched). Combining `original` with any   other operation (background, shadow, other geometry changes, non-PNG export,   `export.dpi`, `keepExistingAlphaChannel: \"auto\"`, EXIF-subset `preserveMetadata` modes,   ...) returns a 400 error naming the conflicting parameter.",
+                    "type": "string"
+                  },
+                  "contentCredentials.mode": {
+                    "description": "Controls when the output image carries a C2PA Content Credential signed by Photoroom.\n\n- `auto` (default): the output is signed when an AI operation generated part or all of it.\n- `always`: the output is also signed when no AI operation ran, for example a background   removal or a layout-only edit.\n\nWhen the output is signed and the input image carries a C2PA record, the input's record is kept as an ingredient of the new one, except for AVIF outputs or when the input's record cannot be validated.",
                     "type": "string"
                   },
                   "describeAnyChange.mode": {
@@ -3098,6 +3125,12 @@
                 "schema": {
                   "description": "This is the seed used when generating the background. Can be used to get similar looking results for the same prompt.",
                   "summary": "The seed used when generating the background"
+                }
+              },
+              "pr-content-credentials-result": {
+                "schema": {
+                  "description": "`signed`: the output image carries a C2PA Content Credential signed by Photoroom. `not-needed`: the request did not need one, so the image is not signed. `failed`: the request needed one but the image could not be signed (signing unavailable, or the image is too large), so the image is returned unsigned.",
+                  "summary": "Whether the output image carries a C2PA Content Credential"
                 }
               },
               "pr-texts-detected": {

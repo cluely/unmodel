@@ -89,9 +89,14 @@ export function computeCostUSD(cost: ModelCost | undefined, tokens: TokenBreakdo
       priced = true;
     }
   }
-  if (cost.cacheWrite !== undefined && tokens.cacheWriteTokens) {
-    total += (tokens.cacheWriteTokens * cost.cacheWrite) / PER_MILLION;
-    priced = true;
+  if (tokens.cacheWriteTokens) {
+    // `?? cost.input`: a row with no surcharge for writes bills them as plain
+    // input; skipping them would price those tokens at zero.
+    const rate = cost.cacheWrite ?? cost.input;
+    if (rate !== undefined) {
+      total += (tokens.cacheWriteTokens * rate) / PER_MILLION;
+      priced = true;
+    }
   }
   const audioOut = tokens.audioOutputTokens ?? 0;
   const textOutput = Math.max(0, (tokens.outputTokens ?? 0) - audioOut);

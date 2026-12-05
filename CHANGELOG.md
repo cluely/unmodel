@@ -1,5 +1,11 @@
 # unmodel
 
+## 0.8.1
+
+### Patch Changes
+
+- 376689e: Price cache-write tokens at the input rate when a catalog row has no `cacheWrite` rate, instead of dropping them from `costUSD`.
+
 ## 0.8.0
 
 ### Minor Changes

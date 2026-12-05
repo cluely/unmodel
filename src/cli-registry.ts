@@ -41,10 +41,18 @@ export const REGISTRY = {
   "google.image": () => import("./providers/google").then((m) => asCli(m.image)),
   "black-forest-labs.imageFlux1": () =>
     import("./providers/black-forest-labs").then((m) => asCli(m.imageFlux1)),
+  "black-forest-labs.imageFlux3": () =>
+    import("./providers/black-forest-labs").then((m) => asCli(m.imageFlux3)),
   "black-forest-labs.image": () =>
     import("./providers/black-forest-labs").then((m) => asCli(m.image)),
   "black-forest-labs.imageEdit": () =>
     import("./providers/black-forest-labs").then((m) => asCli(m.imageEdit)),
+  "black-forest-labs.video": () =>
+    import("./providers/black-forest-labs").then((m) => asCli(m.video)),
+  "black-forest-labs.videoEdit": () =>
+    import("./providers/black-forest-labs").then((m) => asCli(m.videoEdit)),
+  "black-forest-labs.videoUpscale": () =>
+    import("./providers/black-forest-labs").then((m) => asCli(m.videoUpscale)),
   "ideogram.image": () => import("./providers/ideogram").then((m) => asCli(m.image)),
   "ideogram.imageV4": () => import("./providers/ideogram").then((m) => asCli(m.imageV4)),
   "recraft.image": () => import("./providers/recraft").then((m) => asCli(m.image)),
@@ -308,6 +316,7 @@ export const REGISTRY = {
   "revana.tts": () => import("./providers/revana").then((m) => asCli(m.tts)),
   "revana.ttsQueue": () => import("./providers/revana").then((m) => asCli(m.ttsQueue)),
   "alibaba.tts": () => import("./providers/alibaba").then((m) => asCli(m.tts)),
+  "bytedance.tts": () => import("./providers/bytedance").then((m) => asCli(m.tts)),
   "cartesia.tts": () => import("./providers/cartesia").then((m) => asCli(m.tts)),
   // fal is an aggregator, so `fal.tts` is twenty-three vendors' speech routes
   // behind one address — the endpoint id is a parameter, exactly as it is at

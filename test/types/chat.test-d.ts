@@ -293,7 +293,7 @@ void sdkHandOffCompiles;
 gpt.toApi("groq");
 
 const gemini = chat({
-  model: "google/gemini-2.5-flash",
+  model: "google/gemini-2.5-flash-lite",
   messages: [{ role: "user", content: "hi" }],
   maxOutputTokens: 1024,
 });
@@ -304,7 +304,7 @@ expectNotAny<typeof gemini.generationConfig>();
 expectTrue<IsNever<KeyIn<typeof gemini, "model">>>();
 expectAssignable<GenerateContentParameters>(gemini.toSdk("google") as GenerateContentParameters);
 // `.modelId` is the only place to read the id back.
-expectAssignable<"gemini-2.5-flash">(gemini.modelId);
+expectAssignable<"gemini-2.5-flash-lite">(gemini.modelId);
 
 // A narrow registry preserves the same provider-specific result inference
 // without importing the ready-made 32-provider registry.

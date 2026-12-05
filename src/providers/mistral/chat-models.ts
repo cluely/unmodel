@@ -23,8 +23,7 @@ import { models } from "../../catalog/mistral.gen";
  * `openWeights: false`). Rates match the pricing page: "Mistral Large 4 ↗ $0.7
  * $0.07 $2.1".
  */
-const { status: _publicPreview, ...large4 } = models["mistral-large-4"];
-const LARGE_4 = { ...large4, openWeights: true } as const;
+const LARGE_4 = { ...models["mistral-large-4"], openWeights: true } as const;
 
 /**
  * Mistral Medium 3.5, the 26.04 snapshot row (`mistral-medium-2604`) that the

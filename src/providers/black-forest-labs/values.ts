@@ -27,4 +27,15 @@ export {
   MODELS as IMAGE_EDIT_MODELS,
 } from "./image-edit-params";
 
+export {
+  BFL_VIDEO_MODEL_PARAMS as VIDEO_MODEL_PARAMS,
+  MODELS as VIDEO_MODELS,
+  FLUX3_VIDEO_RATIOS,
+} from "./video-params";
+
+export {
+  BFL_UPSCALE_MODEL_PARAMS as UPSCALE_MODEL_PARAMS,
+  MODELS as UPSCALE_MODELS,
+} from "./upscale-params";
+
 export { BFL_ASPECT_RATIOS } from "./aspect";

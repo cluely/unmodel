@@ -531,7 +531,7 @@ const TABLE: Readonly<Record<string, Capability>> = {
     tier: "input",
     sizeString: null,
     extra: { quality: "high" },
-    extraRef: "revana/gpt-image-1",
+    extraRef: "revana/gpt-image-1.5",
     extraAt: ["input"],
     aspectRatio: "native",
     dimensions: "derived",

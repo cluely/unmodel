@@ -29,24 +29,6 @@ export const models = {
     limit: { context: 262144, output: 32768 },
     cost: { input: 0, output: 0 },
   },
-  "gpt-oss-120b": {
-    id: "gpt-oss-120b",
-    name: "GPT OSS 120B",
-    family: "gpt-oss",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2024-06",
-    releaseDate: "2025-08-05",
-    lastUpdated: "2025-08-05",
-    status: "deprecated",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 131072, output: 32768 },
-    cost: { input: 0, output: 0 },
-  },
   "gpt-oss-20b": {
     id: "gpt-oss-20b",
     name: "GPT OSS 20B",
@@ -61,7 +43,7 @@ export const models = {
     releaseDate: "2025-08-05",
     lastUpdated: "2025-08-05",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 131072, output: 32768 },
+    limit: { context: 131072, output: 131072 },
     cost: { input: 0, output: 0 },
   },
   "qwen3.5-0.8b": {
@@ -160,7 +142,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type QvacModelId = keyof typeof models;
-export type QvacTextModelId = "gemma4-31b" | "gpt-oss-120b" | "gpt-oss-20b" | "qwen3.5-0.8b" | "qwen3.5-2b" | "qwen3.5-4b" | "qwen3.5-9b" | "qwen3.6-27b" | "qwen3.6-35b-a3b";
+export type QvacTextModelId = "gemma4-31b" | "gpt-oss-20b" | "qwen3.5-0.8b" | "qwen3.5-2b" | "qwen3.5-4b" | "qwen3.5-9b" | "qwen3.6-27b" | "qwen3.6-35b-a3b";
 export type QvacImageModelId = never;
 export type QvacAudioModelId = never;
 export type QvacVideoModelId = never;

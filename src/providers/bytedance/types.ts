@@ -38,10 +38,12 @@
  *
  * - `bytedance.image` → `ImageBody`
  * - `bytedance.video` → `VideoBody`
+ * - `bytedance.tts` → `TtsBody`
  */
 
 import type { ImageGenerationsBody } from "./image";
 import type { ContentGenerationTasksBody } from "./video";
+import type { ContentGenerationsBody } from "./tts";
 
 export type {
   BytedanceImageSize,
@@ -80,13 +82,43 @@ export type {
   ArkContentRole,
 } from "./video";
 
+export type {
+  ContentGenerationsBody,
+  SeedAudio15Body,
+  UnknownAudioModelBody,
+  ArkAudioOutputFormat,
+  ArkAudioSampleRate,
+  ArkAudioContentRole,
+  ArkAudioIncludeArtifact,
+  ArkDubbingLanguage,
+  ArkDialogueEnhancement,
+  ArkAudioTextContent,
+  ArkAudioInputContent,
+  ArkAudioImageInputContent,
+  ArkAudioVideoInputContent,
+  ArkAudioGenerationContent,
+  ArkAudioConfig,
+  ArkCustomSubtitle,
+  ArkDubbingGlossary,
+  ArkDubbingConfig,
+  SeedAudioTrackLike,
+  SeedAudioSubtitleLike,
+  SeedAudioResponseLike,
+  CheckTtsOptions,
+} from "./tts";
+
 export type { ArkRegion, ArkImageRule } from "./shared";
 
 export type { BytedanceImageSizeKeyword, ImageShapeRule, VideoShapeRule } from "./constraints";
 
-export type { ImagePricingFields, VideoPricingFields } from "./pricing";
+export type { ImagePricingFields, VideoPricingFields, SeedAudioTaskKind } from "./pricing";
 
-export type { BytedanceModelId, BytedanceImageModelId, BytedanceVideoModelId } from "./models";
+export type {
+  BytedanceModelId,
+  BytedanceImageModelId,
+  BytedanceVideoModelId,
+  BytedanceAudioModelId,
+} from "./models";
 
 // ---------------------------------------------------------------------------
 // Uniform category aliases — one per endpoint address this provider serves.
@@ -95,3 +127,4 @@ export type { BytedanceModelId, BytedanceImageModelId, BytedanceVideoModelId } f
 
 export type ImageBody<FutureModel extends string = never> = ImageGenerationsBody<FutureModel>;
 export type VideoBody<FutureModel extends string = never> = ContentGenerationTasksBody<FutureModel>;
+export type TtsBody<FutureModel extends string = never> = ContentGenerationsBody<FutureModel>;

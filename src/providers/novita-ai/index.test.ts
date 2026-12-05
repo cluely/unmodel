@@ -8,7 +8,7 @@ describe("novita-ai", () => {
 
   test("a catalog model validates wire-pure", () => {
     const params = {
-      model: "openai/gpt-oss-120b" as const,
+      model: "deepseek/deepseek-r1-0528" as const,
       messages: [{ role: "user" as const, content: "hi" }],
     };
     expect(models[params.model]).toBeDefined();

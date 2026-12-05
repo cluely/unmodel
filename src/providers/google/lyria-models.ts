@@ -30,7 +30,6 @@ import { LYRIA_REALTIME_MODEL_ID, type GoogleLyriaModelId } from "./music-params
 
 /** Shared shape of the two mirrored batch rows (field-for-field with the snapshot). */
 const LYRIA_BATCH_BASE = {
-  family: "lyria",
   attachment: true,
   reasoning: false,
   toolCall: false,
@@ -40,9 +39,7 @@ const LYRIA_BATCH_BASE = {
   releaseDate: "2026-03-25",
   lastUpdated: "2026-03-25",
   modalities: { input: ["text", "image"], output: ["text", "audio"] },
-  limit: { context: 1048576, output: 65536 },
-  // models.dev artifact, mirrored as-is — see the header note on pricing.
-  cost: { input: 0, output: 0 },
+  limit: { context: 131072, output: 65536 },
 } as const;
 
 /**
@@ -110,11 +107,13 @@ export const musicModels: Record<string, ModelInfo> = {
   "lyria-3.5": lyria35Model,
   "lyria-3-clip-preview": {
     ...LYRIA_BATCH_BASE,
+    family: "lyria-clip",
     id: "lyria-3-clip-preview",
     name: "Lyria 3 Clip Preview",
   },
   "lyria-3-pro-preview": {
     ...LYRIA_BATCH_BASE,
+    family: "lyria-pro",
     id: "lyria-3-pro-preview",
     name: "Lyria 3 Pro Preview",
   },

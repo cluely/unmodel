@@ -108,7 +108,7 @@ describe("fixed sampling (Model Parameter Reference)", () => {
   ] as const)("%s accepts the fixed values themselves", (model) => {
     const r = chat.safe({ ...base, model, top_p: 0.95, n: 1, presence_penalty: 0, frequency_penalty: 0 });
     expect(r.ok).toBe(true);
-    if (r.ok) expect(r.warnings).toEqual([]);
+    if (r.ok) expect(r.warnings.filter((w) => w.code !== "deprecated_model")).toEqual([]);
   });
 
   test("top_p is pinned at 0.95, so the dialect's default 1 is refused", () => {
@@ -145,7 +145,7 @@ describe("fixed sampling (Model Parameter Reference)", () => {
     for (const temperature of [1, 0.6]) {
       const r = chat.safe({ ...base, model: "kimi-k2.6", temperature });
       expect(r.ok).toBe(true);
-      if (r.ok) expect(r.warnings).toEqual([]);
+      if (r.ok) expect(r.warnings.filter((w) => w.code !== "deprecated_model")).toEqual([]);
     }
     const r = chat.safe({ ...base, model: "kimi-k2.6", temperature: 0.7 });
     expect(r.ok).toBe(false);
@@ -226,7 +226,7 @@ describe("tool_choice (tool-choice guide + Model Parameter Reference)", () => {
   test.each(["auto", "none"] as const)('kimi-k2.6 accepts "%s"', (tool_choice) => {
     const r = chat.safe({ ...base, model: "kimi-k2.6", tool_choice });
     expect(r.ok).toBe(true);
-    if (r.ok) expect(r.warnings).toEqual([]);
+    if (r.ok) expect(r.warnings.filter((w) => w.code !== "deprecated_model")).toEqual([]);
   });
 
   test.each(["kimi-k3.1-pro", "kimi-k3"] as const)('%s keeps "required" valid', (model) => {

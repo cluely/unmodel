@@ -32,6 +32,12 @@ export const MODELS = [
   "bytedance/seedance-2.5/text-to-video",
   "bytedance/seedance-2.5/image-to-video",
   "bytedance/seedance-2.5/reference-to-video",
+  "bytedance/seedance-2.5-flash/text-to-video",
+  "bytedance/seedance-2.5-flash/image-to-video",
+  "bytedance/seedance-2.5-flash/reference-to-video",
+  "bytedance/seedance-2.5-us/text-to-video",
+  "bytedance/seedance-2.5-us/image-to-video",
+  "bytedance/seedance-2.5-us/reference-to-video",
   "bytedance/seedance-2.0/text-to-video",
   "bytedance/seedance-2.0/image-to-video",
   "bytedance/seedance-2.0/reference-to-video",
@@ -41,6 +47,9 @@ export const MODELS = [
   "bytedance/seedance-2.0-fast/text-to-video",
   "bytedance/seedance-2.0-fast/image-to-video",
   "bytedance/seedance-2.0-fast/reference-to-video",
+  "bytedance/seedance-2.0-us/text-to-video",
+  "bytedance/seedance-2.0-us/image-to-video",
+  "bytedance/seedance-2.0-us/reference-to-video",
   "alibaba/wan-3.0-prime/text-to-video",
   "alibaba/wan-3.0-prime/image-to-video",
   "alibaba/wan-3.0/text-to-video",
@@ -113,8 +122,33 @@ const SEEDANCE_25_REFERENCE_EXTRAS = {
   omni_reference_task_type: EXTRA as (typeof OMNI_REFERENCE_TASK_TYPES)[number],
 } as const;
 
+const SEEDANCE_25_FLASH_EXTRAS = {
+  ...SEEDANCE_2X_EXTRAS,
+  output_format: EXTRA as (typeof VIDEO_OUTPUT_FORMATS)[number],
+} as const;
+
+const SEEDANCE_25_FLASH_REFERENCE_EXTRAS = {
+  ...SEEDANCE_25_FLASH_EXTRAS,
+  omni_reference_task_type: EXTRA as (typeof OMNI_REFERENCE_TASK_TYPES)[number],
+} as const;
+
+const SEEDANCE_25_US_EXTRAS = {
+  generate_audio: EXTRA as boolean,
+  output_format: EXTRA as (typeof VIDEO_OUTPUT_FORMATS)[number],
+} as const;
+
+const SEEDANCE_25_US_REFERENCE_EXTRAS = {
+  ...SEEDANCE_25_US_EXTRAS,
+  omni_reference_task_type: EXTRA as (typeof OMNI_REFERENCE_TASK_TYPES)[number],
+} as const;
+
 const SEEDANCE_20_EXTRAS = {
   ...SEEDANCE_2X_EXTRAS,
+  bitrate_mode: EXTRA as (typeof BITRATE_MODES)[number],
+} as const;
+
+const SEEDANCE_20_US_EXTRAS = {
+  generate_audio: EXTRA as boolean,
   bitrate_mode: EXTRA as (typeof BITRATE_MODES)[number],
 } as const;
 
@@ -136,8 +170,11 @@ const VEO_EXTRAS = {
 } as const;
 
 const SEEDANCE_25_TIERS = ["480p", "720p", "1080p", "1440p", "4k"] as const;
+const SEEDANCE_25_FLASH_TIERS = ["480p", "720p", "1080p"] as const;
+const SEEDANCE_25_US_TIERS = ["480p", "720p", "1080p"] as const;
 const SEEDANCE_20_TIERS = ["480p", "720p", "1080p", "1440p", "4k"] as const;
 const SEEDANCE_20_SMALL_TIERS = ["480p", "720p", "1080p", "1440p"] as const;
+const SEEDANCE_20_US_TIERS = ["480p", "720p", "1080p", "4k"] as const;
 const WAN_TIERS = ["480p", "720p", "1080p", "1440p", "4k"] as const;
 const VEO_TIERS = ["720p", "1080p", "4k"] as const;
 const VEO_LITE_TIERS = ["720p", "1080p"] as const;
@@ -183,6 +220,36 @@ export const ATLASCLOUD_VIDEO_MODEL_PARAMS = {
     ratios: RATIOS,
     extras: SEEDANCE_25_REFERENCE_EXTRAS,
   },
+  "bytedance/seedance-2.5-flash/text-to-video": {
+    resolutions: SEEDANCE_25_FLASH_TIERS,
+    ratios: RATIOS,
+    extras: SEEDANCE_25_FLASH_EXTRAS,
+  },
+  "bytedance/seedance-2.5-flash/image-to-video": {
+    resolutions: SEEDANCE_25_FLASH_TIERS,
+    ratios: NO_RATIOS,
+    extras: SEEDANCE_25_FLASH_EXTRAS,
+  },
+  "bytedance/seedance-2.5-flash/reference-to-video": {
+    resolutions: SEEDANCE_25_FLASH_TIERS,
+    ratios: RATIOS,
+    extras: SEEDANCE_25_FLASH_REFERENCE_EXTRAS,
+  },
+  "bytedance/seedance-2.5-us/text-to-video": {
+    resolutions: SEEDANCE_25_US_TIERS,
+    ratios: RATIOS,
+    extras: SEEDANCE_25_US_EXTRAS,
+  },
+  "bytedance/seedance-2.5-us/image-to-video": {
+    resolutions: SEEDANCE_25_US_TIERS,
+    ratios: NO_RATIOS,
+    extras: SEEDANCE_25_US_EXTRAS,
+  },
+  "bytedance/seedance-2.5-us/reference-to-video": {
+    resolutions: SEEDANCE_25_US_TIERS,
+    ratios: RATIOS,
+    extras: SEEDANCE_25_US_REFERENCE_EXTRAS,
+  },
   "bytedance/seedance-2.0/text-to-video": {
     resolutions: SEEDANCE_20_TIERS,
     ratios: RATIOS,
@@ -227,6 +294,21 @@ export const ATLASCLOUD_VIDEO_MODEL_PARAMS = {
     resolutions: SEEDANCE_20_SMALL_TIERS,
     ratios: RATIOS,
     extras: SEEDANCE_20_EXTRAS,
+  },
+  "bytedance/seedance-2.0-us/text-to-video": {
+    resolutions: SEEDANCE_20_US_TIERS,
+    ratios: RATIOS,
+    extras: SEEDANCE_20_US_EXTRAS,
+  },
+  "bytedance/seedance-2.0-us/image-to-video": {
+    resolutions: SEEDANCE_20_US_TIERS,
+    ratios: RATIOS,
+    extras: SEEDANCE_20_US_EXTRAS,
+  },
+  "bytedance/seedance-2.0-us/reference-to-video": {
+    resolutions: SEEDANCE_20_US_TIERS,
+    ratios: RATIOS,
+    extras: SEEDANCE_20_US_EXTRAS,
   },
   "alibaba/wan-3.0-prime/text-to-video": {
     resolutions: WAN_TIERS,

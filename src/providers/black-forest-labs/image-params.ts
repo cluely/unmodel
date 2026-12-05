@@ -14,6 +14,36 @@ import type { ModelParamTable } from "../../core/unified/vocabulary/image";
 import { BFL_ASPECT_RATIOS } from "./aspect";
 
 // ---------------------------------------------------------------------------
+// imageFlux3 — the FLUX 3 / 3.1 image routes
+// ---------------------------------------------------------------------------
+
+/** Every FLUX 3 / 3.1 image route in the catalog. */
+export const FLUX3_MODELS = [
+  "flux-3.1-image",
+  "flux-3-image",
+  "flux-3-image-klein",
+] as const;
+
+/** Named aspect ratios accepted by all three FLUX 3 image routes. */
+export const FLUX3_IMAGE_RATIOS = [
+  "21:9",
+  "2:1",
+  "16:9",
+  "3:2",
+  "7:5",
+  "4:3",
+  "5:4",
+  "1:1",
+  "4:5",
+  "3:4",
+  "5:7",
+  "2:3",
+  "9:16",
+  "1:2",
+  "9:21",
+] as const;
+
+// ---------------------------------------------------------------------------
 // image — the FLUX.2 route family
 // ---------------------------------------------------------------------------
 
@@ -78,8 +108,8 @@ export const FLUX1_MODELS = [
 // The adapter
 // ---------------------------------------------------------------------------
 
-/** Every BFL generation route, both generations, in catalog order. */
-export const MODELS = [...FLUX2_MODELS, ...FLUX1_MODELS] as const;
+/** Every BFL generation route, across all three generations, in catalog order. */
+export const MODELS = [...FLUX3_MODELS, ...FLUX2_MODELS, ...FLUX1_MODELS] as const;
 
 // ---------------------------------------------------------------------------
 // The per-model table
@@ -128,6 +158,13 @@ export const SAFETY_TOLERANCE = EXTRA as number;
 
 export const PROMPT_UPSAMPLING = EXTRA as boolean;
 
+export const FLUX_3_BASE = {
+  sizes: FLUX_2_SIZES,
+  sizeFreeform: true,
+  ratios: FLUX3_IMAGE_RATIOS,
+  tiers: ["1k", "2k", "4k"],
+} as const;
+
 export const FLUX_2_BASE = { sizes: FLUX_2_SIZES, sizeFreeform: true, tiers: ["1k", "2k"] } as const;
 
 export const FLUX_1_PIXEL_BASE = { sizes: FLUX_1_SIZES, sizeFreeform: true, tiers: ["1k"] } as const;
@@ -159,6 +196,30 @@ export const FLUX_2_KLEIN_FINETUNED_ROW = {
 } as const;
 
 export const BFL_IMAGE_MODEL_PARAMS = {
+  "flux-3.1-image": {
+    ...FLUX_3_BASE,
+    extras: {
+      mode: EXTRA as "fast" | "quality",
+      grounding: EXTRA as "auto" | "force" | "off",
+      safety_tolerance: SAFETY_TOLERANCE,
+      version: EXTRA as "latest",
+    },
+  },
+  "flux-3-image": {
+    ...FLUX_3_BASE,
+    extras: {
+      grounding: EXTRA as boolean,
+      safety_tolerance: SAFETY_TOLERANCE,
+      version: EXTRA as "latest",
+    },
+  },
+  "flux-3-image-klein": {
+    ...FLUX_3_BASE,
+    extras: {
+      steps: EXTRA as number | null,
+      safety_tolerance: SAFETY_TOLERANCE,
+    },
+  },
   "flux-2-pro": FLUX_2_PRO_ROW,
   "flux-2-max": FLUX_2_PRO_ROW,
   "flux-2-pro-preview": FLUX_2_PRO_ROW,

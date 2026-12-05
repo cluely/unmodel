@@ -15,6 +15,7 @@ export const models = {
   "c4ai-aya-expanse-32b": {
     id: "c4ai-aya-expanse-32b",
     name: "Aya Expanse 32B",
+    family: "aya",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -30,6 +31,7 @@ export const models = {
   "c4ai-aya-vision-32b": {
     id: "c4ai-aya-vision-32b",
     name: "Aya Vision 32B",
+    family: "aya-vision",
     attachment: true,
     reasoning: false,
     toolCall: false,
@@ -61,7 +63,7 @@ export const models = {
   "command-a-plus-05-2026": {
     id: "command-a-plus-05-2026",
     name: "Command A Plus",
-    family: "command-a",
+    family: "command-a-plus",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -73,7 +75,7 @@ export const models = {
     lastUpdated: "2026-06-09",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 64000 },
-    cost: { input: 2.5, output: 10 },
+    cost: { input: 0, output: 0 },
   },
   "command-a-reasoning-08-2025": {
     id: "command-a-reasoning-08-2025",
@@ -146,7 +148,7 @@ export const models = {
   "command-r-plus-08-2024": {
     id: "command-r-plus-08-2024",
     name: "Command R+",
-    family: "command-r",
+    family: "command-r-plus",
     attachment: false,
     reasoning: false,
     toolCall: true,
@@ -197,7 +199,24 @@ export const models = {
   "north-mini-code-1-0": {
     id: "north-mini-code-1-0",
     name: "North Mini Code",
-    family: "north",
+    family: "north-mini",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: false,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-09-23",
+    releaseDate: "2026-06-09",
+    lastUpdated: "2026-06-09",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 256000, output: 64000 },
+    cost: { input: 0, output: 0 },
+  },
+  "north-mini-code-1.0": {
+    id: "north-mini-code-1.0",
+    name: "North Mini Code",
+    family: "north-mini",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -214,7 +233,23 @@ export const models = {
   "north-small-translate-09-2026": {
     id: "north-small-translate-09-2026",
     name: "North Small Translate",
-    family: "north",
+    family: "north-small",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    structuredOutput: false,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-09-09",
+    lastUpdated: "2026-09-09",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 32768, output: 16000 },
+    cost: { input: 0, output: 0 },
+  },
+  "north-small-translate-1.0": {
+    id: "north-small-translate-1.0",
+    name: "North Small Translate",
+    family: "north-small",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -230,6 +265,7 @@ export const models = {
   "tiny-aya-earth": {
     id: "tiny-aya-earth",
     name: "Tiny Aya Earth",
+    family: "aya-tiny",
     attachment: false,
     reasoning: false,
     toolCall: true,
@@ -244,6 +280,7 @@ export const models = {
   "tiny-aya-fire": {
     id: "tiny-aya-fire",
     name: "Tiny Aya Fire",
+    family: "aya-tiny",
     attachment: false,
     reasoning: false,
     toolCall: true,
@@ -258,6 +295,7 @@ export const models = {
   "tiny-aya-global": {
     id: "tiny-aya-global",
     name: "Tiny Aya Global",
+    family: "aya-tiny",
     attachment: false,
     reasoning: false,
     toolCall: true,
@@ -272,6 +310,7 @@ export const models = {
   "tiny-aya-water": {
     id: "tiny-aya-water",
     name: "Tiny Aya Water",
+    family: "aya-tiny",
     attachment: false,
     reasoning: false,
     toolCall: true,
@@ -286,7 +325,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type CohereModelId = keyof typeof models;
-export type CohereTextModelId = "c4ai-aya-expanse-32b" | "c4ai-aya-vision-32b" | "command-a-03-2025" | "command-a-plus-05-2026" | "command-a-reasoning-08-2025" | "command-a-translate-08-2025" | "command-a-vision-07-2025" | "command-r-08-2024" | "command-r-plus-08-2024" | "command-r7b-12-2024" | "command-r7b-arabic-02-2025" | "north-mini-code-1-0" | "north-small-translate-09-2026" | "tiny-aya-earth" | "tiny-aya-fire" | "tiny-aya-global" | "tiny-aya-water";
+export type CohereTextModelId = "c4ai-aya-expanse-32b" | "c4ai-aya-vision-32b" | "command-a-03-2025" | "command-a-plus-05-2026" | "command-a-reasoning-08-2025" | "command-a-translate-08-2025" | "command-a-vision-07-2025" | "command-r-08-2024" | "command-r-plus-08-2024" | "command-r7b-12-2024" | "command-r7b-arabic-02-2025" | "north-mini-code-1-0" | "north-mini-code-1.0" | "north-small-translate-09-2026" | "north-small-translate-1.0" | "tiny-aya-earth" | "tiny-aya-fire" | "tiny-aya-global" | "tiny-aya-water";
 export type CohereImageModelId = never;
 export type CohereAudioModelId = never;
 export type CohereVideoModelId = never;

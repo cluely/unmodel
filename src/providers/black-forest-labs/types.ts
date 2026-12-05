@@ -58,6 +58,8 @@ import type {
 } from "./image-edit-tools";
 import type { FluxExpandParams, FluxFillParams } from "./image-edit-flux1";
 import type { Flux1Body } from "./image-flux1";
+import type { Flux3ImageBodyUnion } from "./image-flux3";
+import type { Flux3VideoEditParams, Flux3VideoParams, Flux3VideoUpscaleParams } from "./video";
 
 export type {
   Flux2Body,
@@ -104,10 +106,45 @@ export type {
   FluxVtoParams,
 } from "./image-edit-tools";
 
-export type { BflMegapixelRate } from "./pricing";
+export type {
+  Flux31BoundingBox,
+  Flux31ImageBody,
+  Flux3ImageBody,
+  Flux3ImageKleinBody,
+  UnknownFlux3ImageModelBody,
+  Flux3ImageBodyUnion,
+  Flux3ImageAspectRatio,
+  Flux31ImageAspectRatio,
+  Flux3ImageAspectRatioOption,
+  Flux31ImageResolution,
+  Flux3ImageResolution,
+  Flux3KleinResolution,
+  Flux3OutputFormat,
+  Flux31GroundingMode,
+} from "./image-flux3";
+
+export type {
+  Flux3VideoAspectRatio,
+  Flux3VideoAspectRatioOption,
+  Flux3VideoMode,
+  Flux3VideoTimedKeyframe,
+  Flux3VideoKeyframes,
+  Flux3VideoT2VParams,
+  Flux3VideoI2VParams,
+  Flux3VideoV2VParams,
+  Flux3VideoDraftEnhanceParams,
+  Flux3VideoParams,
+  Flux3VideoEditParams,
+  Flux3VideoUpscaleParams,
+  FluxVideoUpscaleCreativity,
+} from "./video";
+
+export type { BflMegapixelRate, Flux31ImageMode, Flux3VideoResolution } from "./pricing";
 
 export type {
   BflModelId,
+  BflFlux3ImageModelId,
+  BflFlux3VideoModelId,
   BflFlux2ModelId,
   BflKontextModelId,
   BflFlux1ModelId,
@@ -129,3 +166,7 @@ export type ImageEditFillBody<FutureModel extends string = never> = FluxFillPara
 export type ImageEditOutpaintingBody = FluxOutpaintingParams;
 export type ImageEditVtoBody = FluxVtoParams;
 export type ImageFlux1Body<FutureModel extends string = never> = Flux1Body<FutureModel>;
+export type ImageFlux3Body<FutureModel extends string = never> = Flux3ImageBodyUnion<FutureModel>;
+export type VideoBody = Flux3VideoParams;
+export type VideoEditBody = Flux3VideoEditParams;
+export type VideoUpscaleBody = Flux3VideoUpscaleParams;

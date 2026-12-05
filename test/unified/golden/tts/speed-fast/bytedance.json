@@ -1,0 +1,19 @@
+{
+  "ref": "bytedance/dola-seed-audio-1-5-261128",
+  "params": {
+    "model": "dola-seed-audio-1-5-261128",
+    "content": [
+      {
+        "type": "text",
+        "text": "The lighthouse keeper checked the lamp."
+      }
+    ],
+    "audio_config": {
+      "speech_rate": 50
+    }
+  },
+  "url": "https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations",
+  "headers": {
+    "content-type": "application/json"
+  }
+}

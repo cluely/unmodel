@@ -16,10 +16,11 @@ export const models = {
   "step-3.5-flash": {
     id: "step-3.5-flash",
     name: "Step 3.5 Flash",
-    family: "step",
+    family: "step-flash",
     attachment: false,
     reasoning: true,
     toolCall: true,
+    structuredOutput: true,
     temperature: true,
     openWeights: true,
     knowledge: "2025-01",
@@ -31,10 +32,11 @@ export const models = {
   "step-3.5-flash-2603": {
     id: "step-3.5-flash-2603",
     name: "Step 3.5 Flash 2603",
-    family: "step",
+    family: "step-flash",
     attachment: false,
     reasoning: true,
     toolCall: true,
+    structuredOutput: true,
     temperature: true,
     openWeights: true,
     knowledge: "2025-01",
@@ -46,9 +48,11 @@ export const models = {
   "step-3.7-flash": {
     id: "step-3.7-flash",
     name: "Step 3.7 Flash",
+    family: "step-flash",
     attachment: true,
     reasoning: true,
     toolCall: true,
+    structuredOutput: true,
     temperature: true,
     openWeights: true,
     knowledge: "2026-03-01",
@@ -57,9 +61,25 @@ export const models = {
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 256000, output: 256000, input: 256000 },
   },
+  "step-5": {
+    id: "step-5",
+    name: "Step 5",
+    family: "step",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1000000, output: 65536, input: 1000000 },
+  },
   "step-5-preview": {
     id: "step-5-preview",
     name: "Step 5 Preview",
+    family: "step",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -74,7 +94,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type StepfunAiStepPlanModelId = keyof typeof models;
-export type StepfunAiStepPlanTextModelId = "step-3.5-flash" | "step-3.5-flash-2603" | "step-3.7-flash" | "step-5-preview";
+export type StepfunAiStepPlanTextModelId = "step-3.5-flash" | "step-3.5-flash-2603" | "step-3.7-flash" | "step-5" | "step-5-preview";
 export type StepfunAiStepPlanImageModelId = never;
 export type StepfunAiStepPlanAudioModelId = never;
 export type StepfunAiStepPlanVideoModelId = never;

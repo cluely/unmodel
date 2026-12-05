@@ -1013,7 +1013,7 @@ describe("anthropic.chat image media rules", () => {
 describe("anthropic.chat budget", () => {
   test("maxCostUSD below the estimate is over_budget", () => {
     const result = chat.safe(
-      { model: "claude-sonnet-4-5", max_tokens: 8192, messages: HI },
+      { model: "claude-sonnet-4-6", max_tokens: 8192, messages: HI },
       { maxCostUSD: 0.0001 },
     );
     expect(result.ok).toBe(false);
@@ -1382,7 +1382,7 @@ describe("anthropic.chat wave: thinking", () => {
   });
 
   test("adaptive thinking is refused on Claude 4.5 (extended thinking only) and kept on 4.6", () => {
-    for (const model of ["claude-opus-4-5", "claude-sonnet-4-5-20250929", "claude-haiku-4-5"] as const) {
+    for (const model of ["claude-opus-4-5", "claude-opus-4-5-20251101", "claude-haiku-4-5"] as const) {
       const result = invalid({ model, max_tokens: 16, messages: HI, thinking: { type: "adaptive" } });
       expect(result.ok).toBe(false);
       if (!result.ok) {
@@ -1407,7 +1407,7 @@ describe("anthropic.chat wave: thinking", () => {
   });
 
   test("between_tools on Claude 4.5 does not point at adaptive, which is another 400 there", () => {
-    const result = invalid({ model: "claude-sonnet-4-5", max_tokens: 16, messages: HI, thinking: { type: "between_tools" } });
+    const result = invalid({ model: "claude-opus-4-5", max_tokens: 16, messages: HI, thinking: { type: "between_tools" } });
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.errors[0]?.message).toContain('`thinking: {type: "enabled", budget_tokens: N}`');

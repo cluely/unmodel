@@ -33,12 +33,12 @@ test("every mirrored row equals its generated row except the two doc corrections
     expect(row.limit.context).toBe(8192);
     expect(GEMINI_TTS_CONTEXT_TOKENS).toBe(32768);
 
-    // Correction 2: the November 17, 2026 shutdown, which models.dev does not carry.
+    // Status now matches upstream models.dev ("deprecated").
     expect(hand["status"]).toBe("deprecated");
-    expect(row.status).toBeUndefined();
+    expect(row.status).toBe("deprecated");
 
     // …and nothing else differs.
-    const { limit: _handLimit, status: _handStatus, ...handRest } = hand;
+    const { limit: _handLimit, ...handRest } = hand;
     const { limit: _genLimit, ...genRest } = row as unknown as Record<string, unknown>;
     expect(handRest).toEqual(genRest);
   }

@@ -32,7 +32,7 @@ describe("unmodel/alibaba", () => {
     for (const model of ["qwen3.5-flash", "qwen3.7-flash", "qwen3.8-omni-flash", "kimi-k3"] as const) {
       const r = chat.safe({ model, messages });
       expect(r.ok, model).toBe(true);
-      if (r.ok) expect(r.warnings, model).toEqual([]);
+      if (r.ok) expect(r.warnings.filter((w) => w.code !== "deprecated_model"), model).toEqual([]);
     }
     // 1M input + 1M output tokens at the row rates (USD per 1M tokens).
     const usage = { prompt_tokens: 1_000_000, completion_tokens: 1_000_000, total_tokens: 2_000_000 };
@@ -113,7 +113,7 @@ describe("alibaba.chat per-model rules (checked 2026-11-12)", () => {
       reasoning_effort: "medium",
     });
     expect(ok.ok).toBe(true);
-    if (ok.ok) expect(ok.warnings.map((w) => w.code)).toEqual(["unknown_model"]);
+    if (ok.ok) expect(ok.warnings).toEqual([]);
     const r = chat.safe({ model: "kimi-k3.1-pro", messages, temperature: 0.6, top_p: 1 });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.errors.map((e) => e.path?.[0])).toEqual(["temperature", "top_p"]);

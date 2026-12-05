@@ -2,7 +2,7 @@
   "metadata": {
     "category": "image-to-video",
     "date": "2026-07-20T21:02:38.001Z",
-    "description": "Dreamina Seedance 2.5 animates a single still into a native 30-second clip at up to 720p, extending one frame into continuous, coherent motion without the drift or stitching of shorter multi-clip workflows.",
+    "description": "Dreamina Seedance 2.5 animates a single still into a native 30-second clip at up to 4K, extending one frame into continuous, coherent motion without the drift or stitching of shorter multi-clip workflows.",
     "display_name": "Seedance 2.5 Image to Video",
     "group": {
       "key": "Seedance-25",
@@ -21,7 +21,7 @@
       "lipsync"
     ],
     "thumbnail_url": "https://v3b.fal.media/files/b/0aa30ef9/4Ux9T9X2458w7LH1AI_oz.jpg",
-    "updated_at": "2026-08-28T18:46:17.166Z"
+    "updated_at": "2026-11-23T03:23:15.854Z"
   },
   "openapi": {
     "components": {
@@ -160,6 +160,28 @@
               "title": "Bitrate Mode",
               "type": "string"
             },
+            "codec": {
+              "default": "auto",
+              "description": "'auto' uses the default video codec; US backend output is kept unchanged. 'H264' and 'H265' select H.264 and H.265 respectively.",
+              "enum": [
+                "auto",
+                "H264",
+                "H265"
+              ],
+              "examples": [
+                "auto",
+                "H264",
+                "H265"
+              ],
+              "title": "Codec",
+              "type": "string"
+            },
+            "draft": {
+              "default": false,
+              "description": "Generate a draft preview at 480p, overriding resolution. Returns a draft_id for completing the draft at 1080p or 4k within 14 days.",
+              "title": "Draft",
+              "type": "boolean"
+            },
             "duration": {
               "default": "auto",
               "description": "Duration of the video in seconds. Supports 4 to 30 seconds, or auto to let the model decide based on the prompt.",
@@ -205,7 +227,7 @@
                   "type": "null"
                 }
               ],
-              "description": "The URL of the image to use as the last frame of the video. When provided, the generated video will transition from the starting image to this ending image. Supported formats: JPEG, PNG, WebP. Max 30 MB.",
+              "description": "The URL of the image to use as the last frame of the video. When provided, the generated video will transition from the starting image to this ending image. Supported formats: JPEG, PNG, WebP, BMP, TIFF, GIF, HEIC, HEIF. Max 30 MB.",
               "title": "End Image Url"
             },
             "end_user_id": {
@@ -227,35 +249,62 @@
               "type": "boolean"
             },
             "image_url": {
-              "description": "The URL of the starting frame image to animate. Supported formats: JPEG, PNG, WebP. Max 30 MB.",
+              "description": "The URL of the starting frame image to animate. Supported formats: JPEG, PNG, WebP, BMP, TIFF, GIF, HEIC, HEIF. Max 30 MB.",
               "examples": [
                 "https://v3b.fal.media/files/b/0a8eba37/Cqg-4Uwzyz4DELfceT1CF_a17e588773ec45b1a9e6f100a787b80b.jpg"
               ],
               "title": "Image Url",
               "type": "string"
             },
+            "output_format": {
+              "default": "mp4",
+              "description": "Output video format. 'mp4' is broadly compatible with browsers, mobile devices and media players. 'mov' targets professional post-production such as color grading, keying and compositing, but may not be supported by all players.",
+              "enum": [
+                "mp4",
+                "mov"
+              ],
+              "examples": [
+                "mp4",
+                "mov"
+              ],
+              "title": "Output Format",
+              "type": "string"
+            },
             "prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
               "description": "The text prompt describing the desired motion and action for the video.",
               "examples": [
                 "An octopus finds a football in the ocean and excitedly calls its octopus friends to come and play. Cut scene to an octopus football game under the sea."
               ],
-              "title": "Prompt",
-              "type": "string"
+              "title": "Prompt"
             },
             "resolution": {
               "default": "720p",
-              "description": "Video resolution - 480p for faster generation, 720p for balance, 1080p for high quality.",
+              "description": "Video resolution - 480p for faster generation, 720p for balance, 1080p for high quality, 4k for highest quality.",
               "enum": [
                 "480p",
                 "720p",
-                "1080p"
+                "1080p",
+                "4k"
               ],
               "title": "Resolution",
               "type": "string"
+            },
+            "return_last_frame": {
+              "default": false,
+              "description": "If true, also return the last frame of the generated video as an image.",
+              "title": "Return Last Frame",
+              "type": "boolean"
             }
           },
           "required": [
-            "prompt",
             "image_url"
           ],
           "title": "Seedance2I2VInput",
@@ -265,15 +314,42 @@
             "image_url",
             "end_image_url",
             "resolution",
+            "draft",
             "duration",
             "aspect_ratio",
             "generate_audio",
             "bitrate_mode",
+            "codec",
+            "output_format",
+            "return_last_frame",
             "end_user_id"
           ]
         },
         "Seedance25ImageToVideoOutput": {
           "properties": {
+            "draft_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The draft ID, or null when draft mode is disabled. Complete this draft within 14 days using the same account.",
+              "title": "Draft Id"
+            },
+            "last_frame": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/File"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The last frame of the generated video, when return_last_frame is true."
+            },
             "seed": {
               "description": "The seed used for generation.",
               "examples": [
@@ -300,7 +376,9 @@
           "type": "object",
           "x-fal-order-properties": [
             "video",
-            "seed"
+            "seed",
+            "draft_id",
+            "last_frame"
           ]
         }
       },
@@ -326,7 +404,7 @@
         "thumbnailUrl": "https://v3b.fal.media/files/b/0aa30d93/sK3s5Ma4msWRBS0lLJy21.jpg"
       }
     },
-    "openapi": "3.0.4",
+    "openapi": "3.1.0",
     "paths": {
       "/fal-ai/seedance-2.5/image-to-video": {
         "post": {
@@ -398,18 +476,102 @@
             "200": {
               "content": {
                 "application/json": {
+                  "example": {
+                    "status": "OK"
+                  },
                   "schema": {
                     "properties": {
-                      "success": {
-                        "description": "Whether the request was cancelled successfully.",
-                        "type": "boolean"
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "OK"
+                        ],
+                        "type": "string"
                       }
                     },
+                    "required": [
+                      "status"
+                    ],
                     "type": "object"
                   }
                 }
               },
-              "description": "The request was cancelled."
+              "description": "The request was in the queue. fal removed it from the queue."
+            },
+            "202": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "CANCELLATION_REQUESTED"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "CANCELLATION_REQUESTED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request is in progress. fal sent a cancellation signal to the runner."
+            },
+            "400": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "ALREADY_COMPLETED"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "ALREADY_COMPLETED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request is already complete."
+            },
+            "404": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "NOT_FOUND"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "NOT_FOUND"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request was not found, or you do not have access to it."
             }
           }
         }

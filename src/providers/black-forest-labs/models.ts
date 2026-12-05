@@ -4,7 +4,8 @@
 //   https://docs.bfl.ml/quick_start/pricing (the same rates in credits; rendered client-side
 //                                            from an embedded `rates` table, so its text shows blanks)
 //   https://docs.bfl.ml/llms.txt            (docs index; also served at docs.bfl.ai)
-// Verified 2026-11-12.
+// Verified 2026-12-05 (FLUX 3 / 3.1 image, video, video edit, video upscale;
+// FLUX.2 / FLUX.1 / image tools verified 2026-11-12).
 //
 // Every id below is a REAL BFL route (`POST https://api.bfl.ai/v1/{id}`) taken
 // from the OpenAPI `paths` list — the model is the route on this API, so the
@@ -14,6 +15,20 @@
 // https://docs.bfl.ml/flux_2/flux2_lora_inference documents.
 //
 // Pricing conversions (documented so the arithmetic never rots unexplained):
+// - FLUX 3 / 3.1 image rates are per-image resolution-tier list prices
+//   (https://bfl.ai/pricing, verified 2026-12-05). `cost.perImage` records
+//   the default 1K price (Quality mode for FLUX 3.1); full per-tier tables
+//   live in ./pricing.ts. Note: bfl.ai/pricing advertised a temporary 50%
+//   launch promo on FLUX 3.1 until Dec 17, 2026; catalog rows record list
+//   prices so pricing does not rot after the promo ends.
+// - FLUX 3 Video bills per second of output video with audio included
+//   (https://bfl.ai/pricing, verified 2026-12-05); `cost.perVideoSecond`
+//   records the HD T2V/I2V base rate ($0.15/s), and the full resolution/mode
+//   table (HD/FHD/QHD/UHD, V2V, Draft) lives in ./pricing.ts.
+// - FLUX Video Edit (`flux-tools/video-edit-v1`) bills flat $0.03/s of output
+//   video; FLUX Video Upscale (`flux-tools/video-upscale-v1`) bills per
+//   megapixel-second ($0.035/MP·s Precise, $0.05/MP·s Creative), so its
+//   catalog row omits `cost` and the rates live in ./pricing.ts.
 // - FLUX.2 rates are megapixel-based, quoted "from $X/MP": the first output
 //   megapixel is billed at the flat base rate and additional megapixels add
 //   incrementally (docs: "a 2MP image with Klein 4B costs $0.014 + $0.001").
@@ -48,6 +63,98 @@ export const provider = {
   env: ["BFL_API_KEY"],
   doc: "https://docs.bfl.ai",
 } as const satisfies ProviderInfo;
+
+const flux3ImageModels = {
+  "flux-3.1-image": {
+    id: "flux-3.1-image",
+    name: "FLUX 3.1 Image",
+    family: "flux-3",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    modalities: { input: ["text", "image"], output: ["image"] },
+    limit: { context: 0 },
+    // https://bfl.ai/pricing (2026-12-05) list prices (50% promo until Dec 17):
+    // Quality: 1K $0.03, 1.5K $0.042, 2K $0.06, 2.5K $0.13, 3.5K $0.203, 4K $0.28.
+    // Fast: 1K $0.015, 1.5K $0.024, 2K $0.04, 2.5K $0.066, 3.5K $0.089, 4K $0.11.
+    cost: { perImage: 0.03 },
+  },
+  "flux-3-image": {
+    id: "flux-3-image",
+    name: "FLUX 3 Image",
+    family: "flux-3",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    modalities: { input: ["text", "image"], output: ["image"] },
+    limit: { context: 0 },
+    // https://bfl.ai/pricing (2026-12-05): "768x768 $0.041, 1K $0.048,
+    // 1.5K $0.07, 2K $0.10, 4K $0.607".
+    cost: { perImage: 0.048 },
+  },
+  "flux-3-image-klein": {
+    id: "flux-3-image-klein",
+    name: "FLUX 3 Image Klein",
+    family: "flux-3",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    // Open-weights 5.6B FLUX 3 Image Klein model — https://bfl.ai/pricing (2026-12-05).
+    openWeights: true,
+    modalities: { input: ["text", "image"], output: ["image"] },
+    limit: { context: 0 },
+    // https://bfl.ai/pricing (2026-12-05): "768x768 $0.008, 1K $0.009,
+    // 1.5K $0.011, 2K $0.014, 4K $0.036".
+    cost: { perImage: 0.009 },
+  },
+} as const satisfies Record<string, ModelInfo>;
+
+const flux3VideoModels = {
+  "flux-3-video": {
+    id: "flux-3-video",
+    name: "FLUX 3 Video",
+    family: "flux-3",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    modalities: { input: ["text", "image", "video"], output: ["video"] },
+    limit: { context: 0 },
+    // https://bfl.ai/pricing (2026-12-05), audio included:
+    // T2V/I2V: HD $0.15/s, FHD $0.24/s, QHD $0.28/s, UHD $0.41/s; Draft HD $0.06/s.
+    // V2V: HD $0.21/s, FHD $0.27/s, QHD $0.31/s, UHD $0.45/s.
+    cost: { perVideoSecond: 0.15 },
+  },
+  "flux-tools/video-edit-v1": {
+    id: "flux-tools/video-edit-v1",
+    name: "FLUX Video Edit v1",
+    family: "flux-tools",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    modalities: { input: ["text", "video"], output: ["video"] },
+    limit: { context: 0 },
+    // https://bfl.ai/pricing (2026-12-05): "FLUX Video Edit $0.03 /s" of output video.
+    cost: { perVideoSecond: 0.03 },
+  },
+  "flux-tools/video-upscale-v1": {
+    id: "flux-tools/video-upscale-v1",
+    name: "FLUX Video Upscale v1",
+    family: "flux-tools",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    modalities: { input: ["text", "video"], output: ["video"] },
+    limit: { context: 0 },
+    // https://bfl.ai/pricing (2026-12-05): "Precise $0.035/MP·s, Creative $0.05/MP·s".
+    // No flat perVideoSecond rate — depends on input dimensions and clip length;
+    // rates live in ./pricing.ts.
+  },
+} as const satisfies Record<string, ModelInfo>;
 
 const flux2Models = {
   "flux-2-max": {
@@ -427,6 +534,8 @@ const fluxToolsModels = {
 } as const satisfies Record<string, ModelInfo>;
 
 export const models = {
+  ...flux3ImageModels,
+  ...flux3VideoModels,
   ...flux2Models,
   ...kontextModels,
   ...flux1Models,
@@ -434,6 +543,8 @@ export const models = {
   ...fluxToolsModels,
 } as const satisfies Record<string, ModelInfo>;
 
+export type BflFlux3ImageModelId = keyof typeof flux3ImageModels;
+export type BflFlux3VideoModelId = keyof typeof flux3VideoModels;
 export type BflFlux2ModelId = keyof typeof flux2Models;
 export type BflKontextModelId = keyof typeof kontextModels;
 export type BflFlux1ModelId = keyof typeof flux1Models;

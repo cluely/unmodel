@@ -12,6 +12,7 @@
 //   data/fal/openapi/fal-ai__trellis-2.json
 //   data/fal/openapi/fal-ai__triposr.json
 //   data/fal/openapi/hitem3d__hi3d__v3.0__image-to-3d.json
+//   data/fal/openapi/hunyuan-3d__v3.6__image-to-3d.json
 //   data/fal/openapi/meshy__v7__image-to-3d.json
 //   data/fal/openapi/meshy__v7__text-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__image-to-3d.json
@@ -285,6 +286,32 @@ export const threeDModels = {
     toolCall: false,
     openWeights: false,
     lastUpdated: "2026-08-19",
+    modalities: { input: ["image"], output: ["3d"] },
+    limit: { context: 0 },
+  },
+  /**
+   * Conditional pricing on generate_type (Normal vs Geometry) x single-view vs multi-view
+   * (`view_images`):
+   *   $1.4 — per generation with textures (Normal), single view
+   *   $0.6 — per generation for geometry only (Geometry), single view
+   *   $2 — per generation with textures (Normal), multi-view
+   *   $0.8 — per generation for geometry only (Geometry), multi-view
+   * Not on `cost`: a rate that depends on the request cannot be a scalar. It belongs in the
+   * hand pricing table, where the estimate can read the body or honestly return undefined.
+   *
+   * Source: https://fal.ai/models/hunyuan-3d/v3.6/image-to-3d — verified 2026-12-05. Quote:
+   * “Your request will cost $1.40 per generation with textures (Normal), or $0.60 for
+   * geometry only (Geometry). Using multi-view images changes the price to $2.00 with
+   * textures or $0.80 for geometry only.”
+   */
+  "hunyuan-3d/v3.6/image-to-3d": {
+    id: "hunyuan-3d/v3.6/image-to-3d",
+    name: "Hunyuan 3D v3.6 Image to 3D",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-11-27",
     modalities: { input: ["image"], output: ["3d"] },
     limit: { context: 0 },
   },

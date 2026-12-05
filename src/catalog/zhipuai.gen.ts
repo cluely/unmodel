@@ -64,7 +64,7 @@ export const models = {
   "glm-4.5v": {
     id: "glm-4.5v",
     name: "GLM-4.5V",
-    family: "glm",
+    family: "glmv",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -90,13 +90,13 @@ export const models = {
     releaseDate: "2025-09-30",
     lastUpdated: "2025-09-30",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 204800, output: 131072 },
+    limit: { context: 202752, output: 131072 },
     cost: { input: 0.6, output: 2.2, cacheRead: 0.11, cacheWrite: 0 },
   },
   "glm-4.6v": {
     id: "glm-4.6v",
     name: "GLM-4.6V",
-    family: "glm",
+    family: "glmv",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -106,13 +106,13 @@ export const models = {
     releaseDate: "2025-12-08",
     lastUpdated: "2025-12-08",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 128000, output: 32768 },
+    limit: { context: 131072, output: 32768 },
     cost: { input: 0.1494, output: 0.44819, cacheRead: 0.02988, cacheWrite: 0 },
   },
   "glm-4.6v-flash": {
     id: "glm-4.6v-flash",
     name: "GLM-4.6V-Flash",
-    family: "glm-flash",
+    family: "glmv-flash",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -121,7 +121,7 @@ export const models = {
     releaseDate: "2025-12-08",
     lastUpdated: "2025-12-08",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 128000, output: 32768 },
+    limit: { context: 131072, output: 32768 },
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
   },
   "glm-4.7": {
@@ -137,7 +137,7 @@ export const models = {
     releaseDate: "2025-12-22",
     lastUpdated: "2025-12-22",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 204800, output: 131072 },
+    limit: { context: 202752, output: 131072 },
     cost: { input: 0.44819, output: 2.09153, cacheRead: 0.08964, cacheWrite: 0 },
   },
   "glm-4.7-flash": {
@@ -153,7 +153,7 @@ export const models = {
     releaseDate: "2026-01-19",
     lastUpdated: "2026-01-19",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 200000, output: 131072 },
+    limit: { context: 202752, output: 131072 },
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
   },
   "glm-4.7-flashx": {
@@ -169,7 +169,7 @@ export const models = {
     releaseDate: "2026-01-19",
     lastUpdated: "2026-01-19",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 200000, output: 131072 },
+    limit: { context: 202752, output: 131072 },
     cost: { input: 0.0747, output: 0.44819, cacheRead: 0.01494, cacheWrite: 0 },
   },
   "glm-5": {
@@ -184,7 +184,7 @@ export const models = {
     releaseDate: "2026-02-12",
     lastUpdated: "2026-02-12",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 204800, output: 131072 },
+    limit: { context: 202752, output: 131072 },
     cost: { input: 0.59758, output: 2.68911, cacheRead: 0.1494, cacheWrite: 0 },
   },
   "glm-5.1": {
@@ -200,7 +200,7 @@ export const models = {
     releaseDate: "2026-04-07",
     lastUpdated: "2026-04-07",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 200000, output: 131072 },
+    limit: { context: 202752, output: 131072 },
     cost: { input: 0.89637, output: 3.58548, cacheRead: 0.19421, cacheWrite: 0 },
   },
   "glm-5.2": {
@@ -267,10 +267,42 @@ export const models = {
     limit: { context: 1000000, output: 131072 },
     cost: { input: 0.29879, output: 1.04577, cacheRead: 0.08516, cacheWrite: 0 },
   },
+  "glm-5.3-flashx-legal": {
+    id: "glm-5.3-flashx-legal",
+    name: "GLM-5.3-FlashX-Legal",
+    family: "glm-flash-legal",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-11-02",
+    lastUpdated: "2026-11-02",
+    modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
+    limit: { context: 1000000, output: 131072 },
+    cost: { input: 0.29943, output: 1.04801, cacheRead: 0.08534, cacheWrite: 0 },
+  },
+  "glm-5.4": {
+    id: "glm-5.4",
+    name: "GLM-5.4",
+    family: "glm",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-11-23",
+    lastUpdated: "2026-11-23",
+    modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
+    limit: { context: 1000000, output: 131072 },
+    cost: { input: 1.19516, output: 4.18306, cacheRead: 0.29879, cacheWrite: 0 },
+  },
   "glm-5v-turbo": {
     id: "glm-5v-turbo",
     name: "GLM-5V-Turbo",
-    family: "glm",
+    family: "glmv-turbo",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -279,13 +311,13 @@ export const models = {
     releaseDate: "2026-04-01",
     lastUpdated: "2026-04-01",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 200000, output: 131072 },
+    limit: { context: 202752, output: 131072 },
     cost: { input: 0.74698, output: 3.28669, cacheRead: 0.17927, cacheWrite: 0 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type ZhipuaiModelId = keyof typeof models;
-export type ZhipuaiTextModelId = "glm-4.5" | "glm-4.5-air" | "glm-4.5-flash" | "glm-4.5v" | "glm-4.6" | "glm-4.6v" | "glm-4.6v-flash" | "glm-4.7" | "glm-4.7-flash" | "glm-4.7-flashx" | "glm-5" | "glm-5.1" | "glm-5.2" | "glm-5.3" | "glm-5.3-flash" | "glm-5.3-flashx" | "glm-5v-turbo";
+export type ZhipuaiTextModelId = "glm-4.5" | "glm-4.5-air" | "glm-4.5-flash" | "glm-4.5v" | "glm-4.6" | "glm-4.6v" | "glm-4.6v-flash" | "glm-4.7" | "glm-4.7-flash" | "glm-4.7-flashx" | "glm-5" | "glm-5.1" | "glm-5.2" | "glm-5.3" | "glm-5.3-flash" | "glm-5.3-flashx" | "glm-5.3-flashx-legal" | "glm-5.4" | "glm-5v-turbo";
 export type ZhipuaiImageModelId = never;
 export type ZhipuaiAudioModelId = never;
 export type ZhipuaiVideoModelId = never;

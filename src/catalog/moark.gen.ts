@@ -33,7 +33,7 @@ export const models = {
   "DeepSeek-V4-Pro": {
     id: "DeepSeek-V4-Pro",
     name: "DeepSeek V4 Pro",
-    family: "deepseek-thinking",
+    family: "deepseek-pro",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -46,23 +46,6 @@ export const models = {
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 384000 },
     cost: { input: 1.8, output: 3.6 },
-  },
-  "GLM-4.7": {
-    id: "GLM-4.7",
-    name: "GLM-4.7",
-    family: "glm",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2025-04",
-    releaseDate: "2025-12-22",
-    lastUpdated: "2025-12-22",
-    status: "deprecated",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 204800, output: 131072 },
-    cost: { input: 0.42, output: 2.2 },
   },
   "GLM-5.3": {
     id: "GLM-5.3",
@@ -83,7 +66,7 @@ export const models = {
   "Kimi-K2.6": {
     id: "Kimi-K2.6",
     name: "Kimi K2.6",
-    family: "kimi-k2",
+    family: "kimi",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -97,26 +80,10 @@ export const models = {
     limit: { context: 262144, output: 262144 },
     cost: { input: 0.98, output: 4 },
   },
-  "MiniMax-M2.1": {
-    id: "MiniMax-M2.1",
-    name: "MiniMax-M2.1",
-    family: "minimax",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2025-12-23",
-    lastUpdated: "2025-12-23",
-    status: "deprecated",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 204800, output: 131072 },
-    cost: { input: 0.29, output: 1.2 },
-  },
   "MiniMax-M2.7": {
     id: "MiniMax-M2.7",
     name: "MiniMax-M2.7",
-    family: "minimax",
+    family: "minimax-m",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -131,7 +98,7 @@ export const models = {
   "Qwen3.6-Flash": {
     id: "Qwen3.6-Flash",
     name: "Qwen3.6 Flash",
-    family: "qwen3.6",
+    family: "qwen-flash",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -164,7 +131,7 @@ export const models = {
   "kimi-k3": {
     id: "kimi-k3",
     name: "Kimi K3",
-    family: "kimi-k3",
+    family: "kimi",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -174,13 +141,13 @@ export const models = {
     releaseDate: "2026-07-16",
     lastUpdated: "2026-07-16",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1048576, output: 131072 },
+    limit: { context: 1048576, output: 1048576 },
     cost: { input: 3, output: 15 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type MoarkModelId = keyof typeof models;
-export type MoarkTextModelId = "DeepSeek-V4-Flash" | "DeepSeek-V4-Pro" | "GLM-4.7" | "GLM-5.3" | "Kimi-K2.6" | "MiniMax-M2.1" | "MiniMax-M2.7" | "Qwen3.6-Flash" | "deepseek-v4-flash-0731" | "kimi-k3";
+export type MoarkTextModelId = "DeepSeek-V4-Flash" | "DeepSeek-V4-Pro" | "GLM-5.3" | "Kimi-K2.6" | "MiniMax-M2.7" | "Qwen3.6-Flash" | "deepseek-v4-flash-0731" | "kimi-k3";
 export type MoarkImageModelId = never;
 export type MoarkAudioModelId = never;
 export type MoarkVideoModelId = never;

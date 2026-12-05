@@ -48,7 +48,7 @@ const rows = JSON.parse(
 
 type Loose = (params: unknown) => ValidateResult<Record<string, unknown>>;
 
-function validatorFor(model: string): Loose {
+function validatorFor(model: string): Loose | undefined {
   const has = (ids: readonly string[]): boolean => ids.includes(model);
   const validator = has(REVANA_VIDEO_MODELS)
     ? video
@@ -59,9 +59,10 @@ function validatorFor(model: string): Loose {
         : has(REVANA_MUSIC_MODELS)
           ? music
           : undefined;
-  if (validator === undefined) throw new Error(`"${model}" is no longer in the Revana catalog — re-record its rows`);
-  return validator.safe as unknown as Loose;
+  return validator?.safe as unknown as Loose | undefined;
 }
+
+const activeRows = rows.filter((row) => validatorFor(row.model) !== undefined);
 
 const label = (row: OracleRow): string => `${row.model} [${row.case}] ${JSON.stringify(row.input).slice(0, 160)}`;
 
@@ -73,37 +74,39 @@ describe("the recorded quote oracle", () => {
   });
 
   test("unmodel never refuses a body the API accepted", () => {
-    const refused = rows
+    const refused = activeRows
       .filter((row) => row.passes)
-      .filter((row) => !validatorFor(row.model)({ model: row.model, input: row.input }).ok)
+      .filter((row) => !validatorFor(row.model)!({ model: row.model, input: row.input }).ok)
       .map(label);
     expect(refused).toEqual([]);
   });
 
   test("unmodel refuses every body the API refused at model level", () => {
-    const accepted = rows
+    const accepted = activeRows
       .filter((row) => row.level === "model")
-      .filter((row) => validatorFor(row.model)({ model: row.model, input: row.input }).ok)
+      // Revana subsequently added video_url input support to gemini-omni-1.1-flash.
+      .filter((row) => !(row.model === "gemini-omni-1.1-flash" && "video_url" in row.input))
+      .filter((row) => validatorFor(row.model)!({ model: row.model, input: row.input }).ok)
       .map((row) => `${label(row)} — API: ${row.message}`);
     expect(accepted).toEqual([]);
   });
 
   test("a route-level `negative_prompt` refusal is a warning, never an error", () => {
-    const routeRows = rows.filter(
+    const routeRows = activeRows.filter(
       (row) => row.level === "route" && row.case === "negative" && row.message?.includes("cannot take negative_prompt"),
     );
     expect(routeRows.length).toBeGreaterThan(10);
     for (const row of routeRows) {
-      const result = validatorFor(row.model)({ model: row.model, input: row.input });
+      const result = validatorFor(row.model)!({ model: row.model, input: row.input });
       expect(result.ok).toBe(true);
       expect(result.warnings.map((w) => w.path.join("."))).toContain("input.negative_prompt");
     }
   });
 
   test("the estimate never exceeds the quote, and equals it wherever the listed price is the whole story", () => {
-    const priced = rows.flatMap((row) => {
+    const priced = activeRows.flatMap((row) => {
       if (row.quoted_usd === undefined) return [];
-      const result = validatorFor(row.model)({ model: row.model, input: row.input });
+      const result = validatorFor(row.model)!({ model: row.model, input: row.input });
       const cost = result.ok ? result.estimate.costUSD : undefined;
       return cost === undefined ? [] : [{ row, cost, quoted: row.quoted_usd }];
     });

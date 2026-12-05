@@ -19,20 +19,6 @@ import type { AvailabilityMap } from "../../core/translate/availability-types";
  * warn without loading the target provider's catalog.
  */
 export const availability = {
-  "chatgpt-image-latest": {
-    "openai": "chatgpt-image-latest",
-  },
-  "gpt-3.5-turbo": {
-    "openai": "gpt-3.5-turbo",
-  },
-  "gpt-4": {
-    "openai": "gpt-4",
-    "openrouter": { id: "openai/gpt-4", narrows: { context: 8191 } },
-  },
-  "gpt-4-turbo": {
-    "azure": "gpt-4-turbo",
-    "openai": "gpt-4-turbo",
-  },
   "gpt-4.1": {
     "azure": "gpt-4.1",
     "openai": "gpt-4.1",
@@ -45,21 +31,11 @@ export const availability = {
     "openrouter": "openai/gpt-4.1-mini",
     "vercel": "openai/gpt-4.1-mini",
   },
-  "gpt-4.1-nano": {
-    "azure": "gpt-4.1-nano",
-    "openai": "gpt-4.1-nano",
-    "openrouter": "openai/gpt-4.1-nano",
-    "vercel": "openai/gpt-4.1-nano",
-  },
   "gpt-4o": {
     "azure": "gpt-4o",
     "openai": "gpt-4o",
     "openrouter": "openai/gpt-4o",
     "vercel": "openai/gpt-4o",
-  },
-  "gpt-4o-2024-05-13": {
-    "openai": "gpt-4o-2024-05-13",
-    "openrouter": "openai/gpt-4o-2024-05-13",
   },
   "gpt-4o-2024-08-06": {
     "openai": "gpt-4o-2024-08-06",
@@ -120,11 +96,8 @@ export const availability = {
     "openrouter": "openai/gpt-5.3-codex",
     "vercel": "openai/gpt-5.3-codex",
   },
-  "gpt-5.3-codex-spark": {
-    "openai": "gpt-5.3-codex-spark",
-  },
   "gpt-5.4": {
-    "amazon-bedrock": { id: "openai.gpt-5.4", narrows: { context: 1000000 } },
+    "amazon-bedrock": "openai.gpt-5.4",
     "azure": "gpt-5.4",
     "openai": "gpt-5.4",
     "openrouter": "openai/gpt-5.4",
@@ -149,7 +122,7 @@ export const availability = {
     "vercel": "openai/gpt-5.4-pro",
   },
   "gpt-5.5": {
-    "amazon-bedrock": { id: "openai.gpt-5.5", narrows: { context: 1000000 } },
+    "amazon-bedrock": "openai.gpt-5.5",
     "azure": "gpt-5.5",
     "openai": "gpt-5.5",
     "openrouter": "openai/gpt-5.5",
@@ -191,6 +164,9 @@ export const availability = {
     "openrouter": "openai/gpt-6-astra",
     "vercel": "openai/gpt-6-astra",
   },
+  "gpt-6-astra-healthcare": {
+    "openai": "gpt-6-astra-healthcare",
+  },
   "gpt-6-luna": {
     "amazon-bedrock": "openai.gpt-6-luna",
     "azure": "gpt-6-luna",
@@ -212,20 +188,38 @@ export const availability = {
     "openrouter": "openai/gpt-6.1-sol",
     "vercel": "openai/gpt-6.1-sol",
   },
+  "gpt-6.1-sol-healthcare": {
+    "openai": "gpt-6.1-sol-healthcare",
+  },
   "gpt-6.1-terra": {
     "amazon-bedrock": "openai.gpt-6.1-terra",
     "azure": "gpt-6.1-terra",
+    "novita-ai": "openai/gpt-6.1-terra",
     "openai": "gpt-6.1-terra",
     "openrouter": "openai/gpt-6.1-terra",
     "vercel": "openai/gpt-6.1-terra",
   },
   "gpt-6.2-astra": {
+    "amazon-bedrock": { id: "openai.gpt-6.2-astra", narrows: { drops: ["pdf"] } },
+    "azure": "gpt-6.2-astra",
+    "novita-ai": "openai/gpt-6.2-astra",
     "openai": "gpt-6.2-astra",
     "openrouter": "openai/gpt-6.2-astra",
+    "vercel": "openai/gpt-6.2-astra",
+  },
+  "gpt-6.2-astra-healthcare": {
+    "openai": "gpt-6.2-astra-healthcare",
   },
   "gpt-6.2-sol": {
+    "amazon-bedrock": { id: "openai.gpt-6.2-sol", narrows: { drops: ["pdf"] } },
+    "azure": "gpt-6.2-sol",
+    "novita-ai": "openai/gpt-6.2-sol",
     "openai": "gpt-6.2-sol",
     "openrouter": "openai/gpt-6.2-sol",
+    "vercel": "openai/gpt-6.2-sol",
+  },
+  "gpt-6.2-sol-healthcare": {
+    "openai": "gpt-6.2-sol-healthcare",
   },
   "gpt-daybreak-blue-latest": {
     "openai": "gpt-daybreak-blue-latest",
@@ -233,45 +227,15 @@ export const availability = {
   "gpt-daybreak-red-latest": {
     "openai": "gpt-daybreak-red-latest",
   },
-  "gpt-image-1-mini": {
-    "openai": "gpt-image-1-mini",
-  },
-  "gpt-image-1.5": {
-    "azure": "gpt-image-1.5",
-    "openai": "gpt-image-1.5",
-  },
-  "gpt-realtime-2.1": {
-    "openai": "gpt-realtime-2.1",
-    "vercel": { id: "openai/gpt-realtime-2.1", narrows: { drops: ["image"] } },
-  },
-  "o1": {
-    "azure": "o1",
-    "openai": "o1",
-    "vercel": "openai/o1",
-  },
-  "o1-pro": {
-    "openai": "o1-pro",
-  },
   "o3": {
-    "azure": "o3",
     "openai": "o3",
     "openrouter": "openai/o3",
     "vercel": "openai/o3",
-  },
-  "o3-mini": {
-    "azure": "o3-mini",
-    "openai": "o3-mini",
-    "vercel": "openai/o3-mini",
   },
   "o3-pro": {
     "openai": "o3-pro",
     "openrouter": "openai/o3-pro",
     "vercel": "openai/o3-pro",
-  },
-  "o4-mini": {
-    "azure": "o4-mini",
-    "openai": "o4-mini",
-    "vercel": "openai/o4-mini",
   },
 } as const satisfies AvailabilityMap;
 

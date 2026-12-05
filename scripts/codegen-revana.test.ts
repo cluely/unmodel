@@ -494,10 +494,10 @@ describe("codegen-revana on the committed snapshot", () => {
   const named = (name: string, id: string, key: string): string =>
     constant(name, new RegExp(`${key}: ([A-Z]_[0-9a-f]{6})`).exec(row(name, id))?.[1] ?? "");
 
-  test("the eight rosters: 69 video, 56 image, 46 edit, and the curated and single-model ones", () => {
-    expect(roster("video-params.gen.ts")).toHaveLength(69);
-    expect(roster("image-params.gen.ts")).toHaveLength(56);
-    expect(roster("image-edit-params.gen.ts")).toHaveLength(46);
+  test("the eight rosters match the current snapshot", () => {
+    expect(roster("video-params.gen.ts")).toHaveLength(74);
+    expect(roster("image-params.gen.ts")).toHaveLength(53);
+    expect(roster("image-edit-params.gen.ts")).toHaveLength(49);
     expect(roster("upscale-params.gen.ts")).toEqual(["recraft-crisp-upscale"]);
     expect(roster("lipsync-params.gen.ts")).toEqual(["bytedance-lipsync"]);
     expect(roster("avatar-params.gen.ts")).toEqual([
@@ -506,8 +506,8 @@ describe("codegen-revana on the committed snapshot", () => {
       "omnihuman-1.5",
       "omnihuman-2.0",
     ]);
-    expect(roster("tts-params.gen.ts")).toHaveLength(4);
-    expect(roster("music-params.gen.ts")).toEqual(["suno-v6"]);
+    expect(roster("tts-params.gen.ts")).toHaveLength(5);
+    expect(roster("music-params.gen.ts")).toEqual(["flowmusic", "suno-v6"]);
   });
 
   test("the video roster is every video model but the two curated views", () => {
@@ -553,13 +553,13 @@ describe("codegen-revana on the committed snapshot", () => {
     expect(kling).not.toContain("resolutionWire");
   });
 
-  test("nano-banana-pro: three tiers and a shape list; gpt-image-1: `quality` and no tier", () => {
+  test("nano-banana-pro: three tiers and a shape list; gpt-image-1.5: `quality` and no tier", () => {
     expect(named("image-params.gen.ts", "nano-banana-pro", "tierWire")).toBe(
       '{ "1k": "1K", "2k": "2K", "4k": "4K" }',
     );
-    expect(row("image-params.gen.ts", "gpt-image-1")).toContain("tiers: []");
-    expect(named("image-params.gen.ts", "gpt-image-1", "extras")).toMatch(/^\{ quality: EXTRA as /);
-    expect(row("image-edit-params.gen.ts", "gpt-image-1")).not.toContain("tiers");
+    expect(row("image-params.gen.ts", "gpt-image-1.5")).toContain("tiers: []");
+    expect(named("image-params.gen.ts", "gpt-image-1.5", "extras")).toMatch(/^\{ quality: EXTRA as /);
+    expect(row("image-edit-params.gen.ts", "gpt-image-1.5")).not.toContain("tiers");
   });
 
   test("no picture row lists `auto` as a shape", () => {

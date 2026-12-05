@@ -15,10 +15,11 @@ import { tts as revanaAdapter } from "../../src/providers/revana/unified-tts";
 import { tts } from "../../src/unified/tts";
 
 describe("the pack", () => {
-  test("registers exactly the twenty speech providers, sorted", () => {
+  test("registers exactly the twenty-one speech providers, sorted", () => {
     expect([...tts.providers]).toEqual([
       "alibaba",
       "breezeblue",
+      "bytedance",
       "cartesia",
       "deepgram",
       "elevenlabs",

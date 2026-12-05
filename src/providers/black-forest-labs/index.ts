@@ -155,15 +155,106 @@ export type {
 } from "./image-edit-tools";
 
 export {
+  imageFlux3,
+  FLUX3_IMAGE_ASPECT_RATIOS,
+  FLUX31_IMAGE_ASPECT_RATIOS,
+  FLUX3_IMAGE_ASPECT_RATIO_OPTIONS,
+  FLUX31_IMAGE_RESOLUTIONS,
+  FLUX3_IMAGE_RESOLUTIONS,
+  FLUX3_KLEIN_RESOLUTIONS,
+  FLUX3_OUTPUT_FORMATS,
+  FLUX31_GROUNDING_MODES,
+  FLUX31_IMAGE_MODES,
+  FLUX3_MAX_PIXELS,
+  FLUX31_MIN_PIXELS,
+  FLUX31_MAX_ASPECT_RATIO,
+  FLUX3_IMAGE_MIN_DIMENSION,
+  FLUX3_IMAGE_MAX_DIMENSION,
+  FLUX3_IMAGE_EDIT_MAX_PIXELS,
+  FLUX3_KLEIN_MIN_DIMENSION,
+  FLUX3_KLEIN_MAX_DIMENSION,
+  FLUX3_MAX_IMAGES,
+  FLUX31_MAX_IMAGES_WITH_MASK,
+  FLUX31_MAX_BOUNDING_BOXES,
+  FLUX3_KLEIN_MAX_STEPS,
+  FLUX3_KLEIN_MAX_SEED,
+} from "./image-flux3";
+export type {
+  Flux31BoundingBox,
+  Flux31ImageBody,
+  Flux3ImageBody,
+  Flux3ImageKleinBody,
+  UnknownFlux3ImageModelBody,
+  Flux3ImageBodyUnion,
+  Flux3ImageAspectRatio,
+  Flux31ImageAspectRatio,
+  Flux3ImageAspectRatioOption,
+  Flux31ImageResolution,
+  Flux3ImageResolution,
+  Flux3KleinResolution,
+  Flux3OutputFormat,
+  Flux31GroundingMode,
+} from "./image-flux3";
+
+export {
+  video,
+  videoEdit,
+  videoUpscale,
+  FLUX_3_VIDEO_MODEL_ID,
+  FLUX_VIDEO_EDIT_MODEL_ID,
+  FLUX_VIDEO_UPSCALE_MODEL_ID,
+  FLUX_3_VIDEO_URL,
+  FLUX_VIDEO_EDIT_URL,
+  FLUX_VIDEO_UPSCALE_URL,
+  FLUX3_VIDEO_ASPECT_RATIOS,
+  FLUX3_VIDEO_RESOLUTIONS,
+  FLUX3_VIDEO_MODES,
+  FLUX3_VIDEO_MIN_DURATION,
+  FLUX3_VIDEO_MAX_DURATION,
+  FLUX3_VIDEO_V2V_MAX_DURATION,
+  FLUX3_VIDEO_MAX_KEYFRAMES,
+  FLUX_VIDEO_EDIT_MAX_PROMPT_LENGTH,
+  FLUX_VIDEO_UPSCALE_MIN_FACTOR,
+  FLUX_VIDEO_UPSCALE_MAX_FACTOR,
+  FLUX_VIDEO_UPSCALE_CREATIVITIES,
+} from "./video";
+export type {
+  Flux3VideoAspectRatio,
+  Flux3VideoAspectRatioOption,
+  Flux3VideoMode,
+  Flux3VideoTimedKeyframe,
+  Flux3VideoKeyframes,
+  Flux3VideoT2VParams,
+  Flux3VideoI2VParams,
+  Flux3VideoV2VParams,
+  Flux3VideoDraftEnhanceParams,
+  Flux3VideoParams,
+  Flux3VideoEditParams,
+  Flux3VideoUpscaleParams,
+  FluxVideoUpscaleCreativity,
+} from "./video";
+
+export {
   BFL_MEGAPIXEL,
   FLUX_OUTPAINTING_RATES,
   FLUX_ERASE_RATE,
   FLUX_DEBLUR_RATE,
   outpaintingCostUSD,
+  FLUX_31_IMAGE_RATES,
+  FLUX_3_IMAGE_RATES,
+  FLUX_3_IMAGE_KLEIN_RATES,
+  flux3ImageCostUSD,
+  FLUX_3_VIDEO_RATES_PER_SECOND,
+  flux3VideoCostUSD,
+  FLUX_VIDEO_UPSCALE_RATES_PER_MP_SECOND,
 } from "./pricing";
-export type { BflMegapixelRate } from "./pricing";
+export type {
+  BflMegapixelRate,
+  Flux31ImageMode,
+  Flux3VideoResolution,
+} from "./pricing";
 
-export { imageConstraints, imageFlux1Constraints } from "./constraints";
+export { imageConstraints, imageFlux1Constraints, imageFlux3Constraints } from "./constraints";
 
 // No response checker: the submit POST returns an async job envelope
 // ({ id, polling_url }), and polling GET /v1/get_result is transport —
@@ -172,6 +263,8 @@ export { imageConstraints, imageFlux1Constraints } from "./constraints";
 export { models, provider } from "./models";
 export type {
   BflModelId,
+  BflFlux3ImageModelId,
+  BflFlux3VideoModelId,
   BflFlux2ModelId,
   BflKontextModelId,
   BflFlux1ModelId,
@@ -191,6 +284,7 @@ export type * from "../../core/carriers";
  * — "has or is using name '…' from external module … but cannot be named" —
  * which no re-export elsewhere could reach. See src/core/carriers.ts.
  */
+export type { Flux3ImageBodyByModel } from "./image-flux3";
 export type { Flux2BodyByModel } from "./image";
 export type { Flux1BodyByModel } from "./image-flux1";
 export type { FluxFillBodyByModel } from "./image-edit-flux1";

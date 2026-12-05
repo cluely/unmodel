@@ -1,7 +1,7 @@
 {
-  "ref": "revana/genjutsu-motion-transfer",
+  "ref": "revana/kling-3.0-omni",
   "params": {
-    "model": "genjutsu-motion-transfer",
+    "model": "kling-3.0-omni",
     "input": {
       "prompt": "the dancer from the clip, as the character in the picture",
       "image_urls": [

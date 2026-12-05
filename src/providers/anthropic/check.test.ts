@@ -51,9 +51,9 @@ describe("anthropic.checkChat", () => {
   });
 
   test("costUSD prices each bucket at its own rate", () => {
-    // claude-sonnet-4-5: input $3/M, output $15/M, cacheRead $0.3/M, cacheWrite $3.75/M
+    // claude-sonnet-4-6: input $3/M, output $15/M, cacheRead $0.3/M, cacheWrite $3.75/M
     const report = checkChat({
-      model: "claude-sonnet-4-5",
+      model: "claude-sonnet-4-6",
       stop_reason: "end_turn",
       usage: {
         input_tokens: 1000,

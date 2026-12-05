@@ -2,6 +2,8 @@
 // Source: https://api.fal.ai/v1/models?endpoint_id=<id>&expand=openapi-3.0
 // Committed snapshots:
 //   data/fal/openapi/alibaba__qwen-image-3__edit.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__edit-image.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__fast__edit-image.json
 //   data/fal/openapi/bytedance__seedream__v5__pro__edit.json
 //   data/fal/openapi/fal-ai__bytedance__seedream__v4.5__edit.json
 //   data/fal/openapi/fal-ai__flux-2-pro__edit.json
@@ -42,6 +44,7 @@
 import type { FalParamShape } from "../shape-types";
 import type {
   AlibabaQwenImage3EditInput,
+  BlackforestlabsFlux31EditImageInput,
   BytedanceSeedreamV5ProEditInput,
   FalAiBytedanceSeedreamV45EditInput,
   FalAiFlux2EditInput,
@@ -315,6 +318,27 @@ const ROW_c20233 = {
 } as const;
 
 /**
+ * Shared by 2 endpoints with an identical surface: blackforestlabs/flux-3.1/edit-image,
+ * blackforestlabs/flux-3.1/fast/edit-image.
+ *
+ * The extras are typed from `BlackforestlabsFlux31EditImageInput`, so the value an editor
+ * offers here and the value `fal.imageEdit` validates are one declaration.
+ */
+const ROW_c8e70a = {
+  classes: ["aspectRatioEnum", "resolutionEnum"],
+  keys: ["prompt", "image_urls", "bounding_boxes", "aspect_ratio", "resolution", "enable_prompt_expansion", "safety_tolerance", "output_format", "sync_mode", "version"],
+  ratios: ["21:9", "2:1", "16:9", "3:2", "7:5", "4:3", "5:4", "1:1", "4:5", "3:4", "5:7", "2:3", "9:16", "1:2"],
+  extras: {
+    bounding_boxes: EXTRA as BlackforestlabsFlux31EditImageInput["bounding_boxes"],
+    resolution: EXTRA as BlackforestlabsFlux31EditImageInput["resolution"],
+    enable_prompt_expansion: EXTRA as BlackforestlabsFlux31EditImageInput["enable_prompt_expansion"],
+    safety_tolerance: EXTRA as BlackforestlabsFlux31EditImageInput["safety_tolerance"],
+    sync_mode: EXTRA as BlackforestlabsFlux31EditImageInput["sync_mode"],
+    version: EXTRA as BlackforestlabsFlux31EditImageInput["version"],
+  },
+} as const;
+
+/**
  * fal-ai/flux-pro/kontext/max/multi.
  *
  * The extras are typed from `FalAiFluxProKontextMaxMultiInput`, so the value an editor
@@ -412,6 +436,8 @@ const ROW_f81fc4 = {
 
 export const FAL_IMAGE_EDIT_PARAM_SHAPES = {
   "alibaba/qwen-image-3/edit": ROW_ba33e1,
+  "blackforestlabs/flux-3.1/edit-image": ROW_c8e70a,
+  "blackforestlabs/flux-3.1/fast/edit-image": ROW_c8e70a,
   "bytedance/seedream/v5/pro/edit": ROW_1540d1,
   "fal-ai/bytedance/seedream/v4.5/edit": ROW_f174c0,
   "fal-ai/flux-2-pro/edit": ROW_181bec,
@@ -442,4 +468,4 @@ export const FAL_IMAGE_EDIT_PARAM_SHAPES = {
  * ids remain in the provider-native artifacts.
  */
 
-export const FAL_IMAGE_EDIT_MODELS = ["alibaba/qwen-image-3/edit", "bytedance/seedream/v5/pro/edit", "fal-ai/bytedance/seedream/v4.5/edit", "fal-ai/flux-2-pro/edit", "fal-ai/flux-2/edit", "fal-ai/flux-kontext/dev", "fal-ai/flux-pro/kontext", "fal-ai/flux-pro/kontext/max", "fal-ai/flux-pro/kontext/max/multi", "fal-ai/flux-pro/v1/fill", "fal-ai/flux/dev/image-to-image", "fal-ai/gpt-image-1.5/edit", "fal-ai/nano-banana-2/edit", "fal-ai/nano-banana-pro/edit", "fal-ai/nano-banana/edit", "fal-ai/qwen-image-edit-2511", "microsoft/mai-image-2.7/edit", "microsoft/mai-image-2.7/flash/edit", "openai/gpt-image-2/edit"] as const;
+export const FAL_IMAGE_EDIT_MODELS = ["alibaba/qwen-image-3/edit", "blackforestlabs/flux-3.1/edit-image", "blackforestlabs/flux-3.1/fast/edit-image", "bytedance/seedream/v5/pro/edit", "fal-ai/bytedance/seedream/v4.5/edit", "fal-ai/flux-2-pro/edit", "fal-ai/flux-2/edit", "fal-ai/flux-kontext/dev", "fal-ai/flux-pro/kontext", "fal-ai/flux-pro/kontext/max", "fal-ai/flux-pro/kontext/max/multi", "fal-ai/flux-pro/v1/fill", "fal-ai/flux/dev/image-to-image", "fal-ai/gpt-image-1.5/edit", "fal-ai/nano-banana-2/edit", "fal-ai/nano-banana-pro/edit", "fal-ai/nano-banana/edit", "fal-ai/qwen-image-edit-2511", "microsoft/mai-image-2.7/edit", "microsoft/mai-image-2.7/flash/edit", "openai/gpt-image-2/edit"] as const;

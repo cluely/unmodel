@@ -16,7 +16,7 @@ const EXTRA: never = undefined as never;
 const X_5720b2 = { style: EXTRA as string, lyrics: EXTRA as string } as const;
 
 /** The ids `unmodel/music` addresses as `revana/<id>` — each one finishes in `revana.music`. */
-export const REVANA_MUSIC_UNIFIED_MODELS = ["suno-v6"] as const;
+export const REVANA_MUSIC_UNIFIED_MODELS = ["flowmusic", "suno-v6"] as const;
 
 /**
  * What each of those models narrows in `unmodel/music`'s vocabulary — the
@@ -24,5 +24,6 @@ export const REVANA_MUSIC_UNIFIED_MODELS = ["suno-v6"] as const;
  * model has no such field) and an ABSENT key leaves the canonical field wide.
  */
 export const REVANA_MUSIC_UNIFIED_PARAMS = {
+  "flowmusic": { codecs: [], extras: X_5720b2 },
   "suno-v6": { codecs: [], extras: X_5720b2 },
 } as const satisfies Record<string, MusicModelParams>;

@@ -106,7 +106,7 @@
       "verb": "video",
       "route": "image",
       "family": "seedance2",
-      "note": "As above."
+      "note": "Same as 2.0-fast text-to-video plus 1080p-esr in the resolution enum (schema verified 2026-12-04)."
     },
     "bytedance/seedance-2.0-fast/reference-to-video": {
       "verb": "video",
@@ -138,6 +138,24 @@
       "family": "seedance-2.0-mini",
       "note": "The `-mini` tier is one of Atlas's two genuine additions over fal's Seedance roster. No native 1080p: `1080p-SR` upscales a 720p render."
     },
+    "bytedance/seedance-2.0-us/image-to-video": {
+      "verb": "video",
+      "route": "image",
+      "family": "seedance2",
+      "note": "As above."
+    },
+    "bytedance/seedance-2.0-us/reference-to-video": {
+      "verb": "video",
+      "route": "reference",
+      "family": "seedance2",
+      "note": "US-hosted Seedance 2.0 omni reference: up to 9 images (min 1), 3 videos, 3 audios, native 480p/720p/1080p/4k only."
+    },
+    "bytedance/seedance-2.0-us/text-to-video": {
+      "verb": "video",
+      "route": "text",
+      "family": "seedance2",
+      "note": "US-hosted Seedance 2.0: native 480p / 720p / 1080p / 4k only (no -SR ladder), no watermark, no return_last_frame."
+    },
     "bytedance/seedance-2.0/image-to-video": {
       "verb": "video",
       "route": "image",
@@ -155,6 +173,42 @@
       "route": "text",
       "family": "seedance2",
       "note": "The only Seedance 2.0 tier on Atlas with NATIVE 4k: \"'4k' is native UHD (3840x2160, 16:9) available on the full Seedance 2.0 models only (not Fast/Mini)\". Seedance 2.5's schemas list a native `4k` too (2026-11-12)."
+    },
+    "bytedance/seedance-2.5-flash/image-to-video": {
+      "verb": "video",
+      "route": "image",
+      "family": "seedance-2.5-flash",
+      "note": "As above, plus 1080p-esr & 60fps in the resolution enum; ratio accepts only adaptive."
+    },
+    "bytedance/seedance-2.5-flash/reference-to-video": {
+      "verb": "video",
+      "route": "reference",
+      "family": "seedance-2.5-flash",
+      "note": "Seedance 2.5 Flash omni reference: up to 10 images, 5 videos, 5 audios, omni_reference_task_type, no draft mode."
+    },
+    "bytedance/seedance-2.5-flash/text-to-video": {
+      "verb": "video",
+      "route": "text",
+      "family": "seedance-2.5-flash",
+      "note": "Seedance 2.5 Flash on Atlas: 4-30s (or -1), output_format mp4/mov, resolutions 480p / 720p / 720p-esr / 1080p-esr. No draft mode and no seed."
+    },
+    "bytedance/seedance-2.5-us/image-to-video": {
+      "verb": "video",
+      "route": "image",
+      "family": "seedance-2.5",
+      "note": "As above; ratio accepts only adaptive."
+    },
+    "bytedance/seedance-2.5-us/reference-to-video": {
+      "verb": "video",
+      "route": "reference",
+      "family": "seedance-2.5",
+      "note": "US-hosted Seedance 2.5 omni reference: up to 30 images, 10 videos, 10 audios, omni_reference_task_type, native 480p/720p/1080p only."
+    },
+    "bytedance/seedance-2.5-us/text-to-video": {
+      "verb": "video",
+      "route": "text",
+      "family": "seedance-2.5",
+      "note": "US-hosted Seedance 2.5: native 480p / 720p / 1080p only (no -sr/-esr ladder), no watermark, no return_last_frame, no draft mode, no seed."
     },
     "bytedance/seedance-2.5/draft-complete": {
       "verb": "video",

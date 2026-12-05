@@ -213,16 +213,16 @@ declare const gemini: Validated<
   Omit<GenerateContentBody, "model">,
   { google: () => unknown },
   GoogleAvailability,
-  "gemini-2.5-pro"
+  "gemini-2.5-flash-lite"
 >;
 
 // @ts-expect-error — `model` is stripped; it lives in `.request.url`.
 gemini.model;
 // …yet the availability lookup still resolves, from the fourth type param.
 const geminiRouted = gemini.toApi("openrouter");
-expectTrue<Equals<typeof geminiRouted.model, "google/gemini-2.5-pro" | (string & {})>>();
+expectTrue<Equals<typeof geminiRouted.model, "google/gemini-2.5-flash-lite" | (string & {})>>();
 expectTrue<
-  Equals<ApiModelFor<GoogleAvailability, "gemini-2.5-pro", "openrouter">, "google/gemini-2.5-pro">
+  Equals<ApiModelFor<GoogleAvailability, "gemini-2.5-flash-lite", "openrouter">, "google/gemini-2.5-flash-lite">
 >();
 // @ts-expect-error — anthropic does not serve Gemini.
 gemini.toApi("anthropic");
@@ -237,7 +237,7 @@ expectTrue<
 >();
 // The `{ id, narrows }` long form resolves to the id, not the object.
 expectTrue<
-  Equals<ApiModelFor<GroqAvailability, "qwen/qwen3.6-27b", "siliconflow">, "Qwen/Qwen3.6-27B">
+  Equals<ApiModelFor<GroqAvailability, "openai/gpt-oss-120b", "scaleway">, "gpt-oss-120b">
 >();
 
 // ---------------------------------------------------------------------------

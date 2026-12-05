@@ -126,9 +126,13 @@ Breeze TTS 2 Multilingual),
 alibaba (Qwen3-TTS on DashScope; the realtime ids — WebSocket, and for
 qwen-audio-3.0-tts-plus/-flash also the HTTP SpeechSynthesizer route — are catalog
 rows the multimodal-generation validator rejects by name, naming the route that serves them),
-fal (23 hosted endpoints — ElevenLabs, MiniMax, Gemini TTS, Chatterbox, Inworld,
-xAI, Seed-Speech, Qwen-3 and nine Kokoro languages — behind one `fal.tts`).
-All nineteen also ship an adapter at `unmodel/<provider>/unified`, so `tts()` from
+bytedance (BytePlus ModelArk `tts` on `POST /api/v3/contents/generations` for Seed Audio 1.5
+`dola-seed-audio-1-5-261128`, with `checkTts` cost checking across text-to-audio, dubbing,
+video-reference, and stem separation),
+fal (25 hosted endpoints — ElevenLabs, MiniMax, Gemini TTS, Chatterbox, Inworld,
+xAI, Seed-Speech v2, Seed TTS v3, Seed Audio 1.5 text-to-audio, Qwen-3 and nine Kokoro languages —
+behind one `fal.tts`).
+All twenty-one also ship an adapter at `unmodel/<provider>/unified`, so `tts()` from
 `unmodel/tts` reaches them through one canonical vocabulary. One leaderboard name that
 LOOKS like a gap is not: ElevenLabs "v3 Conversational" is the realtime
 `eleven_v3_conversational` (catalog row; Text-to-Dialogue WebSocket only).
@@ -182,8 +186,8 @@ nvidia, gradium, reson8, modulate, cohere (stt), fish-audio (`transcribe-1-pro` 
 whatever the wire calls it; a provider with more than one generation route qualifies the
 extras (`imageCore`, `imageV4`, `imageFlux1`) and never the primary one. openai gpt-image +
 DALL·E (`image`, at /v1/images), google (Imagen 4 via `image` → `:predict`; Nano Banana /
-gemini-*-image via `chat`), black-forest-labs (FLUX.2 `image`, FLUX 1.x `imageFlux1`,
-Kontext — api.bfl.ai, `unmodel/black-forest-labs`), bria (`image` + `imageLite`, Fibo 2 / Fibo Lite),
+gemini-*-image via `chat`), black-forest-labs (FLUX.2 `image`, FLUX 3 / 3.1 `imageFlux3` (`flux-3.1-image`, `flux-3-image`,
+`flux-3-image-klein`), FLUX 1.x `imageFlux1`, Kontext — api.bfl.ai, `unmodel/black-forest-labs`), bria (`image` + `imageLite`, Fibo 2 / Fibo Lite),
 bytedance (`image`, Seedream on BytePlus ModelArk), kling (`image` + `imageOmni`), krea
 (`image`), leonardo (`image`, Lucid / Phoenix / nine more image models — `kino-xl` …
 `lightning-xl` — that add `transparency` and the `user_elements` / `platform_elements` arrays), recraft (`image`), ideogram (v3 `image` + v4 `imageV4`), reve (`image` + `imageV2`), stability (Stable Image `image` / `imageCore` /
@@ -191,7 +195,7 @@ bytedance (`image`, Seedream on BytePlus ModelArk), kling (`image` + `imageOmni`
 xai (Grok Imagine `image` at /v1/images/generations), azure (Microsoft Foundry MAI-Image-2.5 and MAI-Image-2.7
 families via the `createAzure({ endpoint })` factory — deployment-name model field, so wire
 validators only, no unified refs, same doctrine as azure chat),
-fal (`image`, 34 hosted endpoints — the FLUX.2 family, Nano Banana 1/2/Pro, GPT Image 1.5/2,
+fal (`image`, 36 hosted endpoints — the FLUX 3.1 / FLUX.2 families, Nano Banana 1/2/Pro, GPT Image 1.5/2,
 Seedream 4.5/5 Pro, Ideogram v3/v4, Recraft v3/v4, Krea 2, Kling Image v3, Reve 2.1, Qwen-Image,
 Z-Image, Grok Imagine, Hunyuan Image 3, SD 3.5 Large, FLUX general, and MAI Image 2.5 and 2.7).
 The pack providers also ship a unified adapter at `unmodel/<provider>/unified`, and
@@ -213,8 +217,8 @@ picture. openai (`imageEdit`), black-forest-labs (Kontext `imageEdit`, FLUX.1
 (`imageEditErase`, `imageEditInpaint`, `imageEditOutpaint`,
 `imageEditSearchAndReplace`, `imageEditSearchAndRecolor`,
 `imageEditRemoveBackground`), luma (`imageEditReframe`), photoroom (`imageEdit`,
-`imageEditRemoveBackground` — see below), fal (`imageEdit`, 20 hosted
-endpoints — Nano Banana 1/2/Pro edit, GPT Image 1.5/2 edit, FLUX Kontext / Kontext Max /
+`imageEditRemoveBackground` — see below), fal (`imageEdit`, 22 hosted
+endpoints — FLUX 3.1 / 3.1 Fast edit, Nano Banana 1/2/Pro edit, GPT Image 1.5/2 edit, FLUX Kontext / Kontext Max /
 Kontext Multi, FLUX.2 pro/dev edit, FLUX fill and i2i, Seedream 4.5 / 5 Pro edit,
 Qwen-Image-Edit 2511, Qwen Image 3 edit, and the prompt-less FIBO Relight route).
 Seven of the ten — openai, black-forest-labs, ideogram, recraft, photoroom, stability, fal — ship a
@@ -393,7 +397,10 @@ replacement, `gemini-omni-1.2-flash` — an Interactions API model unmodel does 
 `gemini-omni-flash-preview` is refused by name. Source: the deprecations page's Veo
 "Deprecated models" table, https://ai.google.dev/gemini-api/docs/deprecations, retrieved
 2026-11-12),
-bytedance (`video`, Seedance and Dreamina Seedance, including 2.5 Flash), kling (`video` /
+black-forest-labs (FLUX 3 Video `video` at `/v1/flux-3-video` across t2v/i2v/v2v/draft_enhance,
+plus `videoEdit` at `/v1/flux-tools/video-edit-v1` and `videoUpscale` at
+`/v1/flux-tools/video-upscale-v1`, wired into `unmodel/video` and `unmodel/upscale`),
+bytedance (`video`, Seedance and Dreamina Seedance, including 2.5 `4k` + draft `4k` and 2.5 Flash), kling (`video` /
 `videoFromImage` on `POST /v1/videos/*`, plus the EXPERIMENTAL path-addressed
 `videoV3` / `videoV3FromImage` / `videoOmni` — the only family serving Kling 4.0 /
 4.0 Flash), lightricks (LTX-2.5 / LTX-2.3: `video` /
@@ -403,15 +410,16 @@ MiniMax-H3 / -Highspeed / -Lite / -Max), pixverse (`video` + `videoFromImage`), 
 `videoModify` / `videoReframe` / `videoUpscale` / `videoAddAudio`), vidu
 (`video` / `videoFromImage` / `videoFromReference`), alibaba (Wan 3.0/2.x + HappyHorse 1.x
 on DashScope video-synthesis, async create-then-poll), xai (Grok Imagine `video` +
-`videoEdit` + `videoExtend` at /v1/videos/*), fal (`video`, 38 hosted endpoints — Seedance
-2.0/2.5, Kling v2.5-turbo/v2.6/v3, v3 motion-control and the o1/o3 video edits, MiniMax H3 +
+`videoEdit` + `videoExtend` at /v1/videos/*), fal (`video`, 52 hosted endpoints — Seedance
+2.0/2.0-fast/2.0-mini/2.0-us/2.5/2.5-flash/2.5-us plus wire-only `draft/complete`, Kling v2.5-turbo/v2.6/v3, v3 motion-control and the o1/o3 video edits, MiniMax H3 +
 Hailuo-02 + Hailuo-2.3, Veo 3.1 and its fast / i2v / first-last / extend / reference arms, Wan
 v2.2/v2.7, LTX-2.5, PixVerse v6, Grok Imagine, Gemini Omni Flash, Light-X relight),
-atlascloud (`video`, 27 curated models on ONE url — Seedance 2.5 (incl. the wire-only
-`draft-complete`) / 2.0 / 2.0-mini / 2.0-fast, Wan 3.0 + 3.0-prime (incl. their
+atlascloud (`video`, 36 curated models on ONE url — Seedance 2.5 (incl. the wire-only
+`draft-complete`, `2.5-flash`, and `2.5-us`) / 2.0 / 2.0-us / 2.0-mini / 2.0-fast (incl.
+`1080p-esr`), Wan 3.0 + 3.0-prime (incl. their
 `refers` reference routes), Veo 3.1 / 3.1 Fast / 3.1 Lite; async create-then-poll,
 `ATLASCLOUD_API_KEY`).
-All fourteen are reachable
+All seventeen are reachable
 through one canonical `video()` at `unmodel/video`.
 fal and atlascloud are the two providers here with **no** `videoFromImage`, for opposite
 reasons. At fal the model IS the route, so text-to-video, image-to-video, reference and
@@ -434,7 +442,8 @@ Several are also reachable as hosted routes on `unmodel/runway`
 (`hailuo3`, `h3_max`, `seedance2*`, `gemini_omni_flash*`, `grok_imagine_1_5*`,
 `happyhorse_1_0`, the Kling 2.5 / 3.0 / O3 / 4.0 arms, `wan3*`).
 **Excluded:** pika, genmo/haiper, sand-ai (MAGI-2 Preview is open weights on HF, no hosted
-API), skywork, sapiens-ai (no public API).
+API), skywork, sapiens-ai (no public API), ByteDance Seedance Space (VR/spatial video for
+PICO Space Pro headset only, no public developer API as of 2026-12-05).
 **Music / audio — live:** elevenlabs (Eleven Music, `music`), stability (Stable Audio 2.x:
 `music` / `musicFromAudio` / `musicInpaint`), google (Lyria 3.5 + Lyria 3 Pro / Clip via the
 Gemini Interactions API, `music`), mureka (`music` at /v1/song/generate, `musicFromPrompt` at

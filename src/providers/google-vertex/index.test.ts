@@ -158,7 +158,7 @@ describe("google-vertex catalog wiring", () => {
 
   test("maxOutputTokens over the catalog output limit is over_output_limit", () => {
     const r = vertex.chat.safe({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash",
       contents: textContents("hi"),
       generationConfig: { maxOutputTokens: 65537 },
     });
@@ -188,33 +188,28 @@ describe("google-vertex catalog wiring", () => {
   test("estimate prices tokens from the google-vertex catalog", () => {
     // "hello world!" = 3 heuristic tokens + 4 per-message overhead = 7.
     const r = vertex.chat.safe({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents: textContents("hello world!"),
       generationConfig: { maxOutputTokens: 100 },
     });
     expect(r.ok).toBe(true);
     if (r.ok) {
       expect(r.estimate.inputTokens).toBe(7);
-      // gemini-2.5-flash on Vertex: $0.30/M input, $2.50/M output.
+      // gemini-3.5-flash-lite on Vertex: $0.30/M input, $2.50/M output.
       expect(r.estimate.costUSD).toBeCloseTo((7 * 0.3 + 100 * 2.5) / 1e6, 12);
     }
   });
 });
 
-describe("google-vertex new Gemini rows (models.dev 2026-11-12)", () => {
+describe("google-vertex new Gemini rows (models.dev 2026-12-05)", () => {
   // Every rate is the generated google-vertex row: input / output per 1M.
-  // argon/carbon: the promotional rate "through November 30, 2026" ("50%
-  // credits back on net spend"); the page lists $4.00 / $20.00 / $0.20
-  // "Starting December 1, 2026". Source:
-  // https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing,
-  // retrieved 2026-11-12. The first codegen:refresh after that date is
-  // expected to move these two rows.
+  // argon/carbon moved to $4.00 / $20.00 / $0.20 starting December 1, 2026.
   const rows = [
-    ["gemini-4-argon", 2, 10],
-    ["gemini-4-carbon", 2, 10],
+    ["gemini-4-argon", 4, 20],
+    ["gemini-4-carbon", 4, 20],
     ["gemini-4-hydrogen", 1.5, 7.5],
-    ["gemini-nano-banana-2.1", 1.5, 30],
-    ["gemini-3.1-flash-lite-image", 0.25, 30],
+    ["gemini-nano-banana-2.1", 1.5, 7.5],
+    ["gemini-3.1-flash-lite-image", 0.25, 1.5],
   ] as const;
 
   test.each(rows)("%s validates clean and prices from the catalog", (model, input, output) => {
@@ -575,7 +570,7 @@ describe("google-vertex.chat non-Gemini route signpost", () => {
 describe("google-vertex checkChat", () => {
   test("maps usage and prices with google-vertex catalog rates", () => {
     const report = checkChat({
-      modelVersion: "gemini-2.5-flash",
+      modelVersion: "gemini-3.5-flash-lite",
       candidates: [{ finishReason: "STOP" }],
       usageMetadata: { promptTokenCount: 1_000_000, candidatesTokenCount: 0, totalTokenCount: 1_000_000 },
     });
@@ -602,7 +597,7 @@ describe("google-vertex checkChat", () => {
 
   test("thoughts are billed at the output rate", () => {
     const report = checkChat({
-      modelVersion: "gemini-2.5-flash",
+      modelVersion: "gemini-3.5-flash-lite",
       usageMetadata: { promptTokenCount: 0, candidatesTokenCount: 100, thoughtsTokenCount: 900 },
     });
     // (100 + 900) output tokens at $2.50/M.
@@ -612,7 +607,7 @@ describe("google-vertex checkChat", () => {
 
   test("the AUDIO slice of promptTokensDetails is billed at the vertex inputAudio rate", () => {
     const report = checkChat({
-      modelVersion: "gemini-2.5-flash",
+      modelVersion: "gemini-3-flash-preview",
       usageMetadata: {
         promptTokenCount: 1_000_000,
         candidatesTokenCount: 0,
@@ -622,16 +617,15 @@ describe("google-vertex checkChat", () => {
         ],
       },
     });
-    // 200k text at $0.30/M + 800k audio at $1.00/M, the same split the
-    // google checker prices with.
-    expect(report.costUSD).toBeCloseTo((200_000 * 0.3 + 800_000 * 1) / 1e6, 12);
+    // 200k text at $0.50/M + 800k audio at $1.00/M.
+    expect(report.costUSD).toBeCloseTo((200_000 * 0.5 + 800_000 * 1) / 1e6, 12);
   });
 });
 
 describe("google-vertex.chat toApi", () => {
   const gemini = () =>
     vertex.chat({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents: textContents("hi"),
       generationConfig: { temperature: 0.2 },
     });
@@ -642,7 +636,7 @@ describe("google-vertex.chat toApi", () => {
     // wire body still carries no `model` key.
     expect(Object.keys(routed)).toEqual(["contents", "generationConfig"]);
     expect(routed.request.url).toBe(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
     );
     expect(routed.request.method).toBe("POST");
     expect(routed.request.headers).toEqual({ "content-type": "application/json" });
@@ -650,7 +644,7 @@ describe("google-vertex.chat toApi", () => {
   });
 
   test("an identical spelling is not audited — nothing about the model changed", () => {
-    // Vertex and the Gemini API both call this model `gemini-2.5-flash`, so
+    // Vertex and the Gemini API both call this model `gemini-3.5-flash-lite`, so
     // there is no respelling to record. `warnings` is an inventory of what the
     // translation cost, so an entry saying "x is spelled x" is noise.
     const routed = gemini().toApi("google");
@@ -674,7 +668,7 @@ describe("google-vertex.chat toApi", () => {
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.errors.map((e) => e.code)).toEqual(["unsupported_capability"]);
-      expect(result.errors[0]?.message).toContain('"gemini-2.5-flash" is not served by groq');
+      expect(result.errors[0]?.message).toContain('"gemini-3.5-flash-lite" is not served by groq');
       expect(result.errors[0]?.message).toContain("google");
     }
   });

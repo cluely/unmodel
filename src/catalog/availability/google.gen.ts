@@ -25,31 +25,23 @@ export const availability = {
   "deep-research-preview-04-2026": {
     "google": "deep-research-preview-04-2026",
   },
-  "gemini-2.5-computer-use-preview-10-2025": {
-    "google": "gemini-2.5-computer-use-preview-10-2025",
-  },
   "gemini-2.5-flash": {
     "google": "gemini-2.5-flash",
-    "google-vertex": "gemini-2.5-flash",
-    "openrouter": "google/gemini-2.5-flash",
     "vercel": { id: "google/gemini-2.5-flash", narrows: { context: 1000000, drops: ["audio", "video"] } },
   },
   "gemini-2.5-flash-image": {
     "google": "gemini-2.5-flash-image",
     "google-vertex": "gemini-2.5-flash-image",
-    "openrouter": "google/gemini-2.5-flash-image",
-    "vercel": "google/gemini-2.5-flash-image",
+    "openrouter": { id: "google/gemini-2.5-flash-image", narrows: { context: 32768 } },
+    "vercel": { id: "google/gemini-2.5-flash-image", narrows: { context: 32768 } },
   },
   "gemini-2.5-flash-lite": {
     "google": "gemini-2.5-flash-lite",
-    "google-vertex": "gemini-2.5-flash-lite",
     "openrouter": "google/gemini-2.5-flash-lite",
     "vercel": { id: "google/gemini-2.5-flash-lite", narrows: { drops: ["audio", "video"] } },
   },
   "gemini-2.5-pro": {
     "google": "gemini-2.5-pro",
-    "google-vertex": "gemini-2.5-pro",
-    "openrouter": "google/gemini-2.5-pro",
     "vercel": { id: "google/gemini-2.5-pro", narrows: { drops: ["audio", "video"] } },
   },
   "gemini-3-flash-preview": {
@@ -78,11 +70,7 @@ export const availability = {
   "gemini-3.1-flash-lite-image": {
     "google": "gemini-3.1-flash-lite-image",
     "google-vertex": "gemini-3.1-flash-lite-image",
-    "openrouter": "google/gemini-3.1-flash-lite-image",
-  },
-  "gemini-3.1-flash-lite-preview": {
-    "google": "gemini-3.1-flash-lite-preview",
-    "openrouter": "google/gemini-3.1-flash-lite-preview",
+    "openrouter": { id: "google/gemini-3.1-flash-lite-image", narrows: { drops: ["video", "pdf"] } },
   },
   "gemini-3.1-flash-live-preview": {
     "google": "gemini-3.1-flash-live-preview",
@@ -150,6 +138,7 @@ export const availability = {
     "google": "gemini-4-neon",
     "google-vertex": "gemini-4-neon",
     "openrouter": "google/gemini-4-neon",
+    "vercel": { id: "google/gemini-4-neon", narrows: { context: 1000000, drops: ["video", "audio"] } },
   },
   "gemini-flash-latest": {
     "google": "gemini-flash-latest",
@@ -168,7 +157,6 @@ export const availability = {
     "google": "gemma-4-26b-a4b-it",
     "google-vertex": { id: "google/gemma-4-26b-a4b-it-maas", endpoint: "google-vertex.chatMaas" },
     "huggingface": "google/gemma-4-26B-A4B-it",
-    "novita-ai": "google/gemma-4-26b-a4b-it",
     "openrouter": "google/gemma-4-26b-a4b-it",
     "scaleway": { id: "gemma-4-26b-a4b-it", narrows: { context: 256000 } },
     "siliconflow": "google/gemma-4-26B-A4B-it",
@@ -179,8 +167,6 @@ export const availability = {
     "friendli": "google/gemma-4-31B-it",
     "google": "gemma-4-31b-it",
     "huggingface": "google/gemma-4-31B-it",
-    "novita-ai": "google/gemma-4-31b-it",
-    "nvidia": { id: "google/gemma-4-31b-it", narrows: { context: 256000 } },
     "openrouter": "google/gemma-4-31b-it",
     "siliconflow": "google/gemma-4-31B-it",
     "vercel": "google/gemma-4-31b-it",

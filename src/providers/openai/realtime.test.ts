@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { realtimeSession, REALTIME_CLIENT_SECRETS_URL } from "./realtime";
+import { realtimeSession, realtimeModels, REALTIME_CLIENT_SECRETS_URL } from "./realtime";
 import { models } from "../../catalog/openai.gen";
 import type { ValidateOptions } from "../../core/options";
 import type { ValidateResult } from "../../core/result";
@@ -46,7 +46,7 @@ describe("openai.realtimeSession happy path", () => {
   });
 
   test("gpt-realtime-2.1 is catalog-known: no warnings on a full config", () => {
-    expect(models["gpt-realtime-2.1"]).toBeDefined();
+    expect(realtimeModels["gpt-realtime-2.1"]).toBeDefined();
     const r = realtimeSession.safe({
       type: "realtime",
       model: "gpt-realtime-2.1",
@@ -206,7 +206,7 @@ describe("openai.realtimeSession estimation", () => {
   });
 
   test("instructions beyond the model context are over_context", () => {
-    const context = models["gpt-realtime-2.1"].limit.context;
+    const context = realtimeModels["gpt-realtime-2.1"]!.limit.context;
     expect(context).toBeGreaterThan(0);
     const r = realtimeSession.safe({
       type: "realtime",

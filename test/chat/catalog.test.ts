@@ -31,11 +31,13 @@ import { chatProfiles } from "../../src/catalog/chat-profiles.gen";
 const MESSAGES = [{ role: "user" as const, content: "hi" }];
 
 /**
- * `openai/gpt-3.5-turbo`: deprecated, no tool calling, no structured output,
- * not a reasoning model, text input only, 4096-token output ceiling. One row
- * that exercises every model-dependent check.
+ * `openrouter/mancer/weaver`: no tool calling, no structured output,
+ * not a reasoning model, text input only, 6000-token output ceiling, 8000-token
+ * context window. Exercises every model-dependent capability and limit check.
  */
-const LEGACY = "openai/gpt-3.5-turbo";
+const LEGACY = "openrouter/mancer/weaver";
+/** Deprecated OpenAI model for deprecation-warning coverage. */
+const DEPRECATED = "openai/gpt-4o";
 
 function errorsOf(outcome: ReturnType<typeof chat.safe>): Array<{ code: string; path: unknown }> {
   return outcome.ok ? [] : outcome.errors.map((e) => ({ code: e.code, path: e.path }));
@@ -44,7 +46,7 @@ function errorsOf(outcome: ReturnType<typeof chat.safe>): Array<{ code: string; 
 describe("the profile table is the one that ships", () => {
   test("it covers every provider chat() can address", () => {
     expect(Object.keys(chatProfiles).length).toBeGreaterThan(30);
-    expect(chatProfiles["openai"]?.["gpt-3.5-turbo"]).toBeDefined();
+    expect(chatProfiles["openai"]?.["gpt-4o"]).toBeDefined();
   });
 });
 
@@ -75,7 +77,7 @@ describe("unknown models warn and skip", () => {
 
 describe("capability checks", () => {
   test("a deprecated model warns", () => {
-    const outcome = chat.safe({ model: LEGACY, messages: MESSAGES });
+    const outcome = chat.safe({ model: DEPRECATED, messages: MESSAGES });
     expect(outcome.ok).toBe(true);
     if (!outcome.ok) return;
     expect(outcome.warnings.map((w) => w.code)).toContain("deprecated_model");
@@ -212,7 +214,7 @@ describe("capability checks", () => {
     if (outcome.ok) return;
     const issue = outcome.errors.find((e) => e.code === "over_output_limit");
     expect(issue?.path).toEqual(["maxOutputTokens"]);
-    expect(issue?.meta).toEqual({ value: 8192, limit: 4096 });
+    expect(issue?.meta).toEqual({ value: 8192, limit: 6000 });
   });
 });
 
@@ -230,15 +232,15 @@ describe("estimation, context and budget", () => {
   });
 
   test("a prompt past the context window errors", () => {
-    // gpt-3.5-turbo's window is 16385 tokens; the heuristic is ~4 chars/token.
+    // mancer/weaver's window is 8000 tokens; the heuristic is ~4 chars/token.
     const outcome = chat.safe({
       model: LEGACY,
-      messages: [{ role: "user", content: "x".repeat(4 * 20_000) }],
+      messages: [{ role: "user", content: "x".repeat(4 * 10_000) }],
     });
     expect(outcome.ok).toBe(false);
     if (outcome.ok) return;
     const issue = outcome.errors.find((e) => e.code === "over_context");
-    expect(issue?.meta?.["limit"]).toBe(16385);
+    expect(issue?.meta?.["limit"]).toBe(8000);
     // An estimate finding still has to say *where*: `(root)` tells a caller
     // nothing about what to shorten.
     expect(issue?.path).toEqual(["messages"]);

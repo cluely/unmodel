@@ -61,9 +61,14 @@ import {
   DRAFT_COMPLETE_RESOLUTIONS,
   OMNI_REFERENCE_TASK_TYPES,
   REFER_TYPES,
+  SEEDANCE_20_FAST_I2V_RESOLUTIONS,
   SEEDANCE_20_RESOLUTIONS,
   SEEDANCE_20_SMALL_RESOLUTIONS,
+  SEEDANCE_20_US_RESOLUTIONS,
+  SEEDANCE_25_FLASH_I2V_RESOLUTIONS,
+  SEEDANCE_25_FLASH_RESOLUTIONS,
   SEEDANCE_25_RESOLUTIONS,
+  SEEDANCE_25_US_RESOLUTIONS,
   VEO_ASPECT_RATIOS,
   VEO_LITE_RESOLUTIONS,
   VEO_RESOLUTIONS,
@@ -133,8 +138,13 @@ export type AtlasBitrateMode = (typeof BITRATE_MODES)[number];
 export type AtlasOmniReferenceTaskType = (typeof OMNI_REFERENCE_TASK_TYPES)[number];
 
 export type AtlasSeedance25Resolution = (typeof SEEDANCE_25_RESOLUTIONS)[number];
+export type AtlasSeedance25FlashResolution = (typeof SEEDANCE_25_FLASH_RESOLUTIONS)[number];
+export type AtlasSeedance25FlashI2vResolution = (typeof SEEDANCE_25_FLASH_I2V_RESOLUTIONS)[number];
+export type AtlasSeedance25UsResolution = (typeof SEEDANCE_25_US_RESOLUTIONS)[number];
 export type AtlasSeedance20Resolution = (typeof SEEDANCE_20_RESOLUTIONS)[number];
 export type AtlasSeedance20SmallResolution = (typeof SEEDANCE_20_SMALL_RESOLUTIONS)[number];
+export type AtlasSeedance20FastI2vResolution = (typeof SEEDANCE_20_FAST_I2V_RESOLUTIONS)[number];
+export type AtlasSeedance20UsResolution = (typeof SEEDANCE_20_US_RESOLUTIONS)[number];
 export type AtlasWanPrimeResolution = (typeof WAN_PRIME_RESOLUTIONS)[number];
 export type AtlasWanResolution = (typeof WAN_RESOLUTIONS)[number];
 export type AtlasVeoResolution = (typeof VEO_RESOLUTIONS)[number];
@@ -315,6 +325,72 @@ export interface Seedance25ReferenceToVideoBody extends Seedance25Shared, NoFram
   omni_reference_task_type?: AtlasOmniReferenceTaskType;
 }
 
+// --- Seedance 2.5 Flash & US -----------------------------------------------
+
+interface Seedance25FlashShared extends Omit<Seedance25Shared, "resolution" | "draft"> {
+  draft?: never;
+}
+
+export interface Seedance25FlashTextToVideoBody extends Seedance25FlashShared, NoFrames, NoReferenceArrays {
+  model: "bytedance/seedance-2.5-flash/text-to-video";
+  prompt: string;
+  resolution?: AtlasSeedance25FlashResolution;
+  ratio?: AtlasVideoRatio;
+  omni_reference_task_type?: never;
+}
+
+export interface Seedance25FlashImageToVideoBody extends Seedance25FlashShared, NoReferenceArrays {
+  model: "bytedance/seedance-2.5-flash/image-to-video";
+  image: AtlasMediaRef;
+  last_image?: AtlasMediaRef;
+  resolution?: AtlasSeedance25FlashI2vResolution;
+  ratio?: "adaptive";
+  omni_reference_task_type?: never;
+}
+
+export interface Seedance25FlashReferenceToVideoBody extends Seedance25FlashShared, NoFrames {
+  model: "bytedance/seedance-2.5-flash/reference-to-video";
+  /** Up to 10 reference images. */
+  reference_images?: AtlasMediaRef[];
+  /** Up to 5 reference videos. */
+  reference_videos?: AtlasMediaRef[];
+  /** Up to 5 reference audios. */
+  reference_audios?: AtlasMediaRef[];
+  resolution?: AtlasSeedance25FlashResolution;
+  ratio?: AtlasVideoRatio;
+  omni_reference_task_type?: AtlasOmniReferenceTaskType;
+}
+
+interface Seedance25UsShared extends Omit<Seedance25FlashShared, "watermark" | "return_last_frame"> {
+  resolution?: AtlasSeedance25UsResolution;
+  watermark?: never;
+  return_last_frame?: never;
+}
+
+export interface Seedance25UsTextToVideoBody extends Seedance25UsShared, NoFrames, NoReferenceArrays {
+  model: "bytedance/seedance-2.5-us/text-to-video";
+  prompt: string;
+  ratio?: AtlasVideoRatio;
+  omni_reference_task_type?: never;
+}
+
+export interface Seedance25UsImageToVideoBody extends Seedance25UsShared, NoReferenceArrays {
+  model: "bytedance/seedance-2.5-us/image-to-video";
+  image: AtlasMediaRef;
+  last_image?: AtlasMediaRef;
+  ratio?: "adaptive";
+  omni_reference_task_type?: never;
+}
+
+export interface Seedance25UsReferenceToVideoBody extends Seedance25UsShared, NoFrames {
+  model: "bytedance/seedance-2.5-us/reference-to-video";
+  reference_images?: AtlasMediaRef[];
+  reference_videos?: AtlasMediaRef[];
+  reference_audios?: AtlasMediaRef[];
+  ratio?: AtlasVideoRatio;
+  omni_reference_task_type?: AtlasOmniReferenceTaskType;
+}
+
 // --- Seedance 2.0 / 2.0-mini / 2.0-fast ------------------------------------
 
 interface Seedance20Shared
@@ -404,7 +480,7 @@ export interface Seedance20FastImageToVideoBody extends Seedance20Shared, NoRefe
   model: "bytedance/seedance-2.0-fast/image-to-video";
   image: AtlasMediaRef;
   last_image?: AtlasMediaRef;
-  resolution?: AtlasSeedance20SmallResolution;
+  resolution?: AtlasSeedance20FastI2vResolution;
 }
 
 export interface Seedance20FastReferenceToVideoBody extends Seedance20Shared, NoFrames {
@@ -413,6 +489,30 @@ export interface Seedance20FastReferenceToVideoBody extends Seedance20Shared, No
   reference_videos?: AtlasMediaRef[];
   reference_audios?: AtlasMediaRef[];
   resolution?: AtlasSeedance20SmallResolution;
+}
+
+interface Seedance20UsShared extends Omit<Seedance20Shared, "watermark" | "return_last_frame"> {
+  resolution?: AtlasSeedance20UsResolution;
+  watermark?: never;
+  return_last_frame?: never;
+}
+
+export interface Seedance20UsTextToVideoBody extends Seedance20UsShared, NoFrames, NoReferenceArrays {
+  model: "bytedance/seedance-2.0-us/text-to-video";
+  prompt: string;
+}
+
+export interface Seedance20UsImageToVideoBody extends Seedance20UsShared, NoReferenceArrays {
+  model: "bytedance/seedance-2.0-us/image-to-video";
+  image: AtlasMediaRef;
+  last_image?: AtlasMediaRef;
+}
+
+export interface Seedance20UsReferenceToVideoBody extends Seedance20UsShared, NoFrames {
+  model: "bytedance/seedance-2.0-us/reference-to-video";
+  reference_images?: AtlasMediaRef[];
+  reference_videos?: AtlasMediaRef[];
+  reference_audios?: AtlasMediaRef[];
 }
 
 // --- Alibaba Wan 3.0 -------------------------------------------------------
@@ -672,6 +772,12 @@ export type GenerateVideoBody<FutureModel extends string = never> =
   | Seedance25TextToVideoBody
   | Seedance25ImageToVideoBody
   | Seedance25ReferenceToVideoBody
+  | Seedance25FlashTextToVideoBody
+  | Seedance25FlashImageToVideoBody
+  | Seedance25FlashReferenceToVideoBody
+  | Seedance25UsTextToVideoBody
+  | Seedance25UsImageToVideoBody
+  | Seedance25UsReferenceToVideoBody
   | Seedance20TextToVideoBody
   | Seedance20ImageToVideoBody
   | Seedance20ReferenceToVideoBody
@@ -681,6 +787,9 @@ export type GenerateVideoBody<FutureModel extends string = never> =
   | Seedance20FastTextToVideoBody
   | Seedance20FastImageToVideoBody
   | Seedance20FastReferenceToVideoBody
+  | Seedance20UsTextToVideoBody
+  | Seedance20UsImageToVideoBody
+  | Seedance20UsReferenceToVideoBody
   | Wan30PrimeTextToVideoBody
   | Wan30PrimeImageToVideoBody
   | Wan30TextToVideoBody
@@ -702,6 +811,12 @@ interface VideoBodyByModel {
   "bytedance/seedance-2.5/text-to-video": Seedance25TextToVideoBody;
   "bytedance/seedance-2.5/image-to-video": Seedance25ImageToVideoBody;
   "bytedance/seedance-2.5/reference-to-video": Seedance25ReferenceToVideoBody;
+  "bytedance/seedance-2.5-flash/text-to-video": Seedance25FlashTextToVideoBody;
+  "bytedance/seedance-2.5-flash/image-to-video": Seedance25FlashImageToVideoBody;
+  "bytedance/seedance-2.5-flash/reference-to-video": Seedance25FlashReferenceToVideoBody;
+  "bytedance/seedance-2.5-us/text-to-video": Seedance25UsTextToVideoBody;
+  "bytedance/seedance-2.5-us/image-to-video": Seedance25UsImageToVideoBody;
+  "bytedance/seedance-2.5-us/reference-to-video": Seedance25UsReferenceToVideoBody;
   "bytedance/seedance-2.0/text-to-video": Seedance20TextToVideoBody;
   "bytedance/seedance-2.0/image-to-video": Seedance20ImageToVideoBody;
   "bytedance/seedance-2.0/reference-to-video": Seedance20ReferenceToVideoBody;
@@ -711,6 +826,9 @@ interface VideoBodyByModel {
   "bytedance/seedance-2.0-fast/text-to-video": Seedance20FastTextToVideoBody;
   "bytedance/seedance-2.0-fast/image-to-video": Seedance20FastImageToVideoBody;
   "bytedance/seedance-2.0-fast/reference-to-video": Seedance20FastReferenceToVideoBody;
+  "bytedance/seedance-2.0-us/text-to-video": Seedance20UsTextToVideoBody;
+  "bytedance/seedance-2.0-us/image-to-video": Seedance20UsImageToVideoBody;
+  "bytedance/seedance-2.0-us/reference-to-video": Seedance20UsReferenceToVideoBody;
   "alibaba/wan-3.0-prime/text-to-video": Wan30PrimeTextToVideoBody;
   "alibaba/wan-3.0-prime/image-to-video": Wan30PrimeImageToVideoBody;
   "alibaba/wan-3.0/text-to-video": Wan30TextToVideoBody;

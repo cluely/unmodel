@@ -9,3 +9,4 @@
  */
 export { image, type BytedanceImageResult, type BytedanceImageWire } from "./unified-image";
 export { video, type BytedanceVideoResult, type BytedanceVideoWire } from "./unified-video";
+export { tts, type BytedanceTtsResult, type BytedanceTtsWire } from "./unified-tts";

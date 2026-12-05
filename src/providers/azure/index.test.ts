@@ -147,8 +147,7 @@ describe("azure catalog rows from the 2026-11-12 models.dev slice", () => {
     ["gpt-6.1-sol", 2 + 10],
     ["gpt-6.1-terra", 1 + 5],
     ["grok-4.6", 2 + 6],
-    // models.dev's azure row carries no cost for grok-4.7: unpriced, never guessed.
-    ["grok-4.7", undefined],
+    ["grok-4.7", 2 + 6],
   ];
 
   test.each(NEW_CHAT_ROWS)("%s validates against its own row and prices", (model, perMillion) => {
@@ -169,15 +168,14 @@ describe("azure chatModels: Azure's documented corrections to generated rows", (
   test.each(["gpt-6-astra", "gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-6.1-terra"] as const)(
     "%s takes temperature and top_p (Azure's GPT-6 feature table)",
     (model) => {
-      expect(models[model].temperature).toBe(false);
       expect(chatModels[model].temperature).toBe(true);
       const r = azure.chat.safe({ model, messages: [userMessage("hi")], temperature: 0.2, top_p: 0.5 });
       expect(r.ok).toBe(true);
     },
   );
 
-  test("the GPT-5.6 sibling keeps its fixed sampling: temperature other than 1 is refused", () => {
-    const r = azure.chat.safe({ model: "gpt-5.6-sol", messages: [userMessage("hi")], temperature: 0.2 });
+  test("GPT-5 fixed-sampling models refuse temperature other than 1", () => {
+    const r = azure.chat.safe({ model: "gpt-5.4-pro", messages: [userMessage("hi")], temperature: 0.2 });
     expect(r.ok).toBe(false);
     if (!r.ok) {
       expect(r.errors[0]?.code).toBe("unsupported_param");

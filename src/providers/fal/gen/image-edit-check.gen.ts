@@ -2,6 +2,8 @@
 // Source: https://api.fal.ai/v1/models?endpoint_id=<id>&expand=openapi-3.0
 // Committed snapshots:
 //   data/fal/openapi/alibaba__qwen-image-3__edit.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__edit-image.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__fast__edit-image.json
 //   data/fal/openapi/bria__fibo-edit__relight.json
 //   data/fal/openapi/bytedance__seedream__v5__pro__edit.json
 //   data/fal/openapi/fal-ai__bytedance__seedream__v4.5__edit.json
@@ -56,6 +58,26 @@ export type FalImageEditSchemaChecks = [
   AssertExtends<wire.AlibabaQwenImage3EditInput["num_images"], Gate["num_images"]>,
   AssertExtends<wire.AlibabaQwenImage3EditInput["output_format"], Gate["output_format"]>,
   AssertExtends<wire.AlibabaQwenImage3EditInput["image_urls"], Gate["image_urls"]>,
+  // blackforestlabs/flux-3.1/edit-image
+  AssertExtends<wire.BlackforestlabsFlux31EditImageInput["prompt"], Gate["prompt"]>,
+  AssertExtends<wire.BlackforestlabsFlux31EditImageInput["image_urls"], Gate["image_urls"]>,
+  AssertExtends<wire.BlackforestlabsFlux31EditImageInput["aspect_ratio"], Gate["aspect_ratio"]>,
+  AssertExtends<wire.BlackforestlabsFlux31EditImageInput["resolution"], Gate["resolution"]>,
+  AssertExtends<wire.BlackforestlabsFlux31EditImageInput["enable_prompt_expansion"], Gate["enable_prompt_expansion"]>,
+  AssertExtends<wire.BlackforestlabsFlux31EditImageInput["safety_tolerance"], Gate["safety_tolerance"]>,
+  AssertExtends<wire.BlackforestlabsFlux31EditImageInput["output_format"], Gate["output_format"]>,
+  AssertExtends<wire.BlackforestlabsFlux31EditImageInput["sync_mode"], Gate["sync_mode"]>,
+  AssertExtends<wire.BlackforestlabsFlux31EditImageInput["version"], Gate["version"]>,
+  // blackforestlabs/flux-3.1/fast/edit-image
+  AssertExtends<wire.BlackforestlabsFlux31FastEditImageInput["prompt"], Gate["prompt"]>,
+  AssertExtends<wire.BlackforestlabsFlux31FastEditImageInput["image_urls"], Gate["image_urls"]>,
+  AssertExtends<wire.BlackforestlabsFlux31FastEditImageInput["aspect_ratio"], Gate["aspect_ratio"]>,
+  AssertExtends<wire.BlackforestlabsFlux31FastEditImageInput["resolution"], Gate["resolution"]>,
+  AssertExtends<wire.BlackforestlabsFlux31FastEditImageInput["enable_prompt_expansion"], Gate["enable_prompt_expansion"]>,
+  AssertExtends<wire.BlackforestlabsFlux31FastEditImageInput["safety_tolerance"], Gate["safety_tolerance"]>,
+  AssertExtends<wire.BlackforestlabsFlux31FastEditImageInput["output_format"], Gate["output_format"]>,
+  AssertExtends<wire.BlackforestlabsFlux31FastEditImageInput["sync_mode"], Gate["sync_mode"]>,
+  AssertExtends<wire.BlackforestlabsFlux31FastEditImageInput["version"], Gate["version"]>,
   // bria/fibo-edit/relight
   AssertExtends<wire.BriaFiboEditRelightInput["image_url"], Gate["image_url"]>,
   AssertExtends<wire.BriaFiboEditRelightInput["light_direction"], Gate["light_direction"]>,

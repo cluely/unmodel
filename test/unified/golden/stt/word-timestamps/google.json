@@ -1,5 +1,5 @@
 {
-  "ref": "google/gemini-2.5-flash",
+  "ref": "google/gemini-3.5-flash-lite",
   "audio": { "data": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=", "mimeType": "audio/wav" },
   "params": {
     "contents": [
@@ -7,6 +7,6 @@
     ],
     "generationConfig": { "audioTranscriptionConfig": { "wordTimestamp": true } }
   },
-  "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+  "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
   "headers": { "content-type": "application/json" }
 }

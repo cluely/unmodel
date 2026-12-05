@@ -128,7 +128,7 @@ export interface ArkAudioContent {
  * Dreamina Seedance 2.5 draft mode: generate the final video from a draft
  * task's id. The final video reuses the draft's prompt, media, `duration`,
  * `ratio`, `seed`, `generate_audio` and `omni_reference_task_type`, so none of
- * them may be sent again, and `resolution` is required and `"1080p"`.
+ * them may be sent again, and `resolution` is required (`"1080p"` or `"4k"`).
  */
 export interface ArkDraftTaskContent {
   type: "draft_task";
@@ -169,8 +169,8 @@ interface ContentGenerationTasksCore {
 export interface DreaminaSeedance25Body extends ContentGenerationTasksCore {
   model: "dreamina-seedance-2-5-260628";
   content: ArkOmniContent[] | [ArkDraftTaskContent];
-  /** Default "720p". 1080p is 10-bit H.265/HEVC. */
-  resolution?: "480p" | "720p" | "1080p";
+  /** Default "720p". 1080p and 4k are 10-bit H.265/HEVC. */
+  resolution?: "480p" | "720p" | "1080p" | "4k";
   /** Synchronized audio in the output. Default true. */
   generate_audio?: boolean;
   /** Queue priority 0–9. Default 0. */
@@ -222,7 +222,7 @@ interface Seedance20Fields extends ContentGenerationTasksCore {
   draft?: never;
 }
 
-/** Dreamina Seedance 2.0 — the only Seedance with 4K output. */
+/** Dreamina Seedance 2.0 (480p / 720p / 1080p / 4K). */
 export interface DreaminaSeedance20Body extends Seedance20Fields {
   model: "dreamina-seedance-2-0-260128";
   resolution?: "480p" | "720p" | "1080p" | "4k";
@@ -693,8 +693,8 @@ const DRAFT_REUSED_PARAMS = ["duration", "ratio", "generate_audio", "omni_refere
 
 /**
  * A final video from a draft (`{type:"draft_task"}`): `resolution` is required
- * and "only supports `1080p`", `draft` is omitted or false, and everything the
- * draft fixed stays unsaid.
+ * and supports `"1080p"` or `"4k"`, `draft` is omitted or false, and everything
+ * the draft fixed stays unsaid.
  */
 function checkDraftTask(
   params: AnyContentGenerationTasksBody,
@@ -707,13 +707,13 @@ function checkDraftTask(
   const model = params.model;
 
   const resolution = record["resolution"];
-  if (resolution !== "1080p") {
+  if (resolution !== "1080p" && resolution !== "4k") {
     ctx.report({
       code: resolution == null ? "invalid_shape" : "invalid_enum_value",
       path: ["resolution"],
       model,
-      message: `a final video from a draft needs \`resolution: "1080p"\` ("\`resolution\` is required and only supports \`1080p\`."); got ${JSON.stringify(resolution ?? null)}.`,
-      meta: { value: resolution, allowed: ["1080p"], source: VIDEO_DRAFT_SOURCE },
+      message: `a final video from a draft needs \`resolution: "1080p"\` or \`"4k"\` ("\`resolution\` is required and supports \`1080p\` or \`4k\`."); got ${JSON.stringify(resolution ?? null)}.`,
+      meta: { value: resolution, allowed: ["1080p", "4k"], source: VIDEO_DRAFT_SOURCE },
     });
   }
   if (record["draft"] === true) {

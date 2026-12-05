@@ -217,3 +217,56 @@ export const imageFlux1Constraints: Readonly<Partial<Record<string, EndpointCons
   "flux-pro-1.1-ultra": { deny: fluxUltraDeny },
   "flux-pro-1.1-ultra-finetuned": { deny: fluxUltraFinetunedDeny },
 };
+
+// ---------------------------------------------------------------------------
+// FLUX 3 / 3.1 Image — three closed schemas across three routes
+// (https://api.bfl.ai/openapi.json, verified 2026-12-05).
+// ---------------------------------------------------------------------------
+
+const FLUX31_ONLY = {
+  mask: "local edit `mask` only exists on flux-3.1-image (Flux31ImageInputs)",
+  bounding_boxes: "`bounding_boxes` layout control only exists on flux-3.1-image (Flux31ImageInputs)",
+  mode: "`mode` (\"fast\" | \"quality\") only exists on flux-3.1-image (Flux31ImageInputs)",
+  webhook_url: "only flux-3.1-image declares `webhook_url` among the FLUX 3 image routes (Flux31ImageInputs)",
+  webhook_secret:
+    "only flux-3.1-image declares `webhook_secret` among the FLUX 3 image routes (Flux31ImageInputs)",
+} as const;
+
+const FLUX3_KLEIN_ONLY = {
+  seed: "only flux-3-image-klein declares `seed` among the FLUX 3 image routes (Flux3ImageKleinInputs)",
+  steps: "only flux-3-image-klein declares `steps` (1–16) among the FLUX 3 image routes (Flux3ImageKleinInputs)",
+} as const;
+
+const flux31ImageDeny: Record<string, DenyRule> = {
+  ...denyTable(FLUX3_KLEIN_ONLY, "Flux31ImageInputs"),
+};
+
+const flux3ImageDeny: Record<string, DenyRule> = {
+  ...denyTable(FLUX31_ONLY, "Flux3ImageInputs"),
+  ...denyTable(FLUX3_KLEIN_ONLY, "Flux3ImageInputs"),
+  output_format: {
+    reason:
+      "flux-3-image (Flux3ImageInputs) declares no `output_format` field; only flux-3.1-image and flux-3-image-klein accept `output_format`",
+    source: `${OPENAPI_URL}#/components/schemas/Flux3ImageInputs`,
+  },
+};
+
+const flux3ImageKleinDeny: Record<string, DenyRule> = {
+  ...denyTable(FLUX31_ONLY, "Flux3ImageKleinInputs"),
+  grounding: {
+    reason:
+      "flux-3-image-klein (Flux3ImageKleinInputs) has no `grounding` control; only flux-3.1-image and flux-3-image declare `grounding`",
+    source: `${OPENAPI_URL}#/components/schemas/Flux3ImageKleinInputs`,
+  },
+  version: {
+    reason:
+      "flux-3-image-klein (Flux3ImageKleinInputs) declares no `version` field; only flux-3.1-image and flux-3-image declare `version`",
+    source: `${OPENAPI_URL}#/components/schemas/Flux3ImageKleinInputs`,
+  },
+};
+
+export const imageFlux3Constraints: Readonly<Partial<Record<string, EndpointConstraints>>> = {
+  "flux-3.1-image": { deny: flux31ImageDeny },
+  "flux-3-image": { deny: flux3ImageDeny },
+  "flux-3-image-klein": { deny: flux3ImageKleinDeny },
+};

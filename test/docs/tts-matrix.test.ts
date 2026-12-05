@@ -45,10 +45,10 @@ describe("docs/tts.md machine columns", () => {
     expect(parseMachineTable(doc).map((r) => r.provider).sort()).toEqual([...tts.providers].sort());
   });
 
-  test("carries twenty rows, one per provider, none duplicated", () => {
+  test("carries twenty-one rows, one per provider, none duplicated", () => {
     const rows = parseMachineTable(doc);
-    expect(rows).toHaveLength(20);
-    expect(new Set(rows.map((r) => r.provider)).size).toBe(20);
+    expect(rows).toHaveLength(21);
+    expect(new Set(rows.map((r) => r.provider)).size).toBe(21);
   });
 
   test.each(ttsMatrixRows())("$provider row matches the live .request", (live) => {
@@ -100,7 +100,7 @@ describe("docs/tts.md hand-written columns", () => {
     // minimax joined when its in-band `base_resp` envelope was verified against
     // platform.minimax.io (2026-08-26) — the recorded "no separately verified
     // error surface" exclusion was conditional, and the condition is now met.
-    expect(withChecker.sort()).toEqual(["google", "minimax", "murf", "resemble"]);
+    expect(withChecker.sort()).toEqual(["bytedance", "google", "minimax", "murf", "resemble"]);
     for (const provider of withChecker) {
       expect(doc).toContain(`| \`${provider}\` | \`checkTts\` from \`unmodel/${provider}\` |`);
     }

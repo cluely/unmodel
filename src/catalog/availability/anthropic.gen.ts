@@ -97,18 +97,6 @@ export const availability = {
     "openrouter": "anthropic/claude-opus-5.5",
     "vercel": "anthropic/claude-opus-5.5",
   },
-  "claude-sonnet-4-5": {
-    "amazon-bedrock": "anthropic.claude-sonnet-4-5-20250929-v1:0",
-    "anthropic": "claude-sonnet-4-5",
-    "openrouter": "anthropic/claude-sonnet-4.5",
-    "vercel": "anthropic/claude-sonnet-4.5",
-  },
-  "claude-sonnet-4-5-20250929": {
-    "amazon-bedrock": "anthropic.claude-sonnet-4-5-20250929-v1:0",
-    "anthropic": "claude-sonnet-4-5-20250929",
-    "openrouter": "anthropic/claude-sonnet-4.5",
-    "vercel": "anthropic/claude-sonnet-4.5",
-  },
   "claude-sonnet-4-6": {
     "amazon-bedrock": "anthropic.claude-sonnet-4-6",
     "anthropic": "claude-sonnet-4-6",

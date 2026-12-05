@@ -43,6 +43,7 @@ import { describe, expect, test } from "bun:test";
 import type { VideoParams } from "../../src/core/unified/vocabulary/video";
 import { video } from "../../src/unified/video";
 import { video as alibaba } from "../../src/providers/alibaba/unified-video";
+import { video as blackForestLabs } from "../../src/providers/black-forest-labs/unified-video";
 import { video as atlascloud } from "../../src/providers/atlascloud/unified-video";
 import { video as bytedance } from "../../src/providers/bytedance/unified-video";
 import { video as fal } from "../../src/providers/fal/unified-video";
@@ -459,6 +460,21 @@ const TABLE: Readonly<Record<string, Capability>> = {
     seed: "refused",
     n: "declared",
   },
+  "black-forest-labs": {
+    ref: "black-forest-labs/flux-3-video",
+    adapter: blackForestLabs,
+    duration: { support: "native", class: "number", at: "duration" },
+    size: { class: "tier-field", at: "resolution" },
+    resolution: "derived",
+    aspectRatio: "native",
+    imageFirst: "native",
+    imageLast: "native",
+    imageReference: "refused",
+    video: "native",
+    negativePrompt: "declared",
+    seed: "declared",
+    n: "declared",
+  },
 };
 
 /**
@@ -709,7 +725,7 @@ describe.each(rows)("%s", (provider, row) => {
         // google's `parameters`.
         const rendered =
           typeof value === "object" && value !== null ? JSON.stringify(value) : String(value);
-        expect(rendered).toMatch(/720|768|1080|std|pro|4k|2K/i);
+        expect(rendered).toMatch(/720|768|1080|std|pro|4k|2K|fhd|qhd|uhd/i);
       }
     }
   });

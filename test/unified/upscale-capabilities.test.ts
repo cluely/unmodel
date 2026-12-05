@@ -26,6 +26,7 @@
 import { describe, expect, test } from "bun:test";
 import type { UpscaleParams } from "../../src/core/unified/vocabulary/upscale";
 import { upscale } from "../../src/unified/upscale";
+import { upscale as blackForestLabs } from "../../src/providers/black-forest-labs/unified-upscale";
 import { upscale as fal } from "../../src/providers/fal/unified-upscale";
 import { upscale as revana } from "../../src/providers/revana/unified-upscale";
 import { upscale as topaz } from "../../src/providers/topaz/unified";
@@ -245,6 +246,16 @@ const TABLE: Readonly<Record<string, Capability>> = {
     prompt: "native",
     creativity: undefined,
   },
+  // ---- black-forest-labs, native FLUX Video Upscale -------------------------
+  "black-forest-labs/video-upscale": {
+    ref: "black-forest-labs/flux-tools/video-upscale-v1",
+    url: "https://api.bfl.ai/v1/flux-tools/video-upscale-v1",
+    inline: "derived",
+    source: { at: "input_video", kind: "video" },
+    factor: { at: "upscale_factor", range: [1.5, 3] },
+    prompt: "native",
+    creativity: "creativity",
+  },
 };
 
 const STILL = { url: "https://example.com/portrait.png" } as const;
@@ -295,8 +306,8 @@ test("the table covers every fal endpoint, and names both providers", () => {
   ]);
 });
 
-test("the pack registers exactly three providers", () => {
-  expect([...upscale.providers]).toEqual(["fal", "revana", "topaz"]);
+test("the pack registers exactly four providers", () => {
+  expect([...upscale.providers]).toEqual(["black-forest-labs", "fal", "revana", "topaz"]);
 });
 
 describe.each(rows)("%s", (name, row) => {
@@ -428,9 +439,12 @@ describe("no silent drops, over the whole vocabulary", () => {
  * across the roster rather than the same answer repeated.
  */
 test("both source shapes are served, and every row names exactly one", () => {
-  const ROWS = { ...fal.modelParams, ...topaz.modelParams, ...revana.modelParams } as Readonly<
-    Record<string, { readonly sources?: readonly string[] }>
-  >;
+  const ROWS = {
+    ...blackForestLabs.modelParams,
+    ...fal.modelParams,
+    ...topaz.modelParams,
+    ...revana.modelParams,
+  } as Readonly<Record<string, { readonly sources?: readonly string[] }>>;
   const declared = Object.values(ROWS).map((entry) => [...(entry.sources ?? [])]);
   expect(declared.every((sources) => sources.length === 1)).toBe(true);
   expect([...new Set(declared.flat())].sort()).toEqual(["image", "video"]);

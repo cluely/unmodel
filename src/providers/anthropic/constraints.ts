@@ -86,8 +86,6 @@ export const EXTENDED_THINKING_ONLY_MODEL_IDS = [
   "claude-haiku-4-5-20251001",
   "claude-opus-4-5",
   "claude-opus-4-5-20251101",
-  "claude-sonnet-4-5",
-  "claude-sonnet-4-5-20250929",
 ] as const satisfies readonly AnthropicModelId[];
 
 /** A model id that refuses `thinking: {type: "adaptive"}`. */

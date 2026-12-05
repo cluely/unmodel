@@ -16,14 +16,13 @@ export const models = {
   "Qwen/Qwen3-VL-235B-A22B-Instruct-FP8": {
     id: "Qwen/Qwen3-VL-235B-A22B-Instruct-FP8",
     name: "Qwen3-VL 235B",
-    family: "qwen",
+    family: "qwen-vl",
     attachment: true,
     reasoning: false,
     toolCall: true,
     structuredOutput: false,
     temperature: true,
     openWeights: true,
-    knowledge: "2025-03-31",
     releaseDate: "2025-09-23",
     lastUpdated: "2025-09-23",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -33,7 +32,7 @@ export const models = {
   "Qwen/Qwen3-VL-Embedding-8B": {
     id: "Qwen/Qwen3-VL-Embedding-8B",
     name: "Qwen3-VL Embedding 8B",
-    family: "qwen",
+    family: "qwen-embedding",
     attachment: true,
     reasoning: false,
     toolCall: false,
@@ -77,25 +76,7 @@ export const models = {
     releaseDate: "2024-12-06",
     lastUpdated: "2024-12-06",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 128000, output: 4096 },
-    cost: { input: 0.53, output: 0.76 },
-  },
-  "google/gemma-3-27b-it": {
-    id: "google/gemma-3-27b-it",
-    name: "Gemma 3 27B",
-    family: "gemma",
-    attachment: true,
-    reasoning: false,
-    toolCall: false,
-    structuredOutput: false,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2024-08",
-    releaseDate: "2025-03-12",
-    lastUpdated: "2025-03-12",
-    status: "deprecated",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 37000, output: 4096 },
+    limit: { context: 128000, output: 128000 },
     cost: { input: 0.53, output: 0.76 },
   },
   "intfloat/e5-mistral-7b-instruct": {
@@ -151,7 +132,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type StackitModelId = keyof typeof models;
-export type StackitTextModelId = "Qwen/Qwen3-VL-235B-A22B-Instruct-FP8" | "Qwen/Qwen3-VL-Embedding-8B" | "Qwen/Qwen3.6-27B" | "cortecs/Llama-3.3-70B-Instruct-FP8-Dynamic" | "google/gemma-3-27b-it" | "intfloat/e5-mistral-7b-instruct" | "openai/gpt-oss-120b" | "openai/gpt-oss-20b";
+export type StackitTextModelId = "Qwen/Qwen3-VL-235B-A22B-Instruct-FP8" | "Qwen/Qwen3-VL-Embedding-8B" | "Qwen/Qwen3.6-27B" | "cortecs/Llama-3.3-70B-Instruct-FP8-Dynamic" | "intfloat/e5-mistral-7b-instruct" | "openai/gpt-oss-120b" | "openai/gpt-oss-20b";
 export type StackitImageModelId = never;
 export type StackitAudioModelId = never;
 export type StackitVideoModelId = never;

@@ -527,12 +527,13 @@ describe("T9 + estimation", () => {
   });
 
   test("audio tokens are re-rated, not merely added — the audio rate is higher", () => {
+    const audioPriced = "gemini-2.5-flash-lite" as const;
     const withDuration = expectOk(
-      stt.safe({ model: MODEL, ...BODY }, { media: [{ path: AUDIO_PATH, durationSeconds: 600 }] }),
+      stt.safe({ model: audioPriced, ...BODY }, { media: [{ path: AUDIO_PATH, durationSeconds: 600 }] }),
     );
-    const withoutDuration = expectOk(stt.safe({ model: MODEL, ...BODY }));
-    // gemini-2.5-flash: $1.00/M audio against $0.30/M text.
-    expect(models[MODEL].cost?.inputAudio).toBeGreaterThan(models[MODEL].cost!.input!);
+    const withoutDuration = expectOk(stt.safe({ model: audioPriced, ...BODY }));
+    // gemini-2.5-flash-lite: $0.30/M audio against $0.10/M text.
+    expect(models[audioPriced].cost?.inputAudio).toBeGreaterThan(models[audioPriced].cost!.input!);
     expect(withDuration.estimate!.costUSD!).toBeGreaterThan(withoutDuration.estimate!.costUSD!);
   });
 

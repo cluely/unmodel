@@ -70,6 +70,7 @@ import type {
   UpscaleParams,
   UpscaleValidator,
 } from "../core/unified/vocabulary/upscale";
+import { upscale as blackForestLabs } from "../providers/black-forest-labs/unified-upscale";
 import { upscale as fal } from "../providers/fal/unified-upscale";
 import { upscale as revana } from "../providers/revana/unified-upscale";
 import { upscale as topaz } from "../providers/topaz/unified";
@@ -127,7 +128,7 @@ export function createUpscale<A extends UpscaleAdapter>(
  *
  * The cost of all three is pinned in `test/bundle-budget.test.ts`.
  */
-export const upscale = createUpscale([fal, topaz, revana]);
+export const upscale = createUpscale([fal, topaz, revana, blackForestLabs]);
 
 export type {
   AnyUpscaleAdapter,

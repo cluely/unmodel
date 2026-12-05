@@ -1,0 +1,496 @@
+{
+  "metadata": {
+    "category": "video-to-video",
+    "date": "2026-09-25T07:42:11.289Z",
+    "description": "Draft completion endpoint for Seedance 2.5 - submit a draft id to regenerate the task at 1080p or 4K.",
+    "display_name": "Seedance 2.5",
+    "group": {
+      "key": "Seedance-25",
+      "label": "Draft Completion"
+    },
+    "highlighted": false,
+    "is_favorited": null,
+    "kind": "inference",
+    "license_type": "commercial",
+    "model_url": "https://fal.run/bytedance/seedance-2.5/draft/complete",
+    "pinned": false,
+    "status": "active",
+    "tags": [],
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aabd09d/Dkiw932-_aN4ED31_H3NC.jpg",
+    "updated_at": "2026-11-23T03:23:15.719Z"
+  },
+  "openapi": {
+    "components": {
+      "schemas": {
+        "File": {
+          "properties": {
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ],
+              "title": "Content Type"
+            },
+            "file_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "title": "File Name"
+            },
+            "file_size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ],
+              "title": "File Size"
+            },
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "File",
+          "type": "object",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ]
+        },
+        "QueueStatus": {
+          "properties": {
+            "cancel_url": {
+              "description": "The cancel url.",
+              "type": "string"
+            },
+            "logs": {
+              "additionalProperties": true,
+              "description": "The logs.",
+              "type": "object"
+            },
+            "metrics": {
+              "additionalProperties": true,
+              "description": "The metrics.",
+              "type": "object"
+            },
+            "queue_position": {
+              "description": "The queue position.",
+              "type": "integer"
+            },
+            "request_id": {
+              "description": "The request id.",
+              "type": "string"
+            },
+            "response_url": {
+              "description": "The response url.",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ],
+              "type": "string"
+            },
+            "status_url": {
+              "description": "The status url.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ],
+          "type": "object"
+        },
+        "Seedance25DraftCompleteInput": {
+          "properties": {
+            "codec": {
+              "default": "auto",
+              "description": "'auto' uses the default video codec; US backend output is kept unchanged. 'H264' and 'H265' select H.264 and H.265 respectively.",
+              "enum": [
+                "auto",
+                "H264",
+                "H265"
+              ],
+              "examples": [
+                "auto",
+                "H264",
+                "H265"
+              ],
+              "title": "Codec",
+              "type": "string"
+            },
+            "draft_id": {
+              "description": "The draft_id returned with draft enabled. Valid for 14 days and only for the original caller.",
+              "maxLength": 8192,
+              "minLength": 1,
+              "title": "Draft Id",
+              "type": "string"
+            },
+            "output_format": {
+              "default": "mp4",
+              "description": "Output video format. 'mp4' is broadly compatible with browsers, mobile devices and media players. 'mov' targets professional post-production such as color grading, keying and compositing, but may not be supported by all players.",
+              "enum": [
+                "mp4",
+                "mov"
+              ],
+              "examples": [
+                "mp4",
+                "mov"
+              ],
+              "title": "Output Format",
+              "type": "string"
+            },
+            "resolution": {
+              "default": "1080p",
+              "description": "Resolution of the completed video: 1080p or 4k.",
+              "enum": [
+                "1080p",
+                "4k"
+              ],
+              "title": "Resolution",
+              "type": "string"
+            }
+          },
+          "required": [
+            "draft_id"
+          ],
+          "title": "Seedance2DraftCompletionInput",
+          "type": "object",
+          "x-fal-order-properties": [
+            "draft_id",
+            "resolution",
+            "codec",
+            "output_format"
+          ]
+        },
+        "Seedance25DraftCompleteOutput": {
+          "properties": {
+            "draft_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The draft ID, or null when draft mode is disabled. Complete this draft within 14 days using the same account.",
+              "title": "Draft Id"
+            },
+            "last_frame": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/File"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The last frame of the generated video, when return_last_frame is true."
+            },
+            "seed": {
+              "description": "The seed used for generation.",
+              "examples": [
+                42
+              ],
+              "title": "Seed",
+              "type": "integer"
+            },
+            "video": {
+              "$ref": "#/components/schemas/File",
+              "description": "The generated video file.",
+              "examples": [
+                {
+                  "url": "https://storage.googleapis.com/falserverless/example_outputs/bytedance/seedance_2/output.mp4"
+                }
+              ]
+            }
+          },
+          "required": [
+            "video",
+            "seed"
+          ],
+          "title": "Seedance2VideoOutput",
+          "type": "object",
+          "x-fal-order-properties": [
+            "video",
+            "seed",
+            "draft_id",
+            "last_frame"
+          ]
+        }
+      },
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "description": "Fal Key",
+          "in": "header",
+          "name": "Authorization",
+          "type": "apiKey"
+        }
+      }
+    },
+    "info": {
+      "description": "The OpenAPI schema for the fal-ai/seedance-2.5/draft/complete queue.",
+      "title": "Queue OpenAPI for fal-ai/seedance-2.5/draft/complete",
+      "version": "1.0.0",
+      "x-fal-metadata": {
+        "about": "Complete Draft",
+        "documentationUrl": "https://fal.ai/models/fal-ai/seedance-2.5/draft/complete/api",
+        "endpointId": "fal-ai/seedance-2.5/draft/complete",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/seedance-2.5/draft/complete"
+      }
+    },
+    "openapi": "3.1.0",
+    "paths": {
+      "/fal-ai/seedance-2.5/draft/complete": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Seedance25DraftCompleteInput"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              },
+              "description": "The request status."
+            }
+          }
+        }
+      },
+      "/fal-ai/seedance-2.5/draft/complete/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Seedance25DraftCompleteOutput"
+                  }
+                }
+              },
+              "description": "Result of the request."
+            }
+          }
+        }
+      },
+      "/fal-ai/seedance-2.5/draft/complete/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "OK"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "OK"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request was in the queue. fal removed it from the queue."
+            },
+            "202": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "CANCELLATION_REQUESTED"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "CANCELLATION_REQUESTED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request is in progress. fal sent a cancellation signal to the runner."
+            },
+            "400": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "ALREADY_COMPLETED"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "ALREADY_COMPLETED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request is already complete."
+            },
+            "404": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "NOT_FOUND"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "NOT_FOUND"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request was not found, or you do not have access to it."
+            }
+          }
+        }
+      },
+      "/fal-ai/seedance-2.5/draft/complete/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            },
+            {
+              "in": "query",
+              "name": "logs",
+              "required": false,
+              "schema": {
+                "description": "Whether to include logs (`1`) in the response or not (`0`).",
+                "type": "number"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              },
+              "description": "The request status."
+            }
+          }
+        }
+      }
+    },
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ],
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ]
+  }
+}

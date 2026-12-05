@@ -449,17 +449,21 @@ validated.toSdk("google-vertex");
 validated.model;
 
 // …yet the availability lookup still resolves.
-const geminiRouted = validated.toApi("openrouter");
-expectAssignable<"google/gemini-2.5-flash" | (string & {})>(geminiRouted.model);
+const validatedLite = chat({
+  model: "gemini-2.5-flash-lite",
+  contents: [{ role: "user", parts: [{ text: "hi" }] }],
+});
+const geminiRouted = validatedLite.toApi("openrouter");
+expectAssignable<"google/gemini-2.5-flash-lite" | (string & {})>(geminiRouted.model);
 expectAssignable<string>(geminiRouted.request.url);
-validated.toApi("vercel");
+validatedLite.toApi("vercel");
 
 // @ts-expect-error — anthropic does not serve Gemini.
-validated.toApi("anthropic");
-// @ts-expect-error — groq does not serve "gemini-2.5-flash".
-validated.toApi("groq");
+validatedLite.toApi("anthropic");
+// @ts-expect-error — groq does not serve "gemini-2.5-flash-lite".
+validatedLite.toApi("groq");
 // @ts-expect-error — google-vertex needs project + location a one-arg call never had.
-validated.toApi("google-vertex");
+validatedLite.toApi("google-vertex");
 // @ts-expect-error — one hop only.
 geminiRouted.toApi("vercel");
 
@@ -552,8 +556,8 @@ expectTrue<Same<(typeof chatModels)["gemini-2.5-flash"]["reasoning"], true>>();
 type Row31 = (typeof chatModels)["gemini-3.1-flash-tts-preview"];
 expectTrue<Same<Row31["limit"]["context"], 8192 | 32768>>();
 expectTrue<Same<Extract<Row31, { status: string }>["status"], "deprecated">>();
-// The documented Nano Banana window beats models.dev's 32,768 the same way.
-expectTrue<Same<(typeof chatModels)["gemini-2.5-flash-image"]["limit"]["context"], 32768 | 65536>>();
+// The documented Nano Banana window now matches models.dev's 65,536.
+expectTrue<Same<(typeof chatModels)["gemini-2.5-flash-image"]["limit"]["context"], 65536>>();
 
 // ---------------------------------------------------------------------------
 // google.video: the wire arm is per model, and it AGREES with the unified table
@@ -618,7 +622,7 @@ expectTrue<Same<WithPublishedPersonGeneration, VeoParameterModelId>>();
 // A retired id (VIDEO_RETIRED_IDS) is never a named literal of the body's
 // `model` union: the runtime refuses it by name, so the editor must not offer it.
 expectTrue<IsNever<Extract<GenerateVideosBody["model"], VideoRetiredModelId>>>();
-expectTrue<HasLiteralMember<VideoRetiredModelId, "gemini-omni-flash-preview">>();
+expectTrue<IsNever<VideoRetiredModelId>>();
 
 // The calls the wire used to accept while the unified layer refused them.
 video({

@@ -242,7 +242,7 @@ describe("layer 1", () => {
 describe("the compiled body terminates in the provider validator", () => {
   test("Anthropic rejects a thinking budget at or above max_tokens", () => {
     const outcome = chat.safe({
-      model: "anthropic/claude-sonnet-4-5",
+      model: "anthropic/claude-sonnet-4-6",
       messages: MESSAGES,
       maxOutputTokens: 2048,
       reasoning: { budgetTokens: 4096 },
@@ -268,7 +268,7 @@ describe("the compiled body terminates in the provider validator", () => {
    */
   test.each([
     ["openai/gpt-4o", "max_completion_tokens"],
-    ["anthropic/claude-sonnet-4-5", "max_tokens"],
+    ["anthropic/claude-sonnet-4-6", "max_tokens"],
     ["google/gemini-2.5-flash", "generationConfig.maxOutputTokens"],
   ])("%s bridges its output-limit message back to maxOutputTokens", (model, wire) => {
     const outcome = chat.safe({ model, messages: MESSAGES, maxOutputTokens: 99_999_999 });
@@ -284,8 +284,8 @@ describe("the compiled body terminates in the provider validator", () => {
     // `messages` is `messages` on chat-completions. "(compiled from
     // `messages`)" would read like a bug, so it is not emitted.
     const outcome = chat.safe({
-      model: "openai/gpt-3.5-turbo",
-      messages: [{ role: "user", content: "x".repeat(4 * 20_000) }],
+      model: "openrouter/mancer/weaver",
+      messages: [{ role: "user", content: "x".repeat(4 * 10_000) }],
     });
     expect(outcome.ok).toBe(false);
     if (outcome.ok) return;
@@ -650,7 +650,7 @@ describe("wire findings are re-addressed honestly, or not at all", () => {
 });
 
 describe("severity overrides", () => {
-  const DEPRECATED = { model: "openai/gpt-3.5-turbo" as const, messages: MESSAGES };
+  const DEPRECATED = { model: "openai/gpt-4o" as const, messages: MESSAGES };
 
   test("a warning can be promoted to an error", () => {
     expect(chat.safe(DEPRECATED).ok).toBe(true);
@@ -667,7 +667,7 @@ describe("severity overrides", () => {
 
   test("a layer-2 capability error can be demoted to a warning", () => {
     const params = {
-      model: "openai/gpt-3.5-turbo" as const,
+      model: "openrouter/mancer/weaver" as const,
       messages: MESSAGES,
       tools: { weather: { inputSchema: { type: "object" } } },
     };
@@ -692,11 +692,11 @@ describe("severity overrides", () => {
   });
 
   test("the tokenizer option reaches layer 4", () => {
-    // A tokenizer that counts one token per character blows a 16385-token
-    // window with a 20k-character prompt that the ~4 chars/token default fits.
+    // A tokenizer that counts one token per character blows an 8000-token
+    // window with a 10k-character prompt that the ~4 chars/token default fits.
     const params = {
-      model: "openai/gpt-3.5-turbo" as const,
-      messages: [{ role: "user" as const, content: "x".repeat(20_000) }],
+      model: "openrouter/mancer/weaver" as const,
+      messages: [{ role: "user" as const, content: "x".repeat(10_000) }],
     };
     expect(chat.safe(params).ok).toBe(true);
     const precise = chat.safe(params, { tokenizer: { count: (text) => text.length } });
@@ -711,9 +711,9 @@ describe("error aggregation in the throwing form", () => {
     let thrown: unknown;
     try {
       chat({
-        model: "openai/gpt-3.5-turbo",
+        model: "openrouter/mancer/weaver",
         messages: MESSAGES,
-        // Three independent layer-2 failures, plus a deprecation warning.
+        // Three independent layer-2 failures.
         tools: { weather: { inputSchema: { type: "object" } } },
         responseFormat: { type: "json-schema", schema: { type: "object" } },
         maxOutputTokens: 8192,
@@ -728,15 +728,13 @@ describe("error aggregation in the throwing form", () => {
       "unsupported_capability",
       "unsupported_capability",
     ]);
-    // Warnings ride along rather than being thrown away.
-    expect(error.warnings.map((w) => w.code)).toContain("deprecated_model");
     expect(error.message).toContain("Invalid params for unmodel/chat");
     expect(error.message).toContain("maxOutputTokens");
     expect(error.message).toContain("responseFormat");
   });
 
   test("warnings alone never throw — they ride on the result", () => {
-    const result = chat({ model: "openai/gpt-3.5-turbo", messages: MESSAGES });
-    expect(result.model).toBe("gpt-3.5-turbo");
+    const result = chat({ model: "openai/gpt-4o", messages: MESSAGES });
+    expect(result.model).toBe("gpt-4o");
   });
 });

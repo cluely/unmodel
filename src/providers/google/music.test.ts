@@ -262,7 +262,7 @@ describe("catalog and pricing", () => {
   test("both batch ids REUSE generated catalog rows; realtime is supplemented", () => {
     for (const id of MODELS) {
       expect(musicModels[id]).toBeDefined();
-      expect(musicModels[id]?.family).toBe("lyria");
+      expect(musicModels[id]?.family).toMatch(/^lyria/);
       expect(musicModels[id]?.modalities.output).toContain("audio");
     }
     expect(musicModels[LYRIA_REALTIME_MODEL_ID]).toBeDefined();

@@ -13,10 +13,25 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "step-1o-turbo-vision": {
+    id: "step-1o-turbo-vision",
+    name: "Step-1o Turbo Vision",
+    family: "step-vision",
+    attachment: true,
+    reasoning: false,
+    toolCall: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2025-01-21",
+    lastUpdated: "2025-01-21",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 32768, output: 32768 },
+    cost: { input: 0.37429, output: 1.1977, cacheRead: 0.074858 },
+  },
   "step-3.5-flash": {
     id: "step-3.5-flash",
     name: "Step 3.5 Flash",
-    family: "step",
+    family: "step-flash",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -33,7 +48,7 @@ export const models = {
   "step-3.5-flash-2603": {
     id: "step-3.5-flash-2603",
     name: "Step 3.5 Flash 2603",
-    family: "step",
+    family: "step-flash",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -50,6 +65,7 @@ export const models = {
   "step-3.7-flash": {
     id: "step-3.7-flash",
     name: "Step 3.7 Flash",
+    family: "step-flash",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -63,9 +79,26 @@ export const models = {
     limit: { context: 256000, output: 256000, input: 256000 },
     cost: { input: 0.20175, output: 1.21052, cacheRead: 0.04035 },
   },
+  "step-5": {
+    id: "step-5",
+    name: "Step 5",
+    family: "step",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1000000, output: 65536, input: 1000000 },
+    cost: { input: 1.05043, output: 3.00124, cacheRead: 0.10504 },
+  },
   "step-5-preview": {
     id: "step-5-preview",
     name: "Step 5 Preview",
+    family: "step",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -81,7 +114,7 @@ export const models = {
   "step-tts-2": {
     id: "step-tts-2",
     name: "Step TTS 2",
-    family: "step",
+    family: "step-tts",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -95,7 +128,7 @@ export const models = {
   "stepaudio-2.5-asr": {
     id: "stepaudio-2.5-asr",
     name: "StepAudio 2.5 ASR",
-    family: "step",
+    family: "step-asr",
     attachment: true,
     reasoning: false,
     toolCall: false,
@@ -106,10 +139,25 @@ export const models = {
     modalities: { input: ["audio"], output: ["text"] },
     limit: { context: 0, output: 0 },
   },
+  "stepaudio-2.5-chat": {
+    id: "stepaudio-2.5-chat",
+    name: "StepAudio 2.5 Chat",
+    family: "step-audio",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-05-09",
+    lastUpdated: "2026-05-09",
+    modalities: { input: ["text", "audio"], output: ["text"] },
+    limit: { context: 0, output: 0 },
+    cost: { input: 1.9463, output: 4.7909, cacheRead: 0.44915 },
+  },
   "stepaudio-2.5-tts": {
     id: "stepaudio-2.5-tts",
     name: "StepAudio 2.5 TTS",
-    family: "step",
+    family: "step-tts",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -123,7 +171,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type StepfunModelId = keyof typeof models;
-export type StepfunTextModelId = "step-3.5-flash" | "step-3.5-flash-2603" | "step-3.7-flash" | "step-5-preview" | "stepaudio-2.5-asr";
+export type StepfunTextModelId = "step-1o-turbo-vision" | "step-3.5-flash" | "step-3.5-flash-2603" | "step-3.7-flash" | "step-5" | "step-5-preview" | "stepaudio-2.5-asr" | "stepaudio-2.5-chat";
 export type StepfunImageModelId = never;
 export type StepfunAudioModelId = "step-tts-2" | "stepaudio-2.5-tts";
 export type StepfunVideoModelId = never;

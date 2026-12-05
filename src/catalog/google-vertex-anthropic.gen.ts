@@ -128,6 +128,7 @@ export const models = {
     knowledge: "2025-05",
     releaseDate: "2025-11-24",
     lastUpdated: "2025-11-24",
+    status: "deprecated",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 200000, output: 64000 },
     cost: { input: 5, output: 25, cacheRead: 0.5, cacheWrite: 6.25 },
@@ -235,24 +236,6 @@ export const models = {
     limit: { context: 1000000, output: 128000 },
     cost: { input: 5, output: 25, cacheRead: 0.5, cacheWrite: 6.25 },
   },
-  "claude-sonnet-4-5@20250929": {
-    id: "claude-sonnet-4-5@20250929",
-    name: "Claude Sonnet 4.5",
-    family: "claude-sonnet",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: false,
-    knowledge: "2025-07-31",
-    releaseDate: "2025-09-29",
-    lastUpdated: "2025-09-29",
-    status: "deprecated",
-    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
-    limit: { context: 200000, output: 64000 },
-    cost: { input: 3, output: 15, cacheRead: 0.3, cacheWrite: 3.75 },
-  },
   "claude-sonnet-4-6@default": {
     id: "claude-sonnet-4-6@default",
     name: "Claude Sonnet 4.6",
@@ -325,7 +308,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type GoogleVertexAnthropicModelId = keyof typeof models;
-export type GoogleVertexAnthropicTextModelId = "claude-fable-5-1@default" | "claude-fable-5-2@default" | "claude-fable-5@default" | "claude-haiku-4-5@20251001" | "claude-haiku-5-5@default" | "claude-opus-4-1@20250805" | "claude-opus-4-5@20251101" | "claude-opus-4-6@default" | "claude-opus-4-7@default" | "claude-opus-4-8@default" | "claude-opus-4@20250514" | "claude-opus-5-5@default" | "claude-opus-5@default" | "claude-sonnet-4-5@20250929" | "claude-sonnet-4-6@default" | "claude-sonnet-4@20250514" | "claude-sonnet-5-5@default" | "claude-sonnet-5@default";
+export type GoogleVertexAnthropicTextModelId = "claude-fable-5-1@default" | "claude-fable-5-2@default" | "claude-fable-5@default" | "claude-haiku-4-5@20251001" | "claude-haiku-5-5@default" | "claude-opus-4-1@20250805" | "claude-opus-4-5@20251101" | "claude-opus-4-6@default" | "claude-opus-4-7@default" | "claude-opus-4-8@default" | "claude-opus-4@20250514" | "claude-opus-5-5@default" | "claude-opus-5@default" | "claude-sonnet-4-6@default" | "claude-sonnet-4@20250514" | "claude-sonnet-5-5@default" | "claude-sonnet-5@default";
 export type GoogleVertexAnthropicImageModelId = never;
 export type GoogleVertexAnthropicAudioModelId = never;
 export type GoogleVertexAnthropicVideoModelId = never;

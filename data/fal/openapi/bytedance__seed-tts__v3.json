@@ -1,0 +1,1160 @@
+{
+  "metadata": {
+    "category": "text-to-audio",
+    "date": "2026-11-24T17:50:53.818Z",
+    "description": "Seed TTS 3.0 generates multilingual speech from text with selectable voices and natural-language delivery instructions, plus controls for speaking speed, pitch, and volume.",
+    "display_name": "Seed TTS 3.0",
+    "highlighted": false,
+    "is_favorited": null,
+    "kind": "inference",
+    "license_type": "commercial",
+    "model_url": "https://fal.run/bytedance/seed-tts/v3",
+    "pinned": false,
+    "status": "active",
+    "tags": [
+      "audio",
+      "text-to-speech",
+      "multilingual",
+      "speech synthesis"
+    ],
+    "thumbnail_url": "https://v3b.fal.media/files/b/0ab3c7d2/q1_E1OZMk5YNpn37dlKAt.jpg",
+    "updated_at": "2026-11-24T18:21:43.698Z"
+  },
+  "openapi": {
+    "components": {
+      "schemas": {
+        "File": {
+          "properties": {
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ],
+              "title": "Content Type"
+            },
+            "file_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "title": "File Name"
+            },
+            "file_size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ],
+              "title": "File Size"
+            },
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "File",
+          "type": "object",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ]
+        },
+        "QueueStatus": {
+          "properties": {
+            "cancel_url": {
+              "description": "The cancel url.",
+              "type": "string"
+            },
+            "logs": {
+              "additionalProperties": true,
+              "description": "The logs.",
+              "type": "object"
+            },
+            "metrics": {
+              "additionalProperties": true,
+              "description": "The metrics.",
+              "type": "object"
+            },
+            "queue_position": {
+              "description": "The queue position.",
+              "type": "integer"
+            },
+            "request_id": {
+              "description": "The request id.",
+              "type": "string"
+            },
+            "response_url": {
+              "description": "The response url.",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ],
+              "type": "string"
+            },
+            "status_url": {
+              "description": "The status url.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ],
+          "type": "object"
+        },
+        "SeedTtsV3Input": {
+          "properties": {
+            "language": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "af",
+                    "am",
+                    "ar",
+                    "as",
+                    "ast",
+                    "az",
+                    "be",
+                    "bg",
+                    "bn",
+                    "bs",
+                    "ca",
+                    "ceb",
+                    "ckb",
+                    "cs",
+                    "cy",
+                    "da",
+                    "de",
+                    "el",
+                    "en",
+                    "en-GB",
+                    "es",
+                    "es-MX",
+                    "et",
+                    "fa",
+                    "fi",
+                    "fil",
+                    "fr",
+                    "fuv",
+                    "gl",
+                    "gu",
+                    "ha",
+                    "he",
+                    "hi",
+                    "hr",
+                    "hu",
+                    "hy",
+                    "id",
+                    "ig",
+                    "is",
+                    "it",
+                    "ja",
+                    "jv",
+                    "ka",
+                    "kam",
+                    "kea",
+                    "kk",
+                    "km",
+                    "kn",
+                    "ko",
+                    "ky",
+                    "lb",
+                    "lg",
+                    "ln",
+                    "lo",
+                    "lt",
+                    "luo",
+                    "lv",
+                    "mi",
+                    "mk",
+                    "ml",
+                    "mn",
+                    "mr",
+                    "ms",
+                    "mt",
+                    "my",
+                    "ne",
+                    "nl",
+                    "no",
+                    "nso",
+                    "ny",
+                    "oc",
+                    "ory",
+                    "pa",
+                    "pl",
+                    "ps",
+                    "pt",
+                    "pt-BR",
+                    "ro",
+                    "ru",
+                    "sd",
+                    "sk",
+                    "sl",
+                    "sn",
+                    "sq",
+                    "sr",
+                    "sv",
+                    "sw",
+                    "ta",
+                    "te",
+                    "tg",
+                    "th",
+                    "tr",
+                    "uk",
+                    "umb",
+                    "ur",
+                    "uz",
+                    "vi",
+                    "wo",
+                    "xh",
+                    "yo",
+                    "yue",
+                    "zh",
+                    "zh-CN-x-beijing",
+                    "zh-CN-x-changsha",
+                    "zh-CN-x-dongbei",
+                    "zh-CN-x-henan",
+                    "zh-CN-x-hubei",
+                    "zh-CN-x-kejia",
+                    "zh-CN-x-minnan",
+                    "zh-CN-x-nanchang",
+                    "zh-CN-x-nanjing",
+                    "zh-CN-x-shaanxi",
+                    "zh-CN-x-shandong",
+                    "zh-CN-x-shanghai",
+                    "zh-CN-x-sichuan",
+                    "zh-CN-x-taiwan",
+                    "zh-CN-x-tangshan",
+                    "zh-CN-x-tianjin",
+                    "zu"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language or dialect to read the text in. A dialect code also selects the accent, e.g. 'zh-CN-x-sichuan'. Leave unset for automatic language detection.",
+              "title": "Language"
+            },
+            "output_format": {
+              "default": "mp3",
+              "description": "Output audio format. 'mp3' returns MP3 audio; 'opus' returns Opus audio in an Ogg container.",
+              "enum": [
+                "mp3",
+                "opus"
+              ],
+              "title": "Output Format",
+              "type": "string"
+            },
+            "pitch": {
+              "default": 0,
+              "description": "Pitch shift in semitones. 0 is normal pitch, -12 lowers by one octave, 12 raises by one octave.",
+              "maximum": 12,
+              "minimum": -12,
+              "title": "Pitch",
+              "type": "integer"
+            },
+            "sample_rate": {
+              "anyOf": [
+                {
+                  "enum": [
+                    8000,
+                    16000,
+                    22050,
+                    24000,
+                    32000,
+                    44100,
+                    48000
+                  ],
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Sample rate of the output audio in Hz. Defaults to 24000 for mp3. Opus output is always 48000 Hz.",
+              "title": "Sample Rate"
+            },
+            "speed": {
+              "default": 1,
+              "description": "Speech speed multiplier. 1.0 is normal speed.",
+              "maximum": 2,
+              "minimum": 0.5,
+              "title": "Speed",
+              "type": "number"
+            },
+            "text": {
+              "description": "The text to synthesize into speech. Control expression with audio tags in square brackets placed before the words they apply to. A tag stays in effect until the next tag, is not spoken, counts toward the character limit, and is written in English in every language. Use only the supported tags; other tags may be ignored. Emotion: [happy], [excited], [bored], [sad], [distressed], [angry], [nervous], [fearful], [panicked], [surprised], [disgusted], [disappointed], [hopeless], [desperate], [frustrated], [worried], [embarrassed], [guilty], [curious], [puzzled], [thoughtful], [confident], [serious], [commanding], [pleading], [reassuring], [sarcastic], [sympathetic], [indifferent], [laughing], [crying]. Delivery: [very low pitch], [low pitch], [high pitch], [very high pitch], [very slow], [slow], [fast], [very fast], [very quiet], [quiet], [loud], [very loud], [hurried], [stammering], [whispering], [soft], [shouting], [muttering], [weak], [tired], [in pain], [panting], [trembling]. Vocal sounds, inserted where the tag stands: [laughs], [chuckles], [giggles], [whimpers], [cries], [sobs], [wails], [screams], [scoffs], [inhales], [inhales deeply], [gasps], [exhales], [exhales sharply], [sighs], [pants], [wheezing], [clears throat], [coughs], [grunts], [groans], [sniffs], [sneezes], [smacks lips], [clicks tongue], [yawns], [laughing hysterically], [swallows]. See https://docs.byteplus.com/en/docs/byteplusvoice/audiotags.",
+              "examples": [
+                "[sad] I thought we had no chance this time. [happy] We just got the news, we made the cut! [laughs] [excited] Let's celebrate tonight."
+              ],
+              "maxLength": 10000,
+              "minLength": 1,
+              "title": "Text",
+              "type": "string"
+            },
+            "voice": {
+              "default": "stokie_en",
+              "description": "Voice to use for synthesis. The suffix is the voice's primary language code.",
+              "enum": [
+                "owen_en",
+                "mason_en",
+                "zendaya_en",
+                "dylan_en",
+                "kayla_en",
+                "megan_en",
+                "valentino_en",
+                "skye_en",
+                "simba_en",
+                "sharron_en",
+                "ryan_en",
+                "blair_en",
+                "sunny_en",
+                "myra_en",
+                "rory_en",
+                "marcus_en",
+                "elliot_en",
+                "stokie_en",
+                "nora_en",
+                "clark_en",
+                "tom_en",
+                "tim_en",
+                "scarlet_en",
+                "sarah_en",
+                "russell_en",
+                "ronald_en",
+                "rachel_en",
+                "elaine_en",
+                "gavin_en",
+                "colin_en",
+                "natasha_en",
+                "michael_kevin_en",
+                "chip_en",
+                "hank_en",
+                "mel_en",
+                "ivy_en",
+                "lynn_en",
+                "knightley_en",
+                "kevin_en",
+                "kate_en",
+                "josiah_en",
+                "josh_en",
+                "joker_en",
+                "joanne_en",
+                "jimmy_en",
+                "blaze_en",
+                "jenny_en",
+                "jane_en",
+                "jamie_en",
+                "jama_en",
+                "wesley_en",
+                "hayley_en",
+                "beau_en",
+                "gollum_en",
+                "godfather_en",
+                "theo_en",
+                "levi_en",
+                "desmond_en",
+                "felix_en",
+                "holly_en",
+                "alfred_en",
+                "jasper_en",
+                "harrison_en",
+                "lisa_en",
+                "grace_en",
+                "roman_en",
+                "simon_en",
+                "dean_en",
+                "peter_en",
+                "grant_en",
+                "spencer_en",
+                "doris_en",
+                "julian_en",
+                "orion_en",
+                "david_en",
+                "dacey_en",
+                "alfie_en",
+                "callum_en",
+                "john_en",
+                "bob_en",
+                "leo_en",
+                "adrian_en",
+                "zoe_en",
+                "brittney_en",
+                "brad_pitt_en",
+                "bill_en",
+                "jones_en",
+                "margaret_en",
+                "charlotte_en",
+                "reagan_en",
+                "mpho_en",
+                "naomi_en",
+                "allison_en",
+                "alex_en",
+                "alberto_en",
+                "rowan_en",
+                "alice_en",
+                "shannon_en",
+                "daphne_en",
+                "imogen_en",
+                "rupert_en",
+                "nigel_en",
+                "wayne_en",
+                "selina_en",
+                "barnaby_en",
+                "tobias_en",
+                "harriet_en",
+                "elspeth_en",
+                "alistair_en",
+                "declan_en",
+                "pigsy_zh",
+                "zhuang_zhou_zh",
+                "lin_zhiya_zh",
+                "tina_zh",
+                "xiao_xue_zh",
+                "he_xiaoyu_zh",
+                "wu_zetian_zh",
+                "xiao_ya_zh",
+                "chen_wen_zh",
+                "su_wan_zh",
+                "chen_rou_zh",
+                "ah_hu_zh",
+                "maomao_zh",
+                "vivi_xi_zh",
+                "chan_ka_zh",
+                "tuanzi_zh",
+                "lin_zhixin_zh",
+                "yueyue_zh",
+                "xiao_yuan_zh",
+                "taozi_zh",
+                "gu_tian_zh",
+                "xiao_tian_zh",
+                "tang_sanzang_zh",
+                "sun_wukong_zh",
+                "sophie_zh",
+                "shi_lang_zh",
+                "sisi_zh",
+                "ye_an_zh",
+                "zi_xin_zh",
+                "lin_tong_zh",
+                "lin_jiaojiao_zh",
+                "yi_chen_zh",
+                "wen_yu_zh",
+                "su_rou_zh",
+                "chen_qing_zh",
+                "lin_qingxin_zh",
+                "nan_da_zh",
+                "zizi_zh",
+                "qing_cang_zh",
+                "qiao_ling_zh",
+                "granny_chen_zh",
+                "peppa_pig_zh",
+                "jane_foster_zh",
+                "meng_bao_zh",
+                "mizai_zh",
+                "meng_ya_zh",
+                "mei_lin_zh",
+                "yun_zhou_zh",
+                "luban_seven_zh",
+                "liu_fei_zh",
+                "liu_chang_zh",
+                "lin_xiao_zh",
+                "lin_xiaomei_zh",
+                "lin_xiaojun_zh",
+                "lingling_zh",
+                "liang_zai_zh",
+                "mianbao_zh",
+                "xiao_dong_zh",
+                "nuan_yang_zh",
+                "kai_yang_zh",
+                "kai_xin_zh",
+                "kai_le_zh",
+                "ji_xin_zh",
+                "ji_mei_zh",
+                "xiao_ming_zh",
+                "jiao_yin_zh",
+                "li_huo_zh",
+                "gu_jie_zh",
+                "su_yu_zh",
+                "gu_yan_zh",
+                "gao_leng_zh",
+                "chen_jing_zh",
+                "yin_jie_zh",
+                "da_yi_zh",
+                "cancan_zh",
+                "xiao_man_zh",
+                "ling_ling_zh",
+                "wan_jun_zh",
+                "xiao_nan_zh",
+                "ayu_id",
+                "bayu_id",
+                "citra_id",
+                "dewi_id",
+                "rizky_id",
+                "prisma_id",
+                "phulia_id",
+                "kyle_id",
+                "adi_id",
+                "arif_id",
+                "ikbal_id",
+                "han_id",
+                "chloe_id",
+                "lestari_id",
+                "bima_id",
+                "gita_id",
+                "nabila_id",
+                "fajar_id",
+                "hendra_id",
+                "kirana_id",
+                "yudi_id",
+                "sri_id",
+                "sabila_id",
+                "melati_id",
+                "siti_id",
+                "stefani_id",
+                "ratna_id",
+                "mega_id",
+                "annisa_id",
+                "bella_id",
+                "sari_id",
+                "indah_id",
+                "dhara_id",
+                "aditya_id",
+                "hindun_id",
+                "putri_id",
+                "riris_id",
+                "rini_id",
+                "umar_id",
+                "safina_id",
+                "shabrina_id",
+                "shindy_id",
+                "sigit_id",
+                "oca_id",
+                "nia_id",
+                "cesna_id",
+                "ronan_id",
+                "elian_id",
+                "crew_id",
+                "celeste_id",
+                "sylvia_id",
+                "clara_id",
+                "hugo_id",
+                "jude_id",
+                "rocco_id",
+                "tita_id",
+                "vina_id",
+                "vio_id",
+                "yuni_id",
+                "zahra_id",
+                "ilham_id",
+                "andre_id",
+                "lia_id",
+                "farida_id",
+                "wulan_id",
+                "yuli_id",
+                "rosida_id",
+                "fera_id",
+                "krisna_id",
+                "cahaya_id",
+                "wahyuni_id",
+                "kezia_id",
+                "etta_id",
+                "wahyu_id",
+                "kenta_ja",
+                "yusuke_ja",
+                "takumi_ja",
+                "oka_ja",
+                "saki_ja",
+                "keikotagawa_ja",
+                "maika_ja",
+                "erikoh_ja",
+                "nanase_ja",
+                "maeda_ja",
+                "nao_ja",
+                "hiro_ja",
+                "emi_ja",
+                "mana_ja",
+                "keita_ja",
+                "haruka_ja",
+                "shota_ja",
+                "kaori_ja",
+                "mayu_ja",
+                "natsuki_ja",
+                "rina_ja",
+                "yuto_ja",
+                "chiaki_ja",
+                "nana_ja",
+                "moe_ja",
+                "kanon_ja",
+                "yuka_ja",
+                "ryota_ja",
+                "kaito_ja",
+                "yosuke_ja",
+                "sakura_ja",
+                "ami_ja",
+                "hinata_ja",
+                "mei_ja",
+                "nanami_ja",
+                "tomomi_ja",
+                "yuko_ja",
+                "reiko_ja",
+                "miharu_ja",
+                "shirou_ja",
+                "minimi_ja",
+                "ken_ja",
+                "lily_ja",
+                "hana_ja",
+                "aoi_ja",
+                "poppy_ja",
+                "bonnie_ja",
+                "ayumi_ja",
+                "nanri_ja",
+                "jiwoo_ko",
+                "soyeon_ko",
+                "eunji_ko",
+                "minji_ko",
+                "shane_ko",
+                "hyunwoo_ko",
+                "jaeho_ko",
+                "minho_ko",
+                "lim_ko",
+                "kyoung_ko",
+                "kangyoo_ko",
+                "seojin_ko",
+                "jinwoo_ko",
+                "momo_ko",
+                "jay_ko",
+                "in_hwan_ko",
+                "haneul_ko",
+                "nari_ko",
+                "yeonhee_ko",
+                "miae_ko",
+                "amir_ms",
+                "qis_ms",
+                "haziq_ms",
+                "naim_ms",
+                "farah_ms",
+                "nurul_ms",
+                "izzah_ms",
+                "aisyah_ms",
+                "hazeem_ms",
+                "hashim_ms",
+                "ham_ms",
+                "syahira_ms",
+                "aiman_ms",
+                "suraya_ms",
+                "syafiq_ms",
+                "nadia_ms",
+                "imran_ms",
+                "wani_ms",
+                "asira_ms",
+                "shiilla_ms",
+                "hasrul_ms",
+                "malay_ms",
+                "chatri_th",
+                "tess_th",
+                "paran_th",
+                "nopparat_th",
+                "natcha_th",
+                "misa_th",
+                "pim_th",
+                "kanya_th",
+                "elle_th",
+                "duang_th",
+                "csbusaba_th",
+                "cake_th",
+                "phoebe_th",
+                "lydia_th",
+                "mildred_th",
+                "valentina_th",
+                "zara_th",
+                "iris_th",
+                "valeria_th",
+                "angpao_th",
+                "jonathan_fil",
+                "hervie_fil",
+                "ed_fil",
+                "jeamafely_fil",
+                "annika_fil",
+                "wumg_vi",
+                "wu_vi",
+                "ruan_vi",
+                "phuong_vi",
+                "partner_vi",
+                "huy_vi",
+                "linh_vi",
+                "ling_vi",
+                "khanh_vi",
+                "hong_vi",
+                "trang_vi",
+                "ngoc_vi",
+                "duc_vi",
+                "khoa_vi",
+                "sana_ur",
+                "yilmaz_tr",
+                "ananya_te",
+                "kiran_te",
+                "aditi_mr",
+                "hetal_gu",
+                "meera_gu",
+                "sven_de",
+                "sammy_de",
+                "stella_de",
+                "anke_de",
+                "ingrid_de",
+                "annie_de",
+                "jessica_de",
+                "alvaro_es",
+                "romina_es",
+                "nico_es",
+                "mateo_es",
+                "javier_es",
+                "rafa_es",
+                "lucia_es",
+                "mariano_es",
+                "paula_es",
+                "marisol_es",
+                "guillem_es",
+                "francisc_es",
+                "emilio_es",
+                "andres_es",
+                "dani_es",
+                "tomas_es",
+                "gracie_es",
+                "pablo_es",
+                "ignacio_es",
+                "angel_es",
+                "carmen_es",
+                "beatriz_es",
+                "gabriel_es",
+                "rocio_es",
+                "pilar_es",
+                "usseau_fr",
+                "mathieu_fr",
+                "elodie_fr",
+                "antoine_fr",
+                "julien_fr",
+                "maurice_fr",
+                "camille_fr",
+                "simone_fr",
+                "laurent_fr",
+                "remi_fr",
+                "cedric_fr",
+                "luca_it",
+                "matteo_it",
+                "enzo_it",
+                "lorenzo_it",
+                "ksenia_ru",
+                "silas_ru",
+                "pavel_ru",
+                "dmitri_ru",
+                "irinae_ru",
+                "oksana_ru",
+                "yuri_ru",
+                "alina_ru",
+                "irina_ru",
+                "ben_ru",
+                "tamer_ru",
+                "svetlana_ru",
+                "amelia_ru",
+                "grigori_ru",
+                "vadim_ru",
+                "vera_ru",
+                "anton_ru",
+                "amani_sw",
+                "zuri_sw",
+                "neema_sw",
+                "zawadi_sw",
+                "migu_es_mx",
+                "marcelo_es_mx",
+                "leslie_es_mx",
+                "derek_es_mx",
+                "gomez_es_mx",
+                "felipe_es_mx",
+                "renata_es_mx",
+                "freya_es_mx",
+                "rosa_es_mx",
+                "lucy_es_mx",
+                "marcos_es_mx",
+                "diego_es_mx",
+                "irene_es_mx",
+                "cstania_es_mx",
+                "leon_es_mx",
+                "mariana_es_mx",
+                "gustavo_es_mx",
+                "cesar_es_mx",
+                "joaquin_es_mx",
+                "itzel_es_mx",
+                "rosario_es_mx",
+                "samuel_es_mx",
+                "karen_es_mx",
+                "kimberly_es_mx",
+                "mary_es_mx",
+                "nancy_es_mx",
+                "rael_pt_br",
+                "toby_pt_br",
+                "camila_pt_br",
+                "mari_pt_br",
+                "arthur_pt_br",
+                "sofia_pt_br",
+                "emma_pt_br",
+                "lola_pt_br",
+                "elena_pt_br",
+                "diana_pt_br",
+                "miles_pt_br",
+                "vincent_pt_br",
+                "walter_pt_br",
+                "sam_pt_br",
+                "ana_pt_br",
+                "bruna_pt_br",
+                "rafael_pt_br",
+                "thiago_pt_br",
+                "malena_es_ar",
+                "youssef_ar",
+                "rmya_ar",
+                "fatma_ar",
+                "dina_ar",
+                "karim_ar",
+                "yasmin_ar",
+                "rania_ar"
+              ],
+              "examples": [
+                "stokie_en"
+              ],
+              "title": "Voice",
+              "type": "string"
+            },
+            "voice_instruction": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional natural-language instruction for the delivery of the whole text, e.g. 'Warm and natural'. It is not spoken aloud. For emotion or delivery that changes within the text, use audio tags in `text`.",
+              "examples": [
+                "Warm and natural"
+              ],
+              "title": "Voice Instruction"
+            },
+            "volume": {
+              "default": 1,
+              "description": "Volume multiplier. 1.0 is normal volume.",
+              "maximum": 2,
+              "minimum": 0.5,
+              "title": "Volume",
+              "type": "number"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "title": "SeedTTS3Input",
+          "type": "object",
+          "x-fal-order-properties": [
+            "text",
+            "voice",
+            "language",
+            "voice_instruction",
+            "speed",
+            "volume",
+            "pitch",
+            "output_format",
+            "sample_rate"
+          ]
+        },
+        "SeedTtsV3Output": {
+          "properties": {
+            "audio": {
+              "$ref": "#/components/schemas/File",
+              "description": "The generated audio file."
+            }
+          },
+          "required": [
+            "audio"
+          ],
+          "title": "SeedTTS3Output",
+          "type": "object",
+          "x-fal-order-properties": [
+            "audio"
+          ]
+        }
+      },
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "description": "Fal Key",
+          "in": "header",
+          "name": "Authorization",
+          "type": "apiKey"
+        }
+      }
+    },
+    "info": {
+      "description": "The OpenAPI schema for the fal-ai/seed-tts/v3 queue.",
+      "title": "Queue OpenAPI for fal-ai/seed-tts/v3",
+      "version": "1.0.0",
+      "x-fal-metadata": {
+        "about": "Generate speech from text using Seed TTS 3.0.\n\nDirect emotion, delivery, and vocal sounds such as laughs or sighs with\naudio tags in square brackets inside `text`, e.g. \"[happy] Hello!\n[laughs]\".",
+        "documentationUrl": "https://fal.ai/models/fal-ai/seed-tts/v3/api",
+        "endpointId": "fal-ai/seed-tts/v3",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/seed-tts/v3"
+      }
+    },
+    "openapi": "3.1.0",
+    "paths": {
+      "/fal-ai/seed-tts/v3": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeedTtsV3Input"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              },
+              "description": "The request status."
+            }
+          }
+        }
+      },
+      "/fal-ai/seed-tts/v3/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/SeedTtsV3Output"
+                  }
+                }
+              },
+              "description": "Result of the request."
+            }
+          }
+        }
+      },
+      "/fal-ai/seed-tts/v3/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "OK"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "OK"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request was in the queue. fal removed it from the queue."
+            },
+            "202": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "CANCELLATION_REQUESTED"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "CANCELLATION_REQUESTED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request is in progress. fal sent a cancellation signal to the runner."
+            },
+            "400": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "ALREADY_COMPLETED"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "ALREADY_COMPLETED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request is already complete."
+            },
+            "404": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "NOT_FOUND"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "NOT_FOUND"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request was not found, or you do not have access to it."
+            }
+          }
+        }
+      },
+      "/fal-ai/seed-tts/v3/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            },
+            {
+              "in": "query",
+              "name": "logs",
+              "required": false,
+              "schema": {
+                "description": "Whether to include logs (`1`) in the response or not (`0`).",
+                "type": "number"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              },
+              "description": "The request status."
+            }
+          }
+        }
+      }
+    },
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ],
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ]
+  }
+}

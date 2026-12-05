@@ -16,7 +16,7 @@ export const models = {
   "muse-ember-1.0": {
     id: "muse-ember-1.0",
     name: "Muse Ember",
-    family: "muse",
+    family: "muse-ember",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -32,7 +32,7 @@ export const models = {
   "muse-spark-1.1": {
     id: "muse-spark-1.1",
     name: "Muse Spark 1.1",
-    family: "muse",
+    family: "muse-spark",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -41,14 +41,14 @@ export const models = {
     openWeights: false,
     releaseDate: "2026-04-08",
     lastUpdated: "2026-07-09",
-    modalities: { input: ["text", "image", "pdf", "video"], output: ["text"] },
+    modalities: { input: ["text", "image", "pdf", "video", "audio"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
     cost: { input: 1.25, output: 4.25, cacheRead: 0.15 },
   },
   "muse-spark-1.2": {
     id: "muse-spark-1.2",
     name: "Muse Spark 1.2",
-    family: "muse",
+    family: "muse-spark",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -64,7 +64,7 @@ export const models = {
   "muse-spark-1.2-contributor": {
     id: "muse-spark-1.2-contributor",
     name: "Muse Spark 1.2 Contributor",
-    family: "muse",
+    family: "muse-spark",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -80,7 +80,7 @@ export const models = {
   "muse-spark-1.3": {
     id: "muse-spark-1.3",
     name: "Muse Spark 1.3",
-    family: "muse",
+    family: "muse-spark",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -96,7 +96,7 @@ export const models = {
   "muse-spark-1.3-contributor": {
     id: "muse-spark-1.3-contributor",
     name: "Muse Spark 1.3 Contributor",
-    family: "muse",
+    family: "muse-spark",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -112,7 +112,7 @@ export const models = {
   "muse-wonder-1.0": {
     id: "muse-wonder-1.0",
     name: "Muse Wonder",
-    family: "muse",
+    family: "muse-wonder",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -121,6 +121,7 @@ export const models = {
     openWeights: false,
     releaseDate: "2026-10-12",
     lastUpdated: "2026-10-12",
+    status: "beta",
     modalities: { input: ["text", "image", "video", "pdf", "audio"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
     cost: { input: 4, output: 20, cacheRead: 0.2 },

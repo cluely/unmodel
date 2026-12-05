@@ -13,22 +13,6 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
-  "solar-mini": {
-    id: "solar-mini",
-    name: "solar-mini",
-    family: "solar-mini",
-    attachment: false,
-    reasoning: false,
-    toolCall: true,
-    temperature: true,
-    openWeights: false,
-    knowledge: "2024-09",
-    releaseDate: "2024-06-12",
-    lastUpdated: "2025-04-22",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 32768, output: 4096 },
-    cost: { input: 0.15, output: 0.15 },
-  },
   "solar-mini4": {
     id: "solar-mini4",
     name: "Solar Mini 4",
@@ -45,38 +29,6 @@ export const models = {
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 524288, output: 131072 },
     cost: { input: 0.1, output: 0.4, cacheRead: 0.01 },
-  },
-  "solar-pro2": {
-    id: "solar-pro2",
-    name: "solar-pro2",
-    family: "solar-pro",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: false,
-    knowledge: "2025-03",
-    releaseDate: "2025-05-20",
-    lastUpdated: "2025-05-20",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 65536, output: 8192 },
-    cost: { input: 0.25, output: 0.25 },
-  },
-  "solar-pro3": {
-    id: "solar-pro3",
-    name: "solar-pro3",
-    family: "solar-pro",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: false,
-    knowledge: "2025-03",
-    releaseDate: "2026-01-26",
-    lastUpdated: "2026-03-23",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 131072, output: 8192 },
-    cost: { input: 0.25, output: 0.25 },
   },
   "solar-pro4": {
     id: "solar-pro4",
@@ -98,7 +50,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type UpstageModelId = keyof typeof models;
-export type UpstageTextModelId = "solar-mini" | "solar-mini4" | "solar-pro2" | "solar-pro3" | "solar-pro4";
+export type UpstageTextModelId = "solar-mini4" | "solar-pro4";
 export type UpstageImageModelId = never;
 export type UpstageAudioModelId = never;
 export type UpstageVideoModelId = never;

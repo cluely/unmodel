@@ -16,7 +16,7 @@ export const models = {
   "MiniMaxAI/MiniMax-M2.1": {
     id: "MiniMaxAI/MiniMax-M2.1",
     name: "MiniMax M2.1",
-    family: "minimax",
+    family: "minimax-m",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -31,7 +31,7 @@ export const models = {
   "MiniMaxAI/MiniMax-M2.5": {
     id: "MiniMaxAI/MiniMax-M2.5",
     name: "MiniMax M2.5",
-    family: "minimax",
+    family: "minimax-m",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -46,7 +46,7 @@ export const models = {
   "Qwen/Qwen2.5-VL-32B-Instruct": {
     id: "Qwen/Qwen2.5-VL-32B-Instruct",
     name: "Qwen2.5 VL 32B Instruct",
-    family: "qwen",
+    family: "qwen-vl",
     attachment: true,
     reasoning: false,
     toolCall: true,
@@ -78,40 +78,22 @@ export const models = {
   "Qwen/Qwen3.5-Plus": {
     id: "Qwen/Qwen3.5-Plus",
     name: "Qwen3.5 Plus",
-    family: "qwen",
+    family: "qwen-plus",
     attachment: true,
     reasoning: true,
     toolCall: true,
     temperature: true,
     openWeights: false,
-    knowledge: "2025-04",
     releaseDate: "2026-02-16",
     lastUpdated: "2026-02-16",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1000000, output: 65536 },
     cost: { input: 0.4, output: 2.4, reasoning: 2.4 },
   },
-  "XiaomiMiMo/MiMo-V2-Flash": {
-    id: "XiaomiMiMo/MiMo-V2-Flash",
-    name: "MiMo V2 Flash",
-    family: "mimo",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2024-12-01",
-    releaseDate: "2025-12-16",
-    lastUpdated: "2026-02-04",
-    status: "deprecated",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 262144, output: 32000 },
-    cost: { input: 0.1, output: 0.3 },
-  },
   "deepseek-ai/DeepSeek-R1-0528": {
     id: "deepseek-ai/DeepSeek-R1-0528",
     name: "DeepSeek R1 0528",
-    family: "deepseek-thinking",
+    family: "deepseek-r",
     attachment: false,
     reasoning: true,
     toolCall: false,
@@ -241,7 +223,7 @@ export const models = {
   "moonshotai/Kimi-K2-Thinking": {
     id: "moonshotai/Kimi-K2-Thinking",
     name: "Kimi K2 Thinking",
-    family: "kimi-thinking",
+    family: "kimi",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -257,7 +239,7 @@ export const models = {
   "moonshotai/Kimi-K2.5": {
     id: "moonshotai/Kimi-K2.5",
     name: "Kimi K2.5",
-    family: "kimi-k2",
+    family: "kimi",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -320,7 +302,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type MeganovaModelId = keyof typeof models;
-export type MeganovaTextModelId = "MiniMaxAI/MiniMax-M2.1" | "MiniMaxAI/MiniMax-M2.5" | "Qwen/Qwen2.5-VL-32B-Instruct" | "Qwen/Qwen3-235B-A22B-Instruct-2507" | "Qwen/Qwen3.5-Plus" | "XiaomiMiMo/MiMo-V2-Flash" | "deepseek-ai/DeepSeek-R1-0528" | "deepseek-ai/DeepSeek-V3-0324" | "deepseek-ai/DeepSeek-V3.1" | "deepseek-ai/DeepSeek-V3.2" | "deepseek-ai/DeepSeek-V3.2-Exp" | "meta-llama/Llama-3.3-70B-Instruct" | "mistralai/Mistral-Nemo-Instruct-2407" | "mistralai/Mistral-Small-3.2-24B-Instruct-2506" | "moonshotai/Kimi-K2-Thinking" | "moonshotai/Kimi-K2.5" | "zai-org/GLM-4.6" | "zai-org/GLM-4.7" | "zai-org/GLM-5";
+export type MeganovaTextModelId = "MiniMaxAI/MiniMax-M2.1" | "MiniMaxAI/MiniMax-M2.5" | "Qwen/Qwen2.5-VL-32B-Instruct" | "Qwen/Qwen3-235B-A22B-Instruct-2507" | "Qwen/Qwen3.5-Plus" | "deepseek-ai/DeepSeek-R1-0528" | "deepseek-ai/DeepSeek-V3-0324" | "deepseek-ai/DeepSeek-V3.1" | "deepseek-ai/DeepSeek-V3.2" | "deepseek-ai/DeepSeek-V3.2-Exp" | "meta-llama/Llama-3.3-70B-Instruct" | "mistralai/Mistral-Nemo-Instruct-2407" | "mistralai/Mistral-Small-3.2-24B-Instruct-2506" | "moonshotai/Kimi-K2-Thinking" | "moonshotai/Kimi-K2.5" | "zai-org/GLM-4.6" | "zai-org/GLM-4.7" | "zai-org/GLM-5";
 export type MeganovaImageModelId = never;
 export type MeganovaAudioModelId = never;
 export type MeganovaVideoModelId = never;

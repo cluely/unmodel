@@ -15,7 +15,10 @@ const EXTRA: never = undefined as never;
 
 const A_07e7eb = ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"] as const;
 const A_0a9127 = ["16:9", "9:16", "1:1", "4:3", "3:4"] as const;
+const A_2347fb = ["16:9", "9:16", "1:1", "4:3", "3:4", "4:5", "5:4", "21:9", "9:21"] as const;
 const A_2ae4d1 = ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9"] as const;
+const A_52faff = ["16:9", "9:16", "1:1", "3:2", "2:3"] as const;
+const A_7687c1 = ["16:9", "9:16", "1:1"] as const;
 const A_ac8fd9 = ["16:9", "9:16", "4:3", "3:4", "1:1", "2:3", "3:2", "21:9"] as const;
 const A_b61baf = ["16:9", "4:3", "1:1", "3:4", "9:16", "2:3", "3:2", "21:9"] as const;
 const A_c4f4bd = ["16:9", "4:3", "1:1", "3:4", "9:16"] as const;
@@ -25,6 +28,7 @@ const A_e69777 = ["16:9", "9:16"] as const;
 const A_e6c1ef = ["16:9", "9:16", "4:3", "3:4", "1:1"] as const;
 const A_eabbb9 = ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"] as const;
 const A_f96f21 = ["16:9", "4:3", "1:1", "9:16", "3:4"] as const;
+const A_fa203d = ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3"] as const;
 const D_1501f3 = [4, 6, 8] as const;
 const D_1964bb = [6] as const;
 const D_4136bf = [5, 10] as const;
@@ -38,8 +42,10 @@ const S_4fff04 = ["none", "original"] as const;
 const T_0f8e6d = ["480p", "720p", "1080p"] as const;
 const T_14c6c1 = ["720p", "1080p"] as const;
 const T_203580 = ["720p", "1080p", "4k"] as const;
+const T_2e298b = ["1080p", "4k"] as const;
 const T_34dfdc = ["480p", "720p", "1080p", "4k"] as const;
 const T_47032a = ["1080p"] as const;
+const T_6543fd = ["480p"] as const;
 const T_661de4 = ["480p", "720p"] as const;
 const T_78cca6 = ["480p", "1080p"] as const;
 const T_960098 = ["720p"] as const;
@@ -49,14 +55,16 @@ const W_65b825 = {} as const;
 const W_766c37 = { "480p": "480p", "1080p": "1080p" } as const;
 const W_906005 = { "480p": "480p", "720p": "720p", "1080p": "1080p" } as const;
 const W_93b619 = { "1080p": "1080p" } as const;
+const W_9de18f = { "1080p": "1080p", "4k": "4K" } as const;
 const W_aa4d6f = { "720p": "720p" } as const;
 const W_afd4bd = { "720p": "720p", "1080p": "1080p", "4k": "4K" } as const;
 const W_be2a63 = { "480p": "480p", "720p": "720p", "1080p": "1080p", "4k": "4K" } as const;
+const W_beca13 = { "480p": "480p" } as const;
 const X_40573b = { audio: EXTRA as boolean } as const;
 const X_d55281 = { guide: EXTRA as (typeof G_2acbe6)[number], sound: EXTRA as (typeof S_4fff04)[number], roles: EXTRA as readonly (typeof O_236751)[number][] } as const;
 
 /** The ids `unmodel/video` addresses as `revana/<id>` — each one finishes in `revana.video`. */
-export const REVANA_VIDEO_UNIFIED_MODELS = ["flux-3-video", "gemini-omni", "gemini-omni-1.1-flash", "gemini-omni-1.2-flash", "gemini-omni-flash-preview", "genjutsu-motion-transfer", "genjutsu-object-swap", "grok-imagine-video", "grok-imagine-video-1.5", "grok-imagine-video-1.5-preview", "hailuo-02", "hailuo-02-pro", "hailuo-02-std", "hailuo-2.3", "hailuo-2.3-fast", "hailuo-2.3-std", "happyhorse-1.0", "happyhorse-1.1", "kling-2.1-master", "kling-2.1-pro", "kling-2.1-std", "kling-2.5-turbo-pro", "kling-2.6-motion-control", "kling-2.6-pro", "kling-2.6-std", "kling-3.0", "kling-3.0-motion-control", "kling-3.0-omni", "kling-3.0-turbo", "kling-4.0", "kling-4.0-flash", "kling-o1", "ltx-2.5-fast", "ltx-2.5-pro", "minimax-h3", "minimax-h3-max", "nemesis", "nemesis-lite", "pixverse-v6", "pixverse-v6-max", "seedance-2.0", "seedance-2.0-face", "seedance-2.0-fast", "seedance-2.0-fast-face", "seedance-2.0-mini", "seedance-2.5", "skyreels-v4-fast", "skyreels-v4-std", "veo-3.1", "veo-3.1-fast", "veo-3.1-lite", "vidu-q3", "vidu-q3-mix", "vidu-q3-pro", "vidu-q3-turbo", "vidu-q4", "vidu-q4-preview", "wan-2.2-animate", "wan-2.2-turbo", "wan-2.5", "wan-2.6", "wan-2.6-flash", "wan-2.6-i2v", "wan-2.6-i2v-flash", "wan-2.7", "wan-2.7-r2v", "wan-2.7-videoedit", "wan-3.0", "wan-3.0-prime"] as const;
+export const REVANA_VIDEO_UNIFIED_MODELS = ["flux-3-video", "gemini-omni", "gemini-omni-1.1-flash", "gemini-omni-1.2-flash", "gemini-omni-flash-preview", "grok-imagine-video", "grok-imagine-video-1.5", "grok-imagine-video-1.5-preview", "hailuo-02", "hailuo-02-pro", "hailuo-02-std", "hailuo-2.3", "hailuo-2.3-fast", "hailuo-2.3-std", "happyhorse-1.0", "happyhorse-1.1", "kling-2.1-master", "kling-2.1-pro", "kling-2.1-std", "kling-2.5-turbo-pro", "kling-2.6-motion-control", "kling-2.6-pro", "kling-2.6-std", "kling-3.0", "kling-3.0-motion-control", "kling-3.0-omni", "kling-3.0-turbo", "kling-4.0", "kling-4.0-flash", "kling-o1", "ltx-2.5-fast", "ltx-2.5-pro", "magi-2", "minimax-h3", "minimax-h3-lite", "minimax-h3-max", "minimax-h3-regeneration", "muse-video", "nemesis", "nemesis-lite", "pixverse-v6", "pixverse-v6-max", "seedance-2.0", "seedance-2.0-face", "seedance-2.0-fast", "seedance-2.0-fast-face", "seedance-2.0-mini", "seedance-2.5", "seedance-2.5-flash", "skyreels-v4-fast", "skyreels-v4-std", "veo-3.1", "veo-3.1-fast", "veo-3.1-lite", "video-reframe", "video-upscaler", "vidu-q3", "vidu-q3-mix", "vidu-q3-pro", "vidu-q3-turbo", "vidu-q4", "vidu-q4-preview", "wan-2.2-animate", "wan-2.2-turbo", "wan-2.5", "wan-2.6", "wan-2.6-flash", "wan-2.6-i2v", "wan-2.6-i2v-flash", "wan-2.7", "wan-2.7-r2v", "wan-2.7-videoedit", "wan-3.0", "wan-3.0-prime"] as const;
 
 /**
  * What each of those models narrows in `unmodel/video`'s vocabulary — the
@@ -65,41 +73,43 @@ export const REVANA_VIDEO_UNIFIED_MODELS = ["flux-3-video", "gemini-omni", "gemi
  */
 export const REVANA_VIDEO_UNIFIED_PARAMS = {
   "flux-3-video": { resolutions: [], resolutionWire: W_65b825, extras: X_40573b },
-  "gemini-omni": { durations: D_9e6ecc, resolutions: T_203580, resolutionWire: W_afd4bd, extras: X_40573b },
+  "gemini-omni": { durations: D_9e6ecc, resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_e69777, extras: X_40573b },
   "gemini-omni-1.1-flash": { durations: D_9e6ecc, resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_e69777, extras: X_40573b },
   "gemini-omni-1.2-flash": { resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_e69777, extras: X_40573b },
-  "gemini-omni-flash-preview": { durations: [], resolutions: T_960098, resolutionWire: W_aa4d6f },
-  "genjutsu-motion-transfer": { durations: [], resolutions: T_0f8e6d, resolutionWire: W_906005 },
-  "genjutsu-object-swap": { durations: [], resolutions: T_0f8e6d, resolutionWire: W_906005 },
-  "grok-imagine-video": { resolutions: T_0f8e6d, resolutionWire: W_906005, extras: X_40573b },
+  "gemini-omni-flash-preview": { durations: [], resolutions: T_960098, resolutionWire: W_aa4d6f, ratios: A_e69777 },
+  "grok-imagine-video": { resolutions: T_0f8e6d, resolutionWire: W_906005, ratios: A_d32575, extras: X_40573b },
   "grok-imagine-video-1.5": { resolutions: T_0f8e6d, resolutionWire: W_906005, ratios: A_d32575, extras: X_40573b },
-  "grok-imagine-video-1.5-preview": { resolutions: T_661de4, resolutionWire: W_200955, extras: X_40573b },
+  "grok-imagine-video-1.5-preview": { resolutions: T_661de4, resolutionWire: W_200955, ratios: A_52faff, extras: X_40573b },
   "hailuo-02": { durations: D_4136bf, resolutions: T_47032a, resolutionWire: W_93b619 },
   "hailuo-02-pro": { durations: D_1964bb, resolutions: T_47032a, resolutionWire: W_93b619 },
   "hailuo-02-std": { durations: D_964e04, resolutions: [], resolutionWire: W_65b825 },
   "hailuo-2.3": { durations: D_964e04, resolutions: T_47032a, resolutionWire: W_93b619 },
   "hailuo-2.3-fast": { durations: D_964e04, resolutions: T_47032a, resolutionWire: W_93b619 },
   "hailuo-2.3-std": { durations: D_964e04, resolutions: T_47032a, resolutionWire: W_93b619 },
-  "happyhorse-1.0": { resolutions: T_14c6c1, resolutionWire: W_4c5adb },
-  "happyhorse-1.1": { resolutions: T_14c6c1, resolutionWire: W_4c5adb },
-  "kling-2.1-master": { durations: D_4136bf, resolutions: [] },
+  "happyhorse-1.0": { resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_0a9127 },
+  "happyhorse-1.1": { resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_2347fb },
+  "kling-2.1-master": { durations: D_4136bf, resolutions: [], ratios: A_7687c1 },
   "kling-2.1-pro": { durations: D_4136bf, resolutions: [] },
   "kling-2.1-std": { durations: D_4136bf, resolutions: T_960098, resolutionWire: W_aa4d6f },
-  "kling-2.5-turbo-pro": { durations: D_4136bf, resolutions: [] },
+  "kling-2.5-turbo-pro": { durations: D_4136bf, resolutions: [], ratios: A_7687c1 },
   "kling-2.6-motion-control": { durations: [], resolutions: T_14c6c1, resolutionWire: W_4c5adb },
-  "kling-2.6-pro": { durations: D_4136bf, resolutions: T_47032a, resolutionWire: W_93b619, extras: X_40573b },
-  "kling-2.6-std": { durations: D_4136bf, resolutions: T_960098, resolutionWire: W_aa4d6f },
-  "kling-3.0": { resolutions: T_203580, resolutionWire: W_afd4bd, extras: X_40573b },
+  "kling-2.6-pro": { durations: D_4136bf, resolutions: T_47032a, resolutionWire: W_93b619, ratios: A_7687c1, extras: X_40573b },
+  "kling-2.6-std": { durations: D_4136bf, resolutions: T_960098, resolutionWire: W_aa4d6f, ratios: A_7687c1 },
+  "kling-3.0": { resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_7687c1, extras: X_40573b },
   "kling-3.0-motion-control": { durations: [], resolutions: T_14c6c1, resolutionWire: W_4c5adb },
-  "kling-3.0-omni": { resolutions: T_203580, resolutionWire: W_afd4bd, extras: X_40573b },
-  "kling-3.0-turbo": { resolutions: T_14c6c1, resolutionWire: W_4c5adb },
-  "kling-4.0": { resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_d94c5d, extras: X_40573b },
+  "kling-3.0-omni": { resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_7687c1, extras: X_40573b },
+  "kling-3.0-turbo": { resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_7687c1 },
+  "kling-4.0": { resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_d94c5d, extras: X_40573b },
   "kling-4.0-flash": { resolutions: T_960098, resolutionWire: W_aa4d6f, ratios: A_d94c5d, extras: X_40573b },
-  "kling-o1": { durations: D_4136bf, resolutions: [] },
-  "ltx-2.5-fast": { durations: D_714268, resolutions: T_203580, resolutionWire: W_afd4bd },
-  "ltx-2.5-pro": { durations: D_714268, resolutions: T_14c6c1, resolutionWire: W_4c5adb },
+  "kling-o1": { durations: D_4136bf, resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_7687c1 },
+  "ltx-2.5-fast": { durations: D_714268, resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_e69777, extras: X_40573b },
+  "ltx-2.5-pro": { durations: D_714268, resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_e69777, extras: X_40573b },
+  "magi-2": { resolutions: T_47032a, resolutionWire: W_93b619, ratios: A_eabbb9, extras: X_40573b },
   "minimax-h3": { resolutions: [], resolutionWire: W_65b825, ratios: A_eabbb9, extras: X_40573b },
-  "minimax-h3-max": { resolutions: T_78cca6, resolutionWire: W_766c37 },
+  "minimax-h3-lite": { resolutions: T_6543fd, resolutionWire: W_beca13, ratios: A_eabbb9, extras: X_40573b },
+  "minimax-h3-max": { resolutions: T_78cca6, resolutionWire: W_766c37, ratios: A_eabbb9 },
+  "minimax-h3-regeneration": { durations: [], resolutions: [], resolutionWire: W_65b825 },
+  "muse-video": { resolutions: T_960098, resolutionWire: W_aa4d6f, ratios: A_fa203d, extras: X_40573b },
   "nemesis": { durations: [], resolutions: T_0f8e6d, resolutionWire: W_906005, ratios: [], extras: X_d55281 },
   "nemesis-lite": { durations: [], resolutions: T_0f8e6d, resolutionWire: W_906005, ratios: [], extras: X_d55281 },
   "pixverse-v6": { resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_b61baf, extras: X_40573b },
@@ -110,19 +120,22 @@ export const REVANA_VIDEO_UNIFIED_PARAMS = {
   "seedance-2.0-fast-face": { resolutions: T_661de4, resolutionWire: W_200955, ratios: A_07e7eb, extras: X_40573b },
   "seedance-2.0-mini": { resolutions: T_661de4, resolutionWire: W_200955, ratios: A_07e7eb, extras: X_40573b },
   "seedance-2.5": { resolutions: T_0f8e6d, resolutionWire: W_906005, ratios: A_07e7eb, extras: X_40573b },
+  "seedance-2.5-flash": { resolutions: T_661de4, resolutionWire: W_200955, ratios: A_eabbb9, extras: X_40573b },
   "skyreels-v4-fast": { resolutions: T_0f8e6d, resolutionWire: W_906005, ratios: A_f96f21 },
   "skyreels-v4-std": { resolutions: T_0f8e6d, resolutionWire: W_906005, ratios: A_f96f21 },
   "veo-3.1": { durations: D_1501f3, resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_e69777, extras: X_40573b },
   "veo-3.1-fast": { durations: D_1501f3, resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_e69777, extras: X_40573b },
   "veo-3.1-lite": { durations: D_1501f3, resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_e69777, extras: X_40573b },
+  "video-reframe": { durations: [], resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_07e7eb },
+  "video-upscaler": { durations: [], resolutions: T_2e298b, resolutionWire: W_9de18f },
   "vidu-q3": { resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_e6c1ef },
   "vidu-q3-mix": { resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_e6c1ef },
   "vidu-q3-pro": { resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_e6c1ef, extras: X_40573b },
   "vidu-q3-turbo": { resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_e6c1ef, extras: X_40573b },
-  "vidu-q4": { durations: [], resolutions: T_203580, resolutionWire: W_afd4bd },
+  "vidu-q4": { durations: [], resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_0a9127 },
   "vidu-q4-preview": { resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_e6c1ef, extras: X_40573b },
   "wan-2.2-animate": { durations: [], resolutions: T_960098, resolutionWire: W_aa4d6f },
-  "wan-2.2-turbo": { durations: [], resolutions: T_661de4, resolutionWire: W_200955 },
+  "wan-2.2-turbo": { durations: [], resolutions: T_661de4, resolutionWire: W_200955, ratios: A_e69777 },
   "wan-2.5": { durations: D_4136bf, resolutions: T_0f8e6d, resolutionWire: W_906005, ratios: A_0a9127, extras: X_40573b },
   "wan-2.6": { durations: D_9eb8d9, resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_0a9127, extras: X_40573b },
   "wan-2.6-flash": { durations: D_9eb8d9, resolutions: T_14c6c1, resolutionWire: W_4c5adb, extras: X_40573b },

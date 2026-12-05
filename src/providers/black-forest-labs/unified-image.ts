@@ -84,6 +84,7 @@ import {
   resolveSizing,
   toPixels,
   sizingField,
+  toRatioEnum,
   toRatioString,
   toTier,
   type PixelRules,
@@ -99,7 +100,8 @@ import {
   FLUX1_MAX_DIMENSION,
   FLUX1_MIN_DIMENSION,
 } from "./image-flux1";
-import { BFL_IMAGE_MODEL_PARAMS, FLUX1_MODELS, MODELS } from "./image-params";
+import { imageFlux3 as flux3Validator, FLUX3_IMAGE_ASPECT_RATIOS } from "./image-flux3";
+import { BFL_IMAGE_MODEL_PARAMS, FLUX1_MODELS, FLUX3_MODELS, MODELS } from "./image-params";
 
 const OPENAPI_URL = "https://api.bfl.ai/openapi.json";
 
@@ -304,14 +306,110 @@ function compileFlux1(
   return { params: body, validate: flux1Validator.safe };
 }
 
-/** Which generation a ref belongs to. FLUX.1's four ids are the closed set. */
+/** The three tiers every FLUX 3 image route accepts verbatim. */
+const FLUX3_TIERS = { "1k": "1k", "2k": "2k", "4k": "4k" } as const;
+
+/** The wire body compiled for a FLUX 3 / 3.1 image route. */
+export interface BflImageFlux3Wire {
+  model: string;
+  prompt: string;
+  aspect_ratio?: string;
+  resolution?: string;
+  width?: number;
+  height?: number;
+  seed?: number;
+  output_format?: string;
+  [key: string]: unknown;
+}
+
+/** What a unified call to a FLUX 3 / 3.1 ref returns: `bfl.imageFlux3`'s `Validated`. */
+export type BflImageFlux3Result = ReturnType<typeof flux3Validator>;
+
+/** Compiles canonical `ImageParams` onto `bfl.imageFlux3` (`flux-3.1-image`, `flux-3-image`, `flux-3-image-klein`). */
+function compileFlux3(
+  input: ImageParams,
+  ctx: CompileContext<ImageParams>,
+): CompiledCall<BflImageFlux3Wire, BflImageFlux3Result> {
+  const body: BflImageFlux3Wire = { model: ctx.model, prompt: input.prompt };
+  ctx.from(["output_format"], "outputFormat");
+
+  if (input.seed !== undefined) {
+    if (ctx.model === "flux-3-image-klein") {
+      body.seed = input.seed;
+    } else {
+      ctx.fail({
+        code: "unsupported_param",
+        path: ["seed"],
+        message: `"${ctx.model}" declares no \`seed\` field; among FLUX 3 image routes only "flux-3-image-klein" accepts \`seed\`.`,
+        meta: { value: input.seed, source: OPENAPI_URL },
+      });
+    }
+  }
+
+  if (input.outputFormat !== undefined) {
+    if (ctx.model === "flux-3-image") {
+      ctx.fail({
+        code: "unsupported_param",
+        path: ["outputFormat"],
+        message:
+          '"flux-3-image" (Flux3ImageInputs) declares no `output_format` field; use "flux-3.1-image" or "flux-3-image-klein" to choose jpeg/png.',
+        meta: { value: input.outputFormat, source: `${OPENAPI_URL}#/components/schemas/Flux3ImageInputs` },
+      });
+    } else {
+      body.output_format = input.outputFormat;
+    }
+  }
+
+  const sizing = ctx.take(resolveSizing(input, { path: ["aspectRatio"], warn: ctx.warn }));
+  if (sizing?.kind === "dimensions") {
+    const wrote = sizingField(sizing);
+    if (input.resolution !== undefined) {
+      ctx.take(
+        redundantTier(
+          input.resolution,
+          { path: ["resolution"], warn: ctx.warn },
+          wrote === "size" ? "size" : "dimensions",
+        ),
+      );
+    }
+    ctx.from(["width"], wrote === "size" ? "size" : "dimensions.width");
+    ctx.from(["height"], wrote === "size" ? "size" : "dimensions.height");
+    body.width = sizing.dimensions.width;
+    body.height = sizing.dimensions.height;
+  } else {
+    if (sizing?.kind === "ratio") {
+      ctx.from(["aspect_ratio"], "aspectRatio");
+      const ratio = ctx.take(
+        toRatioEnum(
+          sizing.aspectRatio,
+          FLUX3_IMAGE_ASPECT_RATIOS,
+          { source: OPENAPI_URL },
+          { path: ["aspectRatio"], warn: ctx.warn },
+        ),
+      );
+      if (ratio !== undefined) body.aspect_ratio = ratio;
+    }
+    if (input.resolution !== undefined) {
+      ctx.from(["resolution"], "resolution");
+      const tier = ctx.take(
+        toTier(input.resolution, FLUX3_TIERS, { path: ["resolution"], warn: ctx.warn }),
+      );
+      if (tier !== undefined) body.resolution = tier;
+    }
+  }
+
+  return { params: body, validate: flux3Validator.safe };
+}
+
+/** Which generation a ref belongs to. */
 const FLUX1_ROUTES: ReadonlySet<string> = new Set<string>(FLUX1_MODELS);
+const FLUX3_ROUTES: ReadonlySet<string> = new Set<string>(FLUX3_MODELS);
 
 /**
- * A ref this adapter does not know compiles as FLUX.2 — the current generation,
- * and the one a model released after this snapshot will belong to. The kernel
- * has already warned `unknown_model` by the time `compile` runs, so the guess is
- * on the record rather than silent.
+ * A ref this adapter does not know compiles as FLUX.2 — the open generation
+ * whose schema accepts freeform dimensions without per-route restrictions. The
+ * kernel has already warned `unknown_model` by the time `compile` runs, so the
+ * guess is on the record rather than silent.
  */
 export const image = {
   category: "image",
@@ -322,12 +420,15 @@ export const image = {
     n: ONE_IMAGE_PER_REQUEST,
     outputDelivery: NO_DELIVERY_FIELD,
     negativePrompt:
-      "no FLUX route declares a negative-prompt field — Flux2Inputs (pro/max), Flux2FlexInputs, " +
-      "Flux2KleinInputs, FluxPro11Inputs, FluxDevInputs and FluxUltraInput all take a single " +
-      "`prompt`; describe what to avoid inside it instead.",
+      "no FLUX route declares a negative-prompt field — FLUX 3, FLUX.2 and FLUX.1 schemas all take " +
+      "a single `prompt`; describe what to avoid inside it instead.",
   },
   compile(input: ImageParams, ctx: CompileContext<ImageParams>) {
-    const call = FLUX1_ROUTES.has(ctx.model) ? compileFlux1(input, ctx) : compileFlux2(input, ctx);
+    const call = FLUX3_ROUTES.has(ctx.model)
+      ? compileFlux3(input, ctx)
+      : FLUX1_ROUTES.has(ctx.model)
+        ? compileFlux1(input, ctx)
+        : compileFlux2(input, ctx);
     applyExtras(input, BFL_IMAGE_MODEL_PARAMS, call.params, ctx);
     return call;
   },

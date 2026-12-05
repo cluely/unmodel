@@ -19,66 +19,8 @@ import type { AvailabilityMap } from "../../core/translate/availability-types";
  * warn without loading the target provider's catalog.
  */
 export const availability = {
-  "deepseek-ai/deepseek-v4.1-flash": {
-    "azure": "deepseek-v4.1-flash",
-    "baseten": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "huggingface": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "novita-ai": "deepseek/deepseek-v4.1-flash",
-    "nvidia": "deepseek-ai/deepseek-v4.1-flash",
-    "openrouter": "deepseek/deepseek-v4.1-flash",
-    "togetherai": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "vercel": "deepseek/deepseek-v4.1-flash",
-  },
-  "google/diffusiongemma-26b-a4b-it": {
-    "nvidia": "google/diffusiongemma-26b-a4b-it",
-  },
-  "google/gemma-3-12b-it": {
-    "amazon-bedrock": "google.gemma-3-12b-it",
-    "deepinfra": "google/gemma-3-12b-it",
-    "huggingface": "google/gemma-3-12b-it",
-    "novita-ai": "google/gemma-3-12b-it",
-    "nvidia": "google/gemma-3-12b-it",
-    "openrouter": "google/gemma-3-12b-it",
-  },
-  "google/gemma-3-4b-it": {
-    "amazon-bedrock": "google.gemma-3-4b-it",
-    "deepinfra": "google/gemma-3-4b-it",
-    "huggingface": "google/gemma-3-4b-it",
-    "nvidia": "google/gemma-3-4b-it",
-    "openrouter": "google/gemma-3-4b-it",
-  },
-  "google/gemma-4-31b-it": {
-    "deepinfra": "google/gemma-4-31B-it",
-    "friendli": { id: "google/gemma-4-31B-it", narrows: { drops: ["video"] } },
-    "google": { id: "gemma-4-31b-it", narrows: { drops: ["video"] } },
-    "huggingface": { id: "google/gemma-4-31B-it", narrows: { drops: ["video"] } },
-    "novita-ai": { id: "google/gemma-4-31b-it", narrows: { drops: ["video"] } },
-    "nvidia": "google/gemma-4-31b-it",
-    "openrouter": "google/gemma-4-31b-it",
-    "siliconflow": { id: "google/gemma-4-31B-it", narrows: { drops: ["video"] } },
-    "vercel": { id: "google/gemma-4-31b-it", narrows: { drops: ["video"] } },
-  },
   "google/google-paligemma": {
     "nvidia": "google/google-paligemma",
-  },
-  "meta/llama-3.2-11b-vision-instruct": {
-    "cloudflare-workers-ai": "@cf/meta/llama-3.2-11b-vision-instruct",
-    "nvidia": "meta/llama-3.2-11b-vision-instruct",
-  },
-  "meta/llama-3.2-90b-vision-instruct": {
-    "nvidia": "meta/llama-3.2-90b-vision-instruct",
-  },
-  "meta/llama-guard-4-12b": {
-    "deepinfra": "meta-llama/Llama-Guard-4-12B",
-    "huggingface": "meta-llama/Llama-Guard-4-12B",
-    "nvidia": "meta/llama-guard-4-12b",
-    "openrouter": "meta-llama/llama-guard-4-12b",
-  },
-  "meta/muse-glimmer-30b": {
-    "nvidia": "meta/muse-glimmer-30b",
-    "openrouter": "meta/muse-glimmer-30b",
-    "vercel": "meta/muse-glimmer-30b",
   },
   "minimaxai/minimax-m3.1-flash": {
     "huggingface": { id: "MiniMaxAI/MiniMax-M3.1-Flash", narrows: { drops: ["video"] } },
@@ -87,42 +29,26 @@ export const availability = {
     "novita-ai": "minimax/minimax-m3.1-flash",
     "nvidia": "minimaxai/minimax-m3.1-flash",
     "openrouter": "minimax/minimax-m3.1-flash",
+    "togetherai": "MiniMaxAI/MiniMax-M3.1-Flash",
     "vercel": { id: "minimax/minimax-m3.1-flash", narrows: { drops: ["video"] } },
   },
-  "mistralai/magistral-small-2506": {
-    "nvidia": "mistralai/magistral-small-2506",
+  "mistralai/mistral-large-4-1t-a52b": {
+    "huggingface": "mistralai/Mistral-Large-4-1T-A52B",
+    "nvidia": "mistralai/mistral-large-4-1t-a52b",
   },
-  "mistralai/mistral-7b-instruct-v0.3": {
-    "nvidia": "mistralai/mistral-7b-instruct-v0.3",
-  },
-  "mistralai/mistral-medium-3-instruct": {
-    "nvidia": "mistralai/mistral-medium-3-instruct",
-  },
-  "moonshotai/kimi-k2.6": {
-    "azure": { id: "kimi-k2.6", narrows: { drops: ["video"] } },
-    "cloudflare-workers-ai": { id: "@cf/moonshotai/kimi-k2.6", narrows: { drops: ["video"] } },
-    "deepinfra": "moonshotai/Kimi-K2.6",
-    "huggingface": "moonshotai/Kimi-K2.6",
-    "moonshotai": "kimi-k2.6",
-    "novita-ai": "moonshotai/kimi-k2.6",
-    "nvidia": "moonshotai/kimi-k2.6",
-    "openrouter": { id: "moonshotai/kimi-k2.6", narrows: { drops: ["video"] } },
-    "vercel": { id: "moonshotai/kimi-k2.6", narrows: { context: 262000, drops: ["video"] } },
-  },
-  "moonshotai/kimi-k3": {
-    "alibaba": { id: "kimi-k3", narrows: { drops: ["video"] } },
-    "baseten": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
-    "deepinfra": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
-    "fireworks-ai": { id: "accounts/fireworks/models/kimi-k3", narrows: { drops: ["video"] } },
-    "huggingface": { id: "moonshotai/Kimi-K3", narrows: { context: 1000000, drops: ["video"] } },
-    "moonshotai": "kimi-k3",
-    "nebius": { id: "moonshotai/Kimi-K3", narrows: { context: 1024000, drops: ["video"] } },
-    "novita-ai": "moonshotai/kimi-k3",
-    "nvidia": "moonshotai/kimi-k3",
-    "openrouter": "moonshotai/kimi-k3",
-    "siliconflow": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
-    "togetherai": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
-    "vercel": { id: "moonshotai/kimi-k3", narrows: { context: 1000000, drops: ["video"] } },
+  "moonshotai/kimi-k3.1-pro": {
+    "alibaba": { id: "kimi-k3.1-pro", narrows: { drops: ["video"] } },
+    "azure": { id: "kimi-k3.1-pro", narrows: { drops: ["video"] } },
+    "baseten": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
+    "deepinfra": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
+    "huggingface": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
+    "moonshotai": "kimi-k3.1-pro",
+    "nebius": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
+    "novita-ai": "moonshotai/kimi-k3.1-pro",
+    "nvidia": "moonshotai/kimi-k3.1-pro",
+    "openrouter": "moonshotai/kimi-k3.1-pro",
+    "togetherai": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
+    "vercel": { id: "moonshotai/kimi-k3.1-pro", narrows: { context: 1000000, drops: ["video"] } },
   },
   "nvidia/active-speaker-detection": {
     "nvidia": "nvidia/active-speaker-detection",
@@ -130,23 +56,11 @@ export const availability = {
   "nvidia/bevformer": {
     "nvidia": "nvidia/bevformer",
   },
-  "nvidia/cosmos-reason2-8b": {
-    "nvidia": "nvidia/cosmos-reason2-8b",
-  },
-  "nvidia/llama-3.1-nemotron-70b-instruct": {
-    "nvidia": "nvidia/llama-3.1-nemotron-70b-instruct",
+  "nvidia/ising-calibration-1.5-31b": {
+    "nvidia": "nvidia/ising-calibration-1.5-31b",
   },
   "nvidia/llama-3.1-nemotron-safety-guard-8b-v3": {
     "nvidia": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
-  },
-  "nvidia/llama-3.1-nemotron-ultra-253b-v1": {
-    "nvidia": "nvidia/llama-3.1-nemotron-ultra-253b-v1",
-  },
-  "nvidia/llama-nemotron-embed-vl-1b-v2": {
-    "nvidia": "nvidia/llama-nemotron-embed-vl-1b-v2",
-  },
-  "nvidia/llama-nemotron-rerank-vl-1b-v2": {
-    "nvidia": "nvidia/llama-nemotron-rerank-vl-1b-v2",
   },
   "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
     "nvidia": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
@@ -156,11 +70,12 @@ export const availability = {
     "nebius": "nvidia/Nemotron-3-Ultra-550b-a55b",
     "nvidia": "nvidia/nemotron-3-ultra-550b-a55b",
     "openrouter": { id: "nvidia/nemotron-3-ultra-550b-a55b", narrows: { context: 262144 } },
-    "togetherai": { id: "nvidia/nemotron-3-ultra-550b-a55b", narrows: { context: 512300 } },
+  },
+  "nvidia/nemotron-3.5-bolt-e4b": {
+    "nvidia": "nvidia/nemotron-3.5-bolt-e4b",
   },
   "nvidia/nemotron-3.5-content-safety": {
     "nvidia": "nvidia/nemotron-3.5-content-safety",
-    "openrouter": "nvidia/nemotron-3.5-content-safety",
   },
   "nvidia/nemotron-3.5-lightning-30b-a3b": {
     "nvidia": "nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -168,14 +83,8 @@ export const availability = {
   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
     "nvidia": "nvidia/nemotron-3.5-super-vl-120b-a12b",
   },
-  "nvidia/nemotron-voicechat": {
-    "nvidia": "nvidia/nemotron-voicechat",
-  },
-  "nvidia/rerank-qa-mistral-4b": {
-    "nvidia": "nvidia/rerank-qa-mistral-4b",
-  },
-  "nvidia/riva-translate-4b-instruct-v1.1": {
-    "nvidia": "nvidia/riva-translate-4b-instruct-v1.1",
+  "nvidia/riva-translate-4b-instruct-v2": {
+    "nvidia": "nvidia/riva-translate-4b-instruct-v2",
   },
   "nvidia/sparsedrive": {
     "nvidia": "nvidia/sparsedrive",
@@ -186,23 +95,6 @@ export const availability = {
   "nvidia/synthetic-video-detector": {
     "nvidia": "nvidia/synthetic-video-detector",
   },
-  "nvidia/usdcode": {
-    "nvidia": "nvidia/usdcode",
-  },
-  "nvidia/usdvalidate": {
-    "nvidia": "nvidia/usdvalidate",
-  },
-  "openai/gpt-oss-20b": {
-    "amazon-bedrock": "openai.gpt-oss-20b",
-    "cloudflare-workers-ai": { id: "@cf/openai/gpt-oss-20b", narrows: { context: 128000 } },
-    "deepinfra": "openai/gpt-oss-20b",
-    "google-vertex": { id: "openai/gpt-oss-20b-maas", endpoint: "google-vertex.chatMaas" },
-    "groq": "openai/gpt-oss-20b",
-    "huggingface": "openai/gpt-oss-20b",
-    "nvidia": "openai/gpt-oss-20b",
-    "openrouter": "openai/gpt-oss-20b",
-    "vercel": "openai/gpt-oss-20b",
-  },
   "openai/whisper-large-v3": {
     "nvidia": "openai/whisper-large-v3",
     "scaleway": { id: "whisper-large-v3", narrows: { context: 0 } },
@@ -211,33 +103,24 @@ export const availability = {
     "nvidia": "poolside/laguna-xs-2.1",
   },
   "stepfun-ai/step-5-preview": {
-    "deepinfra": "stepfun-ai/Step-5-Preview",
     "novita-ai": { id: "stepfun/step-5-preview", narrows: { context: 1000000 } },
     "nvidia": "stepfun-ai/step-5-preview",
-    "openrouter": { id: "stepfun/step-5-preview", narrows: { context: 1000000 } },
     "stepfun": { id: "step-5-preview", narrows: { context: 1000000 } },
-    "vercel": "stepfun/step-5-preview",
+    "vercel": { id: "stepfun/step-5-preview", narrows: { context: 1000000 } },
   },
-  "z-ai/glm-5.3": {
-    "amazon-bedrock": "us.zai.glm-5.3",
-    "baseten": "zai-org/GLM-5.3",
-    "cloudflare-workers-ai": "@cf/zai-org/glm-5.3",
-    "deepinfra": "zai-org/GLM-5.3",
-    "friendli": "zai-org/GLM-5.3",
-    "huggingface": "zai-org/GLM-5.3",
-    "nebius": "zai-org/GLM-5.3",
-    "novita-ai": "zai-org/glm-5.3",
-    "nvidia": "z-ai/glm-5.3",
-    "openrouter": "z-ai/glm-5.3",
-    "scaleway": { id: "glm-5.3", narrows: { context: 256000 } },
-    "siliconflow": "zai-org/GLM-5.3",
-    "togetherai": "zai-org/GLM-5.3",
-    "vercel": "zai/glm-5.3",
-    "zhipuai": "glm-5.3",
+  "thinkingmachines/inkling-2-small": {
+    "cloudflare-workers-ai": "@cf/thinkingmachines/inkling-2-small",
+    "deepinfra": "thinkingmachines/Inkling-2-Small",
+    "fireworks-ai": "accounts/fireworks/models/inkling-2-small",
+    "huggingface": "thinkingmachines/Inkling-2-Small",
+    "nebius": "thinkingmachines/Inkling-2-Small",
+    "nvidia": "thinkingmachines/inkling-2-small",
+    "openrouter": "thinkingmachines/inkling-2-small",
+    "togetherai": "thinkingmachines/Inkling-2-Small",
+    "vercel": "thinkingmachines/inkling-2-small",
   },
   "z-ai/glm-5.3-flash": {
     "baseten": "zai-org/GLM-5.3-Flash",
-    "cloudflare-workers-ai": "@cf/zai-org/glm-5.3-flash",
     "deepinfra": "zai-org/GLM-5.3-Flash",
     "friendli": "zai-org/GLM-5.3-Flash",
     "huggingface": "zai-org/GLM-5.3-Flash",

@@ -47,6 +47,37 @@ export type {
 } from "./video";
 
 export {
+  tts,
+  checkTts,
+  contentGenerationsUrl,
+  CONTENT_GENERATIONS_URL,
+} from "./tts";
+export type {
+  ContentGenerationsBody,
+  SeedAudio15Body,
+  UnknownAudioModelBody,
+  ArkAudioOutputFormat,
+  ArkAudioSampleRate,
+  ArkAudioContentRole,
+  ArkAudioIncludeArtifact,
+  ArkDubbingLanguage,
+  ArkDialogueEnhancement,
+  ArkAudioTextContent,
+  ArkAudioInputContent,
+  ArkAudioImageInputContent,
+  ArkAudioVideoInputContent,
+  ArkAudioGenerationContent,
+  ArkAudioConfig,
+  ArkCustomSubtitle,
+  ArkDubbingGlossary,
+  ArkDubbingConfig,
+  SeedAudioTrackLike,
+  SeedAudioSubtitleLike,
+  SeedAudioResponseLike,
+  CheckTtsOptions,
+} from "./tts";
+
+export {
   ARK_AP_SOUTHEAST_BASE_URL,
   ARK_EU_WEST_BASE_URL,
   arkBaseUrl,
@@ -57,6 +88,7 @@ export type { ArkRegion, ArkImageRule } from "./shared";
 export {
   imageConstraints,
   videoConstraints,
+  audioConstraints,
   imageShapeRules,
   videoShapeRules,
   IMAGE_RESPONSE_FORMATS,
@@ -81,11 +113,25 @@ export {
   FRAMES_RANGE,
   VIDEO_FPS,
   VIDEO_IMAGE_INPUT_RULE,
+  AUDIO_OUTPUT_FORMATS,
+  AUDIO_SAMPLE_RATES,
+  AUDIO_CONTENT_ROLES,
+  AUDIO_INCLUDE_ARTIFACTS,
+  AUDIO_DUBBING_LANGUAGES,
+  AUDIO_DIALOGUE_ENHANCEMENT,
+  AUDIO_LOUDNESS_RANGE,
+  AUDIO_PITCH_RANGE,
+  AUDIO_SPEECH_RATE_RANGE,
+  AUDIO_TEXT_MAX_CHARACTERS,
+  AUDIO_IMAGE_INPUT_RULE,
+  AUDIO_MAX_REFERENCE_AUDIO,
+  AUDIO_MAX_GLOSSARY_TERMS,
   IMAGE_API_SOURCE,
   IMAGE_MODELS_SOURCE,
   VIDEO_API_SOURCE,
   VIDEO_MODELS_SOURCE,
   VIDEO_DRAFT_SOURCE,
+  AUDIO_API_SOURCE,
 } from "./constraints";
 export type {
   BytedanceImageSizeKeyword,
@@ -96,6 +142,7 @@ export type {
 export {
   imageCostUSD,
   videoCostUSD,
+  audioCostUSD,
   videoUsdPerSecond,
   billedSeconds,
   generatedImageCount,
@@ -105,21 +152,20 @@ export {
   SEEDREAM_5_PRO_INPUT_IMAGE_USD,
   SEEDREAM_5_5_RATES,
   SEEDREAM_5_5_TIER_PIXELS,
+  SEEDREAM_5_5_HIGH_TIER_PIXELS,
   SEEDREAM_5_5_INPUT_IMAGE_USD,
   SEEDREAM_5_5_DEFAULT_LAYER_IMAGES,
   MAX_DECOMPOSED_LAYERS,
+  SEED_AUDIO_1_5_RATES_PER_MINUTE,
 } from "./pricing";
-export type { ImagePricingFields, VideoPricingFields } from "./pricing";
+export type { ImagePricingFields, VideoPricingFields, SeedAudioTaskKind } from "./pricing";
 
-// No response checker: `/images/generations` returns the images directly (or
-// an SSE stream) and `/contents/generations/tasks` returns a bare task id —
-// polling GET …/tasks/{id} is transport, out of unmodel's scope.
-
-export { models, imageModels, videoModels, provider } from "./models";
+export { models, imageModels, videoModels, audioModels, provider } from "./models";
 export type {
   BytedanceModelId,
   BytedanceImageModelId,
   BytedanceVideoModelId,
+  BytedanceAudioModelId,
 } from "./models";
 
 // Declaration-portability carriers. One type-only line; see
@@ -136,3 +182,4 @@ export type * from "../../core/carriers";
  */
 export type { ImageBodyByModel } from "./image";
 export type { VideoBodyByModel } from "./video";
+export type { AudioBodyByModel } from "./tts";

@@ -235,13 +235,13 @@ describe("the wire body is the whole body", () => {
 
     test("gemini → openrouter crosses from a URL-carried model to a body one", () => {
       const result = chat({
-        model: "google/gemini-2.5-flash",
+        model: "google/gemini-2.5-flash-lite",
         messages: [{ role: "user", content: "hi" }],
       });
       const retargeted = result.toApi("openrouter");
       expect(retargeted.request.url).toBe("https://openrouter.ai/api/v1/chat/completions");
       expect(body(retargeted)).toEqual({
-        model: "google/gemini-2.5-flash",
+        model: "google/gemini-2.5-flash-lite",
         messages: [{ role: "user", content: "hi" }],
       });
     });

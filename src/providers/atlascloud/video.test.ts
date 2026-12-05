@@ -646,7 +646,7 @@ describe("degradation", () => {
 
 describe("the roster and its tables agree", () => {
   test("every curated id has a catalog row, a shape rule, a constraint row and a listed price", () => {
-    expect(Object.keys(models)).toHaveLength(27);
+    expect(Object.keys(models)).toHaveLength(36);
     for (const id of Object.keys(models)) {
       expect(videoShapeRules[id], `${id} shape rule`).toBeDefined();
       expect(videoConstraints[id], `${id} constraints`).toBeDefined();
@@ -655,7 +655,7 @@ describe("the roster and its tables agree", () => {
   });
 
   test("`unmodel/video` reaches every catalogued id but the wire-only draft completion", () => {
-    expect(MODELS).toHaveLength(26);
+    expect(MODELS).toHaveLength(35);
     for (const id of MODELS) {
       expect(videoModels[id as keyof typeof videoModels], `${id} catalog`).toBeDefined();
     }
@@ -924,5 +924,103 @@ describe("Wan 3.0 reference-to-video: one typed `refers` list", () => {
   test("their listed figures are the text routes' own", () => {
     expect(listedPrice(plain)).toEqual({ actual: 0.04, origin: 0.05, discount: 80 });
     expect(listedPrice(prime)).toEqual({ actual: 0.061, origin: 0.068, discount: 90 });
+  });
+});
+
+describe("Seedance 2.5 Flash, Seedance 2.5 US, Seedance 2.0 US, and 2.0 Fast i2v 1080p-esr", () => {
+  test("bytedance/seedance-2.0-fast/image-to-video accepts 1080p-esr", () => {
+    expect(
+      codes(
+        safeUnchecked({
+          model: "bytedance/seedance-2.0-fast/image-to-video",
+          image: IMAGE_URL,
+          resolution: "1080p-esr",
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  test("Seedance 2.5 Flash validates across all three routes and rejects draft", () => {
+    expect(
+      codes(
+        safeUnchecked({
+          model: "bytedance/seedance-2.5-flash/text-to-video",
+          prompt: "waves crashing",
+          resolution: "1080p-esr",
+          duration: 30,
+          output_format: "mov",
+        }),
+      ),
+    ).toEqual([]);
+    expect(
+      codes(
+        safeUnchecked({
+          model: "bytedance/seedance-2.5-flash/image-to-video",
+          image: IMAGE_URL,
+          resolution: "1080p-esr & 60fps",
+          ratio: "adaptive",
+        }),
+      ),
+    ).toEqual([]);
+    expect(
+      codes(
+        safeUnchecked({
+          model: "bytedance/seedance-2.5-flash/text-to-video",
+          prompt: "waves crashing",
+          draft: true,
+        }),
+      ),
+    ).toEqual(["unsupported_param@draft"]);
+    expect(
+      codes(
+        safeUnchecked({
+          model: "bytedance/seedance-2.5-flash/reference-to-video",
+          reference_images: Array.from({ length: 11 }, (_, i) => `${IMAGE_URL}?${i}`),
+        }),
+      ),
+    ).toEqual(["unsupported_capability@reference_images"]);
+  });
+
+  test("Seedance 2.5 US and 2.0 US serve native resolutions only and reject watermark/return_last_frame", () => {
+    expect(
+      codes(
+        safeUnchecked({
+          model: "bytedance/seedance-2.5-us/text-to-video",
+          prompt: "sunset",
+          resolution: "1080p",
+          output_format: "mp4",
+        }),
+      ),
+    ).toEqual([]);
+    expect(
+      codes(
+        safeUnchecked({
+          model: "bytedance/seedance-2.5-us/text-to-video",
+          prompt: "sunset",
+          resolution: "1080p-esr",
+          watermark: false,
+        }),
+      ),
+    ).toEqual(["unsupported_param@watermark", "invalid_enum_value@resolution"]);
+    expect(
+      codes(
+        safeUnchecked({
+          model: "bytedance/seedance-2.0-us/text-to-video",
+          prompt: "sunset",
+          resolution: "4k",
+          bitrate_mode: "high",
+          seed: 42,
+        }),
+      ),
+    ).toEqual([]);
+    expect(
+      codes(
+        safeUnchecked({
+          model: "bytedance/seedance-2.0-us/image-to-video",
+          image: IMAGE_URL,
+          return_last_frame: true,
+        }),
+      ),
+    ).toEqual(["unsupported_param@return_last_frame"]);
   });
 });

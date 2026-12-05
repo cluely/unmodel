@@ -1,0 +1,11 @@
+{
+  "ref": "black-forest-labs/flux-3-video",
+  "params": {
+    "mode": "t2v",
+    "prompt": "a drone shot over a fjord at sunrise",
+    "duration": 5,
+    "resolution": "hd",
+    "aspect_ratio": "9:16"
+  },
+  "url": "https://api.bfl.ai/v1/flux-3-video"
+}

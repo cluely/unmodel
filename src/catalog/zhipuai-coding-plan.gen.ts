@@ -13,23 +13,6 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
-  "glm-4.6v": {
-    id: "glm-4.6v",
-    name: "GLM-4.6V",
-    family: "glm",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2025-04",
-    releaseDate: "2025-12-08",
-    lastUpdated: "2025-12-08",
-    status: "deprecated",
-    modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 128000, output: 32768 },
-    cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
-  },
   "glm-5.3": {
     id: "glm-5.3",
     name: "GLM-5.3",
@@ -62,26 +45,26 @@ export const models = {
     limit: { context: 1000000, output: 131072 },
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
   },
-  "glm-5.3-highspeed": {
-    id: "glm-5.3-highspeed",
-    name: "GLM-5.3 Highspeed",
+  "glm-5.4": {
+    id: "glm-5.4",
+    name: "GLM-5.4",
     family: "glm",
-    attachment: false,
+    attachment: true,
     reasoning: true,
     toolCall: true,
     structuredOutput: true,
     temperature: true,
-    openWeights: true,
-    releaseDate: "2026-08-14",
-    lastUpdated: "2026-08-14",
-    modalities: { input: ["text"], output: ["text"] },
+    openWeights: false,
+    releaseDate: "2026-11-23",
+    lastUpdated: "2026-11-23",
+    modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type ZhipuaiCodingPlanModelId = keyof typeof models;
-export type ZhipuaiCodingPlanTextModelId = "glm-4.6v" | "glm-5.3" | "glm-5.3-flash" | "glm-5.3-highspeed";
+export type ZhipuaiCodingPlanTextModelId = "glm-5.3" | "glm-5.3-flash" | "glm-5.4";
 export type ZhipuaiCodingPlanImageModelId = never;
 export type ZhipuaiCodingPlanAudioModelId = never;
 export type ZhipuaiCodingPlanVideoModelId = never;

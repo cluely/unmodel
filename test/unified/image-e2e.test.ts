@@ -566,8 +566,8 @@ describe("revana: a picture is sized by shape and by tier", () => {
 
   test("a shape is sent in the catalog's own spelling — the API matches the list as strings", () => {
     // `1.5:1` IS 3:2, and the API refuses it where `3:2` is listed.
-    expect(body({ model: "revana/gpt-image-1", prompt: "a fox", aspectRatio: "1.5:1" })).toEqual({
-      model: "gpt-image-1",
+    expect(body({ model: "revana/gpt-image-1.5", prompt: "a fox", aspectRatio: "1.5:1" })).toEqual({
+      model: "gpt-image-1.5",
       input: { prompt: "a fox", aspect_ratio: "3:2" },
     });
   });

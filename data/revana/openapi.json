@@ -28,6 +28,110 @@
       }
     },
     "schemas": {
+      "Batch": {
+        "properties": {
+          "accepted": {
+            "type": "integer"
+          },
+          "batch_id": {
+            "example": "gb_4f0c9a2e6c1b4f539d431f2a",
+            "type": "string"
+          },
+          "failed": {
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "properties": {
+                "error": {
+                  "description": "Why the item was refused (the same codes as POST /v1/generations). A refused item holds and charges nothing.",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "description": "The generation's id (poll GET /v1/generations/{id}); null when the item was refused.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "index": {
+                  "description": "The item's place in the batch, from 0.",
+                  "type": "integer"
+                },
+                "quoted_usd": {
+                  "description": "The item's price, as POST /v1/generations answers it.",
+                  "type": "number"
+                },
+                "status": {
+                  "description": "The generation's status, or failed when the item was refused.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "index",
+                "id",
+                "status"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "object": {
+            "enum": [
+              "batch"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "object",
+          "batch_id",
+          "items",
+          "accepted",
+          "failed"
+        ],
+        "type": "object"
+      },
+      "BatchRequest": {
+        "additionalProperties": false,
+        "description": "Either items (1 to 20 generation requests) or request and count (the same request 1 to 20 times).",
+        "properties": {
+          "count": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "description": "Optional (or the Idempotency-Key header). Item i is sent with the key <idempotency_key>:<i>, so a retried batch returns the same generations and charges nothing more.",
+            "maxLength": 190,
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/GenerationRequest"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "type": "array"
+          },
+          "request": {
+            "$ref": "#/components/schemas/GenerationRequest"
+          }
+        },
+        "type": "object"
+      },
       "Error": {
         "properties": {
           "error": {
@@ -278,7 +382,7 @@
             "type": "boolean"
           },
           "audio_url": {
-            "description": "A sound to drive the video (talking avatars, lip sync).",
+            "description": "A sound to drive the video (talking avatars, lip sync), or a reference voice or sound (Wan 3.0, Wan 3.0 Prime, Seedance 2.5 Flash). On Wan 3.0 it also goes with video_url: lip sync, the person in the clip says the sound.",
             "format": "uri",
             "maxLength": 4096,
             "type": "string"
@@ -585,7 +689,8 @@
             "enum": [
               "480p",
               "720p",
-              "1080p"
+              "1080p",
+              "4K"
             ]
           },
           "video_url": {
@@ -1196,6 +1301,127 @@
         "summary": "Submit a generation"
       }
     },
+    "/v1/generations/batch": {
+      "post": {
+        "description": "Each item is admitted in order exactly as POST /v1/generations admits it: its own quote, hold, max_cost_usd, concurrency limit, rate limit and content checks. An item that is refused is returned with its error and holds nothing; the items accepted before and after it stay accepted, so when the balance runs out midway the later items fail with insufficient_credits. 200 when every item was accepted, 207 when some were refused. Poll each id with GET /v1/generations/{id}.",
+        "operationId": "createGenerationBatch",
+        "parameters": [
+          {
+            "description": "The batch's key, instead of idempotency_key in the body.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 190,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                }
+              }
+            },
+            "description": "Every item was accepted.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "207": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                }
+              }
+            },
+            "description": "Some items were refused: each carries its error.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "A malformed batch: not {items} or {request, count}, or over 20 items. Codes: invalid_request, batch_too_large.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid API key. Codes: unauthorized.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The account is paused, or the key cannot generate yet. Codes: account_disabled, generation_not_enabled.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Body over 4 MB. Codes: body_too_large.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          }
+        },
+        "summary": "Submit up to 20 generations in one call"
+      }
+    },
     "/v1/generations/quote": {
       "post": {
         "description": "Takes the same body as POST /v1/generations and answers what it would cost, worked out exactly as the create will (input admitted, media measured, routes priced). Nothing is created, held or charged, and it answers even before an account may generate. quoted_usd is the first route's price; reserved_usd is the most that can be held, should a backup route (billed at its provider's cost plus one cent) deliver instead.",
@@ -1433,6 +1659,95 @@
       }
     },
     "/v1/generations/{id}/content": {
+      "delete": {
+        "description": "Removes every stored file of a finished generation at once (the result and any extra outputs; for a language model request, its kept messages). The generation itself stays, with its price and status, so billing and logs do not change; afterwards GET /v1/generations/{id} shows no output and GET …/content answers 410 deleted. Asking again answers deleted: true. Nothing is refunded.",
+        "operationId": "deleteGenerationContent",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "deleted": {
+                      "type": "boolean"
+                    },
+                    "files": {
+                      "description": "How many stored files were removed.",
+                      "type": "integer"
+                    },
+                    "files_deleted_at": {
+                      "format": "date-time",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "object": {
+                      "enum": [
+                        "generation.files"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "object",
+                    "id",
+                    "deleted",
+                    "files",
+                    "files_deleted_at"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The files are gone (deleted: false when the generation had none, e.g. a failed one).",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No generation with this id on your account. Codes: not_found.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The generation is still queued or running (code not_finished: delete once it finishes), or it finished moments ago and its file is still being saved (code storing: try again in a few minutes).",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          }
+        },
+        "summary": "Delete the generation's files"
+      },
       "get": {
         "operationId": "getGenerationContent",
         "parameters": [
@@ -2551,6 +2866,95 @@
       }
     },
     "/v1/uploads/{folder}/{upload_id}/{filename}": {
+      "delete": {
+        "description": "Removes one of your account's uploads from storage at once instead of after 14 days; its link stops working, also for generations still waiting to use it. Pass the path of the url POST /v1/uploads handed back.",
+        "operationId": "deleteUpload",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "folder",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{16}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "upload_id",
+            "required": true,
+            "schema": {
+              "pattern": "^upl_[0-9a-f]{24}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "filename",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_][A-Za-z0-9._-]{0,79}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "deleted": {
+                      "enum": [
+                        true
+                      ],
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "pattern": "^upl_[0-9a-f]{24}$",
+                      "type": "string"
+                    },
+                    "object": {
+                      "enum": [
+                        "upload"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "object",
+                    "id",
+                    "deleted"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Deleted.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such upload on your account, or it is already gone. Codes: not_found.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          }
+        },
+        "summary": "Delete an upload now"
+      },
       "get": {
         "description": "The url POST /v1/uploads hands back. Answers 302 to a fresh one-hour storage link on every read, for 14 days (expires_at). Pass it as a reference; there is no need to call it yourself.",
         "operationId": "readUpload",

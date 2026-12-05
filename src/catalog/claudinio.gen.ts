@@ -41,10 +41,26 @@ export const models = {
     limit: { context: 256000, output: 64000 },
     cost: { input: 3, output: 8, cacheRead: 0.9 },
   },
+  "deepseek-v4.1-flash": {
+    id: "deepseek-v4.1-flash",
+    name: "DeepSeek V4.1 Flash",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-09-10",
+    lastUpdated: "2026-09-10",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 384000 },
+    cost: { input: 0.15, output: 0.6, cacheRead: 0.003, reasoning: 0.6 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type ClaudinioModelId = keyof typeof models;
-export type ClaudinioTextModelId = "claudinio" | "claudius";
+export type ClaudinioTextModelId = "claudinio" | "claudius" | "deepseek-v4.1-flash";
 export type ClaudinioImageModelId = never;
 export type ClaudinioAudioModelId = never;
 export type ClaudinioVideoModelId = never;

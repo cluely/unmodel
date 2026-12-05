@@ -178,6 +178,48 @@ export const imagesSupplementModels = {
    * `dall-e-2` |" (deprecations page), both read 2026-11-13. Same status
    * caveat as `dall-e-3`.
    */
+  "gpt-image-1-mini": {
+    id: "gpt-image-1-mini",
+    name: "gpt-image-1-mini",
+    family: "gpt-image",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    releaseDate: "2025-09-26",
+    lastUpdated: "2025-09-26",
+    status: "deprecated",
+    modalities: { input: ["text", "image"], output: ["text", "image"] },
+    limit: { context: 0, output: 0, input: 0, characters: GPT_IMAGE_PROMPT_MAX_CHARACTERS },
+  },
+  "gpt-image-1.5": {
+    id: "gpt-image-1.5",
+    name: "gpt-image-1.5",
+    family: "gpt-image",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    releaseDate: "2025-11-25",
+    lastUpdated: "2025-11-25",
+    status: "deprecated",
+    modalities: { input: ["text", "image"], output: ["text", "image"] },
+    limit: { context: 0, output: 0, input: 0, characters: GPT_IMAGE_PROMPT_MAX_CHARACTERS },
+  },
+  "chatgpt-image-latest": {
+    id: "chatgpt-image-latest",
+    name: "chatgpt-image-latest",
+    family: "gpt-image",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    releaseDate: "2025-12-16",
+    lastUpdated: "2025-12-16",
+    status: "deprecated",
+    modalities: { input: ["text", "image"], output: ["text", "image"] },
+    limit: { context: 0, output: 0, input: 0, characters: GPT_IMAGE_PROMPT_MAX_CHARACTERS },
+  },
   "dall-e-2": {
     id: "dall-e-2",
     name: "DALL·E 2",
@@ -200,13 +242,7 @@ export const imagesSupplementModels = {
  */
 export const imagesModels: Record<string, ModelInfo> = {
   ...models,
-  "gpt-image-1-mini": withPromptCap(models["gpt-image-1-mini"], GPT_IMAGE_PROMPT_MAX_CHARACTERS),
-  "gpt-image-1.5": withPromptCap(models["gpt-image-1.5"], GPT_IMAGE_PROMPT_MAX_CHARACTERS),
   "gpt-image-2": GPT_IMAGE_2,
-  "chatgpt-image-latest": withPromptCap(
-    models["chatgpt-image-latest"],
-    GPT_IMAGE_PROMPT_MAX_CHARACTERS,
-  ),
   ...imagesSupplementModels,
 };
 

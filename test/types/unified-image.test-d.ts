@@ -352,8 +352,8 @@ function revanaNarrowingTests(): void {
   image({ model: "revana/nano-banana-pro", prompt: "hi", aspectRatio: "9:21" });
   // @ts-expect-error — seedream-5.0-pro lists 1K and 2K only.
   image({ model: "revana/seedream-5.0-pro", prompt: "hi", resolution: "4k" });
-  // @ts-expect-error — gpt-image-1 "takes no input.resolution".
-  image({ model: "revana/gpt-image-1", prompt: "hi", resolution: "1k" });
+  // @ts-expect-error — gpt-image-1.5 "takes no input.resolution".
+  image({ model: "revana/gpt-image-1.5", prompt: "hi", resolution: "1k" });
 
   // A model that lists no shapes keeps the wide `AspectRatio`.
   image({ model: "revana/ideogram-v3", prompt: "hi", aspectRatio: "5:4" });
@@ -364,9 +364,9 @@ function revanaNarrowingTests(): void {
   image({ model: "revana/nano-banana-pro", prompt: "hi", dimensions: { width: 1024, height: 1024 } });
 
   // `quality` is an extra where the catalog lists the model's tiers, typed by them.
-  image({ model: "revana/gpt-image-1", prompt: "hi", quality: "high" });
-  // @ts-expect-error — gpt-image-1's tiers are low, medium and high.
-  image({ model: "revana/gpt-image-1", prompt: "hi", quality: "ultra" });
+  image({ model: "revana/gpt-image-1.5", prompt: "hi", quality: "high" });
+  // @ts-expect-error — gpt-image-1.5's tiers are low, medium and high.
+  image({ model: "revana/gpt-image-1.5", prompt: "hi", quality: "ultra" });
   // @ts-expect-error — nano-banana-pro's row lists no quality tiers.
   image({ model: "revana/nano-banana-pro", prompt: "hi", quality: "high" });
 

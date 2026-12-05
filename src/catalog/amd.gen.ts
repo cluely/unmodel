@@ -6,7 +6,7 @@ import type { ModelInfo, ProviderInfo } from "../core/catalog-types";
 
 export const provider = {
   id: "amd",
-  name: "AMD",
+  name: "AMD Token Factory (China)",
   env: ["AMD_API_KEY"],
   doc: "https://developer.amd.com.cn/radeon/tokenfactory",
   api: "https://developer.amd.com.cn/radeon/api/v1",
@@ -100,7 +100,7 @@ export const models = {
   "MiMo-V2.6-Flash": {
     id: "MiMo-V2.6-Flash",
     name: "MiMo-V2.6-Flash",
-    family: "mimo",
+    family: "mimo-flash",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -116,6 +116,7 @@ export const models = {
   "MiniCPM-V-4.7-1B": {
     id: "MiniCPM-V-4.7-1B",
     name: "MiniCPM-V 4.7 1B",
+    family: "minicpm-v",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -131,6 +132,7 @@ export const models = {
   "MiniCPM-V-4.7-35B-A3B": {
     id: "MiniCPM-V-4.7-35B-A3B",
     name: "MiniCPM-V 4.7 35B-A3B",
+    family: "minicpm-v",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -146,6 +148,7 @@ export const models = {
   "MiniCPM5-2B": {
     id: "MiniCPM5-2B",
     name: "MiniCPM5-2B",
+    family: "minicpm",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -170,13 +173,13 @@ export const models = {
     releaseDate: "2026-08-14",
     lastUpdated: "2026-08-14",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 262144, output: 32768 },
+    limit: { context: 262144, output: 131072 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "Qwen3.8-Flash-Next": {
     id: "Qwen3.8-Flash-Next",
     name: "Qwen3.8 Flash Next",
-    family: "qwen",
+    family: "qwen-flash",
     attachment: true,
     reasoning: true,
     toolCall: true,

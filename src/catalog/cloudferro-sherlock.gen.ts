@@ -8,7 +8,7 @@ export const provider = {
   id: "cloudferro-sherlock",
   name: "CloudFerro Sherlock",
   env: ["CLOUDFERRO_SHERLOCK_API_KEY"],
-  doc: "https://docs.sherlock.cloudferro.com/",
+  doc: "https://docs.cloudferro.com/en/latest/sherlock/sherlock.html",
   api: "https://api-sherlock.cloudferro.com/openai/v1/",
 } as const satisfies ProviderInfo;
 
@@ -16,7 +16,7 @@ export const models = {
   "MiniMaxAI/MiniMax-M2.5": {
     id: "MiniMaxAI/MiniMax-M2.5",
     name: "MiniMax-M2.5",
-    family: "minimax",
+    family: "minimax-m",
     attachment: false,
     reasoning: true,
     toolCall: true,

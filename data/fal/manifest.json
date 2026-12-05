@@ -25,6 +25,38 @@
       "status": "active",
       "updated_at": "2026-08-20T22:03:42.600Z"
     },
+    "blackforestlabs/flux-3.1/edit-image": {
+      "category": "image-to-image",
+      "display_name": "Flux 3.1 Image",
+      "file": "openapi/blackforestlabs__flux-3.1__edit-image.json",
+      "sha256": "24e27d8a95e38b1a2e9177d8326dbe425789e4819c71194f3852c01e39a9fc77",
+      "status": "active",
+      "updated_at": "2026-12-03T19:19:14.843Z"
+    },
+    "blackforestlabs/flux-3.1/fast/edit-image": {
+      "category": "image-to-image",
+      "display_name": "Flux 3.1 Image Fast",
+      "file": "openapi/blackforestlabs__flux-3.1__fast__edit-image.json",
+      "sha256": "2717f813c436c10f85265e2ff0d7cf07f93411b50b6b0da0c148dfafc0860f5f",
+      "status": "active",
+      "updated_at": "2026-12-04T20:03:37.310Z"
+    },
+    "blackforestlabs/flux-3.1/fast/text-to-image": {
+      "category": "text-to-image",
+      "display_name": "Flux 3.1 Image Fast",
+      "file": "openapi/blackforestlabs__flux-3.1__fast__text-to-image.json",
+      "sha256": "ed99ca469c684ba7159588d6ccc5360edece605000f9c8b3dd1c2669a22310f1",
+      "status": "active",
+      "updated_at": "2026-12-04T20:03:45.291Z"
+    },
+    "blackforestlabs/flux-3.1/text-to-image": {
+      "category": "text-to-image",
+      "display_name": "Flux 3.1 Image",
+      "file": "openapi/blackforestlabs__flux-3.1__text-to-image.json",
+      "sha256": "e5cac88c63c765b36dab825efbf446766a3dfd17e031ab5ba144339559441744",
+      "status": "active",
+      "updated_at": "2026-12-03T19:18:46.123Z"
+    },
     "blackforestlabs/flux-video-upscale": {
       "category": "video-to-video",
       "display_name": "Flux Video Upscale",
@@ -41,6 +73,46 @@
       "status": "active",
       "updated_at": "2026-05-20T14:06:50.595Z"
     },
+    "bytedance/seed-audio-1.5/text-to-audio": {
+      "category": "text-to-audio",
+      "display_name": "Seed Audio 1.5",
+      "file": "openapi/bytedance__seed-audio-1.5__text-to-audio.json",
+      "sha256": "60ce1c7cd8635c9e416656b7c70eaa6e9e232bf23183dd04828e7dc34f13c606",
+      "status": "active",
+      "updated_at": "2026-12-04T20:23:56.193Z"
+    },
+    "bytedance/seed-tts/v3": {
+      "category": "text-to-audio",
+      "display_name": "Seed TTS 3.0",
+      "file": "openapi/bytedance__seed-tts__v3.json",
+      "sha256": "bd4b6a1331bde1cf567336b7a42b3abf1e10e8e535450b8af6eab789897d5240",
+      "status": "active",
+      "updated_at": "2026-11-24T18:21:43.698Z"
+    },
+    "bytedance/seedance-2.0/fast/image-to-video": {
+      "category": "image-to-video",
+      "display_name": "Seedance 2.0 Fast Image to Video",
+      "file": "openapi/bytedance__seedance-2.0__fast__image-to-video.json",
+      "sha256": "869470954cb6f5886d8ff7bdd8ca5a30ece19baf311fc960108fbdf2bad0c0f9",
+      "status": "active",
+      "updated_at": "2026-11-23T03:23:15.583Z"
+    },
+    "bytedance/seedance-2.0/fast/reference-to-video": {
+      "category": "image-to-video",
+      "display_name": "Seedance 2.0 Fast Reference to Video",
+      "file": "openapi/bytedance__seedance-2.0__fast__reference-to-video.json",
+      "sha256": "d216b8712cc475784e0b73e753ec35ee5cff1177102820df254c1c2debdf2e37",
+      "status": "active",
+      "updated_at": "2026-11-23T03:23:15.319Z"
+    },
+    "bytedance/seedance-2.0/fast/text-to-video": {
+      "category": "text-to-video",
+      "display_name": "Seedance 2.0 Fast Text to Video",
+      "file": "openapi/bytedance__seedance-2.0__fast__text-to-video.json",
+      "sha256": "c2cdcbb79bf3abac29abd762db2b94c2ea6edcb82d71858c841f979b75a65bb4",
+      "status": "active",
+      "updated_at": "2026-11-23T03:23:15.696Z"
+    },
     "bytedance/seedance-2.0/image-to-video": {
       "category": "image-to-video",
       "display_name": "Seedance 2 Image to Video",
@@ -49,6 +121,30 @@
       "status": "active",
       "updated_at": "2026-06-22T18:20:04.465Z"
     },
+    "bytedance/seedance-2.0/mini/image-to-video": {
+      "category": "image-to-video",
+      "display_name": "Seedance 2.0 Mini Image to Video",
+      "file": "openapi/bytedance__seedance-2.0__mini__image-to-video.json",
+      "sha256": "37c26442f5cae8616fa819dc9f3fb7861127fa59b9c360b33b5f1555fe4e192d",
+      "status": "active",
+      "updated_at": "2026-11-23T03:23:15.511Z"
+    },
+    "bytedance/seedance-2.0/mini/reference-to-video": {
+      "category": "image-to-video",
+      "display_name": "Seedance 2.0 Mini",
+      "file": "openapi/bytedance__seedance-2.0__mini__reference-to-video.json",
+      "sha256": "2251a4dd794fb8686cc703fec02602d16219afcb9982848e7d584d666903f7d8",
+      "status": "active",
+      "updated_at": "2026-11-23T03:23:15.906Z"
+    },
+    "bytedance/seedance-2.0/mini/text-to-video": {
+      "category": "text-to-video",
+      "display_name": "Seedance 2.0 Mini Text to Video",
+      "file": "openapi/bytedance__seedance-2.0__mini__text-to-video.json",
+      "sha256": "bca5bc4ed763c65be55fbeb6abc06bd6a02519979b86553966426f4ea5a069ab",
+      "status": "active",
+      "updated_at": "2026-11-23T03:23:15.564Z"
+    },
     "bytedance/seedance-2.0/text-to-video": {
       "category": "text-to-video",
       "display_name": "Seedance 2.0 Text to Video API",
@@ -56,6 +152,38 @@
       "sha256": "1f8b6f9fbee615eb0b61283cb8f4c45d1d824e7c2d66d2bba6af5dc7afb179f7",
       "status": "active",
       "updated_at": "2026-07-10T18:12:05.187Z"
+    },
+    "bytedance/seedance-2.0/us/image-to-video": {
+      "category": "image-to-video",
+      "display_name": "Seedance 2.0 US Image to Video",
+      "file": "openapi/bytedance__seedance-2.0__us__image-to-video.json",
+      "sha256": "0d451a425b4144df036b4eec94a9a48e0d7813820017f41792ff21d2fd3c8fd5",
+      "status": "active",
+      "updated_at": "2026-11-23T03:23:15.723Z"
+    },
+    "bytedance/seedance-2.0/us/reference-to-video": {
+      "category": "image-to-video",
+      "display_name": "Seedance 2.0 US Reference to Video",
+      "file": "openapi/bytedance__seedance-2.0__us__reference-to-video.json",
+      "sha256": "aeea79be38e0ffaa69c67fe9d85432366c42bc770b4403287893691f76cf00b3",
+      "status": "active",
+      "updated_at": "2026-11-23T03:23:15.870Z"
+    },
+    "bytedance/seedance-2.0/us/text-to-video": {
+      "category": "text-to-video",
+      "display_name": "Seedance 2.0 US Text to Video",
+      "file": "openapi/bytedance__seedance-2.0__us__text-to-video.json",
+      "sha256": "826cdc82d632bc57e9bb9e457c3bb6fc46c6031cb07a359dfc4012f0a69ccc96",
+      "status": "active",
+      "updated_at": "2026-11-23T03:23:15.898Z"
+    },
+    "bytedance/seedance-2.5/draft/complete": {
+      "category": "video-to-video",
+      "display_name": "Seedance 2.5",
+      "file": "openapi/bytedance__seedance-2.5__draft__complete.json",
+      "sha256": "9a39ce1455ea0def0002fd5314cd61752c3b22baeee5ce362394c684a7a4d4b2",
+      "status": "active",
+      "updated_at": "2026-11-23T03:23:15.719Z"
     },
     "bytedance/seedance-2.5/flash/image-to-video": {
       "category": "unknown",
@@ -82,28 +210,60 @@
       "updated_at": "2026-11-23T03:23:15.830Z"
     },
     "bytedance/seedance-2.5/image-to-video": {
-      "category": "unknown",
+      "category": "image-to-video",
       "display_name": "Seedance 2.5 Image to Video",
       "file": "openapi/bytedance__seedance-2.5__image-to-video.json",
-      "sha256": "6f63d1a30bc54453d8fb2ca867980709a3bb5b4854138f64f180ebd5b8af5a86",
+      "sha256": "4d7ab359097500522823ff1b6c0d2b2292fc9bcdc93288f6b90778dc51c84750",
       "status": "active",
-      "updated_at": "2026-08-28T18:46:17.166Z"
+      "updated_at": "2026-11-23T03:23:15.854Z"
     },
     "bytedance/seedance-2.5/reference-to-video": {
       "category": "image-to-video",
       "display_name": "Seedance 2.5 Reference to Video",
       "file": "openapi/bytedance__seedance-2.5__reference-to-video.json",
-      "sha256": "2a85e1232ebb87e89512b8aff620e480e1d68e3c50ffad7036988098ac3fd0c5",
+      "sha256": "b7ef7fdee883418720b719e76baa9b0bf645428b23c388479c589ed32860c962",
       "status": "active",
-      "updated_at": "2026-08-28T18:45:04.475Z"
+      "updated_at": "2026-11-23T03:23:15.827Z"
     },
     "bytedance/seedance-2.5/text-to-video": {
-      "category": "unknown",
+      "category": "text-to-video",
       "display_name": "Seedance 2.5 Text to Video",
       "file": "openapi/bytedance__seedance-2.5__text-to-video.json",
-      "sha256": "684659e6d101a46574ec8c593ed8603565c7f7e8a9c5232c6a8c2105df875a5c",
+      "sha256": "cca25b61dd5b0bac187aec53aa995533c283f7c28acb0c99de69b4e6229b9e62",
       "status": "active",
-      "updated_at": "2026-08-28T18:45:54.815Z"
+      "updated_at": "2026-11-23T03:23:15.890Z"
+    },
+    "bytedance/seedance-2.5/us/draft/complete": {
+      "category": "video-to-video",
+      "display_name": "Seedance 2.5 US Draft Complete",
+      "file": "openapi/bytedance__seedance-2.5__us__draft__complete.json",
+      "sha256": "31e53984edda05864983ce15e5c9d1440d9b2050516880754589b92003e4ff3c",
+      "status": "active",
+      "updated_at": "2026-11-23T03:23:15.891Z"
+    },
+    "bytedance/seedance-2.5/us/image-to-video": {
+      "category": "image-to-video",
+      "display_name": "Seedance 2.5 US Image to Video",
+      "file": "openapi/bytedance__seedance-2.5__us__image-to-video.json",
+      "sha256": "9ab250a42a4e95c4ff23f87d7827ae5999e258bbc027e970339af84d425a9a54",
+      "status": "active",
+      "updated_at": "2026-11-23T03:23:15.963Z"
+    },
+    "bytedance/seedance-2.5/us/reference-to-video": {
+      "category": "image-to-video",
+      "display_name": "Seedance 2.5 US Reference to Video",
+      "file": "openapi/bytedance__seedance-2.5__us__reference-to-video.json",
+      "sha256": "83796caa8e4d05099206098bbdd98696183d38963e6da7af7fc178789b457a34",
+      "status": "active",
+      "updated_at": "2026-11-23T03:23:15.981Z"
+    },
+    "bytedance/seedance-2.5/us/text-to-video": {
+      "category": "text-to-video",
+      "display_name": "Seedance 2.5 US Text to Video",
+      "file": "openapi/bytedance__seedance-2.5__us__text-to-video.json",
+      "sha256": "439b795ced0ad18424eb8b0777a0b75d4de088547e8ef4b5d1dd469fad0808a2",
+      "status": "active",
+      "updated_at": "2026-11-23T03:23:15.983Z"
     },
     "bytedance/seedream/v5/pro/edit": {
       "category": "image-to-image",
@@ -1216,6 +1376,14 @@
       "sha256": "81b3504ecbed32f3206afb5c9ed8350a64a8de8712814d1ced9d1776b6c904ec",
       "status": "active",
       "updated_at": "2026-08-19T19:58:51.233Z"
+    },
+    "hunyuan-3d/v3.6/image-to-3d": {
+      "category": "image-to-3d",
+      "display_name": "Hunyuan 3D v3.6 Image to 3D",
+      "file": "openapi/hunyuan-3d__v3.6__image-to-3d.json",
+      "sha256": "a1099827d76c72716a353edb28d9261da88355b934608511f223dc48342a659c",
+      "status": "active",
+      "updated_at": "2026-11-27T20:15:15.637Z"
     },
     "ideogram/v4": {
       "category": "text-to-image",

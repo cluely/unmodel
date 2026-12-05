@@ -387,7 +387,7 @@ export interface SeedanceInput {
   /** Required. 1–30000 characters. */
   prompt: string;
   /** Default `"720p"`. */
-  resolution?: "480p" | "720p" | "1080p";
+  resolution?: "480p" | "720p" | "1080p" | "4K";
   /**
    * 4–30 whole seconds, default 5. Not with `video_url`: "the edited clip
    * keeps the length of the source."

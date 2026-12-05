@@ -6,9 +6,9 @@ import type { ModelInfo, ProviderInfo } from "../core/catalog-types";
 
 export const provider = {
   id: "privatemode-ai",
-  name: "Privatemode AI",
+  name: "Privatemode",
   env: ["PRIVATEMODE_API_KEY"],
-  doc: "https://docs.privatemode.ai/api/overview",
+  doc: "https://docs.privatemode.ai/models/overview/",
   api: "http://localhost:8080/v1",
 } as const satisfies ProviderInfo;
 
@@ -16,6 +16,7 @@ export const models = {
   "deepseek-ocr-2": {
     id: "deepseek-ocr-2",
     name: "DeepSeek OCR 2",
+    family: "deepseek-ocr",
     attachment: true,
     reasoning: false,
     toolCall: false,
@@ -106,49 +107,13 @@ export const models = {
     releaseDate: "2025-08-05",
     lastUpdated: "2025-08-05",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 128000, output: 32768 },
+    limit: { context: 128000, output: 128000 },
     cost: { input: 0.2311, output: 0.7511, cacheRead: 0.0462 },
-  },
-  "kimi-k2.6": {
-    id: "kimi-k2.6",
-    name: "Kimi K2.6",
-    family: "kimi-k2",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2025-01",
-    releaseDate: "2026-04-20",
-    lastUpdated: "2026-04-20",
-    status: "deprecated",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 256000, output: 262144 },
-    cost: { input: 1.791, output: 8.9436, cacheRead: 0.1733 },
-  },
-  "kimi-latest": {
-    id: "kimi-latest",
-    name: "Kimi (latest)",
-    family: "kimi-k2",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2025-01",
-    releaseDate: "2026-04-20",
-    lastUpdated: "2026-04-20",
-    status: "deprecated",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 256000, output: 262144 },
-    cost: { input: 1.791, output: 8.9436, cacheRead: 0.1733 },
   },
   "qwen3-embedding-4b": {
     id: "qwen3-embedding-4b",
     name: "Qwen3-Embedding 4B",
-    family: "qwen",
+    family: "qwen-embedding",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -165,7 +130,7 @@ export const models = {
   "voxtral-mini-3b": {
     id: "voxtral-mini-3b",
     name: "Voxtral Mini 3B",
-    family: "voxtral",
+    family: "voxtral-mini",
     attachment: true,
     reasoning: false,
     toolCall: false,
@@ -176,7 +141,6 @@ export const models = {
     lastUpdated: "2025-07-15",
     modalities: { input: ["audio"], output: ["text"] },
     limit: { context: 32000, output: 32000 },
-    cost: { input: 0.00462, output: 0 },
   },
   "whisper-large-v3": {
     id: "whisper-large-v3",
@@ -190,13 +154,12 @@ export const models = {
     releaseDate: "2023-11-06",
     lastUpdated: "2023-11-06",
     modalities: { input: ["audio"], output: ["text"] },
-    limit: { context: 448, output: 4096 },
-    cost: { input: 0.01618, output: 0 },
+    limit: { context: 448, output: 448 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type PrivatemodeAiModelId = keyof typeof models;
-export type PrivatemodeAiTextModelId = "deepseek-ocr-2" | "glm-5.3" | "glm-5.3-flash" | "glm-flash-latest" | "glm-latest" | "gpt-oss-120b" | "kimi-k2.6" | "kimi-latest" | "qwen3-embedding-4b" | "voxtral-mini-3b" | "whisper-large-v3";
+export type PrivatemodeAiTextModelId = "deepseek-ocr-2" | "glm-5.3" | "glm-5.3-flash" | "glm-flash-latest" | "glm-latest" | "gpt-oss-120b" | "qwen3-embedding-4b" | "voxtral-mini-3b" | "whisper-large-v3";
 export type PrivatemodeAiImageModelId = never;
 export type PrivatemodeAiAudioModelId = never;
 export type PrivatemodeAiVideoModelId = never;

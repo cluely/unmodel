@@ -92,10 +92,7 @@ export type VeoParameterModelId = keyof typeof VEO_PARAMETER_SPACE;
 export const GOOGLE_DEPRECATIONS_URL = "https://ai.google.dev/gemini-api/docs/deprecations";
 
 /** {@link VIDEO_RETIRED_IDS} with its literal keys, for {@link VideoRetiredModelId}. */
-const VIDEO_RETIRED = {
-  "gemini-omni-flash-preview":
-    "it was shut down on October 22, 2026; its replacement, gemini-omni-1.2-flash, is an Interactions API model unmodel does not serve yet",
-} as const satisfies Readonly<Record<string, string>>;
+const VIDEO_RETIRED = {} as const satisfies Readonly<Record<string, string>>;
 
 /**
  * Catalogued video-output ids Google has shut down, each with the reason the

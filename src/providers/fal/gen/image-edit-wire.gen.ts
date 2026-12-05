@@ -2,6 +2,8 @@
 // Source: https://api.fal.ai/v1/models?endpoint_id=<id>&expand=openapi-3.0
 // Committed snapshots:
 //   data/fal/openapi/alibaba__qwen-image-3__edit.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__edit-image.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__fast__edit-image.json
 //   data/fal/openapi/bria__fibo-edit__relight.json
 //   data/fal/openapi/bytedance__seedream__v5__pro__edit.json
 //   data/fal/openapi/fal-ai__bytedance__seedream__v4.5__edit.json
@@ -32,6 +34,7 @@
  */
 
 import type {
+  FalEditBoundingBox,
   FalFile,
   FalImageFile,
   FalImageSize,
@@ -102,6 +105,130 @@ export interface AlibabaQwenImage3EditOutput {
   images: FalFile[];
   /** The seed used for generation. */
   seed: number;
+}
+
+/**
+ * The request body `blackforestlabs/flux-3.1/edit-image` accepts.
+ *
+ * FLUX 3.1 Image editing (Quality tier), up to 10 reference images. Flat per-image pricing
+ * by resolution (1K/2K/4K).
+ *
+ * fal serves this endpoint at two live routes: the published id above, and the internal
+ * alias `fal-ai/flux-3.1-image/edit` its OpenAPI document is written against. unmodel
+ * submits to the published id — that is the one fal documents and the one this catalog is
+ * keyed on.
+ *
+ * Docs: https://fal.ai/models/fal-ai/flux-3.1-image/edit/api
+ */
+export interface BlackforestlabsFlux31EditImageInput {
+  /** The prompt to generate an image from. */
+  prompt: string;
+  /**
+   * Reference image URLs or data URIs, in image 1 through image 10 order. Each must be at
+   * least 256 pixels per dimension. Oversized images are automatically downscaled to at most
+   * 4 megapixels while preserving aspect ratio. The first controls auto aspect ratio.
+   * Carries a image reference — an https URL or a `data:` URI.
+   */
+  image_urls: string[];
+  /**
+   * Optional layout, with (0, 0) at the top-left of each image: keep, move, resize or remove
+   * objects from the references, or place new ones. Name boxes in the prompt by label, e.g.
+   * `<dragon>`.
+   */
+  bounding_boxes?: FalEditBoundingBox[] | null;
+  /**
+   * Output aspect ratio. Auto uses the first reference image when editing. Default:
+   * `"auto"`.
+   */
+  aspect_ratio?: "auto" | "21:9" | "2:1" | "16:9" | "3:2" | "7:5" | "4:3" | "5:4" | "1:1" | "4:5" | "3:4" | "5:7" | "2:3" | "9:16" | "1:2";
+  /** Output resolution tier. Default: `"1k"`. */
+  resolution?: "1k" | "2k" | "4k";
+  /** Expand the prompt while preserving its intent and reference roles. Default: `false`. */
+  enable_prompt_expansion?: boolean;
+  /** Safety tolerance, from 0 (strictest) to 4. Default: `2`. */
+  safety_tolerance?: number;
+  /** The format of the generated image. Default: `"jpeg"`. */
+  output_format?: "jpeg" | "png";
+  /**
+   * Return the image as a data URI instead of storing it in request history. Default:
+   * `false`.
+   */
+  sync_mode?: boolean;
+  /** The model version. Default: `"latest"`. */
+  version?: "latest";
+}
+
+/**
+ * The result document `blackforestlabs/flux-3.1/edit-image` produces.
+ *
+ * This is the body of the queue RESULT, fetched from the `response_url` a submit returns —
+ * not the body of the submit response itself, which is the queue envelope.
+ */
+export interface BlackforestlabsFlux31EditImageOutput {
+  /** The generated image. */
+  images: FalImageFile[];
+}
+
+/**
+ * The request body `blackforestlabs/flux-3.1/fast/edit-image` accepts.
+ *
+ * FLUX 3.1 Image Fast editing, up to 10 reference images. Flat per-image pricing by
+ * resolution (1K/2K/4K).
+ *
+ * fal serves this endpoint at two live routes: the published id above, and the internal
+ * alias `fal-ai/flux-3.1-image/fast/edit` its OpenAPI document is written against. unmodel
+ * submits to the published id — that is the one fal documents and the one this catalog is
+ * keyed on.
+ *
+ * Docs: https://fal.ai/models/fal-ai/flux-3.1-image/fast/edit/api
+ */
+export interface BlackforestlabsFlux31FastEditImageInput {
+  /** The prompt to generate an image from. */
+  prompt: string;
+  /**
+   * Reference image URLs or data URIs, in image 1 through image 10 order. Each must be at
+   * least 256 pixels per dimension. Oversized images are automatically downscaled to at most
+   * 4 megapixels while preserving aspect ratio. The first controls auto aspect ratio.
+   * Carries a image reference — an https URL or a `data:` URI.
+   */
+  image_urls: string[];
+  /**
+   * Optional layout, with (0, 0) at the top-left of each image: keep, move, resize or remove
+   * objects from the references, or place new ones. Name boxes in the prompt by label, e.g.
+   * `<dragon>`.
+   */
+  bounding_boxes?: FalEditBoundingBox[] | null;
+  /**
+   * Output aspect ratio. Auto uses the first reference image when editing. Default:
+   * `"auto"`.
+   */
+  aspect_ratio?: "auto" | "21:9" | "2:1" | "16:9" | "3:2" | "7:5" | "4:3" | "5:4" | "1:1" | "4:5" | "3:4" | "5:7" | "2:3" | "9:16" | "1:2";
+  /** Output resolution tier. Default: `"1k"`. */
+  resolution?: "1k" | "2k" | "4k";
+  /** Expand the prompt while preserving its intent and reference roles. Default: `false`. */
+  enable_prompt_expansion?: boolean;
+  /** Safety tolerance, from 0 (strictest) to 4. Default: `2`. */
+  safety_tolerance?: number;
+  /** The format of the generated image. Default: `"jpeg"`. */
+  output_format?: "jpeg" | "png";
+  /**
+   * Return the image as a data URI instead of storing it in request history. Default:
+   * `false`.
+   */
+  sync_mode?: boolean;
+  /** The model version. Default: `"latest"`. */
+  version?: "latest";
+}
+
+/**
+ * The result document `blackforestlabs/flux-3.1/fast/edit-image` produces.
+ *
+ * This is the body of the queue RESULT, fetched from the `response_url` a submit returns —
+ * not the body of the submit response itself, which is the queue envelope.
+ */
+export interface BlackforestlabsFlux31FastEditImageOutput {
+  /** The generated image. */
+  images: FalImageFile[];
 }
 
 /**
@@ -1311,13 +1438,15 @@ export interface OpenaiGptImage2EditOutput {
 /**
  * Endpoint id → its request body type.
  *
- * A map rather than a union: a union of 20 object types re-instantiates at every
+ * A map rather than a union: a union of 22 object types re-instantiates at every
  * comparison site, while a keyed lookup resolves in one. The per-endpoint narrowing a
  * validator exposes indexes into this, so adding an endpoint costs one line here and
  * nothing at any call site.
  */
 export interface FalImageEditBodyById {
   "alibaba/qwen-image-3/edit": AlibabaQwenImage3EditInput;
+  "blackforestlabs/flux-3.1/edit-image": BlackforestlabsFlux31EditImageInput;
+  "blackforestlabs/flux-3.1/fast/edit-image": BlackforestlabsFlux31FastEditImageInput;
   "bria/fibo-edit/relight": BriaFiboEditRelightInput;
   "bytedance/seedream/v5/pro/edit": BytedanceSeedreamV5ProEditInput;
   "fal-ai/bytedance/seedream/v4.5/edit": FalAiBytedanceSeedreamV45EditInput;
@@ -1342,6 +1471,8 @@ export interface FalImageEditBodyById {
 /** Endpoint id → its result document type. */
 export interface FalImageEditResultById {
   "alibaba/qwen-image-3/edit": AlibabaQwenImage3EditOutput;
+  "blackforestlabs/flux-3.1/edit-image": BlackforestlabsFlux31EditImageOutput;
+  "blackforestlabs/flux-3.1/fast/edit-image": BlackforestlabsFlux31FastEditImageOutput;
   "bria/fibo-edit/relight": BriaFiboEditRelightOutput;
   "bytedance/seedream/v5/pro/edit": BytedanceSeedreamV5ProEditOutput;
   "fal-ai/bytedance/seedream/v4.5/edit": FalAiBytedanceSeedreamV45EditOutput;

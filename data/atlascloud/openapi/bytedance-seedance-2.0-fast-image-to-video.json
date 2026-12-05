@@ -72,12 +72,13 @@
           },
           "resolution": {
             "default": "720p",
-            "description": "Video resolution.",
+            "description": "Video resolution. With 1080p-esr, Seedance generates a 720p source and Tencent enhances it to a 1080-pixel short edge. Billing uses the source completion tokens and the ESR multiplier.",
             "enum": [
               "480p",
               "720p",
               "720p-SR",
               "1080p-SR",
+              "1080p-esr",
               "1440p-SR"
             ],
             "type": "string"

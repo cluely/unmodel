@@ -146,7 +146,7 @@ describe("openai.image happy path", () => {
   });
 
   test("deprecated gpt-image-1.5 warns", () => {
-    expect(models["gpt-image-1.5"].status).toBe("deprecated");
+    expect(imagesModels["gpt-image-1.5"]?.status).toBe("deprecated");
     const r = image.safe({ model: "gpt-image-1.5", prompt: "x" });
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.warnings.map((w) => w.code)).toEqual(["deprecated_model"]);

@@ -11,5 +11,6 @@ import type { RevanaListedPrice } from "../shape-types";
  * (`"720p+audio"`, `"1:1-high"`); `../pricing.ts` resolves a request to one.
  */
 export const REVANA_MUSIC_PRICES = {
+  "flowmusic": { unit: "per_job", usd: 0.07 },
   "suno-v6": { unit: "per_job", usd: 0.08 },
 } as const satisfies Record<string, RevanaListedPrice>;

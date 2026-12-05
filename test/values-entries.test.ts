@@ -375,7 +375,7 @@ describe("identity — the published table IS the adapter's table", () => {
       }
     }
     expect(drift).toEqual([]);
-    expect(found.size).toBe(20);
+    expect(found.size).toBe(21);
   });
 });
 
@@ -745,8 +745,9 @@ describe("bundle discipline", () => {
    * the adapters read 29–82 KiB with a median of 39.
    */
   const EXPORT_BUDGET_KIB = 30;
-  // Seedance Flash adds three generated rows to the same import-free value.
-  const FAL_VIDEO_PARAMS_BUDGET_KIB = 31;
+  // Seedance 2.5/2.0 US/Mini/Fast/draft and Seed TTS v3 / Seed Audio 1.5 add generated rows to these import-free tables.
+  const FAL_VIDEO_PARAMS_BUDGET_KIB = 48;
+  const FAL_TTS_PARAMS_BUDGET_KIB = 44;
 
   /**
    * The whole entry's chunk graph.
@@ -769,8 +770,8 @@ describe("bundle discipline", () => {
    * twenty among them.
    */
   const ENTRY_BUDGET_KIB = 140;
-  // MAI Image 2.7 and Seedance Flash add seven generated rows across three categories.
-  const FAL_ENTRY_BUDGET_KIB = 150;
+  // December 2026 wave adds 21 curated fal endpoints across image, image-edit, tts, 3d, and video (174.1 KiB measured).
+  const FAL_ENTRY_BUDGET_KIB = 195;
 
   /**
    * The hub is nine short arrays and two re-exports. 15.6 KiB of chunk graph at
@@ -812,7 +813,12 @@ describe("bundle discipline", () => {
     for (const [id, kib] of Object.entries(sizes)) {
       measured += 1;
       fattest = Math.max(fattest, kib);
-      const budget = id === "fal#VIDEO_MODEL_PARAMS" ? FAL_VIDEO_PARAMS_BUDGET_KIB : EXPORT_BUDGET_KIB;
+      const budget =
+        id === "fal#VIDEO_MODEL_PARAMS"
+          ? FAL_VIDEO_PARAMS_BUDGET_KIB
+          : id === "fal#TTS_MODEL_PARAMS"
+            ? FAL_TTS_PARAMS_BUDGET_KIB
+            : EXPORT_BUDGET_KIB;
       if (kib > budget) over.push(`${id} is ${kib.toFixed(1)} KiB (budget ${budget})`);
     }
     expect(

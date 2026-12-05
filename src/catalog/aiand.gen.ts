@@ -13,19 +13,35 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
-  "deepseek-ai/deepseek-v4-pro": {
-    id: "deepseek-ai/deepseek-v4-pro",
-    name: "DeepSeek V4 Pro",
-    family: "deepseek-thinking",
+  "amazon-fmr/ergo": {
+    id: "amazon-fmr/ergo",
+    name: "Ergo 1.0",
+    family: "ergo",
     attachment: false,
     reasoning: true,
     toolCall: true,
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    knowledge: "2025-05",
-    releaseDate: "2026-04-24",
-    lastUpdated: "2026-04-24",
+    knowledge: "2026-05",
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 1, output: 3, cacheRead: 0.03 },
+  },
+  "deepseek-ai/deepseek-v4-pro-0813": {
+    id: "deepseek-ai/deepseek-v4-pro-0813",
+    name: "DeepSeek V4 Pro 0813",
+    family: "deepseek-pro",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-08-13",
+    lastUpdated: "2026-08-22",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 384000 },
     cost: { input: 1, output: 2.5, cacheRead: 0.25 },
@@ -67,7 +83,7 @@ export const models = {
   "meta/muse-spark-open": {
     id: "meta/muse-spark-open",
     name: "Muse Spark Open",
-    family: "muse",
+    family: "muse-spark",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -84,7 +100,7 @@ export const models = {
   "moonshotai/kimi-k3": {
     id: "moonshotai/kimi-k3",
     name: "Kimi K3",
-    family: "kimi-k3",
+    family: "kimi",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -100,7 +116,7 @@ export const models = {
   "moonshotai/kimi-k3.1-pro": {
     id: "moonshotai/kimi-k3.1-pro",
     name: "Kimi K3.1 Pro",
-    family: "kimi-k3",
+    family: "kimi-pro",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -145,22 +161,6 @@ export const models = {
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 131072, output: 32768 },
     cost: { input: 0.15, output: 0.6, cacheRead: 0.08 },
-  },
-  "qwen/qwen3.6-27b": {
-    id: "qwen/qwen3.6-27b",
-    name: "Qwen3.6 27B",
-    family: "qwen",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-04-22",
-    lastUpdated: "2026-04-22",
-    modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 262144, output: 65536 },
-    cost: { input: 0.32, output: 3.2, cacheRead: 0.2 },
   },
   "qwen/qwen3.8-27b": {
     id: "qwen/qwen3.8-27b",
@@ -213,7 +213,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type AiandModelId = keyof typeof models;
-export type AiandTextModelId = "deepseek-ai/deepseek-v4-pro" | "deepseek-ai/deepseek-v4.1-flash-1017" | "google/gemma-4-31b-it" | "meta/muse-spark-open" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "motif-technologies/motif-3" | "openai/gpt-oss-120b" | "qwen/qwen3.6-27b" | "qwen/qwen3.8-27b" | "zai-org/glm-5.3" | "zai-org/glm-5.3-flash";
+export type AiandTextModelId = "amazon-fmr/ergo" | "deepseek-ai/deepseek-v4-pro-0813" | "deepseek-ai/deepseek-v4.1-flash-1017" | "google/gemma-4-31b-it" | "meta/muse-spark-open" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "motif-technologies/motif-3" | "openai/gpt-oss-120b" | "qwen/qwen3.8-27b" | "zai-org/glm-5.3" | "zai-org/glm-5.3-flash";
 export type AiandImageModelId = never;
 export type AiandAudioModelId = never;
 export type AiandVideoModelId = never;

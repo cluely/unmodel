@@ -649,33 +649,34 @@ describe("documented input caps", () => {
 describe("retired video ids are refused by name", () => {
   const retired = Object.keys(VIDEO_RETIRED_IDS);
 
-  test("the list is non-empty and every entry is still catalogued", () => {
-    expect(retired.length).toBeGreaterThanOrEqual(1);
+  test("every entry in VIDEO_RETIRED_IDS is still catalogued", () => {
     for (const id of retired) {
       expect(videoModels[id], `${id} is no longer in the catalog — drop it from VIDEO_RETIRED_IDS`).toBeDefined();
       expect(VIDEO_RETIRED_IDS[id]?.length ?? 0).toBeGreaterThan(20);
     }
   });
 
-  test.each(retired)("%s is refused with the reason and the replacement, not unknown_model", (id) => {
-    const issue = expectError(
-      video.safe({ model: id, instances: PROMPT, parameters: { durationSeconds: 4 } }),
-      "unsupported_capability",
-    );
-    expect(issue.path).toEqual(["model"]);
-    expect(issue.message).toContain("shut down");
-    expect(issue.meta?.reason).toBe(VIDEO_RETIRED_IDS[id]);
-    const result = video.safe({ model: id, instances: PROMPT });
-    expect(result.warnings.some((w) => w.code === "unknown_model")).toBe(false);
-    // No bounds and no "no bounds encoded" warning either: the refusal is the answer.
-    expect(result.warnings.some((w) => w.code === "unsupported_capability")).toBe(false);
-  });
+  if (retired.length > 0) {
+    test.each(retired)("%s is refused with the reason and the replacement, not unknown_model", (id) => {
+      const issue = expectError(
+        video.safe({ model: id, instances: PROMPT, parameters: { durationSeconds: 4 } }),
+        "unsupported_capability",
+      );
+      expect(issue.path).toEqual(["model"]);
+      expect(issue.message).toContain("shut down");
+      expect(issue.meta?.reason).toBe(VIDEO_RETIRED_IDS[id]);
+      const result = video.safe({ model: id, instances: PROMPT });
+      expect(result.warnings.some((w) => w.code === "unknown_model")).toBe(false);
+      // No bounds and no "no bounds encoded" warning either: the refusal is the answer.
+      expect(result.warnings.some((w) => w.code === "unsupported_capability")).toBe(false);
+    });
 
-  test.each(retired)("%s has left every per-model table", (id) => {
-    expect(Object.hasOwn(VEO_PARAMETER_SPACE, id)).toBe(false);
-    expect(Object.hasOwn(unifiedVideo.modelParams, id)).toBe(false);
-    expect(video.constraintsFor(id)).toEqual([]);
-  });
+    test.each(retired)("%s has left every per-model table", (id) => {
+      expect(Object.hasOwn(VEO_PARAMETER_SPACE, id)).toBe(false);
+      expect(Object.hasOwn(unifiedVideo.modelParams, id)).toBe(false);
+      expect(video.constraintsFor(id)).toEqual([]);
+    });
+  }
 });
 
 describe("every catalogued video model is bounded", () => {

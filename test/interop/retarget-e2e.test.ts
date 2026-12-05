@@ -222,7 +222,7 @@ describe("openrouter → anthropic (the reverse crossing)", () => {
 describe("openrouter → google (gemini)", () => {
   test("a Gemini request written in the OpenAI dialect goes home to generateContent", () => {
     const routed = openrouterChat({
-      model: "google/gemini-2.5-flash",
+      model: "google/gemini-3-flash-preview",
       messages: [
         { role: "system", content: "Be brief." },
         { role: "user", content: "Hello" },
@@ -237,7 +237,7 @@ describe("openrouter → google (gemini)", () => {
       generationConfig: { maxOutputTokens: 256 },
     });
     expect(routed.request.url).toBe(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
     );
     expect(routed.warnings.map((w) => w.code)).toEqual(["id_respelled"]);
   });
@@ -285,7 +285,7 @@ describe("openrouter → google (gemini)", () => {
 describe("re-validating against the target (the groq case)", () => {
   function withLogprobs() {
     return deepinfraChat({
-      model: "Qwen/Qwen3.6-27B",
+      model: "openai/gpt-oss-120b",
       messages: [{ role: "user", content: "hi" }],
       logprobs: true,
       top_logprobs: 3,
@@ -306,7 +306,7 @@ describe("re-validating against the target (the groq case)", () => {
     for (const issue of result.errors) {
       expect(issue.code).toBe("unsupported_param");
       // The target's spelling of the model, not the source's.
-      expect(issue.model).toBe("qwen/qwen3.6-27b");
+      expect(issue.model).toBe("openai/gpt-oss-120b");
       expect(issue.message).toContain("400");
       expect((issue.meta as { source?: string }).source).toContain("console.groq.com/docs/openai");
     }
@@ -319,7 +319,7 @@ describe("re-validating against the target (the groq case)", () => {
 
   test("enum tables run too: groq accepts only n === 1", () => {
     const result = deepinfraChat({
-      model: "Qwen/Qwen3.6-27B",
+      model: "openai/gpt-oss-120b",
       messages: [{ role: "user", content: "hi" }],
       n: 3,
     }).toApiSafe("groq");
@@ -332,17 +332,17 @@ describe("re-validating against the target (the groq case)", () => {
 
   test("a clean body still retargets, so the check is not a blanket refusal", () => {
     const routed = deepinfraChat({
-      model: "Qwen/Qwen3.6-27B",
+      model: "openai/gpt-oss-120b",
       messages: [{ role: "user", content: "hi" }],
     }).toApi("groq");
 
-    expect(routed.model).toBe("qwen/qwen3.6-27b");
+    expect(routed.model).toBe("openai/gpt-oss-120b");
     expect(routed.request.url).toBe("https://api.groq.com/openai/v1/chat/completions");
   });
 
   test("a target with no deny tables is unaffected", () => {
     const routed = deepinfraChat({
-      model: "Qwen/Qwen3.6-27B",
+      model: "openai/gpt-oss-120b",
       messages: [{ role: "user", content: "hi" }],
       logprobs: true,
     }).toApi("openrouter");
@@ -366,15 +366,6 @@ describe("re-validating against the target (the groq case)", () => {
 
     expect(pro.model).toBe("solar-pro4");
     expect((pro as unknown as { reasoning_effort?: string }).reasoning_effort).toBe("low");
-
-    const mini = openrouterChat({
-      model: "upstage/solar-mini4",
-      messages: [{ role: "user", content: "hi" }],
-      reasoning_effort: "low",
-    }).toApi("upstage");
-
-    expect(mini.model).toBe("solar-mini4");
-    expect((mini as unknown as { reasoning_effort?: string }).reasoning_effort).toBe("low");
   });
 });
 

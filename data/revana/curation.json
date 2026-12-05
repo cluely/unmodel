@@ -29,9 +29,83 @@
         "source": "https://revana.si/llms-full.txt (OmniHuman 2.0 API) + POST /v1/generations/quote",
         "date": "2026-11-12"
       }
+    },
+    "videoReferenceAudio": {
+      "kling-4.0": {
+        "reason": "General video generation model (text_to_video, image_to_video, first_last_frame, reference_to_video, video_to_video) with optional reference audio inputs (audio_url / audio_urls), not a talking-head or lipsync view.",
+        "source": "https://api.revana.si/v1/models",
+        "date": "2026-12-04"
+      },
+      "magi-2": {
+        "reason": "General video generation model (text_to_video, image_to_video, first_last_frame, reference_to_video) with optional reference audio inputs (audio_url / audio_urls), not a talking-head or lipsync view.",
+        "source": "https://api.revana.si/v1/models",
+        "date": "2026-12-04"
+      },
+      "minimax-h3": {
+        "reason": "General video generation model (text_to_video, image_to_video, first_last_frame, reference_to_video) with optional reference audio inputs (audio_url / audio_urls), not a talking-head or lipsync view.",
+        "source": "https://api.revana.si/v1/models",
+        "date": "2026-12-04"
+      },
+      "seedance-2.0": {
+        "reason": "General video generation model (text_to_video, image_to_video, first_last_frame, reference_to_video) with optional reference audio inputs (audio_url / audio_urls), not a talking-head or lipsync view.",
+        "source": "https://api.revana.si/v1/models",
+        "date": "2026-12-04"
+      },
+      "seedance-2.0-fast": {
+        "reason": "General video generation model (text_to_video, image_to_video, first_last_frame, reference_to_video) with optional reference audio inputs (audio_url / audio_urls), not a talking-head or lipsync view.",
+        "source": "https://api.revana.si/v1/models",
+        "date": "2026-12-04"
+      },
+      "seedance-2.0-mini": {
+        "reason": "General video generation model (text_to_video, image_to_video, first_last_frame, reference_to_video) with optional reference audio inputs (audio_url / audio_urls), not a talking-head or lipsync view.",
+        "source": "https://api.revana.si/v1/models",
+        "date": "2026-12-04"
+      },
+      "seedance-2.5-flash": {
+        "reason": "General video generation model (text_to_video, image_to_video, first_last_frame, reference_to_video, video_to_video) with optional reference audio inputs (audio_url / audio_urls), not a talking-head or lipsync view.",
+        "source": "https://api.revana.si/v1/models",
+        "date": "2026-12-04"
+      },
+      "wan-3.0": {
+        "reason": "General video generation model (text_to_video, image_to_video, first_last_frame, reference_to_video, video_to_video) with optional reference audio inputs (audio_url / audio_urls), not a talking-head or lipsync view.",
+        "source": "https://api.revana.si/v1/models",
+        "date": "2026-12-04"
+      },
+      "wan-3.0-prime": {
+        "reason": "General video generation model (text_to_video, image_to_video, first_last_frame, reference_to_video) with optional reference audio inputs (audio_url / audio_urls), not a talking-head or lipsync view.",
+        "source": "https://api.revana.si/v1/models",
+        "date": "2026-12-04"
+      }
     }
   },
   "excluded": {
+    "audioModels": {
+      "elevenlabs-voice-changer": {
+        "reason": "Speech-to-speech voice conversion (tasks: [\"speech_to_speech\"]), neither text_to_speech nor text_to_music.",
+        "source": "https://api.revana.si/v1/models",
+        "date": "2026-12-04"
+      },
+      "seed-audio-1.5-dubbing": {
+        "reason": "Video translation and dubbing (tasks: [\"video_dubbing\"]), neither text_to_speech nor text_to_music.",
+        "source": "https://api.revana.si/v1/models",
+        "date": "2026-12-04"
+      },
+      "seed-audio-1.5-video-to-audio": {
+        "reason": "Video-to-audio sound generation (tasks: [\"video_to_audio\"]), neither text_to_speech nor text_to_music.",
+        "source": "https://api.revana.si/v1/models",
+        "date": "2026-12-04"
+      },
+      "suno-stem-split": {
+        "reason": "Audio stem separation (tasks: [\"music_separate\"]), neither text_to_speech nor text_to_music.",
+        "source": "https://api.revana.si/v1/models",
+        "date": "2026-12-04"
+      },
+      "suno-vocal-split": {
+        "reason": "Audio vocal/instrumental separation (tasks: [\"music_separate\"]), neither text_to_speech nor text_to_music.",
+        "source": "https://api.revana.si/v1/models",
+        "date": "2026-12-04"
+      }
+    },
     "routes": {
       "POST /v1/queue/fal-ai/{alias}": {
         "reason": "Three fal endpoint paths (fal-ai/nano-banana-2, fal-ai/nano-banana-pro, fal-ai/veo3.1/fast) answer as aliases of nano-banana-2, nano-banana-pro and veo-3.1-fast, so that a fal client needs only a base-URL rewrite. They are a migration aid, not a surface: \"Only text-generation aliases listed above are provided; use canonical revana/{model_id} endpoints and catalog input fields for editing or other models.\" The canonical paths serve the same three models with their full input, and revana.imageQueue / revana.videoQueue address those.",

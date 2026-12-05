@@ -106,7 +106,7 @@ export const ttsModels = {
   "gemini-2.5-flash-preview-tts": {
     id: "gemini-2.5-flash-preview-tts",
     name: "Gemini 2.5 Flash Preview TTS",
-    family: "gemini-flash",
+    family: "gemini-tts-flash",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -124,7 +124,7 @@ export const ttsModels = {
   "gemini-2.5-pro-preview-tts": {
     id: "gemini-2.5-pro-preview-tts",
     name: "Gemini 2.5 Pro Preview TTS",
-    family: "gemini-flash",
+    family: "gemini-tts-pro",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -142,7 +142,7 @@ export const ttsModels = {
   "gemini-3.1-flash-tts-preview": {
     id: "gemini-3.1-flash-tts-preview",
     name: "Gemini 3.1 Flash TTS Preview",
-    family: "gemini-flash",
+    family: "gemini-tts-flash",
     attachment: false,
     // The one capability that differs across the three: 3.1 is the reasoning
     // TTS model, so it is the only arm in ./tts that takes a thinkingConfig.

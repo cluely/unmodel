@@ -115,12 +115,12 @@ Fifteen unified surfaces cover chat plus fourteen media modalities, alongside wi
 | **Chat** | [Chat](docs/surfaces.md#chat) | `unmodel/chat` | 33 | `unmodel/openai`, `unmodel/anthropic`, `unmodel/google` |
 | **Image** | [Image generation](docs/surfaces.md#image-generation) | `unmodel/image` | 19 | `unmodel/openai`, `unmodel/black-forest-labs`, `unmodel/fal`, `unmodel/higgsfield` |
 | | [Image editing](docs/surfaces.md#image-editing) | `unmodel/image-edit` | 9 | `unmodel/openai`, `unmodel/black-forest-labs`, `unmodel/photoroom`, `unmodel/stability` |
-| | [Upscale](docs/surfaces.md#upscale) | `unmodel/upscale` | 3 | `unmodel/topaz`, `unmodel/fal`, `unmodel/revana` |
-| **Video** | [Video generation](docs/surfaces.md#video-generation) | `unmodel/video` | 16 | `unmodel/openai`, `unmodel/kling`, `unmodel/bytedance`, `unmodel/higgsfield` |
+| | [Upscale](docs/surfaces.md#upscale) | `unmodel/upscale` | 4 | `unmodel/topaz`, `unmodel/black-forest-labs`, `unmodel/fal`, `unmodel/revana` |
+| **Video** | [Video generation](docs/surfaces.md#video-generation) | `unmodel/video` | 17 | `unmodel/openai`, `unmodel/kling`, `unmodel/bytedance`, `unmodel/black-forest-labs` |
 | | [Lipsync](docs/surfaces.md#lipsync) | `unmodel/lipsync` | 5 | `unmodel/sync`, `unmodel/veed`, `unmodel/heygen`, `unmodel/fal` |
 | | [Avatar](docs/surfaces.md#avatar) | `unmodel/avatar` | 5 | `unmodel/sync`, `unmodel/veed`, `unmodel/heygen`, `unmodel/fal` |
 | **3D** | [3D generation](docs/surfaces.md#3d-generation) | `unmodel/3d` | 2 | `unmodel/tripo3d`, `unmodel/fal` |
-| **Speech** | [Text to speech](docs/surfaces.md#text-to-speech) | `unmodel/tts` | 20 | `unmodel/openai`, `unmodel/elevenlabs`, `unmodel/cartesia`, `unmodel/deepgram` |
+| **Speech** | [Text to speech](docs/surfaces.md#text-to-speech) | `unmodel/tts` | 21 | `unmodel/openai`, `unmodel/elevenlabs`, `unmodel/cartesia`, `unmodel/bytedance` |
 | | [Speech to text](docs/surfaces.md#speech-to-text) | `unmodel/stt` | 13 | `unmodel/openai`, `unmodel/deepgram`, `unmodel/assemblyai`, `unmodel/soniox` |
 | | [Voice conversion](docs/surfaces.md#voice-conversion) | `unmodel/sts` | 2 | `unmodel/elevenlabs` |
 | | [Voice cloning](docs/surfaces.md#voice-cloning) | `unmodel/voice-clone` | 6 | `unmodel/elevenlabs`, `unmodel/cartesia`, `unmodel/minimax` |
@@ -404,10 +404,10 @@ npx unmodel validate unified.stt transcription.json --json
 
 | Subpath | Surfaces & coverage |
 | --- | --- |
-| `unmodel/fal` | 186 curated endpoints across 11 media verbs (`image`, `imageEdit`, `video`, `lipsync`, `avatar`, `upscale`, `threeD`, `tts`, `stt`, `music`, `sfx`) |
-| `unmodel/revana` | 237 models across 13 addresses (`chat`, `image`, `imageEdit`, `video`, `lipsync`, `avatar`, `upscale`, `tts`, `music`, `*Queue` webhooks, `verifyWebhook`) |
+| `unmodel/fal` | 207 curated endpoints across 11 media verbs (`image`, `imageEdit`, `video`, `lipsync`, `avatar`, `upscale`, `threeD`, `tts`, `stt`, `music`, `sfx`) |
+| `unmodel/revana` | 249 models across 13 addresses (`chat`, `image`, `imageEdit`, `video`, `lipsync`, `avatar`, `upscale`, `tts`, `music`, `*Queue` webhooks, `verifyWebhook`) |
 | `unmodel/higgsfield` | 24 image + 87 video routes (`image`, `imageEdit`, `video`, Soul / Cinema Studio / Genjutsu + hosted Seedance, Kling, Wan, Recraft, Ideogram, Soul ID training) |
-| `unmodel/atlascloud` | 27 video models on one route (Seedance, Wan, Veo) |
+| `unmodel/atlascloud` | 36 video models on one route (Seedance, Wan, Veo) |
 | `unmodel/openrouter` | chat (400+ models) |
 | `unmodel/vercel` | chat (Vercel AI Gateway) |
 | `unmodel/huggingface` | chat (HF Inference Router) |

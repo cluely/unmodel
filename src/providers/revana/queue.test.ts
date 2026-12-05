@@ -30,7 +30,7 @@ function fixture<T>(name: string): { status: number; body: T } {
   return JSON.parse(readFileSync(join(FIXTURES, name), "utf8")) as { status: number; body: T };
 }
 
-function queueFor(model: string): Loose {
+function queueFor(model: string): Loose | undefined {
   const has = (ids: readonly string[]): boolean => ids.includes(model);
   const validator = has(REVANA_VIDEO_MODELS)
     ? videoQueue
@@ -41,13 +41,14 @@ function queueFor(model: string): Loose {
         : has(REVANA_MUSIC_MODELS)
           ? musicQueue
           : undefined;
-  if (validator === undefined) throw new Error(`"${model}" is no longer in the Revana catalog — re-record its rows`);
-  return validator.safe as unknown as Loose;
+  return validator?.safe as unknown as Loose | undefined;
 }
 
 /** `code@path` of each error. */
 function errors(params: Record<string, unknown> & { model: string }): string[] {
-  const result = queueFor(params.model)(params);
+  const validator = queueFor(params.model);
+  if (validator === undefined) throw new Error(`"${params.model}" is not in the Revana catalog`);
+  const result = validator(params);
   return result.ok ? [] : result.errors.map((issue) => `${issue.code}@${issue.path.join(".")}`);
 }
 
@@ -173,7 +174,7 @@ describe("`fal_webhook`", () => {
     ["not a url", "not a URL"],
     ["", "not a URL"],
   ])("%s is refused", (hook, why) => {
-    const result = queueFor("z-image")({ ...base, fal_webhook: hook });
+    const result = queueFor("z-image")!({ ...base, fal_webhook: hook });
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.errors.map((issue) => issue.path.join("."))).toEqual(["fal_webhook"]);
@@ -211,7 +212,7 @@ describe("the two fields the queue reads its own way", () => {
 
   test("the estimate reads the body the way the route does", () => {
     const priced = (params: Record<string, unknown> & { model: string }): number | undefined => {
-      const result = queueFor(params.model)(params);
+      const result = queueFor(params.model)!(params);
       return result.ok ? result.estimate.costUSD : undefined;
     };
     const veo = { model: "veo-3.1", prompt: "a", resolution: "720p" };
@@ -233,8 +234,9 @@ interface OracleRow {
 
 describe("the recorded queue oracle", () => {
   const rows = JSON.parse(readFileSync(join(FIXTURES, "queue-oracle.json"), "utf8")) as OracleRow[];
+  const activeRows = rows.filter((row) => queueFor(row.model) !== undefined);
   const label = (row: OracleRow): string => `${row.model} [${row.case}] ${JSON.stringify(row.input)}`;
-  const ok = (row: OracleRow): boolean => queueFor(row.model)({ model: row.model, ...row.input }).ok;
+  const ok = (row: OracleRow): boolean => queueFor(row.model)!({ model: row.model, ...row.input }).ok;
 
   test("is the sample the README describes", () => {
     expect(rows.length).toBe(176);
@@ -243,16 +245,16 @@ describe("the recorded queue oracle", () => {
   });
 
   test("unmodel never refuses a body the queue route accepted", () => {
-    expect(rows.filter((row) => row.passes && !ok(row)).map(label)).toEqual([]);
+    expect(activeRows.filter((row) => row.passes && !ok(row)).map(label)).toEqual([]);
   });
 
   test("unmodel refuses every body the queue route refused at model level", () => {
     // An unknown key is the one refusal unmodel reports as a WARNING, here as
     // everywhere: Revana adds fields faster than a snapshot tracks them.
-    const refusals = rows.filter((row) => row.level === "model" && row.case !== "unknown-key");
+    const refusals = activeRows.filter((row) => row.level === "model" && row.case !== "unknown-key");
     expect(refusals.filter(ok).map((row) => `${label(row)} — API: ${row.message}`)).toEqual([]);
 
-    const unknown = queueFor("veo-3.1")({ model: "veo-3.1", prompt: "a fox", foo: 1 });
+    const unknown = queueFor("veo-3.1")!({ model: "veo-3.1", prompt: "a fox", foo: 1 });
     expect(unknown.warnings.map((issue) => `${issue.code}@${issue.path.join(".")}`)).toContain("unknown_param@foo");
   });
 

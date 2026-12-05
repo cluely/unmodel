@@ -99,6 +99,90 @@
       "verified": "2026-08-24",
       "quote": "Your request will cost $0.02 per input second."
     },
+    "blackforestlabs/flux-3.1/edit-image": {
+      "unit": "conditional",
+      "tierKey": "resolution (1K / 2K / 4K)",
+      "tiers": [
+        {
+          "when": "per image at 1K",
+          "usd": 0.03
+        },
+        {
+          "when": "per image at 2K",
+          "usd": 0.06
+        },
+        {
+          "when": "per image at 4K",
+          "usd": 0.28
+        }
+      ],
+      "source": "https://fal.ai/models/blackforestlabs/flux-3.1/edit-image",
+      "verified": "2026-12-05",
+      "quote": "Your request will cost **$0.03** at 1K, **$0.06** at 2K, and **$0.28** at 4K per image. The price depends only on the selected `resolution`; aspect ratio and the number of reference images (up to 10) do not change it."
+    },
+    "blackforestlabs/flux-3.1/fast/edit-image": {
+      "unit": "conditional",
+      "tierKey": "resolution (1K / 2K / 4K)",
+      "tiers": [
+        {
+          "when": "per image at 1K",
+          "usd": 0.015
+        },
+        {
+          "when": "per image at 2K",
+          "usd": 0.04
+        },
+        {
+          "when": "per image at 4K",
+          "usd": 0.11
+        }
+      ],
+      "source": "https://fal.ai/models/blackforestlabs/flux-3.1/fast/edit-image",
+      "verified": "2026-12-05",
+      "quote": "Your request will cost **$0.015** at 1K, **$0.04** at 2K, and **$0.11** at 4K per image. The price depends only on the selected `resolution`; aspect ratio and the number of reference images (up to 10) do not change it."
+    },
+    "blackforestlabs/flux-3.1/fast/text-to-image": {
+      "unit": "conditional",
+      "tierKey": "resolution (1K / 2K / 4K)",
+      "tiers": [
+        {
+          "when": "per image at 1K",
+          "usd": 0.015
+        },
+        {
+          "when": "per image at 2K",
+          "usd": 0.04
+        },
+        {
+          "when": "per image at 4K",
+          "usd": 0.11
+        }
+      ],
+      "source": "https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image",
+      "verified": "2026-12-05",
+      "quote": "Your request will cost **$0.015** at 1K, **$0.04** at 2K, and **$0.11** at 4K per image. The price depends only on the selected `resolution`; aspect ratio does not change it."
+    },
+    "blackforestlabs/flux-3.1/text-to-image": {
+      "unit": "conditional",
+      "tierKey": "resolution (1K / 2K / 4K)",
+      "tiers": [
+        {
+          "when": "per image at 1K",
+          "usd": 0.03
+        },
+        {
+          "when": "per image at 2K",
+          "usd": 0.06
+        },
+        {
+          "when": "per image at 4K",
+          "usd": 0.28
+        }
+      ],
+      "source": "https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image",
+      "verified": "2026-12-05",
+      "quote": "Your request will cost **$0.03** at 1K, **$0.06** at 2K, and **$0.28** at 4K per image. The price depends only on the selected `resolution`; aspect ratio does not change it."
+    },
     "blackforestlabs/flux-video-upscale": {
       "unit": "conditional",
       "tierKey": "output resolution x mode (`creativity` 0 is precise, 1 is creative), per second of output",
@@ -139,6 +223,63 @@
       "verified": "2026-08-27",
       "quote": "Your request will cost $0.04 per image."
     },
+    "bytedance/seed-audio-1.5/text-to-audio": {
+      "unit": "per_generated_audio_minute",
+      "usd": 0.15,
+      "source": "https://fal.ai/models/bytedance/seed-audio-1.5/text-to-audio",
+      "verified": "2026-12-05",
+      "quote": "Audio generation is billed at **$0.15 per minute**."
+    },
+    "bytedance/seed-tts/v3": {
+      "unit": "per_1000_characters",
+      "usd": 0.02,
+      "source": "https://fal.ai/models/bytedance/seed-tts/v3",
+      "verified": "2026-12-05",
+      "quote": "Billing is calculated per **1,000 input text characters** at **$0.02**. For example, **10,000 characters** cost **$0.20**."
+    },
+    "bytedance/seedance-2.0/fast/image-to-video": {
+      "unit": "conditional",
+      "tierKey": "output pixels and duration — quoted per 1,000 tokens",
+      "tiers": [
+        {
+          "when": "per 1,000 tokens at 480p or 720p",
+          "usd": 0.0112
+        }
+      ],
+      "source": "https://fal.ai/models/bytedance/seedance-2.0/fast/image-to-video",
+      "verified": "2026-12-05",
+      "quote": "For every second of 720p video you generated, you will be charged **$0.2419/second**. Your request will cost **$0.0112** per 1,000 tokens. The number of tokens is given by (height of output video * width of output video * duration * 24) / 1024."
+    },
+    "bytedance/seedance-2.0/fast/reference-to-video": {
+      "unit": "conditional",
+      "tierKey": "output pixels and input plus output duration (0.6x with video input) — quoted per 1,000 tokens",
+      "tiers": [
+        {
+          "when": "per 1,000 tokens at 480p or 720p (no video ref)",
+          "usd": 0.0112
+        },
+        {
+          "when": "with video inputs at 720p, roughly per second",
+          "usd": 0.14515
+        }
+      ],
+      "source": "https://fal.ai/models/bytedance/seedance-2.0/fast/reference-to-video",
+      "verified": "2026-12-05",
+      "quote": "For every second of 720p video you generated, you will be charged **$0.2419/second**. Your request will cost **$0.0112** per 1000 tokens. With video inputs and 720p resolution the price is **$0.14515** per second."
+    },
+    "bytedance/seedance-2.0/fast/text-to-video": {
+      "unit": "conditional",
+      "tierKey": "output pixels and duration — quoted per 1,000 tokens",
+      "tiers": [
+        {
+          "when": "per 1,000 tokens at 480p or 720p",
+          "usd": 0.0112
+        }
+      ],
+      "source": "https://fal.ai/models/bytedance/seedance-2.0/fast/text-to-video",
+      "verified": "2026-12-05",
+      "quote": "For every second of 720p video you generated, you will be charged **$0.2419/second**. Your request will cost **$0.0112** per 1,000 tokens."
+    },
     "bytedance/seedance-2.0/image-to-video": {
       "unit": "conditional",
       "tierKey": "resolution — quoted per 1000 tokens",
@@ -156,6 +297,49 @@
       "verified": "2026-08-24",
       "quote": "Your request will cost $0.014 per 1000 tokens for 480p, 720p and 1080p. Your request will cost $0.008 per 1000 tokens for 4k."
     },
+    "bytedance/seedance-2.0/mini/image-to-video": {
+      "unit": "conditional",
+      "tierKey": "output pixels and duration — quoted per 1,000 tokens",
+      "tiers": [
+        {
+          "when": "per 1,000 tokens at 480p or 720p",
+          "usd": 0.007
+        }
+      ],
+      "source": "https://fal.ai/models/bytedance/seedance-2.0/mini/image-to-video",
+      "verified": "2026-12-05",
+      "quote": "For every second of video generated, you will be charged roughly **$0.0721**/second for **480p** and **$0.1547**/second for **720p**. Actual cost calculations are based on token prices, with token costs being **$0.007** per 1,000 tokens."
+    },
+    "bytedance/seedance-2.0/mini/reference-to-video": {
+      "unit": "conditional",
+      "tierKey": "output pixels and duration, with lower rate when video references are provided — quoted per 1,000 tokens",
+      "tiers": [
+        {
+          "when": "per 1,000 tokens at 480p or 720p (no video ref)",
+          "usd": 0.007
+        },
+        {
+          "when": "per 1,000 tokens at 480p or 720p (with video ref)",
+          "usd": 0.0042
+        }
+      ],
+      "source": "https://fal.ai/models/bytedance/seedance-2.0/mini/reference-to-video",
+      "verified": "2026-12-05",
+      "quote": "Billing is calculated per 1,000 video tokens at **$0.007 for 480p and 720p**. With video references, the rate is **$0.0042 per 1,000 tokens**, applied to the combined input and output video token usage."
+    },
+    "bytedance/seedance-2.0/mini/text-to-video": {
+      "unit": "conditional",
+      "tierKey": "output pixels and duration — quoted per 1,000 tokens",
+      "tiers": [
+        {
+          "when": "per 1,000 tokens at 480p or 720p",
+          "usd": 0.007
+        }
+      ],
+      "source": "https://fal.ai/models/bytedance/seedance-2.0/mini/text-to-video",
+      "verified": "2026-12-05",
+      "quote": "For every second of video generated, you will be charged roughly **$0.0721/second** for 480p and **$0.1547/second** for 720p. Actual cost calculations are based on token prices, with token costs being **$0.007** per 1,000 tokens."
+    },
     "bytedance/seedance-2.0/text-to-video": {
       "unit": "conditional",
       "tierKey": "resolution — quoted per 1000 tokens, with 4k cheaper per token than 1080p",
@@ -172,6 +356,90 @@
       "source": "https://fal.ai/models/bytedance/seedance-2.0/text-to-video",
       "verified": "2026-08-24",
       "quote": "Your request will cost $0.014 per 1000 tokens for 480p, 720p and 1080p. Your request will cost $0.008 per 1000 tokens for 4k . The number of tokens is given by (height of output video * width of output video * duration * 24) / 1024."
+    },
+    "bytedance/seedance-2.0/us/image-to-video": {
+      "unit": "conditional",
+      "tierKey": "resolution — quoted per 1,000 tokens",
+      "tiers": [
+        {
+          "when": "per 1,000 tokens at 480p or 720p",
+          "usd": 0.014
+        },
+        {
+          "when": "per 1,000 tokens at 1080p",
+          "usd": 0.0154
+        },
+        {
+          "when": "per 1,000 tokens at 4K",
+          "usd": 0.008
+        }
+      ],
+      "source": "https://fal.ai/models/bytedance/seedance-2.0/us/image-to-video",
+      "verified": "2026-12-05",
+      "quote": "For every second of 720p video you generated, you will be charged **$0.3024/second** and for 1080p you will be charged **$0.7484/second**. For 480p you will be charged **$0.1406/second** and for 4k you will be charged **$1.5552/second**. Your request will cost **$0.014** per 1000 tokens for 480p and 720p. Your request will cost **$0.0154** per 1000 tokens for 1080p."
+    },
+    "bytedance/seedance-2.0/us/reference-to-video": {
+      "unit": "conditional",
+      "tierKey": "resolution — quoted per 1,000 tokens",
+      "tiers": [
+        {
+          "when": "per 1,000 tokens at 480p or 720p",
+          "usd": 0.014
+        },
+        {
+          "when": "per 1,000 tokens at 1080p",
+          "usd": 0.0154
+        },
+        {
+          "when": "per 1,000 tokens at 4K",
+          "usd": 0.008
+        }
+      ],
+      "source": "https://fal.ai/models/bytedance/seedance-2.0/us/reference-to-video",
+      "verified": "2026-12-05",
+      "quote": "For every second of 720p video you generated, you will be charged roughly **$0.3024/second** and for 480p you will be charged **$0.1406/second**. For 1080p you will be charged **$0.7484/second** and for 4k you will be charged **$1.5552/second**. Your request will cost **$0.014** per 1,000 tokens for 480p and 720p. Your request will cost **$0.0154** per 1,000 tokens for 1080p."
+    },
+    "bytedance/seedance-2.0/us/text-to-video": {
+      "unit": "conditional",
+      "tierKey": "resolution — quoted per 1,000 tokens",
+      "tiers": [
+        {
+          "when": "per 1,000 tokens at 480p or 720p",
+          "usd": 0.014
+        },
+        {
+          "when": "per 1,000 tokens at 1080p",
+          "usd": 0.0154
+        },
+        {
+          "when": "per 1,000 tokens at 4K",
+          "usd": 0.008
+        }
+      ],
+      "source": "https://fal.ai/models/bytedance/seedance-2.0/us/text-to-video",
+      "verified": "2026-12-05",
+      "quote": "For every second of 720p video you generated, you will be charged roughly **$0.3024/second** and for 480p you will be charged **$0.1406/second**. For 1080p you will be charged **$0.7484/second** and for 4k you will be charged **$1.5552/second**. Your request will cost **$0.014** per 1000 tokens for 480p and 720p. Your request will cost **$0.0154** per 1000 tokens for 1080p."
+    },
+    "bytedance/seedance-2.5/draft/complete": {
+      "unit": "conditional",
+      "tierKey": "resolution (1080p / 4K) and whether draft used a video input — quoted per 1,000 tokens",
+      "tiers": [
+        {
+          "when": "per 1,000 tokens at 1080p",
+          "usd": 0.0234
+        },
+        {
+          "when": "per 1,000 tokens at 4K",
+          "usd": 0.0094
+        },
+        {
+          "when": "per 1,000 tokens at 1080p (draft with video input)",
+          "usd": 0.014
+        }
+      ],
+      "source": "https://fal.ai/models/bytedance/seedance-2.5/draft/complete",
+      "verified": "2026-12-05",
+      "quote": "Your request will cost roughly **$1.164** per second of generated video for 1080p and roughly **$1.840** per second for 4K. Your request will cost roughly **$0.0234** per 1,000 tokens for 1080p video and **$0.0094** per 1,000 tokens for 4K video."
     },
     "bytedance/seedance-2.5/flash/image-to-video": {
       "unit": "conditional",
@@ -266,6 +534,102 @@
       "source": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video",
       "verified": "2026-08-24",
       "quote": "Your request will cost $0.0214 per 1000 tokens for 480p and 720p video and roughly 0.0234 per 1000 tokens for 1080p. The number of tokens is roughly given by (height of output video * width of output video * duration * 24) / 1024."
+    },
+    "bytedance/seedance-2.5/us/draft/complete": {
+      "unit": "conditional",
+      "tierKey": "resolution (1080p / 4K) and whether draft used a video input — quoted per 1,000 tokens",
+      "tiers": [
+        {
+          "when": "per 1,000 tokens at 1080p",
+          "usd": 0.0234
+        },
+        {
+          "when": "per 1,000 tokens at 4K",
+          "usd": 0.0094
+        },
+        {
+          "when": "per 1,000 tokens at 1080p (draft with video input)",
+          "usd": 0.014
+        }
+      ],
+      "source": "https://fal.ai/models/bytedance/seedance-2.5/us/draft/complete",
+      "verified": "2026-12-05",
+      "quote": "Your request will cost roughly **$1.164** per second of generated video for 1080p and roughly **$1.840** per second for 4K. Your request will cost roughly **$0.0234** per 1,000 tokens for 1080p video and **$0.0094** per 1,000 tokens for 4K video."
+    },
+    "bytedance/seedance-2.5/us/image-to-video": {
+      "unit": "conditional",
+      "tierKey": "resolution — quoted per 1,000 tokens",
+      "tiers": [
+        {
+          "when": "per 1,000 tokens at 480p or 720p",
+          "usd": 0.0214
+        },
+        {
+          "when": "per 1,000 tokens at 1080p",
+          "usd": 0.0234
+        },
+        {
+          "when": "per 1,000 tokens at 4K",
+          "usd": 0.0094
+        }
+      ],
+      "source": "https://fal.ai/models/bytedance/seedance-2.5/us/image-to-video",
+      "verified": "2026-12-05",
+      "quote": "For 480p, your request will cost roughly **$0.2205** per second of generated video, for 720p, you will be charged roughly **$0.4730** per second of generated video, for 1080p, roughly **$1.164** per second of generated video, and for 4K, roughly **$1.840** per second of generated video. Your request will cost **$0.0214** per 1,000 tokens for 480p and 720p video, roughly **$0.0234** per 1,000 tokens for 1080p and **$0.0094** per 1,000 tokens for 4K."
+    },
+    "bytedance/seedance-2.5/us/reference-to-video": {
+      "unit": "conditional",
+      "tierKey": "resolution and whether video references are provided — quoted per 1,000 tokens",
+      "tiers": [
+        {
+          "when": "per 1,000 tokens at 480p or 720p (no video ref)",
+          "usd": 0.0214
+        },
+        {
+          "when": "per 1,000 tokens at 1080p (no video ref)",
+          "usd": 0.0234
+        },
+        {
+          "when": "per 1,000 tokens at 4K (no video ref)",
+          "usd": 0.0094
+        },
+        {
+          "when": "per 1,000 tokens at 480p or 720p (with video ref)",
+          "usd": 0.0128
+        },
+        {
+          "when": "per 1,000 tokens at 1080p (with video ref)",
+          "usd": 0.014
+        },
+        {
+          "when": "per 1,000 tokens at 4K (with video ref)",
+          "usd": 0.0058
+        }
+      ],
+      "source": "https://fal.ai/models/bytedance/seedance-2.5/us/reference-to-video",
+      "verified": "2026-12-05",
+      "quote": "Your request will cost **$0.0214** per 1,000 tokens for 480p and 720p video, roughly **$0.0234** per 1,000 tokens for 1080p and **$0.0094** per 1,000 tokens for 4K. If video references are provided, the whole request is billed at **$0.0128** per 1,000 tokens for 480p and 720p, **$0.0140** for 1080p and **$0.0058** for 4K, and you are charged for both input and output video duration."
+    },
+    "bytedance/seedance-2.5/us/text-to-video": {
+      "unit": "conditional",
+      "tierKey": "resolution — quoted per 1,000 tokens",
+      "tiers": [
+        {
+          "when": "per 1,000 tokens at 480p or 720p",
+          "usd": 0.0214
+        },
+        {
+          "when": "per 1,000 tokens at 1080p",
+          "usd": 0.0234
+        },
+        {
+          "when": "per 1,000 tokens at 4K",
+          "usd": 0.0094
+        }
+      ],
+      "source": "https://fal.ai/models/bytedance/seedance-2.5/us/text-to-video",
+      "verified": "2026-12-05",
+      "quote": "For 480p, your request will cost roughly **$0.2205** per second of generated video, for 720p, you will be charged roughly **$0.4730** per second of generated video, for 1080p, roughly **$1.164** per second of generated video, and for 4K, roughly **$1.840** per second of generated video. Your request will cost **$0.0214** per 1,000 tokens for 480p and 720p video, roughly **$0.0234** per 1,000 tokens for 1080p and **$0.0094** per 1,000 tokens for 4K."
     },
     "bytedance/seedream/v5/pro/edit": {
       "unit": "conditional",
@@ -1939,6 +2303,31 @@
       "source": "https://fal.ai/models/hitem3d/hi3d/v3.0/image-to-3d",
       "verified": "2026-08-25",
       "quote": "Your request is billed at $0.02 per credit. Total cost is a sum of geometry, texture, and PBR credits, where geometry credits scale with resolution, texture is fixed at 10 credits, and PBR is fixed at 5 credits. On v3.0, your request will cost $2.10 (2048³quality) or $9.10 (2048³master)."
+    },
+    "hunyuan-3d/v3.6/image-to-3d": {
+      "unit": "conditional",
+      "tierKey": "generate_type (Normal vs Geometry) x single-view vs multi-view (`view_images`)",
+      "tiers": [
+        {
+          "when": "per generation with textures (Normal), single view",
+          "usd": 1.4
+        },
+        {
+          "when": "per generation for geometry only (Geometry), single view",
+          "usd": 0.6
+        },
+        {
+          "when": "per generation with textures (Normal), multi-view",
+          "usd": 2
+        },
+        {
+          "when": "per generation for geometry only (Geometry), multi-view",
+          "usd": 0.8
+        }
+      ],
+      "source": "https://fal.ai/models/hunyuan-3d/v3.6/image-to-3d",
+      "verified": "2026-12-05",
+      "quote": "Your request will cost $1.40 per generation with textures (Normal), or $0.60 for geometry only (Geometry). Using multi-view images changes the price to $2.00 with textures or $0.80 for geometry only."
     },
     "ideogram/v4": {
       "unit": "conditional",

@@ -21,7 +21,7 @@
       "lipsync"
     ],
     "thumbnail_url": "https://v3b.fal.media/files/b/0aa30ee1/AvoWQSXcqJuX5CggoM3uh.jpg",
-    "updated_at": "2026-08-28T18:45:04.475Z"
+    "updated_at": "2026-11-23T03:23:15.827Z"
   },
   "openapi": {
     "components": {
@@ -156,7 +156,7 @@
               "type": "string"
             },
             "audio_urls": {
-              "description": "Reference audio to guide video generation. Refer to them in the prompt as @Audio1, @Audio2, etc. Supported formats: MP3, WAV. Up to 10 files. Each file must be 1.8 to 30.2 seconds and no larger than 15 MB; combined duration must not exceed 30.2 seconds. At least one reference image or video is required.",
+              "description": "Reference audio to guide video generation. Refer to them in the prompt as @Audio1, @Audio2, etc. Supported formats: MP3, WAV. Up to 10 files. Each file must be 1.8 to 30.2 seconds and no larger than 15 MB; combined duration must not exceed 30.2 seconds.",
               "items": {
                 "_fal_ui_field": "audio",
                 "type": "string"
@@ -176,6 +176,28 @@
               ],
               "title": "Bitrate Mode",
               "type": "string"
+            },
+            "codec": {
+              "default": "auto",
+              "description": "'auto' uses the default video codec; US backend output is kept unchanged. 'H264' and 'H265' select H.264 and H.265 respectively.",
+              "enum": [
+                "auto",
+                "H264",
+                "H265"
+              ],
+              "examples": [
+                "auto",
+                "H264",
+                "H265"
+              ],
+              "title": "Codec",
+              "type": "string"
+            },
+            "draft": {
+              "default": false,
+              "description": "Generate a draft preview at 480p, overriding resolution. Returns a draft_id for completing the draft at 1080p or 4k within 14 days.",
+              "title": "Draft",
+              "type": "boolean"
             },
             "duration": {
               "default": "auto",
@@ -244,27 +266,79 @@
               "title": "Image Urls",
               "type": "array"
             },
+            "output_format": {
+              "default": "mp4",
+              "description": "Output video format. 'mp4' is broadly compatible with browsers, mobile devices and media players. 'mov' targets professional post-production such as color grading, keying and compositing, but may not be supported by all players.",
+              "enum": [
+                "mp4",
+                "mov"
+              ],
+              "examples": [
+                "mp4",
+                "mov"
+              ],
+              "title": "Output Format",
+              "type": "string"
+            },
             "prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
               "description": "The text prompt used to generate the video.",
               "examples": [
                 "An octopus finds a football in the ocean and excitedly calls its octopus friends to come and play. Cut scene to an octopus football game under the sea."
               ],
-              "title": "Prompt",
-              "type": "string"
+              "title": "Prompt"
             },
             "resolution": {
               "default": "720p",
-              "description": "Video resolution - 480p for faster generation, 720p for balance, 1080p for high quality.",
+              "description": "Video resolution - 480p for faster generation, 720p for balance, 1080p for high quality, 4k for highest quality.",
               "enum": [
                 "480p",
                 "720p",
-                "1080p"
+                "1080p",
+                "4k"
               ],
               "title": "Resolution",
               "type": "string"
             },
+            "return_last_frame": {
+              "default": false,
+              "description": "If true, also return the last frame of the generated video as an image.",
+              "title": "Return Last Frame",
+              "type": "boolean"
+            },
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random seed for reproducibility. Note that results may still vary slightly even with the same seed.",
+              "title": "Seed"
+            },
+            "task": {
+              "default": "reference",
+              "description": "The type of video generation task. Reference uses the supplied media as guidance. Editing modifies a reference video and automatically coerces aspect_ratio and duration to auto. Extension continues a reference video and automatically coerces aspect_ratio to auto. Auto leaves the task type unset so the model decides it from the prompt and references.",
+              "enum": [
+                "auto",
+                "reference",
+                "editing",
+                "extension"
+              ],
+              "title": "Task",
+              "type": "string"
+            },
             "video_urls": {
-              "description": "Reference videos to guide video generation. Refer to them in the prompt as @Video1, @Video2, etc. Supported formats: MP4, MOV. Up to 10 videos. Each video must be 1.8 to 30.2 seconds and no larger than 200 MB; combined duration must not exceed 30.2 seconds. Dimensions must be 300 to 6,000 pixels per side, aspect ratio 0.4 to 2.5, and frame rate 24 to 60 FPS.",
+              "description": "Reference videos to guide video generation. Refer to them in the prompt as @Video1, @Video2, etc. Supported formats: MP4, MOV. Up to 10 videos. Each video must be 1.8 to 30.2 seconds and no larger than 200 MB; combined duration must not exceed 30.2 seconds. An extension with a single video accepts up to 120 seconds; only its last 30.2 seconds are sent to the model. Dimensions must be 300 to 6,000 pixels per side, aspect ratio 0.4 to 2.5, and frame rate 24 to 60 FPS.",
               "items": {
                 "_fal_ui_field": "video",
                 "type": "string"
@@ -273,26 +347,52 @@
               "type": "array"
             }
           },
-          "required": [
-            "prompt"
-          ],
           "title": "Seedance2R2VInput",
           "type": "object",
           "x-fal-order-properties": [
             "prompt",
+            "task",
             "image_urls",
             "video_urls",
             "audio_urls",
             "resolution",
+            "draft",
             "duration",
             "aspect_ratio",
             "generate_audio",
             "bitrate_mode",
+            "codec",
+            "output_format",
+            "return_last_frame",
+            "seed",
             "end_user_id"
           ]
         },
         "Seedance25ReferenceToVideoOutput": {
           "properties": {
+            "draft_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The draft ID, or null when draft mode is disabled. Complete this draft within 14 days using the same account.",
+              "title": "Draft Id"
+            },
+            "last_frame": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/File"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The last frame of the generated video, when return_last_frame is true."
+            },
             "seed": {
               "description": "The seed used for generation.",
               "examples": [
@@ -319,7 +419,9 @@
           "type": "object",
           "x-fal-order-properties": [
             "video",
-            "seed"
+            "seed",
+            "draft_id",
+            "last_frame"
           ]
         }
       },
@@ -343,7 +445,7 @@
         "playgroundUrl": "https://fal.ai/models/fal-ai/seedance-2.5/reference-to-video"
       }
     },
-    "openapi": "3.0.4",
+    "openapi": "3.1.0",
     "paths": {
       "/fal-ai/seedance-2.5/reference-to-video": {
         "post": {
@@ -415,18 +517,102 @@
             "200": {
               "content": {
                 "application/json": {
+                  "example": {
+                    "status": "OK"
+                  },
                   "schema": {
                     "properties": {
-                      "success": {
-                        "description": "Whether the request was cancelled successfully.",
-                        "type": "boolean"
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "OK"
+                        ],
+                        "type": "string"
                       }
                     },
+                    "required": [
+                      "status"
+                    ],
                     "type": "object"
                   }
                 }
               },
-              "description": "The request was cancelled."
+              "description": "The request was in the queue. fal removed it from the queue."
+            },
+            "202": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "CANCELLATION_REQUESTED"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "CANCELLATION_REQUESTED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request is in progress. fal sent a cancellation signal to the runner."
+            },
+            "400": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "ALREADY_COMPLETED"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "ALREADY_COMPLETED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request is already complete."
+            },
+            "404": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "NOT_FOUND"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "NOT_FOUND"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request was not found, or you do not have access to it."
             }
           }
         }

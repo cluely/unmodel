@@ -24,6 +24,12 @@
       "quote": "elevenlabs-v4 reads text aloud and does not take input.image_url. It takes text, voice, stability, similarity_boost, speed and language_code.",
       "source": "POST https://api.revana.si/v1/generations/quote",
       "date": "2026-11-12"
+    },
+    "seed-audio-1.5": {
+      "fields": ["text", "voice"],
+      "quote": "input_schema.properties: [\"text\", \"voice\"] on GET https://api.revana.si/v1/models",
+      "source": "https://api.revana.si/v1/models",
+      "date": "2026-12-04"
     }
   },
   "negativePrompt": {

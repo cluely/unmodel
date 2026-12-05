@@ -16,6 +16,7 @@ export const models = {
   "apertus-70b": {
     id: "apertus-70b",
     name: "Apertus 70B",
+    family: "apertus",
     attachment: false,
     reasoning: false,
     toolCall: true,
@@ -27,20 +28,6 @@ export const models = {
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 30000, output: 30000 },
     cost: { input: 0.46, output: 2.42 },
-  },
-  "brick-complexity-pro": {
-    id: "brick-complexity-pro",
-    name: "Brick Complexity Pro",
-    attachment: true,
-    reasoning: false,
-    toolCall: true,
-    temperature: true,
-    openWeights: false,
-    releaseDate: "2026-02-06",
-    lastUpdated: "2026-02-06",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 100000, output: 15000 },
-    cost: { input: 0.12, output: 0.46 },
   },
   "brick-v1-beta": {
     id: "brick-v1-beta",
@@ -61,6 +48,7 @@ export const models = {
   "deepseek-ocr-2": {
     id: "deepseek-ocr-2",
     name: "DeepSeek OCR 2",
+    family: "deepseek-ocr",
     attachment: true,
     reasoning: false,
     toolCall: false,
@@ -84,7 +72,7 @@ export const models = {
     releaseDate: "2023-11-06",
     lastUpdated: "2023-11-06",
     modalities: { input: ["audio"], output: ["text"] },
-    limit: { context: 448, output: 4096 },
+    limit: { context: 448, output: 448 },
     cost: { input: 0, output: 0 },
   },
   "gemma4-31b": {
@@ -152,23 +140,6 @@ export const models = {
     limit: { context: 128000, output: 16384 },
     cost: { input: 0.11215, output: 0.47103 },
   },
-  "llama-3.3-70b-instruct": {
-    id: "llama-3.3-70b-instruct",
-    name: "Llama 3.3 70B Instruct",
-    family: "llama",
-    attachment: false,
-    reasoning: false,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2023-12",
-    releaseDate: "2024-12-06",
-    lastUpdated: "2024-12-06",
-    status: "deprecated",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 128000, output: 16384 },
-    cost: { input: 0.6, output: 2.7 },
-  },
   "mistral-small-4-119b": {
     id: "mistral-small-4-119b",
     name: "Mistral Small 4 119B",
@@ -188,7 +159,7 @@ export const models = {
   "qwen-image": {
     id: "qwen-image",
     name: "Qwen-Image",
-    family: "qwen",
+    family: "qwen-image",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -200,27 +171,10 @@ export const models = {
     limit: { context: 8192, output: 4096 },
     cost: { input: 0.5, output: 2 },
   },
-  "qwen3-coder-next": {
-    id: "qwen3-coder-next",
-    name: "Qwen3-Coder-Next",
-    family: "qwen",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2025-09",
-    releaseDate: "2026-02-03",
-    lastUpdated: "2026-02-03",
-    status: "deprecated",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 262144, output: 16384 },
-    cost: { input: 0.3, output: 1.2 },
-  },
   "qwen3-embedding-8b": {
     id: "qwen3-embedding-8b",
     name: "Qwen3-Embedding-8B",
-    family: "qwen",
+    family: "qwen-embedding",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -235,7 +189,7 @@ export const models = {
   "qwen3-reranker-4b": {
     id: "qwen3-reranker-4b",
     name: "Qwen3-Reranker-4B",
-    family: "qwen",
+    family: "qwen-reranker",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -296,7 +250,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type RegoloAiModelId = keyof typeof models;
-export type RegoloAiTextModelId = "apertus-70b" | "brick-complexity-pro" | "brick-v1-beta" | "deepseek-ocr-2" | "faster-whisper-large-v3" | "gemma4-31b" | "glm5.2" | "gpt-oss-120b" | "gpt-oss-20b" | "llama-3.3-70b-instruct" | "mistral-small-4-119b" | "qwen3-coder-next" | "qwen3-embedding-8b" | "qwen3-reranker-4b" | "qwen3.5-122b" | "qwen3.5-9b" | "qwen3.8-27b";
+export type RegoloAiTextModelId = "apertus-70b" | "brick-v1-beta" | "deepseek-ocr-2" | "faster-whisper-large-v3" | "gemma4-31b" | "glm5.2" | "gpt-oss-120b" | "gpt-oss-20b" | "mistral-small-4-119b" | "qwen3-embedding-8b" | "qwen3-reranker-4b" | "qwen3.5-122b" | "qwen3.5-9b" | "qwen3.8-27b";
 export type RegoloAiImageModelId = "qwen-image";
 export type RegoloAiAudioModelId = never;
 export type RegoloAiVideoModelId = never;

@@ -8,7 +8,7 @@ export const provider = {
   id: "moonshotai-cn",
   name: "Moonshot AI (China)",
   env: ["MOONSHOT_API_KEY"],
-  doc: "https://platform.moonshot.cn/docs/api/chat",
+  doc: "https://platform.kimi.com/docs/api/chat",
   api: "https://api.moonshot.cn/v1",
 } as const satisfies ProviderInfo;
 
@@ -16,7 +16,7 @@ export const models = {
   "kimi-k2.6": {
     id: "kimi-k2.6",
     name: "Kimi K2.6",
-    family: "kimi-k2",
+    family: "kimi",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -26,6 +26,7 @@ export const models = {
     knowledge: "2025-01",
     releaseDate: "2026-04-20",
     lastUpdated: "2026-04-20",
+    status: "deprecated",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
     cost: { input: 0.9711, output: 4.0337, cacheRead: 0.1643 },
@@ -33,7 +34,7 @@ export const models = {
   "kimi-k2.7-code": {
     id: "kimi-k2.7-code",
     name: "Kimi K2.7 Code",
-    family: "kimi-k2",
+    family: "kimi-code",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -43,6 +44,7 @@ export const models = {
     knowledge: "2025-01",
     releaseDate: "2026-06-12",
     lastUpdated: "2026-06-12",
+    status: "deprecated",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
     cost: { input: 0.9711, output: 4.0337, cacheRead: 0.1942 },
@@ -50,7 +52,7 @@ export const models = {
   "kimi-k2.7-code-highspeed": {
     id: "kimi-k2.7-code-highspeed",
     name: "Kimi K2.7 Code HighSpeed",
-    family: "kimi-k2",
+    family: "kimi-code",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -60,6 +62,7 @@ export const models = {
     knowledge: "2025-01",
     releaseDate: "2026-06-12",
     lastUpdated: "2026-06-12",
+    status: "deprecated",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
     cost: { input: 1.9421, output: 8.0673, cacheRead: 0.3884 },
@@ -67,7 +70,7 @@ export const models = {
   "kimi-k3": {
     id: "kimi-k3",
     name: "Kimi K3",
-    family: "kimi-k3",
+    family: "kimi",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -83,7 +86,7 @@ export const models = {
   "kimi-k3.1-pro": {
     id: "kimi-k3.1-pro",
     name: "Kimi K3.1 Pro",
-    family: "kimi-k3",
+    family: "kimi-pro",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -99,7 +102,7 @@ export const models = {
   "kimi-k3.1-pro-highspeed": {
     id: "kimi-k3.1-pro-highspeed",
     name: "Kimi K3.1 Pro Highspeed",
-    family: "kimi-k3",
+    family: "kimi-pro",
     attachment: true,
     reasoning: true,
     toolCall: true,

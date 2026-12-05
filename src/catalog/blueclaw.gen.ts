@@ -27,7 +27,7 @@ export const models = {
     lastUpdated: "2026-08-14",
     status: "beta",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 131072, output: 32768 },
+    limit: { context: 131072, output: 131072 },
   },
 } as const satisfies Record<string, ModelInfo>;
 

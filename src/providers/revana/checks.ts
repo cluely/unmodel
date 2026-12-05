@@ -481,7 +481,7 @@ function checkVisualMedia(scope: Scope, input: Input, shape: RevanaModelShape): 
       `"${scope.model}" does not take \`input.audio_url\` — only the talking-avatar and lip-sync models animate to a sound.`,
     );
   }
-  if (shape.media.includes("audio_url") && !has(input, "audio_url")) {
+  if (shape.media.includes("audio_url") && !takesPromptAlone(shape) && !has(input, "audio_url")) {
     fail(scope, "invalid_shape", "audio_url", `"${scope.model}" needs \`input.audio_url\`: the voice or sound it animates to.`);
   }
 

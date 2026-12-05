@@ -638,6 +638,10 @@ describe("bytedance.image cost estimation", () => {
     // 1612² = 2,598,544 ≤ 2,601,123.84 < 1613² = 2,601,769.
     expect(imageCostUSD(model, { size: "1612x1612" })).toBeCloseTo(0.02, 10);
     expect(imageCostUSD(model, { size: "1613x1613" })).toBeCloseTo(0.035, 10);
+    // Above 2048² × 1.05² (4,624,220.16 px) hits the $0.079 ultra tier, up to 2880² (8,294,400 px).
+    expect(imageCostUSD(model, { size: "2150x2150" })).toBeCloseTo(0.035, 10);
+    expect(imageCostUSD(model, { size: "2880x2880" })).toBeCloseTo(0.079, 10);
+    expect(image.safe({ model, prompt: "hi", size: "2880x2880" }).ok).toBe(true);
     // No free first image: three references bill 3 × 0.008.
     expect(imageCostUSD(model, { size: "1K", inputImages: 3 })).toBeCloseTo(0.02 + 3 * 0.008, 10);
     // Layer decomposition: `max_images` (default 30) images at the request's tier.

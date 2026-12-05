@@ -73,6 +73,7 @@ import type {
 } from "../core/unified/vocabulary/tts";
 import { tts as alibaba } from "../providers/alibaba/unified-tts";
 import { tts as breezeblue } from "../providers/breezeblue/unified";
+import { tts as bytedance } from "../providers/bytedance/unified-tts";
 import { tts as cartesia } from "../providers/cartesia/unified-tts";
 import { tts as deepgram } from "../providers/deepgram/unified-tts";
 import { tts as elevenlabs } from "../providers/elevenlabs/unified-tts";
@@ -159,6 +160,7 @@ export const tts = createTts([
   speechify,
   stepfun,
   breezeblue,
+  bytedance,
   alibaba,
   inworld,
   fal,

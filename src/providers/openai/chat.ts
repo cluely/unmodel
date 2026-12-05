@@ -313,7 +313,13 @@ function checkGpt6ChatRules(
  */
 function exemptAtEffortNone(check: ChatCompletionsCheck): ChatCompletionsCheck {
   return function checkSamplingParamsOutsideEffortNone(params, info, ctx) {
-    if (gpt6RuleFor(params.model) !== undefined && params.reasoning_effort === "none") return;
+    if (gpt6RuleFor(params.model) !== undefined) {
+      if (params.reasoning_effort === "none") return;
+      // Enforce fixed sampling when effort is not "none" even if models.dev
+      // sets `temperature: true` on models that allow sampling only at `none`.
+      check(params, info === undefined ? undefined : { ...info, temperature: false }, ctx);
+      return;
+    }
     check(params, info, ctx);
   };
 }

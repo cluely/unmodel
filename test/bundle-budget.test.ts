@@ -215,7 +215,8 @@ const BUDGET_KIB: Readonly<Record<string, number>> = {
    * twenty, so the 3D IR rows are the longest per endpoint in the provider.
    */
   // Seven new MAI Image and Seedance Flash schemas measure 637.6 KiB on Linux before their custom size check.
-  fal: 650,
+  // December 2026 wave: 207 curated fal endpoints (+21 new, +3 refreshed Seedance 2.5); 721.8 KiB measured, ~10% headroom.
+  fal: 795,
   /**
    * The native Tripo provider: two validators, one shared module of enums and
    * cross-field checks, a four-row hand catalog and a credit table. 46.4 KiB
@@ -428,7 +429,7 @@ const BUDGET_KIB: Readonly<Record<string, number>> = {
    */
   pixverse: 71, // 64.4 measured, 2026-11-12: v6-max, webhook_id and the image-to-video template arm; ~10% headroom.
   lightricks: 68,
-  "black-forest-labs": 111, // 100.9 measured, 2026-11-13 (97.4 before): the barrel's own growth, no new chunk — outpainting's 4 MP check and seed/webhook deny table, the ultra-finetuned `raw` deny, and their provenance JSDoc; ~10% headroom. macOS figure, flagged for CI confirmation.
+  "black-forest-labs": 155, // 138.4 measured, 2026-12-05: native FLUX 3/3.1 image (`imageFlux3`), FLUX 3 Video (`video`), `videoEdit`, and `videoUpscale`; ~12% headroom. macOS figure, flagged for CI confirmation.
   kling: 135,
   // The shared token cost tier check takes the Linux graph to 222.1 KiB.
   elevenlabs: 223,
@@ -546,7 +547,7 @@ const CATALOG_DECLARATION_BUDGET_KIB = 8;
  * 2026-11-12 one that took it past 4950 added another 28 while dropping 5).
  * Measured identically on macOS and on a linux/amd64 build.
  */
-const TYPED_CATALOG_DECLARATION_BUDGET_KIB = 6200;
+const TYPED_CATALOG_DECLARATION_BUDGET_KIB = 6750;
 
 /**
  * Every category entry. All six ship a ready-made pack now, so each has its own
@@ -738,7 +739,7 @@ const VOICE_DESIGN_PACK_BUDGET_KIB = 200;
  * measured on macOS with revana's speech slice on top of the model wave's rows
  * — both causes above, in one tree. 1115 is that × 1.1.
  */
-const TTS_PACK_BUDGET_KIB = 1115;
+const TTS_PACK_BUDGET_KIB = 1250;
 
 /**
  * `unmodel/image`'s budget: the kernel plus fifteen text-to-image providers —
@@ -994,10 +995,11 @@ const VIDEO_PACK_BUDGET_KIB = 1890;
  */
 const VIDEO_PACK_CATALOGS: string[] = ["src/catalog/google.gen.ts", "src/catalog/openai.gen.ts"];
 
-/** The sixteen providers `unmodel/video`'s ready-made pack is allowed to reach. */
+/** The seventeen providers `unmodel/video`'s ready-made pack is allowed to reach. */
 const VIDEO_PACK_PROVIDERS: string[] = [
   "alibaba",
   "atlascloud",
+  "black-forest-labs",
   "bytedance",
   "fal",
   "google",
@@ -1097,7 +1099,7 @@ const IMAGE_PACK_PROVIDERS: string[] = [
  * `gemini-3.5-transcribe` curation.
  */
 // The Neon catalog row and shared constraints put the Linux graph above 792 KiB.
-const STT_PACK_BUDGET_KIB = 800;
+const STT_PACK_BUDGET_KIB = 885;
 
 /**
  * The two generated catalogs this pack legitimately reaches, and nothing else.
@@ -1227,7 +1229,7 @@ const STT_PACK_PROVIDERS: string[] = [
  * share of it: it is paid once per pack however many models the pack reaches.
  * 525 is the measurement x 1.1.
  */
-const MUSIC_PACK_BUDGET_KIB = 525;
+const MUSIC_PACK_BUDGET_KIB = 580;
 
 /**
  * `unmodel/sfx`'s budget: the kernel plus two providers, one route each.
@@ -1295,10 +1297,11 @@ const MUSIC_PACK_PROVIDERS: string[] = [
   "stability",
 ];
 
-/** The twenty providers `unmodel/tts`'s ready-made pack is allowed to reach. */
+/** The twenty-one providers `unmodel/tts`'s ready-made pack is allowed to reach. */
 const TTS_PACK_PROVIDERS: string[] = [
   "alibaba",
   "breezeblue",
+  "bytedance",
   "cartesia",
   "deepgram",
   "elevenlabs",
@@ -1657,10 +1660,10 @@ const AVATAR_PACK_PROVIDERS: string[] = ["fal", "heygen", "revana", "sync", "vee
  * measured on macOS — revana's picture slice on top of the Topaz review
  * fixes' provenance. 535 is that × 1.1.
  */
-const UPSCALE_PACK_BUDGET_KIB = 535;
+const UPSCALE_PACK_BUDGET_KIB = 610;
 
-/** The three providers `unmodel/upscale`'s ready-made pack is allowed to reach. */
-const UPSCALE_PACK_PROVIDERS: string[] = ["fal", "revana", "topaz"];
+/** The four providers `unmodel/upscale`'s ready-made pack is allowed to reach. */
+const UPSCALE_PACK_PROVIDERS: string[] = ["black-forest-labs", "fal", "revana", "topaz"];
 
 /**
  * `unmodel/3d`'s budget: the first of the 2026 categories with TWO providers in
@@ -1989,7 +1992,8 @@ const PACK_DECLARATION_BUDGET_KIB: Readonly<Record<string, number>> = {
   // Bumped 1880 → 2065 by higgsfield: 1830.6 at the highest of the same 226
   // builds, which the old pin cleared by 2.7%, and 1877.0 with the November
   // model wave's routes. 2065 is that x 1.1.
-  video: 2065,
+  // Bumped 2065 → 2315 by December 2026 wave (native BFL FLUX 3 Video + 14 fal Seedance routes + 9 AtlasCloud routes; 2101.8 measured × 1.1).
+  video: 2315,
   // The three fal-only packs, and the cheapest declarations in the table.
   // Each category is five canonical words with one or two narrowed fields, so
   // there is very little for `tsc` to instantiate: no `SizingArms` XOR, no
@@ -3959,7 +3963,8 @@ describe("type-only entries", () => {
    * Zero runtime either way: the emitted JavaScript is an empty module, which
    * the test above pins.
    */
-  const TYPES_ENTRY_DECLARATION_BUDGET_KIB = 770;
+  // Bumped 770 → 930 by December 2026 wave (fal at 845.2 KiB with 207 curated endpoints; × 1.1 headroom).
+  const TYPES_ENTRY_DECLARATION_BUDGET_KIB = 930;
   /**
    * **Bumped 385 → 425**: 387.7 KiB measured, up 11.9 from 375.8.
    *

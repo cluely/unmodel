@@ -8,7 +8,7 @@ export const provider = {
   id: "agnes",
   name: "Agnes AI",
   env: ["AGNES_API_KEY"],
-  doc: "https://agnes-ai.com/doc",
+  doc: "https://agnes-ai.com/en/docs/overview",
   api: "https://apihub.agnes-ai.com/v1",
 } as const satisfies ProviderInfo;
 

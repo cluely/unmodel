@@ -49,11 +49,11 @@ bench("chat: media path declaration", () => {
 
 bench("catalog: typed provider access", () => {
   return getProviderTyped("openai");
-}).types([1740, "instantiations"]);
+}).types([2695, "instantiations"]);
 
 bench("tts: unified pack call", () => {
   return tts.safe({ model: "openai/tts-1", text: "hello", voice: "alloy" });
-}).types([20352, "instantiations"]);
+}).types([23984, "instantiations"]);
 
 /**
  * `unmodel/image-edit`: one call against the ready pack.

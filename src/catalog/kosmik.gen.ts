@@ -26,7 +26,7 @@ export const models = {
     releaseDate: "2026-08-14",
     lastUpdated: "2026-08-14",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 262144, output: 32768 },
+    limit: { context: 262144, output: 131072 },
     cost: { input: 0.35, output: 2.2, cacheRead: 0.09 },
   },
 } as const satisfies Record<string, ModelInfo>;

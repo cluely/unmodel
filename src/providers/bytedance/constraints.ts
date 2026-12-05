@@ -24,8 +24,10 @@ export const IMAGE_API_SOURCE = "https://docs.byteplus.com/en/docs/ModelArk/1541
 export const IMAGE_MODELS_SOURCE = "https://docs.byteplus.com/en/docs/ModelArk/1824121#9278b81b";
 export const VIDEO_API_SOURCE = "https://docs.byteplus.com/en/docs/ModelArk/1520757";
 export const VIDEO_MODELS_SOURCE = "https://docs.byteplus.com/en/docs/ModelArk/2298881#e7b4c498";
-/** Dreamina Seedance 2.5 draft mode: the 480p draft and the 1080p final video. */
+/** Dreamina Seedance 2.5 draft mode: the 480p draft and the 1080p/4k final video. */
 export const VIDEO_DRAFT_SOURCE = "https://docs.byteplus.com/docs/en/modelark/seedance-2-5.md";
+/** Seed Audio 1.5 synchronous audio generation API reference. */
+export const AUDIO_API_SOURCE = "https://docs.byteplus.com/docs/en/modelark/generate-audio-api.md";
 
 function denyTable(
   entries: Readonly<Record<string, string>>,
@@ -168,12 +170,12 @@ const SEEDREAM_5_REFERENCE_IMAGES = 10;
 export const imageShapeRules: Readonly<Partial<Record<string, ImageShapeRule>>> = {
   "dola-seedream-5-5-261028": {
     // "Default: `2K` · Values: `1K`, `1.5K`, `2K`"; layer decomposition adds
-    // `auto` — https://docs.byteplus.com/docs/en/modelark/image-generation-api.md, 2026-11-12.
+    // `auto` — https://docs.byteplus.com/docs/en/modelark/image-generation-api.md, 2026-12-04.
     sizeKeywords: ["1K", "1.5K", "2K"],
     layerSizeKeywords: ["1K", "1.5K", "2K", "auto"],
-    // "Total pixels: [`1280x720` (921,600), `2048x2048x1.1025` (4,624,220)]"
+    // "Total pixel range: [`1280x720` (921,600), `2880x2880` (8,294,400)]"
     minPixels: 921_600,
-    maxPixels: 4_624_220,
+    maxPixels: 8_294_400,
     maxReferenceImages: SEEDREAM_5_REFERENCE_IMAGES,
     // "Seedream 5.5: Default `standard`; Options `standard`"
     promptOptimizeModes: ["standard"],
@@ -559,9 +561,9 @@ export const videoConstraints: Readonly<
   "dreamina-seedance-2-5-260628": {
     deny: seedance2xDeny,
     enums: {
-      // "Dreamina Seedance 2.5: Default `720p`; supports `480p`, `720p`, and
-      // `1080p`." — https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md, 2026-11-12.
-      resolution: ["480p", "720p", "1080p"],
+      // "Dreamina-Seedance-2.5: Default `720p`; supports `480p`, `720p`, `1080p`,
+      // and `4k`." — https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md, 2026-12-04.
+      resolution: ["480p", "720p", "1080p", "4k"],
       ratio: VIDEO_RATIOS,
       output_format: VIDEO_OUTPUT_FORMATS,
       omni_reference_task_type: OMNI_REFERENCE_TASK_TYPES,
@@ -618,6 +620,93 @@ export const videoConstraints: Readonly<
       resolution: ["480p", "720p", "1080p"],
       ratio: VIDEO_RATIOS,
       service_tier: SERVICE_TIERS,
+    },
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Audio generation — POST /api/v3/contents/generations (Seed Audio 1.5)
+// Ground truth: https://docs.byteplus.com/docs/en/modelark/generate-audio-api.md (2026-12-04)
+// ---------------------------------------------------------------------------
+
+/** `output_format` values — Seed Audio 1.5. Default `"wav"`. */
+export const AUDIO_OUTPUT_FORMATS = ["wav", "mp3", "pcm", "ogg_opus"] as const;
+/** `audio_config.sample_rate` values for `mp3`, `wav`, and `pcm` (`ogg_opus` accepts `48000` only). */
+export const AUDIO_SAMPLE_RATES = [8000, 16000, 24000, 32000, 44100, 48000] as const;
+/** `content[].role` values on `/api/v3/contents/generations`. */
+export const AUDIO_CONTENT_ROLES = [
+  "reference_audio",
+  "separate_audio",
+  "reference_image",
+  "reference_video",
+  "dubbing_video",
+] as const;
+/** `include` artifact values. */
+export const AUDIO_INCLUDE_ARTIFACTS = [
+  "video_url",
+  "subtitles.srt",
+  "subtitles.jsonl",
+  "subtitles_source.srt",
+  "subtitles_source.jsonl",
+] as const;
+/** `dubbing_config.target_language` — the 30 documented languages. */
+export const AUDIO_DUBBING_LANGUAGES = [
+  "zh",
+  "en",
+  "ja",
+  "ko",
+  "de",
+  "fr",
+  "pt-BR",
+  "th",
+  "id",
+  "vi",
+  "ms",
+  "fil",
+  "it",
+  "ru",
+  "nl",
+  "pl",
+  "tr",
+  "sv",
+  "es-ES",
+  "es-MX",
+  "ar",
+  "pt-PT",
+  "fi",
+  "da",
+  "no",
+  "cs",
+  "hu",
+  "el",
+  "ro",
+  "hi",
+] as const;
+/** `dubbing_config.dialogue_enhancement` values. Default `"off"`. */
+export const AUDIO_DIALOGUE_ENHANCEMENT = ["off", "low", "medium", "high"] as const;
+/** `audio_config.loudness_rate`: `[-50, 100]`, default 0. */
+export const AUDIO_LOUDNESS_RANGE = { min: -50, max: 100 } as const;
+/** `audio_config.pitch_rate`: `[-12, 12]`, default 0. */
+export const AUDIO_PITCH_RANGE = { min: -12, max: 12 } as const;
+/** `audio_config.speech_rate`: `[-50, 100]`, default 0. */
+export const AUDIO_SPEECH_RATE_RANGE = { min: -50, max: 100 } as const;
+/** `content[].text` maximum length in characters (auto-truncated beyond). */
+export const AUDIO_TEXT_MAX_CHARACTERS = 10_000;
+/** Single-image reference bounds on Seed Audio 1.5 ("Size: Each image must not exceed 10 MB"). */
+export const AUDIO_IMAGE_INPUT_RULE: ArkImageRule = {
+  maxBytes: 10 * 1024 * 1024,
+  minDimension: 300,
+  maxDimension: 6000,
+  minAspect: 0.4,
+  maxAspect: 2.5,
+};
+export const AUDIO_MAX_REFERENCE_AUDIO = 6;
+export const AUDIO_MAX_GLOSSARY_TERMS = 50;
+
+export const audioConstraints: Readonly<Partial<Record<string, EndpointConstraints>>> = {
+  "dola-seed-audio-1-5-261128": {
+    enums: {
+      output_format: AUDIO_OUTPUT_FORMATS,
     },
   },
 };

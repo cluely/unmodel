@@ -17,11 +17,18 @@ export type RevanaTask =
   | "first_last_frame"
   | "reference_to_video"
   | "video_to_video"
+  | "video_reframe"
   | "text_to_image"
   | "image_to_image"
   | "upscale"
   | "text_to_speech"
-  | "text_to_music";
+  | "speech_to_speech"
+  | "text_to_music"
+  | "music_cover"
+  | "music_extend"
+  | "music_separate"
+  | "video_dubbing"
+  | "video_to_audio";
 
 /** The five media fields of `ModelInput`. */
 export type RevanaMediaField =

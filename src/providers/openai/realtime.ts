@@ -687,13 +687,38 @@ function finalize(params: RealtimeSessionBody): unknown {
   );
 }
 
+/**
+ * Realtime catalog: merges `models` with the hand-maintained `gpt-realtime-2.1`
+ * row (retired from models.dev when non-chat rows were pruned; pricing and
+ * limits from https://developers.openai.com/api/docs/pricing, 2026-07-06).
+ */
+export const realtimeModels: Record<string, ModelInfo> = {
+  ...models,
+  "gpt-realtime-2.1": {
+    id: "gpt-realtime-2.1",
+    name: "GPT-Realtime-2.1",
+    family: "gpt",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: false,
+    openWeights: false,
+    knowledge: "2024-09-30",
+    releaseDate: "2026-07-06",
+    lastUpdated: "2026-07-06",
+    modalities: { input: ["text", "audio", "image"], output: ["text", "audio"] },
+    limit: { context: 128000, output: 32000, input: 96000 },
+    cost: { input: 4, output: 24, cacheRead: 0.4, inputAudio: 32, outputAudio: 64 },
+  },
+};
+
 const validator = createValidator<RealtimeSessionBody, unknown>({
   endpoint: "openai.realtimeSession",
   schema: realtimeSessionSchema,
   // `model` is optional (client_secrets applies a server default we cannot
   // verify); model-dependent checks are skipped when it is omitted.
   modelId: (params) => params.model,
-  catalog: models,
+  catalog: realtimeModels,
   checks: [checkOutputModalities, checkReasoningCapability, checkTranscription, checkMcpTools],
   estimate,
   finalize,

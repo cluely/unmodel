@@ -306,6 +306,6 @@ describe("codegen: chat tables", () => {
     // rows: mistral-embed, voxtral-mini-latest; inception's mercury-edit-2
     // (FIM/edit only); and stepfun's stepaudio-2.5-asr (POST /v1/audio/asr/sse).
     // Plus two groq Whisper rows (speech-to-text routes only).
-    expect(removed).toBe(23);
+    expect(removed).toBe(17);
   });
 });

@@ -28,25 +28,25 @@ export const models = {
     limit: { context: 1048576, output: 131072 },
     cost: { input: 0.3, output: 1.2, cacheRead: 0.006 },
   },
-  "LongCat-2.5-Preview": {
-    id: "LongCat-2.5-Preview",
-    name: "LongCat-2.5-Preview",
+  "LongCat-2.5": {
+    id: "LongCat-2.5",
+    name: "LongCat-2.5",
     family: "longcat",
     attachment: true,
     reasoning: true,
     toolCall: true,
     temperature: false,
-    openWeights: false,
-    releaseDate: "2026-09-25",
-    lastUpdated: "2026-09-25",
-    modalities: { input: ["text", "image"], output: ["text"] },
+    openWeights: true,
+    releaseDate: "2026-11-02",
+    lastUpdated: "2026-11-02",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1048576, output: 262144 },
     cost: { input: 0.3, output: 1.2, cacheRead: 0.006 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type LongcatModelId = keyof typeof models;
-export type LongcatTextModelId = "LongCat-2.0" | "LongCat-2.5-Preview";
+export type LongcatTextModelId = "LongCat-2.0" | "LongCat-2.5";
 export type LongcatImageModelId = never;
 export type LongcatAudioModelId = never;
 export type LongcatVideoModelId = never;

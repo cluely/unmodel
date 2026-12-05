@@ -2,6 +2,8 @@
 // Source: https://api.fal.ai/v1/models?endpoint_id=<id>&expand=openapi-3.0
 // Committed snapshots:
 //   data/fal/openapi/alibaba__qwen-image-3__edit.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__edit-image.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__fast__edit-image.json
 //   data/fal/openapi/bria__fibo-edit__relight.json
 //   data/fal/openapi/bytedance__seedream__v5__pro__edit.json
 //   data/fal/openapi/fal-ai__bytedance__seedream__v4.5__edit.json
@@ -46,6 +48,7 @@ const E_1bdef2 = ["1", "2", "3", "4", "5"] as const;
 const E_205460 = ["jpeg", "png", "webp"] as const;
 const E_2257dd = ["square_hd", "portrait_4_3", "landscape_4_3", "portrait_3_2", "landscape_3_2", "portrait_16_9", "landscape_16_9"] as const;
 const E_2493d0 = ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"] as const;
+const E_2e1f78 = ["auto", "21:9", "2:1", "16:9", "3:2", "7:5", "4:3", "5:4", "1:1", "4:5", "3:4", "5:7", "2:3", "9:16", "1:2"] as const;
 const E_32abe4 = ["auto", "1024x1024", "1536x1024", "1024x1536"] as const;
 const E_375a80 = ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16"] as const;
 const E_38d343 = ["21:9", "16:9", "4:3", "3:2", "1:1", "2:3", "3:4", "9:16", "9:21"] as const;
@@ -63,7 +66,9 @@ const E_a008c0 = ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:
 const E_a13c1b = ["none", "regular", "high"] as const;
 const E_b4beec = ["opaque", "transparent"] as const;
 const E_b80dce = ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9", "auto_2K", "auto_4K"] as const;
+const E_cf55ea = ["latest"] as const;
 const E_d2a2cd = ["auto", "low", "medium", "high"] as const;
+const E_d453e9 = ["1k", "2k", "4k"] as const;
 const E_ecd06e = ["auto", "match_input", "1:1", "16:9", "21:9", "3:2", "2:3", "4:5", "5:4", "3:4", "4:3", "9:16", "9:21"] as const;
 const E_f02829 = ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9", "auto"] as const;
 const E_f908b4 = ["1", "2", "3", "4", "5", "6"] as const;
@@ -82,6 +87,36 @@ export const FAL_IMAGE_EDIT_SHAPES = {
       num_images: { t: "integer", def: true, min: 1, max: 6 },
       output_format: { t: "string", def: true, enum: E_205460 },
       image_urls: { t: "array", req: true, items: { t: "string", media: "image" }, media: "image" },
+    },
+  },
+  "blackforestlabs/flux-3.1/edit-image": {
+    order: ["prompt", "image_urls", "bounding_boxes", "aspect_ratio", "resolution", "enable_prompt_expansion", "safety_tolerance", "output_format", "sync_mode", "version"],
+    props: {
+      prompt: { t: "string", req: true },
+      image_urls: { t: "array", req: true, minItems: 1, maxItems: 10, items: { t: "string", media: "image" }, media: "image" },
+      bounding_boxes: { t: "array", nul: true, maxItems: 32, items: { t: "object" } },
+      aspect_ratio: { t: "string", def: true, enum: E_2e1f78 },
+      resolution: { t: "string", def: true, enum: E_d453e9 },
+      enable_prompt_expansion: { t: "boolean", def: true },
+      safety_tolerance: { t: "integer", def: true, min: 0, max: 4 },
+      output_format: { t: "string", def: true, enum: E_7c0554 },
+      sync_mode: { t: "boolean", def: true },
+      version: { t: "string", def: true, enum: E_cf55ea },
+    },
+  },
+  "blackforestlabs/flux-3.1/fast/edit-image": {
+    order: ["prompt", "image_urls", "bounding_boxes", "aspect_ratio", "resolution", "enable_prompt_expansion", "safety_tolerance", "output_format", "sync_mode", "version"],
+    props: {
+      prompt: { t: "string", req: true },
+      image_urls: { t: "array", req: true, minItems: 1, maxItems: 10, items: { t: "string", media: "image" }, media: "image" },
+      bounding_boxes: { t: "array", nul: true, maxItems: 32, items: { t: "object" } },
+      aspect_ratio: { t: "string", def: true, enum: E_2e1f78 },
+      resolution: { t: "string", def: true, enum: E_d453e9 },
+      enable_prompt_expansion: { t: "boolean", def: true },
+      safety_tolerance: { t: "integer", def: true, min: 0, max: 4 },
+      output_format: { t: "string", def: true, enum: E_7c0554 },
+      sync_mode: { t: "boolean", def: true },
+      version: { t: "string", def: true, enum: E_cf55ea },
     },
   },
   "bria/fibo-edit/relight": {
@@ -372,6 +407,18 @@ export const FAL_IMAGE_EDIT_SHAPES = {
 export const FAL_IMAGE_EDIT_CONSTRAINTS = {
   "alibaba/qwen-image-3/edit": {
     output_format: E_205460,
+  },
+  "blackforestlabs/flux-3.1/edit-image": {
+    aspect_ratio: E_2e1f78,
+    resolution: E_d453e9,
+    output_format: E_7c0554,
+    version: E_cf55ea,
+  },
+  "blackforestlabs/flux-3.1/fast/edit-image": {
+    aspect_ratio: E_2e1f78,
+    resolution: E_d453e9,
+    output_format: E_7c0554,
+    version: E_cf55ea,
   },
   "bria/fibo-edit/relight": {
     light_direction: E_48927c,

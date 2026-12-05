@@ -133,11 +133,30 @@ const SEEDANCE_25_TIERS: TierMap = {
   "4k": "4k-esr",
 };
 
+const SEEDANCE_25_FLASH_TIERS: TierMap = {
+  "480p": "480p",
+  "720p": "720p",
+  "1080p": "1080p-esr",
+};
+
+const SEEDANCE_25_US_TIERS: TierMap = {
+  "480p": "480p",
+  "720p": "720p",
+  "1080p": "1080p",
+};
+
 const SEEDANCE_20_TIERS: TierMap = {
   "480p": "480p",
   "720p": "720p",
   "1080p": "1080p",
   "1440p": "1440p-SR",
+  "4k": "4k",
+};
+
+const SEEDANCE_20_US_TIERS: TierMap = {
+  "480p": "480p",
+  "720p": "720p",
+  "1080p": "1080p",
   "4k": "4k",
 };
 
@@ -266,6 +285,28 @@ const ROWS: Readonly<Partial<Record<string, AtlasWireRow>>> = {
   "bytedance/seedance-2.5/reference-to-video": seedance25(REFERENCE_AND_VIDEO, {
     referenceField: "reference_images",
   }),
+  "bytedance/seedance-2.5-flash/text-to-video": seedance25(TEXT, {
+    resolutions: SEEDANCE_25_FLASH_TIERS,
+  }),
+  "bytedance/seedance-2.5-flash/image-to-video": seedance25(IMAGE, {
+    resolutions: SEEDANCE_25_FLASH_TIERS,
+    ...NO_SHAPE,
+  }),
+  "bytedance/seedance-2.5-flash/reference-to-video": seedance25(REFERENCE_AND_VIDEO, {
+    resolutions: SEEDANCE_25_FLASH_TIERS,
+    referenceField: "reference_images",
+  }),
+  "bytedance/seedance-2.5-us/text-to-video": seedance25(TEXT, {
+    resolutions: SEEDANCE_25_US_TIERS,
+  }),
+  "bytedance/seedance-2.5-us/image-to-video": seedance25(IMAGE, {
+    resolutions: SEEDANCE_25_US_TIERS,
+    ...NO_SHAPE,
+  }),
+  "bytedance/seedance-2.5-us/reference-to-video": seedance25(REFERENCE_AND_VIDEO, {
+    resolutions: SEEDANCE_25_US_TIERS,
+    referenceField: "reference_images",
+  }),
   "bytedance/seedance-2.0/text-to-video": seedance20(TEXT, SEEDANCE_20_TIERS),
   "bytedance/seedance-2.0/image-to-video": seedance20(IMAGE, SEEDANCE_20_TIERS),
   "bytedance/seedance-2.0/reference-to-video": seedance20(REFERENCE_AND_VIDEO, SEEDANCE_20_TIERS, {
@@ -283,6 +324,13 @@ const ROWS: Readonly<Partial<Record<string, AtlasWireRow>>> = {
   "bytedance/seedance-2.0-fast/reference-to-video": seedance20(
     REFERENCE_AND_VIDEO,
     SEEDANCE_20_SMALL_TIERS,
+    { referenceField: "reference_images" },
+  ),
+  "bytedance/seedance-2.0-us/text-to-video": seedance20(TEXT, SEEDANCE_20_US_TIERS),
+  "bytedance/seedance-2.0-us/image-to-video": seedance20(IMAGE, SEEDANCE_20_US_TIERS),
+  "bytedance/seedance-2.0-us/reference-to-video": seedance20(
+    REFERENCE_AND_VIDEO,
+    SEEDANCE_20_US_TIERS,
     { referenceField: "reference_images" },
   ),
   "alibaba/wan-3.0-prime/text-to-video": wan(TEXT, WAN_TIERS),

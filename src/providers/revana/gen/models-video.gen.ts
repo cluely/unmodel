@@ -406,11 +406,11 @@ export const videoModels = {
   "minimax-h3-regeneration": {
     id: "minimax-h3-regeneration",
     name: "MiniMax H3 Regeneration",
-    attachment: true,
+    attachment: false,
     reasoning: false,
     toolCall: false,
     openWeights: false,
-    modalities: { input: ["image", "video"], output: ["video"] },
+    modalities: { input: [], output: ["video"] },
     limit: { context: 0 },
   },
   "muse-video": {
@@ -622,7 +622,7 @@ export const videoModels = {
     reasoning: false,
     toolCall: false,
     openWeights: false,
-    modalities: { input: ["image", "video"], output: ["video"] },
+    modalities: { input: ["video"], output: ["video"] },
     limit: { context: 0 },
   },
   "vidu-q3": {

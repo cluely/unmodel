@@ -133,7 +133,7 @@ export interface ArkDubbingConfig {
   custom_subtitle?: ArkCustomSubtitle;
   /** Dialogue enhancement strength. Default `"off"`. */
   dialogue_enhancement?: ArkDialogueEnhancement;
-  /** Terminology table (≤ 50 entries); mutually exclusive with `custom_subtitle`. */
+  /** Terminology table (≤ 20 word pairs); mutually exclusive with `custom_subtitle`. */
   glossaries?: ArkDubbingGlossary[];
 }
 
@@ -233,6 +233,12 @@ type AnyRecord = Record<string, unknown>;
 
 const KNOWN_AUDIO_CONTENT_TYPES = ["text", "audio_url", "image_url", "video_url"] as const;
 
+const ALLOWED_ROLES_BY_TYPE: Readonly<Record<string, readonly ArkAudioContentRole[]>> = {
+  audio_url: ["reference_audio", "separate_audio"],
+  image_url: ["reference_image"],
+  video_url: ["reference_video", "dubbing_video"],
+};
+
 interface AudioContentTally {
   text: number;
   referenceAudio: number;
@@ -320,7 +326,26 @@ function checkAudioContent(
       });
     }
     const role = item["role"];
-    if (typeof role === "string" && !AUDIO_CONTENT_ROLES.includes(role as ArkAudioContentRole)) {
+    const allowedRoles = ALLOWED_ROLES_BY_TYPE[type];
+    if (allowedRoles !== undefined) {
+      if (typeof role !== "string" || role.length === 0) {
+        ctx.report({
+          code: "invalid_shape",
+          path: ["content", index, "role"],
+          model,
+          message: `\`content[${index}].role\` is required for "${type}" items (${allowedRoles.map((r) => JSON.stringify(r)).join(" or ")}).`,
+          meta: { allowed: [...allowedRoles], source: AUDIO_API_SOURCE },
+        });
+      } else if (!allowedRoles.includes(role as ArkAudioContentRole)) {
+        ctx.report({
+          code: "invalid_enum_value",
+          path: ["content", index, "role"],
+          model,
+          message: `\`content[${index}].role\` for "${type}" must be one of ${allowedRoles.map((r) => JSON.stringify(r)).join(", ")}; got ${JSON.stringify(role)}.`,
+          meta: { allowed: [...allowedRoles], value: role, source: AUDIO_API_SOURCE },
+        });
+      }
+    } else if (typeof role === "string" && !AUDIO_CONTENT_ROLES.includes(role as ArkAudioContentRole)) {
       ctx.report({
         code: "invalid_enum_value",
         path: ["content", index, "role"],
@@ -379,6 +404,15 @@ function checkAudioContent(
         meta: { source: AUDIO_API_SOURCE },
       });
     }
+    if (record["dubbing_config"] == null) {
+      ctx.report({
+        code: "invalid_shape",
+        path: ["dubbing_config"],
+        model,
+        message: "video dubbing (`dubbing_video`) requires `dubbing_config` with a `target_language`.",
+        meta: { source: AUDIO_API_SOURCE },
+      });
+    }
     checkRateFieldsUnsupported(record, model, "video translation and dubbing", ctx);
     return;
   }
@@ -391,6 +425,14 @@ function checkAudioContent(
         model,
         message: "audio track separation (`separate_audio`) requires a `text` prompt describing the tracks to separate.",
         meta: { source: AUDIO_API_SOURCE },
+      });
+    } else if (tally.text > 1) {
+      ctx.report({
+        code: "unsupported_capability",
+        path: ["content"],
+        model,
+        message: `"${model}" accepts at most 1 \`text\` prompt; got ${tally.text}.`,
+        meta: { count: tally.text, limit: 1, source: AUDIO_API_SOURCE },
       });
     }
     if (tally.separateAudio > 1) {
@@ -441,6 +483,14 @@ function checkAudioContent(
       model,
       message: "text-to-audio and multimodal reference-to-audio tasks require a `text` content item.",
       meta: { source: AUDIO_API_SOURCE },
+    });
+  } else if (tally.text > 1) {
+    ctx.report({
+      code: "unsupported_capability",
+      path: ["content"],
+      model,
+      message: `"${model}" accepts at most 1 \`text\` prompt; got ${tally.text}.`,
+      meta: { count: tally.text, limit: 1, source: AUDIO_API_SOURCE },
     });
   }
   if (tally.referenceAudio > AUDIO_MAX_REFERENCE_AUDIO) {
@@ -739,7 +789,7 @@ export function checkTts(
 
   const durationMs = res.usage?.duration_ms;
   let costUSD: number | undefined;
-  if (typeof durationMs === "number") {
+  if (!hasError && typeof durationMs === "number") {
     if (durationMs <= 0) {
       warnings.push({
         severity: "warning",

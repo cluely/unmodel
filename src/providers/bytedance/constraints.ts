@@ -701,7 +701,8 @@ export const AUDIO_IMAGE_INPUT_RULE: ArkImageRule = {
   maxAspect: 2.5,
 };
 export const AUDIO_MAX_REFERENCE_AUDIO = 6;
-export const AUDIO_MAX_GLOSSARY_TERMS = 50;
+/** Max glossary entries in `dubbing_config.glossaries` ("Up to 20 word pairs can be provided" — generate-audio-api.md, 2026-12-05). */
+export const AUDIO_MAX_GLOSSARY_TERMS = 20;
 
 export const audioConstraints: Readonly<Partial<Record<string, EndpointConstraints>>> = {
   "dola-seed-audio-1-5-261128": {

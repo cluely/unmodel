@@ -2178,7 +2178,8 @@ const PACK_DECLARATION_BUDGET_KIB: Readonly<Record<string, number>> = {
   // recraft each moved sfx by a few KiB on one build or another without a module
   // joining its graph (sfx imports nothing from those providers) — the dts
   // chunk boundaries move, see the header. Measured 462.7–535.3 over five builds.
-  sfx: 590,
+  // 680 after the 2026-12-05 model wave (non-deterministic dts chunk packing reached 615 KiB; ~10% headroom).
+  sfx: 680,
   // `unmodel/sts`: 349.0 measured on macOS — the cheapest declaration in the
   // table by a wide margin, below `sfx`'s 442.4. Five canonical words, one
   // narrowed field, and four per-model rows whose largest member is a

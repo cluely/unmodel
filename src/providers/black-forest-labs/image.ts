@@ -66,7 +66,7 @@ import type { ValidateOptions } from "../../core/options";
 import type { ValidateResult } from "../../core/result";
 import type { FutureModelId, ModelInfo } from "../../core/catalog-types";
 import type { EndpointConstraints } from "../../core/constraint-types";
-import { models } from "./models";
+import { flux2Models } from "./models";
 import { imageConstraints } from "./constraints";
 
 export const BFL_API_BASE_URL = "https://api.bfl.ai";
@@ -409,7 +409,7 @@ const validator = createValidator<AnyFlux2Body, unknown>({
   endpoint: "black-forest-labs.image",
   schema: flux2Schema,
   modelId: (params) => params.model,
-  catalog: models,
+  catalog: flux2Models,
   constraints: imageConstraints,
   checks: [checkFinetuneId],
   estimate,

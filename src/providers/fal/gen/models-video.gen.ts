@@ -419,15 +419,18 @@ export const videoModels = {
     limit: { context: 0 },
   },
   /**
-   * Conditional pricing on resolution — quoted per 1000 tokens; input images are not billed:
-   *   $0.0214 — per 1000 tokens at 480p or 720p
-   *   $0.0234 — per 1000 tokens at 1080p
+   * Conditional pricing on resolution — quoted per 1,000 tokens; input images are not
+   * billed:
+   *   $0.0214 — per 1,000 tokens at 480p or 720p
+   *   $0.0234 — per 1,000 tokens at 1080p
+   *   $0.0094 — per 1,000 tokens at 4K
    * Not on `cost`: a rate that depends on the request cannot be a scalar. It belongs in the
    * hand pricing table, where the estimate can read the body or honestly return undefined.
    *
    * Source: https://fal.ai/models/bytedance/seedance-2.5/image-to-video — verified
-   * 2026-08-24. Quote: “You are charged $0.0214 per 1000 tokens at both 480p and 720p. Input
-   * images are not billed — you pay only for generated output.”
+   * 2026-12-05. Quote: “You are charged $0.0214 per 1,000 tokens at 480p and 720p, $0.0234
+   * per 1,000 tokens at 1080p, and $0.0094 per 1,000 tokens at 4K. Input images are not
+   * billed — you pay only for generated output.”
    */
   "bytedance/seedance-2.5/image-to-video": {
     id: "bytedance/seedance-2.5/image-to-video",
@@ -443,16 +446,18 @@ export const videoModels = {
   /**
    * Conditional pricing on resolution, times 0.6 when any video reference is supplied (and
    * then input video seconds are billed too):
-   *   $0.0214 — per 1000 tokens at 480p or 720p
-   *   $0.0234 — per 1000 tokens at 1080p
+   *   $0.0214 — per 1,000 tokens at 480p or 720p
+   *   $0.0234 — per 1,000 tokens at 1080p
+   *   $0.0094 — per 1,000 tokens at 4K
+   *   $0.0058 — per 1,000 tokens at 4K with video references
    *   $0.2838 — with video references, roughly per second of generated 720p video
    * Not on `cost`: a rate that depends on the request cannot be a scalar. It belongs in the
    * hand pricing table, where the estimate can read the body or honestly return undefined.
    *
    * Source: https://fal.ai/models/bytedance/seedance-2.5/reference-to-video — verified
-   * 2026-08-24. Quote: “You are charged $0.0214 per 1000 tokens at both 480p and 720p. If
-   * any video references are provided, the price is multiplied by 0.6. Image and audio
-   * references are not billed.”
+   * 2026-12-05. Quote: “You are charged $0.0214 per 1,000 tokens at 480p and 720p, $0.0234
+   * per 1,000 tokens at 1080p, and $0.0094 per 1,000 tokens at 4K ($0.0058 per 1,000 tokens
+   * at 4K with video references). Image and audio references are not billed.”
    */
   "bytedance/seedance-2.5/reference-to-video": {
     id: "bytedance/seedance-2.5/reference-to-video",
@@ -466,17 +471,17 @@ export const videoModels = {
     limit: { context: 0 },
   },
   /**
-   * Conditional pricing on resolution — the rate is quoted per 1000 tokens, and tokens are
-   * (width x height x duration x 24) / 1024:
-   *   $0.0214 — per 1000 tokens at 480p or 720p
-   *   $0.0234 — per 1000 tokens at 1080p
+   * Conditional pricing on resolution — quoted per 1,000 tokens, and tokens are (width x
+   * height x duration x 24) / 1024:
+   *   $0.0214 — per 1,000 tokens at 480p or 720p
+   *   $0.0234 — per 1,000 tokens at 1080p
+   *   $0.0094 — per 1,000 tokens at 4K
    * Not on `cost`: a rate that depends on the request cannot be a scalar. It belongs in the
    * hand pricing table, where the estimate can read the body or honestly return undefined.
    *
    * Source: https://fal.ai/models/bytedance/seedance-2.5/text-to-video — verified
-   * 2026-08-24. Quote: “Your request will cost $0.0214 per 1000 tokens for 480p and 720p
-   * video and roughly 0.0234 per 1000 tokens for 1080p. The number of tokens is roughly
-   * given by (height of output video * width of output video * duration * 24) / 1024.”
+   * 2026-12-05. Quote: “Your request will cost $0.0214 per 1,000 tokens for 480p and 720p
+   * video, $0.0234 per 1,000 tokens for 1080p, and $0.0094 per 1,000 tokens for 4K.”
    */
   "bytedance/seedance-2.5/text-to-video": {
     id: "bytedance/seedance-2.5/text-to-video",

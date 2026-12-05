@@ -94,6 +94,8 @@ export const inputSchema = z.looseObject({
   similarity_boost: z.number().min(0).max(1).optional(),
   speed: z.number().min(0.7).max(1.2).optional(),
   language_code: z.string().optional(),
+  // Regeneration upscalers (`minimax-h3-regeneration`).
+  generation_id: z.string().min(1).max(80).optional(),
   // SeedanceInput.
   video_urls: urls.optional(),
   audio_urls: urls.optional(),

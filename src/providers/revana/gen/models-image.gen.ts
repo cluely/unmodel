@@ -476,7 +476,7 @@ export const imageModels = {
     reasoning: false,
     toolCall: false,
     openWeights: false,
-    modalities: { input: ["image", "video"], output: ["image"] },
+    modalities: { input: ["image"], output: ["image"] },
     limit: { context: 0 },
     cost: { perImage: 0.01 },
   },

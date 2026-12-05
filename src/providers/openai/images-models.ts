@@ -178,6 +178,27 @@ export const imagesSupplementModels = {
    * `dall-e-2` |" (deprecations page), both read 2026-11-13. Same status
    * caveat as `dall-e-3`.
    */
+  "dall-e-2": {
+    id: "dall-e-2",
+    name: "DALL·E 2",
+    family: "dall-e",
+    status: "deprecated",
+    // dall-e-2 accepts an input image on /v1/images/edits.
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    modalities: { input: ["text", "image"], output: ["image"] },
+    limit: { context: 0, characters: DALL_E_2_PROMPT_MAX_CHARACTERS },
+  },
+  /**
+   * Shut down: https://developers.openai.com/api/docs/deprecations (verified
+   * 2026-12-05) lists `gpt-image-1-mini`, `gpt-image-1.5`, and
+   * `chatgpt-image-latest` under "Past deprecations" with shutdown date
+   * December 1, 2026. Retained as deprecated hand rows after models.dev dropped
+   * them (same status caveat as `dall-e-3` / `dall-e-2`: `ModelInfo.status`
+   * has no shut-down value, so `deprecated` is the strongest status available).
+   */
   "gpt-image-1-mini": {
     id: "gpt-image-1-mini",
     name: "gpt-image-1-mini",
@@ -219,19 +240,6 @@ export const imagesSupplementModels = {
     status: "deprecated",
     modalities: { input: ["text", "image"], output: ["text", "image"] },
     limit: { context: 0, output: 0, input: 0, characters: GPT_IMAGE_PROMPT_MAX_CHARACTERS },
-  },
-  "dall-e-2": {
-    id: "dall-e-2",
-    name: "DALL·E 2",
-    family: "dall-e",
-    status: "deprecated",
-    // dall-e-2 accepts an input image on /v1/images/edits.
-    attachment: true,
-    reasoning: false,
-    toolCall: false,
-    openWeights: false,
-    modalities: { input: ["text", "image"], output: ["image"] },
-    limit: { context: 0, characters: DALL_E_2_PROMPT_MAX_CHARACTERS },
   },
 } as const satisfies Record<string, ModelInfo>;
 

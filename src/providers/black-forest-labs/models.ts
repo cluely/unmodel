@@ -64,7 +64,7 @@ export const provider = {
   doc: "https://docs.bfl.ai",
 } as const satisfies ProviderInfo;
 
-const flux3ImageModels = {
+export const flux3ImageModels = {
   "flux-3.1-image": {
     id: "flux-3.1-image",
     name: "FLUX 3.1 Image",
@@ -111,7 +111,7 @@ const flux3ImageModels = {
   },
 } as const satisfies Record<string, ModelInfo>;
 
-const flux3VideoModels = {
+export const flux3VideoModels = {
   "flux-3-video": {
     id: "flux-3-video",
     name: "FLUX 3 Video",
@@ -156,7 +156,7 @@ const flux3VideoModels = {
   },
 } as const satisfies Record<string, ModelInfo>;
 
-const flux2Models = {
+export const flux2Models = {
   "flux-2-max": {
     id: "flux-2-max",
     name: "FLUX.2 [max]",

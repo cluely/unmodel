@@ -48,7 +48,7 @@ interface Capability {
    * either; Topaz reads raw bytes only as a multipart file part, which
    * `UpscaleSource` has no way to carry.
    */
-  inline: "derived" | "unsupported";
+  inline: "derived" | "base64" | "unsupported";
   /**
    * How the multiplier is expressed: a wire name plus a RANGE, a wire name plus
    * a closed SET, or nothing at all.
@@ -250,7 +250,7 @@ const TABLE: Readonly<Record<string, Capability>> = {
   "black-forest-labs/video-upscale": {
     ref: "black-forest-labs/flux-tools/video-upscale-v1",
     url: "https://api.bfl.ai/v1/flux-tools/video-upscale-v1",
-    inline: "derived",
+    inline: "base64",
     source: { at: "input_video", kind: "video" },
     factor: { at: "upscale_factor", range: [1.5, 3] },
     prompt: "native",
@@ -334,14 +334,23 @@ describe.each(rows)("%s", (name, row) => {
     }
     expect(compiled).not.toBeInstanceOf(Array);
     if (Array.isArray(compiled)) return;
-    expect(compiled.body[row.source.at]).toBe(`data:${mimeType};base64,AAAA`);
+    expect(compiled.body[row.source.at]).toBe(
+      row.inline === "base64" ? "AAAA" : `data:${mimeType};base64,AAAA`,
+    );
   });
 
-  test("inline bytes with no media type are refused, not guessed", () => {
-    // A `data:;base64,` string is a 400 at every one of these routes, so the
-    // refusal names the field rather than building one. At the routes that take
-    // no bytes at all the refusal comes one step earlier and says so instead.
-    expect(compile(row, { source: { data: "AAAA" } } as Partial<UpscaleParams>)).toEqual([
+  test("inline bytes with no media type are handled per provider wire format", () => {
+    // Routes that take a `data:` URI refuse inline bytes without `mimeType`
+    // rather than guessing; routes that take plain base64 (`base64`) accept raw
+    // bytes directly; URL-only routes refuse inline bytes outright.
+    const compiled = compile(row, { source: { data: "AAAA" } } as Partial<UpscaleParams>);
+    if (row.inline === "base64") {
+      expect(compiled).not.toBeInstanceOf(Array);
+      if (Array.isArray(compiled)) return;
+      expect(compiled.body[row.source.at]).toBe("AAAA");
+      return;
+    }
+    expect(compiled).toEqual([
       row.inline === "unsupported" ? "unsupported_param @ source" : "invalid_shape @ source",
     ]);
   });

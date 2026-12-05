@@ -306,8 +306,15 @@ export interface GenerateInput {
 const SEEDANCE_25 = "seedance-2.5";
 const NEMESIS_IDS: readonly string[] = ["nemesis", "nemesis-lite"];
 
-/** The five media fields of `ModelInput`, in the order the API's own messages list them. */
-type MediaField = "image_url" | "end_image_url" | "image_urls" | "video_url" | "audio_url";
+/** The media fields of `ModelInput` and `SeedanceInput`, in the order the API's own messages list them. */
+type MediaField =
+  | "image_url"
+  | "end_image_url"
+  | "image_urls"
+  | "video_url"
+  | "video_urls"
+  | "audio_url"
+  | "audio_urls";
 
 /**
  * Which media fields a model takes, read off its published `tasks` and
@@ -318,7 +325,28 @@ type MediaField = "image_url" | "end_image_url" | "image_urls" | "video_url" | "
  * that sentence was collected for all 122 `ModelInput` models on 2026-11-12
  * and agrees with this table on every one (docs/research/revana.md).
  */
+function schemaProperties(model: MediaModel): Record<string, unknown> | undefined {
+  const props = model.input_schema?.["properties"];
+  return typeof props === "object" && props !== null && !Array.isArray(props)
+    ? (props as Record<string, unknown>)
+    : undefined;
+}
+
+const SCHEMA_MEDIA_FIELDS: readonly MediaField[] = [
+  "image_url",
+  "end_image_url",
+  "image_urls",
+  "video_url",
+  "video_urls",
+  "audio_url",
+  "audio_urls",
+];
+
 function mediaFields(model: MediaModel): MediaField[] {
+  const props = schemaProperties(model);
+  if (props !== undefined) {
+    return SCHEMA_MEDIA_FIELDS.filter((field) => Object.hasOwn(props, field));
+  }
   const has = (task: MediaTask): boolean => model.tasks.includes(task);
   const fields: MediaField[] = [];
   if (has("image_to_video") || has("image_to_image") || has("upscale")) fields.push("image_url");
@@ -387,6 +415,10 @@ function lowerShape(
     `tasks: ${renderStringArray(model.tasks)}`,
     `media: ${renderStringArray(mediaFields(model))}`,
   ];
+  const props = schemaProperties(model);
+  if (props !== undefined && Object.hasOwn(props, "generation_id")) {
+    fields.push("generationId: true");
+  }
   if (o.resolutions) fields.push(`resolutions: ${vocab.name("R", o.resolutions)}`);
   if (o.aspect_ratios) fields.push(`aspectRatios: ${vocab.name("A", o.aspect_ratios)}`);
   if (o.durations) {

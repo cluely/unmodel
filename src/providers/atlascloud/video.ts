@@ -1075,8 +1075,8 @@ function checkReferences(
 
   cap(counts.images, rule.maxReferenceImages, rule.minReferenceImages, "reference_images", "reference images");
   cap(counts.images, rule.maxReferenceImages, rule.minReferenceImages, "images", "reference images");
-  cap(counts.videos, rule.maxReferenceVideos, 1, "reference_videos", "reference videos");
-  cap(counts.audios, rule.maxReferenceAudios, 1, "reference_audios", "reference audio clips");
+  cap(counts.videos, rule.maxReferenceVideos, rule.minReferenceImages, "reference_videos", "reference videos");
+  cap(counts.audios, rule.maxReferenceAudios, rule.minReferenceImages, "reference_audios", "reference audio clips");
 
   if (
     !rule.supportsAudioOnlyReference &&

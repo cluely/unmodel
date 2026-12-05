@@ -9,7 +9,7 @@
  * | `prompt` | `prompt` | optional detail-steering description |
  */
 
-import { applyExtras, toMediaUri } from "../../core/unified/derive";
+import { applyExtras, base64Payload } from "../../core/unified/derive";
 import type { CompileContext, CompiledCall } from "../../core/unified/types";
 import type { UpscaleAdapterFor, UpscaleParams } from "../../core/unified/vocabulary/upscale";
 import { BFL_UPSCALE_MODEL_PARAMS, MODELS } from "./upscale-params";
@@ -38,8 +38,15 @@ export const upscale = {
     ctx.from(["upscale_factor"], "factor");
 
     const body: BflUpscaleWire = { model: ctx.model };
-    const uri = ctx.take(toMediaUri(input.source, { path: ["source"], warn: ctx.warn }));
-    if (uri !== undefined) body.input_video = uri;
+    const source = input.source as { url?: string; data?: string } | undefined;
+    if (typeof source?.url === "string") {
+      body.input_video = source.url;
+    } else if (typeof source?.data === "string") {
+      // BFL OpenAPI: "base64-encoded mp4 (max 50MB) or an http(s) URL" — raw
+      // base64 payload, matching `unified-video.ts` (`start_video`) and
+      // `unified-image-edit.ts` (`input_image`).
+      body.input_video = base64Payload(source.data);
+    }
 
     if (input.factor !== undefined) body.upscale_factor = input.factor;
     if (input.prompt !== undefined) body.prompt = input.prompt;

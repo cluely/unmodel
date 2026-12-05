@@ -7,11 +7,14 @@ import { upscale } from "../../src/unified/upscale";
 import { tts } from "../../src/unified/tts";
 import { threeD } from "../../src/unified/3d";
 import {
+  image as bflImage,
   imageFlux3 as bflImageFlux3,
   video as bflVideo,
   videoEdit as bflVideoEdit,
   videoUpscale as bflVideoUpscale,
 } from "../../src/providers/black-forest-labs";
+import { video as revanaVideo } from "../../src/providers/revana";
+import { FAL_RATES } from "../../src/providers/fal/gen/pricing.gen";
 import {
   image as bytedanceImage,
   video as bytedanceVideo,
@@ -211,5 +214,156 @@ describe("December 2026 model wave", () => {
         resolution: "720p",
       }).ok,
     ).toBe(true);
+  });
+
+  test("interrogation regressions: BFL draft/scoping/edit/base64, ByteDance Seed Audio rules, AtlasCloud minItems:0, Revana regeneration/urls, fal TTS/4K", () => {
+    // 1. BFL FLUX 3 Video: draft+non-HD rejected, v2v+draft unpriced
+    expect(
+      bflVideo.safe({ mode: "t2v", prompt: "x", draft: true, resolution: "fhd", duration: 10 }).ok,
+    ).toBe(false);
+    const v2vDraft = bflVideo.safe({
+      mode: "v2v",
+      prompt: "x",
+      start_video: "https://example.com/a.mp4",
+      draft: true,
+      duration: 10,
+    });
+    expect(v2vDraft.ok).toBe(true);
+    if (v2vDraft.ok) expect(v2vDraft.estimate.costUSD).toBeUndefined();
+
+    // 2. BFL route selector stripping on videoEdit & scoped catalogs
+    const ve = bflVideoEdit.safe({
+      model: "flux-tools/video-edit-v1",
+      video: "https://example.com/in.mp4",
+      prompt: "add snow",
+    });
+    expect(ve.ok).toBe(true);
+    if (ve.ok) expect("model" in ve.params).toBe(false);
+    const wrongBfl = bflVideo.safe({ model: "flux-3-image" as never, mode: "t2v", prompt: "cat" });
+    expect(wrongBfl.ok).toBe(true);
+    if (wrongBfl.ok) expect(wrongBfl.warnings.some((w) => w.code === "unknown_model")).toBe(true);
+    const wrongImg = bflImage.safe({ model: "flux-3.1-image", prompt: "cat" } as never);
+    expect(wrongImg.ok).toBe(true);
+    if (wrongImg.ok) expect(wrongImg.warnings.some((w) => w.code === "unknown_model")).toBe(true);
+
+    // 3. BFL FLUX 3/3.1 refused cleanly on unmodel/image-edit (images vs input_image)
+    expect(
+      imageEdit.safe({
+        model: "black-forest-labs/flux-3.1-image" as never,
+        operation: "edit",
+        prompt: "warm light",
+        image: { url: "https://example.com/a.png" },
+      }).ok,
+    ).toBe(false);
+
+    // 4. BFL upscale sends raw base64 (matching BFL OpenAPI & unified-video)
+    const bflUpInline = upscale.safe({
+      model: "black-forest-labs/flux-tools/video-upscale-v1",
+      source: { data: "AAAA", mimeType: "video/mp4" },
+    });
+    expect(bflUpInline.ok).toBe(true);
+    if (bflUpInline.ok) expect((bflUpInline.params as { input_video: string }).input_video).toBe("AAAA");
+
+    // 5. ByteDance Seed Audio 1.5: 20 glossary cap, <=1 text prompt, required/typed role, dubbing_config required, no billing on error
+    expect(
+      bytedanceTts.safe({
+        model: "dola-seed-audio-1-5-261128",
+        content: [{ type: "video_url", video_url: { url: "https://example.com/v.mp4" }, role: "dubbing_video" }],
+        dubbing_config: {
+          target_language: "en",
+          glossaries: Array.from({ length: 21 }, (_, i) => ({ source: `w${i}` })),
+        },
+      }).ok,
+    ).toBe(false);
+    expect(
+      bytedanceTts.safe({
+        model: "dola-seed-audio-1-5-261128",
+        content: [{ type: "text", text: "a" }, { type: "text", text: "b" }],
+      }).ok,
+    ).toBe(false);
+    expect(
+      bytedanceTts.safe({
+        model: "dola-seed-audio-1-5-261128",
+        content: [{ type: "text", text: "a" }, { type: "audio_url", audio_url: { url: "https://example.com/a.wav" } } as never],
+      }).ok,
+    ).toBe(false);
+    expect(
+      bytedanceTts.safe({
+        model: "dola-seed-audio-1-5-261128",
+        content: [{ type: "text", text: "a" }, { type: "image_url", image_url: { url: "https://example.com/a.png" }, role: "reference_audio" } as never],
+      }).ok,
+    ).toBe(false);
+    expect(
+      bytedanceTts.safe({
+        model: "dola-seed-audio-1-5-261128",
+        content: [{ type: "video_url", video_url: { url: "https://example.com/v.mp4" }, role: "dubbing_video" }],
+      }).ok,
+    ).toBe(false);
+    const errReport = checkBytedanceTts({
+      error: { code: "ModerationFailed", message: "blocked" },
+      usage: { duration_ms: 60_000 },
+    });
+    expect(errReport.finishReason).toBe("error");
+    expect(errReport.costUSD).toBeUndefined();
+
+    // 6. AtlasCloud Seedance 2.5 reference-to-video allows empty reference_videos / reference_audios (minItems: 0)
+    expect(
+      atlasVideo.safe({
+        model: "bytedance/seedance-2.5-flash/reference-to-video",
+        prompt: "waves",
+        reference_images: ["https://example.com/a.png"],
+        reference_videos: [],
+        reference_audios: [],
+      }).ok,
+    ).toBe(true);
+
+    // 7. Revana minimax-h3-regeneration, video-upscaler, and ModelInput audio_urls / video_urls
+    expect(revanaVideo.safe({ model: "minimax-h3-regeneration", input: { generation_id: "gen_1" } }).ok).toBe(true);
+    expect(
+      revanaVideo.safe({ model: "minimax-h3-regeneration", input: { image_url: "https://example.com/a.png" } as never }).ok,
+    ).toBe(false);
+    expect(
+      revanaVideo.safe({ model: "video-upscaler", input: { image_url: "https://example.com/a.png" } as never }).ok,
+    ).toBe(false);
+    expect(
+      revanaVideo.safe({ model: "video-upscaler", input: { video_url: "https://example.com/a.mp4" } }).ok,
+    ).toBe(true);
+    expect(
+      revanaVideo.safe({ model: "kling-4.0", input: { prompt: "x", audio_urls: ["https://example.com/a.wav"] } }).ok,
+    ).toBe(true);
+    expect(
+      revanaVideo.safe({ model: "wan-3.0", input: { prompt: "x", video_urls: ["https://example.com/a.mp4"] } }).ok,
+    ).toBe(true);
+
+    // 8. fal.ai TTS: raw PCM, honest voice error, exact pt-BR tag, and non-US Seedance 2.5 4K rates
+    const rawPcm = tts.safe({
+      model: "fal/bytedance/seed-audio-1.5/text-to-audio",
+      text: "hi",
+      outputFormat: { format: "pcm_s16le", container: "raw" },
+    });
+    expect(rawPcm.ok).toBe(true);
+    if (rawPcm.ok) {
+      expect((rawPcm.params as { output_format?: string }).output_format).toBe("pcm");
+      expect((rawPcm.params as unknown as { warnings: unknown[] }).warnings).toEqual([]);
+    }
+    const voiceErr = tts.safe({
+      model: "fal/bytedance/seed-audio-1.5/text-to-audio",
+      text: "hi",
+      voice: "alloy",
+    });
+    expect(voiceErr.ok).toBe(false);
+    if (!voiceErr.ok) expect(voiceErr.errors[0]?.message).not.toContain("voice_setting");
+    const ptBr = tts.safe({
+      model: "fal/bytedance/seed-tts/v3",
+      text: "olá",
+      language: "pt-BR",
+    });
+    expect(ptBr.ok).toBe(true);
+    if (ptBr.ok) {
+      expect((ptBr.params as { language?: string }).language).toBe("pt-BR");
+      expect((ptBr.params as unknown as { warnings: unknown[] }).warnings).toEqual([]);
+    }
+    const nonUsRate = FAL_RATES["bytedance/seedance-2.5/text-to-video"];
+    expect(JSON.stringify(nonUsRate)).toContain("0.0094");
   });
 });

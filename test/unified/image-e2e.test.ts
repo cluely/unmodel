@@ -641,7 +641,7 @@ describe("revana: a picture is sized by shape and by tier", () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.warnings.map((issue) => issue.code)).toEqual(["unknown_model"]);
-    expect(result.errors[0]!.message).toContain("It takes: `input.image_url`; `input.video_url`.");
+    expect(result.errors[0]!.message).toContain("It takes: `input.image_url`.");
   });
 
   test("the result is `revana.image`'s Validated, priced per picture", () => {

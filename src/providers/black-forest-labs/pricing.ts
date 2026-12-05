@@ -212,7 +212,13 @@ export function flux3VideoCostUSD(inputs: {
 }): number | undefined {
   if (typeof inputs.duration !== "number") return undefined;
   if (inputs.mode === "draft_enhance") return undefined;
-  if (inputs.draft === true) return FLUX_3_VIDEO_RATES_PER_SECOND.draft * inputs.duration;
+  if (inputs.draft === true) {
+    // https://bfl.ai/pricing (2026-12-05): "FLUX 3 Video Draft" publishes $0.06/s
+    // for Text / Image -> Video HD only; FHD/QHD/UHD and all V2V rows show "—".
+    if (inputs.mode === "v2v") return undefined;
+    if (inputs.resolution !== undefined && inputs.resolution !== "hd") return undefined;
+    return FLUX_3_VIDEO_RATES_PER_SECOND.draft * inputs.duration;
+  }
   const resolution: Flux3VideoResolution = inputs.resolution ?? "hd";
   const table =
     inputs.mode === "v2v"

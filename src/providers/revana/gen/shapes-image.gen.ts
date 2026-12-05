@@ -91,7 +91,7 @@ export const REVANA_IMAGE_SHAPES = {
   "qwen-image-3.0": { kind: "image", tasks: ["text_to_image", "image_to_image"], media: ["image_url", "image_urls"], resolutions: R_be791e, aspectRatios: A_9b5a3d, maxInputImages: 3, maxImages: 4 },
   "qwen-image-3.0-pro": { kind: "image", tasks: ["text_to_image", "image_to_image"], media: ["image_url", "image_urls"], resolutions: R_be791e, aspectRatios: A_9b5a3d, maxInputImages: 3, maxImages: 4 },
   "qwen-image-edit": { kind: "image", tasks: ["image_to_image"], media: ["image_url", "image_urls"], maxImages: 4 },
-  "recraft-crisp-upscale": { kind: "image", tasks: ["upscale"], media: ["image_url", "video_url"], maxImages: 4 },
+  "recraft-crisp-upscale": { kind: "image", tasks: ["upscale"], media: ["image_url"], maxImages: 4 },
   "seedream-3.0": { kind: "image", tasks: ["text_to_image"], media: [], maxImages: 4 },
   "seedream-4.0": { kind: "image", tasks: ["text_to_image", "image_to_image"], media: ["image_url", "image_urls"], resolutions: R_0bbb8f, maxInputImages: 10, maxImages: 4 },
   "seedream-4.5": { kind: "image", tasks: ["text_to_image", "image_to_image"], media: ["image_url", "image_urls"], resolutions: R_3a68ff, maxInputImages: 14, maxImages: 4 },

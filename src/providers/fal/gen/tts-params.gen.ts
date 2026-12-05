@@ -363,31 +363,6 @@ const ROW_3bfca5 = {
 } as const;
 
 /**
- * bytedance/seed-audio-1.5/text-to-audio.
- *
- * The extras are typed from `BytedanceSeedAudio15TextToAudioInput`, so the value an editor
- * offers here and the value `fal.tts` validates are one declaration.
- */
-const ROW_4ad69f = {
-  classes: ["fixedGeometry"],
-  keys: ["prompt", "audio_urls", "image_url", "output_format", "sample_rate", "speed", "volume", "pitch", "enable_safety_checker"],
-  textWire: "prompt",
-  speedWire: "speed",
-  formatWire: "output_format",
-  codecs: ["mp3", "opus", "pcm_s16le"],
-  codecValues: { mp3: "mp3", opus: "ogg_opus", pcm_s16le: "wav" },
-  bounds: { speed: { min: 0.5, max: 2 } },
-  extras: {
-    audio_urls: EXTRA as BytedanceSeedAudio15TextToAudioInput["audio_urls"],
-    image_url: EXTRA as BytedanceSeedAudio15TextToAudioInput["image_url"],
-    sample_rate: EXTRA as BytedanceSeedAudio15TextToAudioInput["sample_rate"],
-    volume: EXTRA as BytedanceSeedAudio15TextToAudioInput["volume"],
-    pitch: EXTRA as BytedanceSeedAudio15TextToAudioInput["pitch"],
-    enable_safety_checker: EXTRA as BytedanceSeedAudio15TextToAudioInput["enable_safety_checker"],
-  },
-} as const;
-
-/**
  * fal-ai/inworld-tts.
  *
  * The extras are typed from `FalAiInworldTtsInput`, so the value an editor offers here and
@@ -416,6 +391,46 @@ const ROW_5afc05 = {
   codecs: [],
   bounds: { speed: { min: 0.1, max: 5 } },
   extras: {},
+} as const;
+
+/**
+ * fal-ai/bytedance/seed-speech/tts/v2.
+ *
+ * The extras are typed from `FalAiBytedanceSeedSpeechTtsV2Input`, so the value an editor
+ * offers here and the value `fal.tts` validates are one declaration.
+ */
+const ROW_5be94f = {
+  classes: ["fixedGeometry"],
+  keys: ["text", "voice", "output_format", "sample_rate", "speed", "volume", "pitch", "language", "voice_instruction"],
+  textWire: "text",
+  voiceWire: "voice",
+  voices: ["vivi_mixed_en_zh_ja_es_id", "mindy_en_es_id_pt_zh", "stokie_en", "dacey_en", "tim_en", "kian_en_zh", "cedric_en_zh", "sophie_en_zh", "jean_en_zh", "magnus_en_zh", "mabel_en_zh", "nadia_en_zh", "opal_en_zh", "pearl_en_zh", "quentin_en_zh", "vienna_mixed_en_zh", "alina_mixed_en_zh", "corinne_mixed_en_zh", "esther_mixed_en_zh", "freya_mixed_en_zh", "gigi_mixed_en_zh", "holly_mixed_en_zh", "lyla_mixed_en_zh", "daisy_mixed_en_zh", "tracy_es_zh", "jess_ja_es_id_pt_en_zh", "pinky_es_ko_mixed_en_zh", "sweety_ja_es", "sandy_es_mixed_en_zh", "sven_de", "minimi_ja", "usseau_fr", "felipe_es", "han_id", "martins_pt", "enzo_it", "shane_ko", "bonnie_zh", "felix_zh", "celeste_zh", "monkey_king_zh"],
+  speedWire: "speed",
+  languageWire: "language",
+  languages: ["de", "en", "es", "fr", "id", "it", "ja", "ko", "pt", "zh"],
+  languageValues: {
+    de: "de",
+    en: "en",
+    es: "es-mx",
+    fr: "fr",
+    id: "id",
+    it: "it",
+    ja: "ja",
+    ko: "ko",
+    pt: "pt-br",
+    zh: "zh",
+  },
+  languageExact: { "es-mx": "es-mx", "pt-br": "pt-br" },
+  formatWire: "output_format",
+  codecs: ["mp3", "opus"],
+  codecValues: { mp3: "mp3", opus: "opus" },
+  bounds: { speed: { min: 0.5, max: 2 } },
+  extras: {
+    sample_rate: EXTRA as FalAiBytedanceSeedSpeechTtsV2Input["sample_rate"],
+    volume: EXTRA as FalAiBytedanceSeedSpeechTtsV2Input["volume"],
+    pitch: EXTRA as FalAiBytedanceSeedSpeechTtsV2Input["pitch"],
+    voice_instruction: EXTRA as FalAiBytedanceSeedSpeechTtsV2Input["voice_instruction"],
+  },
 } as const;
 
 /**
@@ -458,45 +473,6 @@ const ROW_646314 = {
     subtalker_top_p: EXTRA as FalAiQwen3TtsTextToSpeech17bInput["subtalker_top_p"],
     subtalker_temperature: EXTRA as FalAiQwen3TtsTextToSpeech17bInput["subtalker_temperature"],
     max_new_tokens: EXTRA as FalAiQwen3TtsTextToSpeech17bInput["max_new_tokens"],
-  },
-} as const;
-
-/**
- * fal-ai/bytedance/seed-speech/tts/v2.
- *
- * The extras are typed from `FalAiBytedanceSeedSpeechTtsV2Input`, so the value an editor
- * offers here and the value `fal.tts` validates are one declaration.
- */
-const ROW_6e0c9e = {
-  classes: ["fixedGeometry"],
-  keys: ["text", "voice", "output_format", "sample_rate", "speed", "volume", "pitch", "language", "voice_instruction"],
-  textWire: "text",
-  voiceWire: "voice",
-  voices: ["vivi_mixed_en_zh_ja_es_id", "mindy_en_es_id_pt_zh", "stokie_en", "dacey_en", "tim_en", "kian_en_zh", "cedric_en_zh", "sophie_en_zh", "jean_en_zh", "magnus_en_zh", "mabel_en_zh", "nadia_en_zh", "opal_en_zh", "pearl_en_zh", "quentin_en_zh", "vienna_mixed_en_zh", "alina_mixed_en_zh", "corinne_mixed_en_zh", "esther_mixed_en_zh", "freya_mixed_en_zh", "gigi_mixed_en_zh", "holly_mixed_en_zh", "lyla_mixed_en_zh", "daisy_mixed_en_zh", "tracy_es_zh", "jess_ja_es_id_pt_en_zh", "pinky_es_ko_mixed_en_zh", "sweety_ja_es", "sandy_es_mixed_en_zh", "sven_de", "minimi_ja", "usseau_fr", "felipe_es", "han_id", "martins_pt", "enzo_it", "shane_ko", "bonnie_zh", "felix_zh", "celeste_zh", "monkey_king_zh"],
-  speedWire: "speed",
-  languageWire: "language",
-  languages: ["de", "en", "es", "fr", "id", "it", "ja", "ko", "pt", "zh"],
-  languageValues: {
-    de: "de",
-    en: "en",
-    es: "es-mx",
-    fr: "fr",
-    id: "id",
-    it: "it",
-    ja: "ja",
-    ko: "ko",
-    pt: "pt-br",
-    zh: "zh",
-  },
-  formatWire: "output_format",
-  codecs: ["mp3", "opus"],
-  codecValues: { mp3: "mp3", opus: "opus" },
-  bounds: { speed: { min: 0.5, max: 2 } },
-  extras: {
-    sample_rate: EXTRA as FalAiBytedanceSeedSpeechTtsV2Input["sample_rate"],
-    volume: EXTRA as FalAiBytedanceSeedSpeechTtsV2Input["volume"],
-    pitch: EXTRA as FalAiBytedanceSeedSpeechTtsV2Input["pitch"],
-    voice_instruction: EXTRA as FalAiBytedanceSeedSpeechTtsV2Input["voice_instruction"],
   },
 } as const;
 
@@ -603,133 +579,45 @@ const ROW_74aa47 = {
   },
 } as const;
 
-/**
- * bytedance/seed-tts/v3.
- *
- * The extras are typed from `BytedanceSeedTtsV3Input`, so the value an editor offers here
- * and the value `fal.tts` validates are one declaration.
- */
-const ROW_99ddf0 = {
+/** xai/tts/v1. */
+const ROW_978790 = {
   classes: ["fixedGeometry"],
-  keys: ["text", "voice", "language", "voice_instruction", "speed", "volume", "pitch", "output_format", "sample_rate"],
+  keys: ["text", "voice", "language", "output_format"],
   textWire: "text",
   voiceWire: "voice",
-  voices: ["owen_en", "mason_en", "zendaya_en", "dylan_en", "kayla_en", "megan_en", "valentino_en", "skye_en", "simba_en", "sharron_en", "ryan_en", "blair_en", "sunny_en", "myra_en", "rory_en", "marcus_en", "elliot_en", "stokie_en", "nora_en", "clark_en", "tom_en", "tim_en", "scarlet_en", "sarah_en", "russell_en", "ronald_en", "rachel_en", "elaine_en", "gavin_en", "colin_en", "natasha_en", "michael_kevin_en", "chip_en", "hank_en", "mel_en", "ivy_en", "lynn_en", "knightley_en", "kevin_en", "kate_en", "josiah_en", "josh_en", "joker_en", "joanne_en", "jimmy_en", "blaze_en", "jenny_en", "jane_en", "jamie_en", "jama_en", "wesley_en", "hayley_en", "beau_en", "gollum_en", "godfather_en", "theo_en", "levi_en", "desmond_en", "felix_en", "holly_en", "alfred_en", "jasper_en", "harrison_en", "lisa_en", "grace_en", "roman_en", "simon_en", "dean_en", "peter_en", "grant_en", "spencer_en", "doris_en", "julian_en", "orion_en", "david_en", "dacey_en", "alfie_en", "callum_en", "john_en", "bob_en", "leo_en", "adrian_en", "zoe_en", "brittney_en", "brad_pitt_en", "bill_en", "jones_en", "margaret_en", "charlotte_en", "reagan_en", "mpho_en", "naomi_en", "allison_en", "alex_en", "alberto_en", "rowan_en", "alice_en", "shannon_en", "daphne_en", "imogen_en", "rupert_en", "nigel_en", "wayne_en", "selina_en", "barnaby_en", "tobias_en", "harriet_en", "elspeth_en", "alistair_en", "declan_en", "pigsy_zh", "zhuang_zhou_zh", "lin_zhiya_zh", "tina_zh", "xiao_xue_zh", "he_xiaoyu_zh", "wu_zetian_zh", "xiao_ya_zh", "chen_wen_zh", "su_wan_zh", "chen_rou_zh", "ah_hu_zh", "maomao_zh", "vivi_xi_zh", "chan_ka_zh", "tuanzi_zh", "lin_zhixin_zh", "yueyue_zh", "xiao_yuan_zh", "taozi_zh", "gu_tian_zh", "xiao_tian_zh", "tang_sanzang_zh", "sun_wukong_zh", "sophie_zh", "shi_lang_zh", "sisi_zh", "ye_an_zh", "zi_xin_zh", "lin_tong_zh", "lin_jiaojiao_zh", "yi_chen_zh", "wen_yu_zh", "su_rou_zh", "chen_qing_zh", "lin_qingxin_zh", "nan_da_zh", "zizi_zh", "qing_cang_zh", "qiao_ling_zh", "granny_chen_zh", "peppa_pig_zh", "jane_foster_zh", "meng_bao_zh", "mizai_zh", "meng_ya_zh", "mei_lin_zh", "yun_zhou_zh", "luban_seven_zh", "liu_fei_zh", "liu_chang_zh", "lin_xiao_zh", "lin_xiaomei_zh", "lin_xiaojun_zh", "lingling_zh", "liang_zai_zh", "mianbao_zh", "xiao_dong_zh", "nuan_yang_zh", "kai_yang_zh", "kai_xin_zh", "kai_le_zh", "ji_xin_zh", "ji_mei_zh", "xiao_ming_zh", "jiao_yin_zh", "li_huo_zh", "gu_jie_zh", "su_yu_zh", "gu_yan_zh", "gao_leng_zh", "chen_jing_zh", "yin_jie_zh", "da_yi_zh", "cancan_zh", "xiao_man_zh", "ling_ling_zh", "wan_jun_zh", "xiao_nan_zh", "ayu_id", "bayu_id", "citra_id", "dewi_id", "rizky_id", "prisma_id", "phulia_id", "kyle_id", "adi_id", "arif_id", "ikbal_id", "han_id", "chloe_id", "lestari_id", "bima_id", "gita_id", "nabila_id", "fajar_id", "hendra_id", "kirana_id", "yudi_id", "sri_id", "sabila_id", "melati_id", "siti_id", "stefani_id", "ratna_id", "mega_id", "annisa_id", "bella_id", "sari_id", "indah_id", "dhara_id", "aditya_id", "hindun_id", "putri_id", "riris_id", "rini_id", "umar_id", "safina_id", "shabrina_id", "shindy_id", "sigit_id", "oca_id", "nia_id", "cesna_id", "ronan_id", "elian_id", "crew_id", "celeste_id", "sylvia_id", "clara_id", "hugo_id", "jude_id", "rocco_id", "tita_id", "vina_id", "vio_id", "yuni_id", "zahra_id", "ilham_id", "andre_id", "lia_id", "farida_id", "wulan_id", "yuli_id", "rosida_id", "fera_id", "krisna_id", "cahaya_id", "wahyuni_id", "kezia_id", "etta_id", "wahyu_id", "kenta_ja", "yusuke_ja", "takumi_ja", "oka_ja", "saki_ja", "keikotagawa_ja", "maika_ja", "erikoh_ja", "nanase_ja", "maeda_ja", "nao_ja", "hiro_ja", "emi_ja", "mana_ja", "keita_ja", "haruka_ja", "shota_ja", "kaori_ja", "mayu_ja", "natsuki_ja", "rina_ja", "yuto_ja", "chiaki_ja", "nana_ja", "moe_ja", "kanon_ja", "yuka_ja", "ryota_ja", "kaito_ja", "yosuke_ja", "sakura_ja", "ami_ja", "hinata_ja", "mei_ja", "nanami_ja", "tomomi_ja", "yuko_ja", "reiko_ja", "miharu_ja", "shirou_ja", "minimi_ja", "ken_ja", "lily_ja", "hana_ja", "aoi_ja", "poppy_ja", "bonnie_ja", "ayumi_ja", "nanri_ja", "jiwoo_ko", "soyeon_ko", "eunji_ko", "minji_ko", "shane_ko", "hyunwoo_ko", "jaeho_ko", "minho_ko", "lim_ko", "kyoung_ko", "kangyoo_ko", "seojin_ko", "jinwoo_ko", "momo_ko", "jay_ko", "in_hwan_ko", "haneul_ko", "nari_ko", "yeonhee_ko", "miae_ko", "amir_ms", "qis_ms", "haziq_ms", "naim_ms", "farah_ms", "nurul_ms", "izzah_ms", "aisyah_ms", "hazeem_ms", "hashim_ms", "ham_ms", "syahira_ms", "aiman_ms", "suraya_ms", "syafiq_ms", "nadia_ms", "imran_ms", "wani_ms", "asira_ms", "shiilla_ms", "hasrul_ms", "malay_ms", "chatri_th", "tess_th", "paran_th", "nopparat_th", "natcha_th", "misa_th", "pim_th", "kanya_th", "elle_th", "duang_th", "csbusaba_th", "cake_th", "phoebe_th", "lydia_th", "mildred_th", "valentina_th", "zara_th", "iris_th", "valeria_th", "angpao_th", "jonathan_fil", "hervie_fil", "ed_fil", "jeamafely_fil", "annika_fil", "wumg_vi", "wu_vi", "ruan_vi", "phuong_vi", "partner_vi", "huy_vi", "linh_vi", "ling_vi", "khanh_vi", "hong_vi", "trang_vi", "ngoc_vi", "duc_vi", "khoa_vi", "sana_ur", "yilmaz_tr", "ananya_te", "kiran_te", "aditi_mr", "hetal_gu", "meera_gu", "sven_de", "sammy_de", "stella_de", "anke_de", "ingrid_de", "annie_de", "jessica_de", "alvaro_es", "romina_es", "nico_es", "mateo_es", "javier_es", "rafa_es", "lucia_es", "mariano_es", "paula_es", "marisol_es", "guillem_es", "francisc_es", "emilio_es", "andres_es", "dani_es", "tomas_es", "gracie_es", "pablo_es", "ignacio_es", "angel_es", "carmen_es", "beatriz_es", "gabriel_es", "rocio_es", "pilar_es", "usseau_fr", "mathieu_fr", "elodie_fr", "antoine_fr", "julien_fr", "maurice_fr", "camille_fr", "simone_fr", "laurent_fr", "remi_fr", "cedric_fr", "luca_it", "matteo_it", "enzo_it", "lorenzo_it", "ksenia_ru", "silas_ru", "pavel_ru", "dmitri_ru", "irinae_ru", "oksana_ru", "yuri_ru", "alina_ru", "irina_ru", "ben_ru", "tamer_ru", "svetlana_ru", "amelia_ru", "grigori_ru", "vadim_ru", "vera_ru", "anton_ru", "amani_sw", "zuri_sw", "neema_sw", "zawadi_sw", "migu_es_mx", "marcelo_es_mx", "leslie_es_mx", "derek_es_mx", "gomez_es_mx", "felipe_es_mx", "renata_es_mx", "freya_es_mx", "rosa_es_mx", "lucy_es_mx", "marcos_es_mx", "diego_es_mx", "irene_es_mx", "cstania_es_mx", "leon_es_mx", "mariana_es_mx", "gustavo_es_mx", "cesar_es_mx", "joaquin_es_mx", "itzel_es_mx", "rosario_es_mx", "samuel_es_mx", "karen_es_mx", "kimberly_es_mx", "mary_es_mx", "nancy_es_mx", "rael_pt_br", "toby_pt_br", "camila_pt_br", "mari_pt_br", "arthur_pt_br", "sofia_pt_br", "emma_pt_br", "lola_pt_br", "elena_pt_br", "diana_pt_br", "miles_pt_br", "vincent_pt_br", "walter_pt_br", "sam_pt_br", "ana_pt_br", "bruna_pt_br", "rafael_pt_br", "thiago_pt_br", "malena_es_ar", "youssef_ar", "rmya_ar", "fatma_ar", "dina_ar", "karim_ar", "yasmin_ar", "rania_ar"],
-  speedWire: "speed",
+  voices: ["carina", "zagan", "helix", "orion", "luna", "iris", "altair", "zenith", "perseus", "helios", "lux", "kepler", "rigel", "cosmo", "celeste", "ursa", "sirius", "lumen", "castor", "naksh", "atlas", "aurora", "liora", "ara", "eve", "leo", "rex", "sal"],
   languageWire: "language",
-  languages: ["af", "am", "ar", "as", "ast", "az", "be", "bg", "bn", "bs", "ca", "ceb", "ckb", "cs", "cy", "da", "de", "el", "en", "es", "et", "fa", "fi", "fil", "fr", "fuv", "gl", "gu", "ha", "he", "hi", "hr", "hu", "hy", "id", "ig", "is", "it", "ja", "jv", "ka", "kam", "kea", "kk", "km", "kn", "ko", "ky", "lb", "lg", "ln", "lo", "lt", "luo", "lv", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "ne", "nl", "no", "nso", "ny", "oc", "ory", "pa", "pl", "ps", "pt", "ro", "ru", "sd", "sk", "sl", "sn", "sq", "sr", "sv", "sw", "ta", "te", "tg", "th", "tr", "uk", "umb", "ur", "uz", "vi", "wo", "xh", "yo", "yue", "zh", "zu"],
+  languages: ["ar", "bn", "de", "en", "es", "fr", "hi", "id", "it", "ja", "ko", "pt", "ru", "tr", "vi", "zh"],
   languageValues: {
-    af: "af",
-    am: "am",
-    ar: "ar",
-    as: "as",
-    ast: "ast",
-    az: "az",
-    be: "be",
-    bg: "bg",
+    ar: "ar-EG",
     bn: "bn",
-    bs: "bs",
-    ca: "ca",
-    ceb: "ceb",
-    ckb: "ckb",
-    cs: "cs",
-    cy: "cy",
-    da: "da",
     de: "de",
-    el: "el",
     en: "en",
-    es: "es",
-    et: "et",
-    fa: "fa",
-    fi: "fi",
-    fil: "fil",
+    es: "es-MX",
     fr: "fr",
-    fuv: "fuv",
-    gl: "gl",
-    gu: "gu",
-    ha: "ha",
-    he: "he",
     hi: "hi",
-    hr: "hr",
-    hu: "hu",
-    hy: "hy",
     id: "id",
-    ig: "ig",
-    is: "is",
     it: "it",
     ja: "ja",
-    jv: "jv",
-    ka: "ka",
-    kam: "kam",
-    kea: "kea",
-    kk: "kk",
-    km: "km",
-    kn: "kn",
     ko: "ko",
-    ky: "ky",
-    lb: "lb",
-    lg: "lg",
-    ln: "ln",
-    lo: "lo",
-    lt: "lt",
-    luo: "luo",
-    lv: "lv",
-    mi: "mi",
-    mk: "mk",
-    ml: "ml",
-    mn: "mn",
-    mr: "mr",
-    ms: "ms",
-    mt: "mt",
-    my: "my",
-    ne: "ne",
-    nl: "nl",
-    no: "no",
-    nso: "nso",
-    ny: "ny",
-    oc: "oc",
-    ory: "ory",
-    pa: "pa",
-    pl: "pl",
-    ps: "ps",
-    pt: "pt",
-    ro: "ro",
+    pt: "pt-BR",
     ru: "ru",
-    sd: "sd",
-    sk: "sk",
-    sl: "sl",
-    sn: "sn",
-    sq: "sq",
-    sr: "sr",
-    sv: "sv",
-    sw: "sw",
-    ta: "ta",
-    te: "te",
-    tg: "tg",
-    th: "th",
     tr: "tr",
-    uk: "uk",
-    umb: "umb",
-    ur: "ur",
-    uz: "uz",
     vi: "vi",
-    wo: "wo",
-    xh: "xh",
-    yo: "yo",
-    yue: "yue",
     zh: "zh",
-    zu: "zu",
+  },
+  languageExact: {
+    "ar-ae": "ar-AE",
+    "ar-eg": "ar-EG",
+    "ar-sa": "ar-SA",
+    "es-es": "es-ES",
+    "es-mx": "es-MX",
+    "pt-br": "pt-BR",
+    "pt-pt": "pt-PT",
   },
   formatWire: "output_format",
-  codecs: ["mp3", "opus"],
-  codecValues: { mp3: "mp3", opus: "opus" },
-  bounds: { speed: { min: 0.5, max: 2 } },
-  extras: {
-    voice_instruction: EXTRA as BytedanceSeedTtsV3Input["voice_instruction"],
-    volume: EXTRA as BytedanceSeedTtsV3Input["volume"],
-    pitch: EXTRA as BytedanceSeedTtsV3Input["pitch"],
-    sample_rate: EXTRA as BytedanceSeedTtsV3Input["sample_rate"],
-  },
+  codecs: [],
+  extras: {},
 } as const;
 
 /**
@@ -864,6 +752,156 @@ const ROW_c1a892 = {
   extras: {},
 } as const;
 
+/**
+ * bytedance/seed-tts/v3.
+ *
+ * The extras are typed from `BytedanceSeedTtsV3Input`, so the value an editor offers here
+ * and the value `fal.tts` validates are one declaration.
+ */
+const ROW_c461e3 = {
+  classes: ["fixedGeometry"],
+  keys: ["text", "voice", "language", "voice_instruction", "speed", "volume", "pitch", "output_format", "sample_rate"],
+  textWire: "text",
+  voiceWire: "voice",
+  voices: ["owen_en", "mason_en", "zendaya_en", "dylan_en", "kayla_en", "megan_en", "valentino_en", "skye_en", "simba_en", "sharron_en", "ryan_en", "blair_en", "sunny_en", "myra_en", "rory_en", "marcus_en", "elliot_en", "stokie_en", "nora_en", "clark_en", "tom_en", "tim_en", "scarlet_en", "sarah_en", "russell_en", "ronald_en", "rachel_en", "elaine_en", "gavin_en", "colin_en", "natasha_en", "michael_kevin_en", "chip_en", "hank_en", "mel_en", "ivy_en", "lynn_en", "knightley_en", "kevin_en", "kate_en", "josiah_en", "josh_en", "joker_en", "joanne_en", "jimmy_en", "blaze_en", "jenny_en", "jane_en", "jamie_en", "jama_en", "wesley_en", "hayley_en", "beau_en", "gollum_en", "godfather_en", "theo_en", "levi_en", "desmond_en", "felix_en", "holly_en", "alfred_en", "jasper_en", "harrison_en", "lisa_en", "grace_en", "roman_en", "simon_en", "dean_en", "peter_en", "grant_en", "spencer_en", "doris_en", "julian_en", "orion_en", "david_en", "dacey_en", "alfie_en", "callum_en", "john_en", "bob_en", "leo_en", "adrian_en", "zoe_en", "brittney_en", "brad_pitt_en", "bill_en", "jones_en", "margaret_en", "charlotte_en", "reagan_en", "mpho_en", "naomi_en", "allison_en", "alex_en", "alberto_en", "rowan_en", "alice_en", "shannon_en", "daphne_en", "imogen_en", "rupert_en", "nigel_en", "wayne_en", "selina_en", "barnaby_en", "tobias_en", "harriet_en", "elspeth_en", "alistair_en", "declan_en", "pigsy_zh", "zhuang_zhou_zh", "lin_zhiya_zh", "tina_zh", "xiao_xue_zh", "he_xiaoyu_zh", "wu_zetian_zh", "xiao_ya_zh", "chen_wen_zh", "su_wan_zh", "chen_rou_zh", "ah_hu_zh", "maomao_zh", "vivi_xi_zh", "chan_ka_zh", "tuanzi_zh", "lin_zhixin_zh", "yueyue_zh", "xiao_yuan_zh", "taozi_zh", "gu_tian_zh", "xiao_tian_zh", "tang_sanzang_zh", "sun_wukong_zh", "sophie_zh", "shi_lang_zh", "sisi_zh", "ye_an_zh", "zi_xin_zh", "lin_tong_zh", "lin_jiaojiao_zh", "yi_chen_zh", "wen_yu_zh", "su_rou_zh", "chen_qing_zh", "lin_qingxin_zh", "nan_da_zh", "zizi_zh", "qing_cang_zh", "qiao_ling_zh", "granny_chen_zh", "peppa_pig_zh", "jane_foster_zh", "meng_bao_zh", "mizai_zh", "meng_ya_zh", "mei_lin_zh", "yun_zhou_zh", "luban_seven_zh", "liu_fei_zh", "liu_chang_zh", "lin_xiao_zh", "lin_xiaomei_zh", "lin_xiaojun_zh", "lingling_zh", "liang_zai_zh", "mianbao_zh", "xiao_dong_zh", "nuan_yang_zh", "kai_yang_zh", "kai_xin_zh", "kai_le_zh", "ji_xin_zh", "ji_mei_zh", "xiao_ming_zh", "jiao_yin_zh", "li_huo_zh", "gu_jie_zh", "su_yu_zh", "gu_yan_zh", "gao_leng_zh", "chen_jing_zh", "yin_jie_zh", "da_yi_zh", "cancan_zh", "xiao_man_zh", "ling_ling_zh", "wan_jun_zh", "xiao_nan_zh", "ayu_id", "bayu_id", "citra_id", "dewi_id", "rizky_id", "prisma_id", "phulia_id", "kyle_id", "adi_id", "arif_id", "ikbal_id", "han_id", "chloe_id", "lestari_id", "bima_id", "gita_id", "nabila_id", "fajar_id", "hendra_id", "kirana_id", "yudi_id", "sri_id", "sabila_id", "melati_id", "siti_id", "stefani_id", "ratna_id", "mega_id", "annisa_id", "bella_id", "sari_id", "indah_id", "dhara_id", "aditya_id", "hindun_id", "putri_id", "riris_id", "rini_id", "umar_id", "safina_id", "shabrina_id", "shindy_id", "sigit_id", "oca_id", "nia_id", "cesna_id", "ronan_id", "elian_id", "crew_id", "celeste_id", "sylvia_id", "clara_id", "hugo_id", "jude_id", "rocco_id", "tita_id", "vina_id", "vio_id", "yuni_id", "zahra_id", "ilham_id", "andre_id", "lia_id", "farida_id", "wulan_id", "yuli_id", "rosida_id", "fera_id", "krisna_id", "cahaya_id", "wahyuni_id", "kezia_id", "etta_id", "wahyu_id", "kenta_ja", "yusuke_ja", "takumi_ja", "oka_ja", "saki_ja", "keikotagawa_ja", "maika_ja", "erikoh_ja", "nanase_ja", "maeda_ja", "nao_ja", "hiro_ja", "emi_ja", "mana_ja", "keita_ja", "haruka_ja", "shota_ja", "kaori_ja", "mayu_ja", "natsuki_ja", "rina_ja", "yuto_ja", "chiaki_ja", "nana_ja", "moe_ja", "kanon_ja", "yuka_ja", "ryota_ja", "kaito_ja", "yosuke_ja", "sakura_ja", "ami_ja", "hinata_ja", "mei_ja", "nanami_ja", "tomomi_ja", "yuko_ja", "reiko_ja", "miharu_ja", "shirou_ja", "minimi_ja", "ken_ja", "lily_ja", "hana_ja", "aoi_ja", "poppy_ja", "bonnie_ja", "ayumi_ja", "nanri_ja", "jiwoo_ko", "soyeon_ko", "eunji_ko", "minji_ko", "shane_ko", "hyunwoo_ko", "jaeho_ko", "minho_ko", "lim_ko", "kyoung_ko", "kangyoo_ko", "seojin_ko", "jinwoo_ko", "momo_ko", "jay_ko", "in_hwan_ko", "haneul_ko", "nari_ko", "yeonhee_ko", "miae_ko", "amir_ms", "qis_ms", "haziq_ms", "naim_ms", "farah_ms", "nurul_ms", "izzah_ms", "aisyah_ms", "hazeem_ms", "hashim_ms", "ham_ms", "syahira_ms", "aiman_ms", "suraya_ms", "syafiq_ms", "nadia_ms", "imran_ms", "wani_ms", "asira_ms", "shiilla_ms", "hasrul_ms", "malay_ms", "chatri_th", "tess_th", "paran_th", "nopparat_th", "natcha_th", "misa_th", "pim_th", "kanya_th", "elle_th", "duang_th", "csbusaba_th", "cake_th", "phoebe_th", "lydia_th", "mildred_th", "valentina_th", "zara_th", "iris_th", "valeria_th", "angpao_th", "jonathan_fil", "hervie_fil", "ed_fil", "jeamafely_fil", "annika_fil", "wumg_vi", "wu_vi", "ruan_vi", "phuong_vi", "partner_vi", "huy_vi", "linh_vi", "ling_vi", "khanh_vi", "hong_vi", "trang_vi", "ngoc_vi", "duc_vi", "khoa_vi", "sana_ur", "yilmaz_tr", "ananya_te", "kiran_te", "aditi_mr", "hetal_gu", "meera_gu", "sven_de", "sammy_de", "stella_de", "anke_de", "ingrid_de", "annie_de", "jessica_de", "alvaro_es", "romina_es", "nico_es", "mateo_es", "javier_es", "rafa_es", "lucia_es", "mariano_es", "paula_es", "marisol_es", "guillem_es", "francisc_es", "emilio_es", "andres_es", "dani_es", "tomas_es", "gracie_es", "pablo_es", "ignacio_es", "angel_es", "carmen_es", "beatriz_es", "gabriel_es", "rocio_es", "pilar_es", "usseau_fr", "mathieu_fr", "elodie_fr", "antoine_fr", "julien_fr", "maurice_fr", "camille_fr", "simone_fr", "laurent_fr", "remi_fr", "cedric_fr", "luca_it", "matteo_it", "enzo_it", "lorenzo_it", "ksenia_ru", "silas_ru", "pavel_ru", "dmitri_ru", "irinae_ru", "oksana_ru", "yuri_ru", "alina_ru", "irina_ru", "ben_ru", "tamer_ru", "svetlana_ru", "amelia_ru", "grigori_ru", "vadim_ru", "vera_ru", "anton_ru", "amani_sw", "zuri_sw", "neema_sw", "zawadi_sw", "migu_es_mx", "marcelo_es_mx", "leslie_es_mx", "derek_es_mx", "gomez_es_mx", "felipe_es_mx", "renata_es_mx", "freya_es_mx", "rosa_es_mx", "lucy_es_mx", "marcos_es_mx", "diego_es_mx", "irene_es_mx", "cstania_es_mx", "leon_es_mx", "mariana_es_mx", "gustavo_es_mx", "cesar_es_mx", "joaquin_es_mx", "itzel_es_mx", "rosario_es_mx", "samuel_es_mx", "karen_es_mx", "kimberly_es_mx", "mary_es_mx", "nancy_es_mx", "rael_pt_br", "toby_pt_br", "camila_pt_br", "mari_pt_br", "arthur_pt_br", "sofia_pt_br", "emma_pt_br", "lola_pt_br", "elena_pt_br", "diana_pt_br", "miles_pt_br", "vincent_pt_br", "walter_pt_br", "sam_pt_br", "ana_pt_br", "bruna_pt_br", "rafael_pt_br", "thiago_pt_br", "malena_es_ar", "youssef_ar", "rmya_ar", "fatma_ar", "dina_ar", "karim_ar", "yasmin_ar", "rania_ar"],
+  speedWire: "speed",
+  languageWire: "language",
+  languages: ["af", "am", "ar", "as", "ast", "az", "be", "bg", "bn", "bs", "ca", "ceb", "ckb", "cs", "cy", "da", "de", "el", "en", "es", "et", "fa", "fi", "fil", "fr", "fuv", "gl", "gu", "ha", "he", "hi", "hr", "hu", "hy", "id", "ig", "is", "it", "ja", "jv", "ka", "kam", "kea", "kk", "km", "kn", "ko", "ky", "lb", "lg", "ln", "lo", "lt", "luo", "lv", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "ne", "nl", "no", "nso", "ny", "oc", "ory", "pa", "pl", "ps", "pt", "ro", "ru", "sd", "sk", "sl", "sn", "sq", "sr", "sv", "sw", "ta", "te", "tg", "th", "tr", "uk", "umb", "ur", "uz", "vi", "wo", "xh", "yo", "yue", "zh", "zu"],
+  languageValues: {
+    af: "af",
+    am: "am",
+    ar: "ar",
+    as: "as",
+    ast: "ast",
+    az: "az",
+    be: "be",
+    bg: "bg",
+    bn: "bn",
+    bs: "bs",
+    ca: "ca",
+    ceb: "ceb",
+    ckb: "ckb",
+    cs: "cs",
+    cy: "cy",
+    da: "da",
+    de: "de",
+    el: "el",
+    en: "en",
+    es: "es",
+    et: "et",
+    fa: "fa",
+    fi: "fi",
+    fil: "fil",
+    fr: "fr",
+    fuv: "fuv",
+    gl: "gl",
+    gu: "gu",
+    ha: "ha",
+    he: "he",
+    hi: "hi",
+    hr: "hr",
+    hu: "hu",
+    hy: "hy",
+    id: "id",
+    ig: "ig",
+    is: "is",
+    it: "it",
+    ja: "ja",
+    jv: "jv",
+    ka: "ka",
+    kam: "kam",
+    kea: "kea",
+    kk: "kk",
+    km: "km",
+    kn: "kn",
+    ko: "ko",
+    ky: "ky",
+    lb: "lb",
+    lg: "lg",
+    ln: "ln",
+    lo: "lo",
+    lt: "lt",
+    luo: "luo",
+    lv: "lv",
+    mi: "mi",
+    mk: "mk",
+    ml: "ml",
+    mn: "mn",
+    mr: "mr",
+    ms: "ms",
+    mt: "mt",
+    my: "my",
+    ne: "ne",
+    nl: "nl",
+    no: "no",
+    nso: "nso",
+    ny: "ny",
+    oc: "oc",
+    ory: "ory",
+    pa: "pa",
+    pl: "pl",
+    ps: "ps",
+    pt: "pt",
+    ro: "ro",
+    ru: "ru",
+    sd: "sd",
+    sk: "sk",
+    sl: "sl",
+    sn: "sn",
+    sq: "sq",
+    sr: "sr",
+    sv: "sv",
+    sw: "sw",
+    ta: "ta",
+    te: "te",
+    tg: "tg",
+    th: "th",
+    tr: "tr",
+    uk: "uk",
+    umb: "umb",
+    ur: "ur",
+    uz: "uz",
+    vi: "vi",
+    wo: "wo",
+    xh: "xh",
+    yo: "yo",
+    yue: "yue",
+    zh: "zh",
+    zu: "zu",
+  },
+  languageExact: {
+    "en-gb": "en-GB",
+    "es-mx": "es-MX",
+    "pt-br": "pt-BR",
+    "zh-cn-x-beijing": "zh-CN-x-beijing",
+    "zh-cn-x-changsha": "zh-CN-x-changsha",
+    "zh-cn-x-dongbei": "zh-CN-x-dongbei",
+    "zh-cn-x-henan": "zh-CN-x-henan",
+    "zh-cn-x-hubei": "zh-CN-x-hubei",
+    "zh-cn-x-kejia": "zh-CN-x-kejia",
+    "zh-cn-x-minnan": "zh-CN-x-minnan",
+    "zh-cn-x-nanchang": "zh-CN-x-nanchang",
+    "zh-cn-x-nanjing": "zh-CN-x-nanjing",
+    "zh-cn-x-shaanxi": "zh-CN-x-shaanxi",
+    "zh-cn-x-shandong": "zh-CN-x-shandong",
+    "zh-cn-x-shanghai": "zh-CN-x-shanghai",
+    "zh-cn-x-sichuan": "zh-CN-x-sichuan",
+    "zh-cn-x-taiwan": "zh-CN-x-taiwan",
+    "zh-cn-x-tangshan": "zh-CN-x-tangshan",
+    "zh-cn-x-tianjin": "zh-CN-x-tianjin",
+  },
+  formatWire: "output_format",
+  codecs: ["mp3", "opus"],
+  codecValues: { mp3: "mp3", opus: "opus" },
+  bounds: { speed: { min: 0.5, max: 2 } },
+  extras: {
+    voice_instruction: EXTRA as BytedanceSeedTtsV3Input["voice_instruction"],
+    volume: EXTRA as BytedanceSeedTtsV3Input["volume"],
+    pitch: EXTRA as BytedanceSeedTtsV3Input["pitch"],
+    sample_rate: EXTRA as BytedanceSeedTtsV3Input["sample_rate"],
+  },
+} as const;
+
 /** fal-ai/kokoro/brazilian-portuguese. */
 const ROW_d1bb15 = {
   classes: ["fixedGeometry"],
@@ -890,42 +928,36 @@ const ROW_f079a6 = {
   extras: {},
 } as const;
 
-/** xai/tts/v1. */
-const ROW_f31987 = {
+/**
+ * bytedance/seed-audio-1.5/text-to-audio.
+ *
+ * The extras are typed from `BytedanceSeedAudio15TextToAudioInput`, so the value an editor
+ * offers here and the value `fal.tts` validates are one declaration.
+ */
+const ROW_f52ec8 = {
   classes: ["fixedGeometry"],
-  keys: ["text", "voice", "language", "output_format"],
-  textWire: "text",
-  voiceWire: "voice",
-  voices: ["carina", "zagan", "helix", "orion", "luna", "iris", "altair", "zenith", "perseus", "helios", "lux", "kepler", "rigel", "cosmo", "celeste", "ursa", "sirius", "lumen", "castor", "naksh", "atlas", "aurora", "liora", "ara", "eve", "leo", "rex", "sal"],
-  languageWire: "language",
-  languages: ["ar", "bn", "de", "en", "es", "fr", "hi", "id", "it", "ja", "ko", "pt", "ru", "tr", "vi", "zh"],
-  languageValues: {
-    ar: "ar-EG",
-    bn: "bn",
-    de: "de",
-    en: "en",
-    es: "es-MX",
-    fr: "fr",
-    hi: "hi",
-    id: "id",
-    it: "it",
-    ja: "ja",
-    ko: "ko",
-    pt: "pt-BR",
-    ru: "ru",
-    tr: "tr",
-    vi: "vi",
-    zh: "zh",
-  },
+  keys: ["prompt", "audio_urls", "image_url", "output_format", "sample_rate", "speed", "volume", "pitch", "enable_safety_checker"],
+  textWire: "prompt",
+  speedWire: "speed",
   formatWire: "output_format",
-  codecs: [],
-  extras: {},
+  codecs: ["mp3", "opus", "pcm_s16le"],
+  codecValues: { mp3: "mp3", opus: "ogg_opus", pcm_s16le: "wav" },
+  pcmRawWire: "pcm",
+  bounds: { speed: { min: 0.5, max: 2 } },
+  extras: {
+    audio_urls: EXTRA as BytedanceSeedAudio15TextToAudioInput["audio_urls"],
+    image_url: EXTRA as BytedanceSeedAudio15TextToAudioInput["image_url"],
+    sample_rate: EXTRA as BytedanceSeedAudio15TextToAudioInput["sample_rate"],
+    volume: EXTRA as BytedanceSeedAudio15TextToAudioInput["volume"],
+    pitch: EXTRA as BytedanceSeedAudio15TextToAudioInput["pitch"],
+    enable_safety_checker: EXTRA as BytedanceSeedAudio15TextToAudioInput["enable_safety_checker"],
+  },
 } as const;
 
 export const FAL_TTS_PARAM_SHAPES = {
-  "bytedance/seed-audio-1.5/text-to-audio": ROW_4ad69f,
-  "bytedance/seed-tts/v3": ROW_99ddf0,
-  "fal-ai/bytedance/seed-speech/tts/v2": ROW_6e0c9e,
+  "bytedance/seed-audio-1.5/text-to-audio": ROW_f52ec8,
+  "bytedance/seed-tts/v3": ROW_c461e3,
+  "fal-ai/bytedance/seed-speech/tts/v2": ROW_5be94f,
   "fal-ai/chatterbox/text-to-speech": ROW_1c1fbd,
   "fal-ai/chatterbox/text-to-speech/multilingual": ROW_9ef7c2,
   "fal-ai/elevenlabs/tts/eleven-v3": ROW_0429cb,
@@ -947,7 +979,7 @@ export const FAL_TTS_PARAM_SHAPES = {
   "fal-ai/minimax/speech-2.8-hd": ROW_6e87a1,
   "fal-ai/minimax/speech-2.8-turbo": ROW_6e87a1,
   "fal-ai/qwen-3-tts/text-to-speech/1.7b": ROW_646314,
-  "xai/tts/v1": ROW_f31987,
+  "xai/tts/v1": ROW_978790,
 } as const satisfies Record<string, FalParamShape>;
 
 /**

@@ -31,7 +31,7 @@ import type { ValidateOptions } from "../../core/options";
 import type { ValidateResult } from "../../core/result";
 import type { ModelInfo } from "../../core/catalog-types";
 import type { EndpointConstraints } from "../../core/constraint-types";
-import { models } from "./models";
+import { flux3VideoModels } from "./models";
 import { bflModelUrl, bflUserField, type BflSdkTargets } from "./image";
 import { flux3VideoCostUSD, type Flux3VideoResolution } from "./pricing";
 
@@ -377,6 +377,22 @@ function checkFlux3VideoMode(
       });
     }
   }
+
+  if (raw.draft === true && raw.resolution !== undefined && raw.resolution !== "hd") {
+    ctx.report({
+      code: "invalid_shape",
+      path: ["resolution"],
+      model,
+      message:
+        '`draft: true` always renders at `"hd"`; combining `draft: true` with ' +
+        `\`resolution: ${JSON.stringify(raw.resolution)}\` is rejected by BFL.`,
+      meta: {
+        value: raw.resolution,
+        allowed: ["hd"],
+        source: "https://docs.bfl.ml/flux_3/flux3_video.md",
+      },
+    });
+  }
 }
 
 function estimateFlux3Video(params: Flux3VideoParams) {
@@ -410,11 +426,15 @@ function finalizeFlux3Video(params: Flux3VideoParams): unknown {
   );
 }
 
+const FLUX_3_VIDEO_CATALOG = {
+  "flux-3-video": flux3VideoModels["flux-3-video"],
+} as const;
+
 const videoValidator = createValidator<Flux3VideoParams, unknown>({
   endpoint: "black-forest-labs.video",
   schema: flux3VideoSchema,
   modelId: (params) => params.model ?? FLUX_3_VIDEO_MODEL_ID,
-  catalog: models,
+  catalog: FLUX_3_VIDEO_CATALOG,
   checks: [checkFlux3VideoMode],
   estimate: estimateFlux3Video,
   finalize: finalizeFlux3Video,
@@ -442,6 +462,11 @@ export const video = videoValidator as unknown as {
 
 /** `POST /v1/flux-tools/video-edit-v1` (`Flux3VideoVE2VNamedInputs`). */
 export interface Flux3VideoEditParams {
+  /**
+   * Optional route selector — stripped from the wire body. Defaults to
+   * `"flux-tools/video-edit-v1"`.
+   */
+  model?: "flux-tools/video-edit-v1" | (string & {});
   /** The video to edit, an http(s) URL or base64-encoded mp4. REQUIRED. */
   video: string;
   /** Edit instruction (1–4096 chars). REQUIRED. */
@@ -453,6 +478,7 @@ export interface Flux3VideoEditParams {
 }
 
 const videoEditSchema = z.looseObject({
+  model: z.string().optional(),
   video: z.string().min(1, "video is required"),
   prompt: z
     .string()
@@ -463,24 +489,29 @@ const videoEditSchema = z.looseObject({
 });
 
 function finalizeVideoEdit(params: Flux3VideoEditParams): unknown {
+  const { model, ...body } = params;
   return toValidated(
-    params,
+    body,
     {
-      url: FLUX_VIDEO_EDIT_URL,
+      url: bflModelUrl(model ?? FLUX_VIDEO_EDIT_MODEL_ID),
       method: "POST",
       headers: JSON_HEADERS,
     },
     {
-      sdk: { "black-forest-labs": () => params },
+      sdk: { "black-forest-labs": () => body },
     },
   );
 }
 
+const FLUX_VIDEO_EDIT_CATALOG = {
+  "flux-tools/video-edit-v1": flux3VideoModels["flux-tools/video-edit-v1"],
+} as const;
+
 const videoEditValidator = createValidator<Flux3VideoEditParams, unknown>({
   endpoint: "black-forest-labs.videoEdit",
   schema: videoEditSchema,
-  modelId: () => FLUX_VIDEO_EDIT_MODEL_ID,
-  catalog: models,
+  modelId: (params) => params.model ?? FLUX_VIDEO_EDIT_MODEL_ID,
+  catalog: FLUX_VIDEO_EDIT_CATALOG,
   // Output clip duration is not present in the request (URL/base64), so no
   // pre-flight cost estimate is fabricated.
   estimate: () => ({}),
@@ -495,11 +526,11 @@ export const videoEdit = videoEditValidator as unknown as {
   <T extends Flux3VideoEditParams>(
     params: T & ExactKeys<T, Flux3VideoEditParams>,
     options?: ValidateOptions<T>,
-  ): Validated<T, BflSdkTargets<T>>;
+  ): Validated<Omit<T, "model">, BflSdkTargets<Omit<T, "model">>>;
   safe<T extends Flux3VideoEditParams>(
     params: T & ExactKeys<T, Flux3VideoEditParams>,
     options?: ValidateOptions<T>,
-  ): ValidateResult<Validated<T, BflSdkTargets<T>>>;
+  ): ValidateResult<Validated<Omit<T, "model">, BflSdkTargets<Omit<T, "model">>>>;
   constraintsFor(modelId: string): EndpointConstraints[];
 };
 
@@ -569,11 +600,15 @@ function finalizeVideoUpscale(params: Flux3VideoUpscaleParams): unknown {
   );
 }
 
+const FLUX_VIDEO_UPSCALE_CATALOG = {
+  "flux-tools/video-upscale-v1": flux3VideoModels["flux-tools/video-upscale-v1"],
+} as const;
+
 const videoUpscaleValidator = createValidator<Flux3VideoUpscaleParams, unknown>({
   endpoint: "black-forest-labs.videoUpscale",
   schema: videoUpscaleSchema,
   modelId: (params) => params.model ?? FLUX_VIDEO_UPSCALE_MODEL_ID,
-  catalog: models,
+  catalog: FLUX_VIDEO_UPSCALE_CATALOG,
   // Billed per megapixel-second; input dimensions and duration are unknown
   // from a URL or base64 payload, so no pre-flight estimate is emitted.
   estimate: () => ({}),

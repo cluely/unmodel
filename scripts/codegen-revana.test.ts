@@ -442,9 +442,9 @@ describe("codegen-revana on the committed snapshot", () => {
     expect(row("shapes-video.gen.ts", "kling-2.1-master")).not.toContain("resolutions");
   });
 
-  test("recraft-crisp-upscale: an upscaler takes a picture or a clip", () => {
+  test("recraft-crisp-upscale: an image upscaler takes a picture from its input_schema", () => {
     expect(row("shapes-image.gen.ts", "recraft-crisp-upscale")).toContain(
-      'media: ["image_url", "video_url"]',
+      'media: ["image_url"]',
     );
   });
 

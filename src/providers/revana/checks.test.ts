@@ -406,10 +406,10 @@ describe("the eight second names no Revana page has", () => {
     expect(edit({ model: "edit-only", input: { prompt: "a", reference_images: [IMG] } }).ok).toBe(true);
   });
 
-  test("`reference_videos` is `video_urls`, which only SeedanceInput has", () => {
+  test("`reference_videos` is `video_urls`, refused on models without it", () => {
     expect(errors("seedance-2.5", { prompt: "a", reference_videos: [VID] })).toEqual([]);
     expect(errors("t2v-i2v", { prompt: "a", reference_videos: [VID] })).toEqual(["unsupported_param@input.reference_videos"]);
-    expect(messages("t2v-i2v", { prompt: "a", reference_videos: [VID] })[0]).toContain("`ModelInput`, which has no `video_urls`");
+    expect(messages("t2v-i2v", { prompt: "a", reference_videos: [VID] })[0]).toContain("does not take `input.reference_videos`");
     expect(errors("nemesis", { video_url: VID, image_urls: [IMG], reference_videos: [VID] })).toEqual([
       "unsupported_param@input.reference_videos",
     ]);

@@ -43,7 +43,7 @@ import type { ValidateOptions } from "../../core/options";
 import type { ValidateResult } from "../../core/result";
 import type { FutureModelId, ModelInfo } from "../../core/catalog-types";
 import type { EndpointConstraints } from "../../core/constraint-types";
-import { models } from "./models";
+import { flux3ImageModels } from "./models";
 import { bflModelUrl, bflUserField, type BflSdkTargets } from "./image";
 import { imageFlux3Constraints } from "./constraints";
 import { flux3ImageCostUSD, type Flux31ImageMode } from "./pricing";
@@ -586,7 +586,7 @@ const validator = createValidator<AnyFlux3ImageBody, unknown>({
   endpoint: "black-forest-labs.imageFlux3",
   schema: flux3ImageSchema,
   modelId: (params) => params.model,
-  catalog: models,
+  catalog: flux3ImageModels,
   constraints: imageFlux3Constraints,
   checks: [checkPerModelEnums, checkDimensions, checkImagesAndBoxes],
   estimate,

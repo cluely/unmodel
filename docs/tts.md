@@ -1,6 +1,6 @@
 # Text-to-speech integrator's matrix
 
-Twenty providers, one `tts()`. What follows is the per-provider wire detail that a
+Twenty-one providers, one `tts()`. What follows is the per-provider wire detail that a
 canonical vocabulary deliberately hides: where the request goes, which header the
 credential rides in, where the audio comes back, and which endpoint quirks are silent
 no-ops rather than errors.
@@ -58,6 +58,7 @@ every row because all twenty are JSON endpoints.
 | `stepfun` | POST | `https://api.stepfun.ai/v1/audio/speech` | `content-type: application/json` |
 | `breezeblue` | POST | `https://api.breeze.blue/v1/text-to-speech/VOICE_ID` | `content-type: application/json` |
 | `alibaba` | POST | `https://dashscope-intl.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation` | `content-type: application/json` |
+| `bytedance` | POST | `https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations` | `content-type: application/json` |
 | `inworld` | POST | `https://api.inworld.ai/tts/v1/voice` | `content-type: application/json` |
 | `fal` | POST | `https://queue.fal.run/fal-ai/kokoro/american-english` | `content-type: application/json` |
 | `revana` | POST | `https://api.revana.si/v1/generations` | `content-type: application/json` |
@@ -92,6 +93,7 @@ not of the endpoint, so it does not vary by route:
 | `stepfun` | `authorization` | `Bearer <key>` |
 | `breezeblue` | `xi-api-key` | bare key |
 | `alibaba` | `Authorization` | `Bearer <key>` |
+| `bytedance` | `Authorization` | `Bearer <key>` |
 | `inworld` | `authorization` | `Basic <key>` |
 | `fal` | `Authorization` | `Key <key>` |
 | `revana` | `Authorization` | `Bearer <key>` |
@@ -131,6 +133,7 @@ Three shapes: flat (one answer), `byRequestField` (one request field decides), a
 | `stepfun` | `STEPFUN_TTS_DELIVERY` | by `stream_format` — raw bytes, or an SSE stream |
 | `breezeblue` | `BREEZEBLUE_TTS_DELIVERY` | by the `delivery` query param — raw bytes, or a 202 job whose audio is a second request away |
 | `alibaba` | `ALIBABA_TTS_DELIVERY` | by `stream` — a 24-hour WAV URL inside the JSON, or Base64-PCM SSE frames |
+| `bytedance` | `BYTEDANCE_TTS_DELIVERY` | flat: audio URLs inside JSON (`content.audios[].url`) |
 | `inworld` | `INWORLD_TTS_DELIVERY` | flat: base64 inside the JSON |
 | `fal` | `FAL_TTS_DELIVERY` | flat: a URL inside the JSON — but of the QUEUE RESULT document, not of the submit response |
 | `revana` | `REVANA_TTS_DELIVERY` | flat: a URL inside the JSON — but of the `Generation` a POLL answers, not of the create response |
@@ -142,13 +145,14 @@ this library reads a response body off a `TtsDeliverySpec`.
 
 ## Response checkers
 
-Four of the twenty ship one. A checker inspects a *decoded* response for quality and
+Five of the twenty-one ship one. A checker inspects a *decoded* response for quality and
 usage signals; where a route answers raw bytes there is nothing to inspect, and where it
 answers a JSON envelope carrying no signal beyond the audio itself there is nothing
 worth reporting.
 
 | Provider | Checker | What it is for |
 | --- | --- | --- |
+| `bytedance` | `checkTts` from `unmodel/bytedance` | ModelArk's `/api/v3/contents/generations` returns JSON (`content.audios[].url` + `usage.duration_ms` / `usage.final_duration_ms`). `checkTts` reports `empty_audio` when no audio URL is returned, surfaces in-band `error` envelopes without billing them, and prices successful calls from reported duration (`$0.15/min` text/ref-audio/ref-image, `$0.60/min` video dubbing/translation, `$0.90/min` ref-video, `$0.05/min` track separation via `SEED_AUDIO_1_5_RATES_PER_MINUTE`). |
 | `google` | `checkTts` from `unmodel/google` | Gemini serves TTS on the shared `:generateContent` route, so a response can finish `STOP` and cleanly contain *text* tokens instead of audio. That case is reported as `invalid_shape` / `empty_audio`, naming retry as the documented remedy, alongside the usual finish-reason and safety-block warnings. |
 | `murf` | `checkTts` from `unmodel/murf` | `/v1/speech/generate` answers JSON (`audioFile`, `audioLengthInSeconds`, `remainingCharacterCount`, `wordDurations`). `/v1/speech/stream` answers an audio stream and has none. |
 | `resemble` | `checkTts` from `unmodel/resemble` | The synchronous `/synthesize` answers JSON with `success` and `issues` fields to surface. `success` is the outcome, so it rides on `finishReason` (`"success"` / `"failure"`) rather than being inferred from the warning count; the `issues` entries are the findings. The streaming `/stream` route answers a chunked WAV stream and has none. |

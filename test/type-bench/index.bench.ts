@@ -49,11 +49,11 @@ bench("chat: media path declaration", () => {
 
 bench("catalog: typed provider access", () => {
   return getProviderTyped("openai");
-}).types([1740, "instantiations"]);
+}).types([2695, "instantiations"]);
 
 bench("tts: unified pack call", () => {
   return tts.safe({ model: "openai/tts-1", text: "hello", voice: "alloy" });
-}).types([20352, "instantiations"]);
+}).types([23984, "instantiations"]);
 
 /**
  * `unmodel/image-edit`: one call against the ready pack.
@@ -151,7 +151,7 @@ bench("revana: a video call narrowed by its model's row", () => {
     model: "veo-3.1",
     input: { prompt: "a fox", resolution: "1080p", duration: 8, audio: true },
   });
-}).types([22614, "instantiations"]);
+}).types([26793, "instantiations"]);
 
 /**
  * The same model on Revana's queue route, where the input is the whole body.
@@ -172,7 +172,7 @@ bench("revana: the same call on the queue route", () => {
     duration: "8s",
     audio: true,
   });
-}).types([28293, "instantiations"]);
+}).types([33793, "instantiations"]);
 
 /**
  * Higgsfield: one call at an address serving 87 routes, typed from the one

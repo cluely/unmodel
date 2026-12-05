@@ -106,6 +106,8 @@ describe("revana.checkChat", () => {
 
   test("a response with no stated cost falls back to the catalog rates", () => {
     const { cost_usd: _, ...usage } = recorded["usage"] as Record<string, unknown>;
-    expect(checkChat({ ...recorded, usage }).costUSD).toBeCloseTo(0.0000028, 10);
+    const rates = chatModels["gpt-6-luna"].cost!;
+    const expected = (8 * rates.input! + 4 * rates.output!) / 1_000_000;
+    expect(checkChat({ ...recorded, usage }).costUSD).toBeCloseTo(expected, 10);
   });
 });

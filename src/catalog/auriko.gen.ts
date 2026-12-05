@@ -58,7 +58,7 @@ export const models = {
     releaseDate: "2026-02-17",
     lastUpdated: "2026-03-13",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
-    limit: { context: 1000000, output: 64000 },
+    limit: { context: 1000000, output: 128000 },
     cost: { input: 3, output: 15, cacheRead: 0.3, cacheWrite: 3.75 },
   },
   "deepseek-v4-flash": {
@@ -81,7 +81,7 @@ export const models = {
   "deepseek-v4-pro": {
     id: "deepseek-v4-pro",
     name: "DeepSeek V4 Pro",
-    family: "deepseek-thinking",
+    family: "deepseek-pro",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -159,7 +159,7 @@ export const models = {
     releaseDate: "2026-04-07",
     lastUpdated: "2026-04-07",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 200000, output: 131072 },
+    limit: { context: 202752, output: 131072 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
   },
   "grok-4.3": {
@@ -181,7 +181,7 @@ export const models = {
   "kimi-k2.5": {
     id: "kimi-k2.5",
     name: "Kimi K2.5",
-    family: "kimi-k2",
+    family: "kimi",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -198,7 +198,7 @@ export const models = {
   "kimi-k2.6": {
     id: "kimi-k2.6",
     name: "Kimi K2.6",
-    family: "kimi-k2",
+    family: "kimi",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -215,7 +215,7 @@ export const models = {
   "minimax-m2-7": {
     id: "minimax-m2-7",
     name: "MiniMax-M2.7",
-    family: "minimax",
+    family: "minimax-m",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -230,7 +230,7 @@ export const models = {
   "minimax-m2-7-highspeed": {
     id: "minimax-m2-7-highspeed",
     name: "MiniMax-M2.7-highspeed",
-    family: "minimax",
+    family: "minimax-m",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -245,13 +245,12 @@ export const models = {
   "qwen-3.6-plus": {
     id: "qwen-3.6-plus",
     name: "Qwen3.6 Plus",
-    family: "qwen",
+    family: "qwen-plus",
     attachment: true,
     reasoning: true,
     toolCall: true,
     temperature: true,
     openWeights: false,
-    knowledge: "2025-04",
     releaseDate: "2026-04-02",
     lastUpdated: "2026-04-02",
     modalities: { input: ["text", "image", "video"], output: ["text"] },

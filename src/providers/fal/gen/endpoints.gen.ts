@@ -3,16 +3,36 @@
 // Committed snapshots:
 //   data/fal/openapi/alibaba__qwen-image-3__edit.json
 //   data/fal/openapi/argil__avatars__audio-to-video.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__edit-image.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__fast__edit-image.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__fast__text-to-image.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__text-to-image.json
 //   data/fal/openapi/blackforestlabs__flux-video-upscale.json
 //   data/fal/openapi/bria__fibo-edit__relight.json
+//   data/fal/openapi/bytedance__seed-audio-1.5__text-to-audio.json
+//   data/fal/openapi/bytedance__seed-tts__v3.json
+//   data/fal/openapi/bytedance__seedance-2.0__fast__image-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__fast__reference-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__fast__text-to-video.json
 //   data/fal/openapi/bytedance__seedance-2.0__image-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__mini__image-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__mini__reference-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__mini__text-to-video.json
 //   data/fal/openapi/bytedance__seedance-2.0__text-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__us__image-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__us__reference-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__us__text-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.5__draft__complete.json
 //   data/fal/openapi/bytedance__seedance-2.5__flash__image-to-video.json
 //   data/fal/openapi/bytedance__seedance-2.5__flash__reference-to-video.json
 //   data/fal/openapi/bytedance__seedance-2.5__flash__text-to-video.json
 //   data/fal/openapi/bytedance__seedance-2.5__image-to-video.json
 //   data/fal/openapi/bytedance__seedance-2.5__reference-to-video.json
 //   data/fal/openapi/bytedance__seedance-2.5__text-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.5__us__draft__complete.json
+//   data/fal/openapi/bytedance__seedance-2.5__us__image-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.5__us__reference-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.5__us__text-to-video.json
 //   data/fal/openapi/bytedance__seedream__v5__pro__edit.json
 //   data/fal/openapi/bytedance__seedream__v5__pro__text-to-image.json
 //   data/fal/openapi/cassetteai__sound-effects-generator.json
@@ -152,6 +172,7 @@
 //   data/fal/openapi/google__gemini-omni-flash.json
 //   data/fal/openapi/google__nano-banana-2-lite.json
 //   data/fal/openapi/hitem3d__hi3d__v3.0__image-to-3d.json
+//   data/fal/openapi/hunyuan-3d__v3.6__image-to-3d.json
 //   data/fal/openapi/ideogram__v4.json
 //   data/fal/openapi/krea__v2__large__text-to-image.json
 //   data/fal/openapi/krea__v2__medium__text-to-image.json
@@ -213,8 +234,10 @@ export const FAL_AVATAR_ENDPOINTS = [
 
 export type FalAvatarEndpointId = (typeof FAL_AVATAR_ENDPOINTS)[number];
 
-/** Every fal endpoint unmodel serves as `fal.image` — 34 of them. */
+/** Every fal endpoint unmodel serves as `fal.image` — 36 of them. */
 export const FAL_IMAGE_ENDPOINTS = [
+  "blackforestlabs/flux-3.1/fast/text-to-image",
+  "blackforestlabs/flux-3.1/text-to-image",
   "bytedance/seedream/v5/pro/text-to-image",
   "fal-ai/bytedance/seedream/v4.5/text-to-image",
   "fal-ai/flux-2",
@@ -253,9 +276,11 @@ export const FAL_IMAGE_ENDPOINTS = [
 
 export type FalImageEndpointId = (typeof FAL_IMAGE_ENDPOINTS)[number];
 
-/** Every fal endpoint unmodel serves as `fal.imageEdit` — 20 of them. */
+/** Every fal endpoint unmodel serves as `fal.imageEdit` — 22 of them. */
 export const FAL_IMAGE_EDIT_ENDPOINTS = [
   "alibaba/qwen-image-3/edit",
+  "blackforestlabs/flux-3.1/edit-image",
+  "blackforestlabs/flux-3.1/fast/edit-image",
   "bria/fibo-edit/relight",
   "bytedance/seedream/v5/pro/edit",
   "fal-ai/bytedance/seedream/v4.5/edit",
@@ -336,7 +361,7 @@ export const FAL_STT_ENDPOINTS = [
 
 export type FalSttEndpointId = (typeof FAL_STT_ENDPOINTS)[number];
 
-/** Every fal endpoint unmodel serves as `fal.threeD` — 19 of them. */
+/** Every fal endpoint unmodel serves as `fal.threeD` — 20 of them. */
 export const FAL_THREE_D_ENDPOINTS = [
   "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
   "fal-ai/hunyuan-3d/v3.1/pro/text-to-3d",
@@ -349,6 +374,7 @@ export const FAL_THREE_D_ENDPOINTS = [
   "fal-ai/trellis-2",
   "fal-ai/triposr",
   "hitem3d/hi3d/v3.0/image-to-3d",
+  "hunyuan-3d/v3.6/image-to-3d",
   "meshy/v7/image-to-3d",
   "meshy/v7/text-to-3d",
   "tripo3d/h3.1/image-to-3d",
@@ -361,8 +387,10 @@ export const FAL_THREE_D_ENDPOINTS = [
 
 export type FalThreeDEndpointId = (typeof FAL_THREE_D_ENDPOINTS)[number];
 
-/** Every fal endpoint unmodel serves as `fal.tts` — 23 of them. */
+/** Every fal endpoint unmodel serves as `fal.tts` — 25 of them. */
 export const FAL_TTS_ENDPOINTS = [
+  "bytedance/seed-audio-1.5/text-to-audio",
+  "bytedance/seed-tts/v3",
   "fal-ai/bytedance/seed-speech/tts/v2",
   "fal-ai/chatterbox/text-to-speech",
   "fal-ai/chatterbox/text-to-speech/multilingual",
@@ -407,16 +435,30 @@ export const FAL_UPSCALE_ENDPOINTS = [
 
 export type FalUpscaleEndpointId = (typeof FAL_UPSCALE_ENDPOINTS)[number];
 
-/** Every fal endpoint unmodel serves as `fal.video` — 38 of them. */
+/** Every fal endpoint unmodel serves as `fal.video` — 52 of them. */
 export const FAL_VIDEO_ENDPOINTS = [
+  "bytedance/seedance-2.0/fast/image-to-video",
+  "bytedance/seedance-2.0/fast/reference-to-video",
+  "bytedance/seedance-2.0/fast/text-to-video",
   "bytedance/seedance-2.0/image-to-video",
+  "bytedance/seedance-2.0/mini/image-to-video",
+  "bytedance/seedance-2.0/mini/reference-to-video",
+  "bytedance/seedance-2.0/mini/text-to-video",
   "bytedance/seedance-2.0/text-to-video",
+  "bytedance/seedance-2.0/us/image-to-video",
+  "bytedance/seedance-2.0/us/reference-to-video",
+  "bytedance/seedance-2.0/us/text-to-video",
+  "bytedance/seedance-2.5/draft/complete",
   "bytedance/seedance-2.5/flash/image-to-video",
   "bytedance/seedance-2.5/flash/reference-to-video",
   "bytedance/seedance-2.5/flash/text-to-video",
   "bytedance/seedance-2.5/image-to-video",
   "bytedance/seedance-2.5/reference-to-video",
   "bytedance/seedance-2.5/text-to-video",
+  "bytedance/seedance-2.5/us/draft/complete",
+  "bytedance/seedance-2.5/us/image-to-video",
+  "bytedance/seedance-2.5/us/reference-to-video",
+  "bytedance/seedance-2.5/us/text-to-video",
   "fal-ai/kling-video/o1/video-to-video/edit",
   "fal-ai/kling-video/o3/pro/video-to-video/edit",
   "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
@@ -455,16 +497,36 @@ export type FalVideoEndpointId = (typeof FAL_VIDEO_ENDPOINTS)[number];
 export const FAL_ENDPOINTS = [
   "alibaba/qwen-image-3/edit",
   "argil/avatars/audio-to-video",
+  "blackforestlabs/flux-3.1/edit-image",
+  "blackforestlabs/flux-3.1/fast/edit-image",
+  "blackforestlabs/flux-3.1/fast/text-to-image",
+  "blackforestlabs/flux-3.1/text-to-image",
   "blackforestlabs/flux-video-upscale",
   "bria/fibo-edit/relight",
+  "bytedance/seed-audio-1.5/text-to-audio",
+  "bytedance/seed-tts/v3",
+  "bytedance/seedance-2.0/fast/image-to-video",
+  "bytedance/seedance-2.0/fast/reference-to-video",
+  "bytedance/seedance-2.0/fast/text-to-video",
   "bytedance/seedance-2.0/image-to-video",
+  "bytedance/seedance-2.0/mini/image-to-video",
+  "bytedance/seedance-2.0/mini/reference-to-video",
+  "bytedance/seedance-2.0/mini/text-to-video",
   "bytedance/seedance-2.0/text-to-video",
+  "bytedance/seedance-2.0/us/image-to-video",
+  "bytedance/seedance-2.0/us/reference-to-video",
+  "bytedance/seedance-2.0/us/text-to-video",
+  "bytedance/seedance-2.5/draft/complete",
   "bytedance/seedance-2.5/flash/image-to-video",
   "bytedance/seedance-2.5/flash/reference-to-video",
   "bytedance/seedance-2.5/flash/text-to-video",
   "bytedance/seedance-2.5/image-to-video",
   "bytedance/seedance-2.5/reference-to-video",
   "bytedance/seedance-2.5/text-to-video",
+  "bytedance/seedance-2.5/us/draft/complete",
+  "bytedance/seedance-2.5/us/image-to-video",
+  "bytedance/seedance-2.5/us/reference-to-video",
+  "bytedance/seedance-2.5/us/text-to-video",
   "bytedance/seedream/v5/pro/edit",
   "bytedance/seedream/v5/pro/text-to-image",
   "cassetteai/sound-effects-generator",
@@ -604,6 +666,7 @@ export const FAL_ENDPOINTS = [
   "google/gemini-omni-flash",
   "google/nano-banana-2-lite",
   "hitem3d/hi3d/v3.0/image-to-3d",
+  "hunyuan-3d/v3.6/image-to-3d",
   "ideogram/v4",
   "krea/v2/large/text-to-image",
   "krea/v2/medium/text-to-image",
@@ -647,16 +710,36 @@ export type FalEndpointId = (typeof FAL_ENDPOINTS)[number];
 export const FAL_ENDPOINT_VERBS = {
   "alibaba/qwen-image-3/edit": "imageEdit",
   "argil/avatars/audio-to-video": "avatar",
+  "blackforestlabs/flux-3.1/edit-image": "imageEdit",
+  "blackforestlabs/flux-3.1/fast/edit-image": "imageEdit",
+  "blackforestlabs/flux-3.1/fast/text-to-image": "image",
+  "blackforestlabs/flux-3.1/text-to-image": "image",
   "blackforestlabs/flux-video-upscale": "upscale",
   "bria/fibo-edit/relight": "imageEdit",
+  "bytedance/seed-audio-1.5/text-to-audio": "tts",
+  "bytedance/seed-tts/v3": "tts",
+  "bytedance/seedance-2.0/fast/image-to-video": "video",
+  "bytedance/seedance-2.0/fast/reference-to-video": "video",
+  "bytedance/seedance-2.0/fast/text-to-video": "video",
   "bytedance/seedance-2.0/image-to-video": "video",
+  "bytedance/seedance-2.0/mini/image-to-video": "video",
+  "bytedance/seedance-2.0/mini/reference-to-video": "video",
+  "bytedance/seedance-2.0/mini/text-to-video": "video",
   "bytedance/seedance-2.0/text-to-video": "video",
+  "bytedance/seedance-2.0/us/image-to-video": "video",
+  "bytedance/seedance-2.0/us/reference-to-video": "video",
+  "bytedance/seedance-2.0/us/text-to-video": "video",
+  "bytedance/seedance-2.5/draft/complete": "video",
   "bytedance/seedance-2.5/flash/image-to-video": "video",
   "bytedance/seedance-2.5/flash/reference-to-video": "video",
   "bytedance/seedance-2.5/flash/text-to-video": "video",
   "bytedance/seedance-2.5/image-to-video": "video",
   "bytedance/seedance-2.5/reference-to-video": "video",
   "bytedance/seedance-2.5/text-to-video": "video",
+  "bytedance/seedance-2.5/us/draft/complete": "video",
+  "bytedance/seedance-2.5/us/image-to-video": "video",
+  "bytedance/seedance-2.5/us/reference-to-video": "video",
+  "bytedance/seedance-2.5/us/text-to-video": "video",
   "bytedance/seedream/v5/pro/edit": "imageEdit",
   "bytedance/seedream/v5/pro/text-to-image": "image",
   "cassetteai/sound-effects-generator": "sfx",
@@ -796,6 +879,7 @@ export const FAL_ENDPOINT_VERBS = {
   "google/gemini-omni-flash": "video",
   "google/nano-banana-2-lite": "image",
   "hitem3d/hi3d/v3.0/image-to-3d": "threeD",
+  "hunyuan-3d/v3.6/image-to-3d": "threeD",
   "ideogram/v4": "image",
   "krea/v2/large/text-to-image": "image",
   "krea/v2/medium/text-to-image": "image",
@@ -844,16 +928,36 @@ export const FAL_ENDPOINT_VERBS = {
 export const FAL_DOC_URLS = {
   "alibaba/qwen-image-3/edit": "https://fal.ai/models/fal-ai/qwen-image-3/edit/api",
   "argil/avatars/audio-to-video": "https://fal.ai/models/Argil/avatars/audio-to-video/api",
+  "blackforestlabs/flux-3.1/edit-image": "https://fal.ai/models/fal-ai/flux-3.1-image/edit/api",
+  "blackforestlabs/flux-3.1/fast/edit-image": "https://fal.ai/models/fal-ai/flux-3.1-image/fast/edit/api",
+  "blackforestlabs/flux-3.1/fast/text-to-image": "https://fal.ai/models/fal-ai/flux-3.1-image/fast/api",
+  "blackforestlabs/flux-3.1/text-to-image": "https://fal.ai/models/fal-ai/flux-3.1-image/api",
   "blackforestlabs/flux-video-upscale": "https://fal.ai/models/fal-ai/flux-video-upscale/api",
   "bria/fibo-edit/relight": "https://fal.ai/models/bria/fibo-edit/relight/api",
+  "bytedance/seed-audio-1.5/text-to-audio": "https://fal.ai/models/fal-ai/seed-audio-1.5/text-to-audio/api",
+  "bytedance/seed-tts/v3": "https://fal.ai/models/fal-ai/seed-tts/v3/api",
+  "bytedance/seedance-2.0/fast/image-to-video": "https://fal.ai/models/fal-ai/seedance-2/fast/image-to-video/api",
+  "bytedance/seedance-2.0/fast/reference-to-video": "https://fal.ai/models/fal-ai/seedance-2/fast/reference-to-video/api",
+  "bytedance/seedance-2.0/fast/text-to-video": "https://fal.ai/models/fal-ai/seedance-2/fast/text-to-video/api",
   "bytedance/seedance-2.0/image-to-video": "https://fal.ai/models/fal-ai/seedance-2/image-to-video/api",
+  "bytedance/seedance-2.0/mini/image-to-video": "https://fal.ai/models/fal-ai/seedance-2/mini/image-to-video/api",
+  "bytedance/seedance-2.0/mini/reference-to-video": "https://fal.ai/models/fal-ai/seedance-2/mini/reference-to-video/api",
+  "bytedance/seedance-2.0/mini/text-to-video": "https://fal.ai/models/fal-ai/seedance-2/mini/text-to-video/api",
   "bytedance/seedance-2.0/text-to-video": "https://fal.ai/models/fal-ai/seedance-2/text-to-video/api",
+  "bytedance/seedance-2.0/us/image-to-video": "https://fal.ai/models/fal-ai/seedance-2/us/image-to-video/api",
+  "bytedance/seedance-2.0/us/reference-to-video": "https://fal.ai/models/fal-ai/seedance-2/us/reference-to-video/api",
+  "bytedance/seedance-2.0/us/text-to-video": "https://fal.ai/models/fal-ai/seedance-2/us/text-to-video/api",
+  "bytedance/seedance-2.5/draft/complete": "https://fal.ai/models/fal-ai/seedance-2.5/draft/complete/api",
   "bytedance/seedance-2.5/flash/image-to-video": "https://fal.ai/models/fal-ai/seedance-2.5/flash/image-to-video/api",
   "bytedance/seedance-2.5/flash/reference-to-video": "https://fal.ai/models/fal-ai/seedance-2.5/flash/reference-to-video/api",
   "bytedance/seedance-2.5/flash/text-to-video": "https://fal.ai/models/fal-ai/seedance-2.5/flash/text-to-video/api",
   "bytedance/seedance-2.5/image-to-video": "https://fal.ai/models/fal-ai/seedance-2.5/image-to-video/api",
   "bytedance/seedance-2.5/reference-to-video": "https://fal.ai/models/fal-ai/seedance-2.5/reference-to-video/api",
   "bytedance/seedance-2.5/text-to-video": "https://fal.ai/models/fal-ai/seedance-2.5/text-to-video/api",
+  "bytedance/seedance-2.5/us/draft/complete": "https://fal.ai/models/fal-ai/seedance-2.5/us/draft/complete/api",
+  "bytedance/seedance-2.5/us/image-to-video": "https://fal.ai/models/fal-ai/seedance-2.5/us/image-to-video/api",
+  "bytedance/seedance-2.5/us/reference-to-video": "https://fal.ai/models/fal-ai/seedance-2.5/us/reference-to-video/api",
+  "bytedance/seedance-2.5/us/text-to-video": "https://fal.ai/models/fal-ai/seedance-2.5/us/text-to-video/api",
   "bytedance/seedream/v5/pro/edit": "https://fal.ai/models/fal-ai/seedream-5-pro/edit/api",
   "bytedance/seedream/v5/pro/text-to-image": "https://fal.ai/models/fal-ai/seedream-5-pro/text-to-image/api",
   "cassetteai/sound-effects-generator": "https://fal.ai/models/CassetteAI/sound-effects-generator/api",
@@ -993,6 +1097,7 @@ export const FAL_DOC_URLS = {
   "google/gemini-omni-flash": "https://fal.ai/models/fal-ai/gemini-omni-flash/api",
   "google/nano-banana-2-lite": "https://fal.ai/models/fal-ai/nano-banana-lite/api",
   "hitem3d/hi3d/v3.0/image-to-3d": "https://fal.ai/models/fal-ai/hitem3d/v3.0/image-to-3d/api",
+  "hunyuan-3d/v3.6/image-to-3d": "https://fal.ai/models/fal-ai/hunyuan-3d-v36/v3.6/image-to-3d/api",
   "ideogram/v4": "https://fal.ai/models/fal-ai/ideogram-v4/api",
   "krea/v2/large/text-to-image": "https://fal.ai/models/fal-ai/krea/v2/large/text-to-image/api",
   "krea/v2/medium/text-to-image": "https://fal.ai/models/fal-ai/krea/v2/medium/text-to-image/api",
@@ -1041,16 +1146,36 @@ export const FAL_DOC_URLS = {
 export const FAL_REQUIRED_PROBES = {
   "alibaba/qwen-image-3/edit": ["prompt", "image_urls"],
   "argil/avatars/audio-to-video": ["avatar", "audio_url"],
+  "blackforestlabs/flux-3.1/edit-image": ["prompt", "image_urls"],
+  "blackforestlabs/flux-3.1/fast/edit-image": ["prompt", "image_urls"],
+  "blackforestlabs/flux-3.1/fast/text-to-image": ["prompt"],
+  "blackforestlabs/flux-3.1/text-to-image": ["prompt"],
   "blackforestlabs/flux-video-upscale": ["video_url"],
   "bria/fibo-edit/relight": ["image_url", "light_direction", "light_type"],
+  "bytedance/seed-audio-1.5/text-to-audio": ["prompt"],
+  "bytedance/seed-tts/v3": ["text"],
+  "bytedance/seedance-2.0/fast/image-to-video": ["prompt", "image_url"],
+  "bytedance/seedance-2.0/fast/reference-to-video": ["prompt"],
+  "bytedance/seedance-2.0/fast/text-to-video": ["prompt"],
   "bytedance/seedance-2.0/image-to-video": ["prompt", "image_url"],
+  "bytedance/seedance-2.0/mini/image-to-video": ["prompt", "image_url"],
+  "bytedance/seedance-2.0/mini/reference-to-video": ["prompt"],
+  "bytedance/seedance-2.0/mini/text-to-video": ["prompt"],
   "bytedance/seedance-2.0/text-to-video": ["prompt"],
+  "bytedance/seedance-2.0/us/image-to-video": ["prompt", "image_url"],
+  "bytedance/seedance-2.0/us/reference-to-video": ["prompt"],
+  "bytedance/seedance-2.0/us/text-to-video": ["prompt"],
+  "bytedance/seedance-2.5/draft/complete": ["draft_id"],
   "bytedance/seedance-2.5/flash/image-to-video": ["image_url"],
   "bytedance/seedance-2.5/flash/reference-to-video": [],
   "bytedance/seedance-2.5/flash/text-to-video": ["prompt"],
-  "bytedance/seedance-2.5/image-to-video": ["prompt", "image_url"],
-  "bytedance/seedance-2.5/reference-to-video": ["prompt"],
+  "bytedance/seedance-2.5/image-to-video": ["image_url"],
+  "bytedance/seedance-2.5/reference-to-video": [],
   "bytedance/seedance-2.5/text-to-video": ["prompt"],
+  "bytedance/seedance-2.5/us/draft/complete": ["draft_id"],
+  "bytedance/seedance-2.5/us/image-to-video": ["image_url"],
+  "bytedance/seedance-2.5/us/reference-to-video": [],
+  "bytedance/seedance-2.5/us/text-to-video": ["prompt"],
   "bytedance/seedream/v5/pro/edit": ["prompt", "image_urls"],
   "bytedance/seedream/v5/pro/text-to-image": ["prompt"],
   "cassetteai/sound-effects-generator": ["prompt", "duration"],
@@ -1190,6 +1315,7 @@ export const FAL_REQUIRED_PROBES = {
   "google/gemini-omni-flash": ["prompt"],
   "google/nano-banana-2-lite": ["prompt"],
   "hitem3d/hi3d/v3.0/image-to-3d": ["image_url"],
+  "hunyuan-3d/v3.6/image-to-3d": ["image_url"],
   "ideogram/v4": ["prompt"],
   "krea/v2/large/text-to-image": ["prompt"],
   "krea/v2/medium/text-to-image": ["prompt"],
@@ -1246,6 +1372,9 @@ export const FAL_EXCLUDED: Readonly<Record<string, string>> = {
   "bria/video/background-removal": "Background removal of a VIDEO — nine fal routes (bria/video/background-removal and its /realtime and /v3, fal-ai/ben/v2/video, fal-ai/birefnet/v2/video, pixelcut/video-background-removal, veed/video-background-removal and its /fast and /green-screen). Each takes a `video_url` and no prompt (veed/video-background-removal probed live 2026-08-26) and returns the clip with its subject isolated. No unmodel category has a word for that. `unmodel/image-edit`'s `operation: \"removeBackground\"` is about a still picture — its one content word is `image`, and these routes have no image to give it — so that arm is NOT the path for these and they never join it. `unmodel/video` asks for a clip to be MADE from a prompt or a frame, which is a different question from cutting one out of footage that already exists. A video-matting word would need two independent vendors behind it (decisions.md §8) and a category to live in; neither exists as of 2026-11-24. Wire-only today: `fal.video({ endpoint, video_url })`.",
   "bria/video/background-removal/realtime": "Video background removal — same family and same reason as `bria/video/background-removal`.",
   "bria/video/background-removal/v3": "Video background removal — same family and same reason as `bria/video/background-removal`.",
+  "bytedance/seed-audio-1.5/stem-separation": "Audio stem separation (`audio_url` + optional `prompt` → separated stems, verified live 2026-12-05 at https://fal.ai/models/bytedance/seed-audio-1.5/stem-separation). No unmodel category or fal verb models audio-to-audio stem separation.",
+  "bytedance/seed-audio-1.5/video-dubbing": "Video-to-audio dubbing/foley (`video_url` + `prompt` → audio track, verified live 2026-12-05 at https://fal.ai/models/bytedance/seed-audio-1.5/video-dubbing). No fal verb or unified category models video-to-audio dubbing (`unmodel/tts` is text-to-speech, `unmodel/lipsync` outputs video). Native BytePlus Seed Audio 1.5 covers dubbing via `bytedance.tts`.",
+  "bytedance/seed-audio-1.5/video-translation": "Video speech translation (`video_url` + `target_language` + optional `glossaries`/`subtitle_url`, verified live 2026-12-05 at https://fal.ai/models/bytedance/seed-audio-1.5/video-translation). No unmodel category or fal verb models video translation.",
   "fal-ai/ben/v2/image": "Background removal — same family and same reason as `fal-ai/imageutils/rembg`.",
   "fal-ai/ben/v2/video": "Video background removal — same family and same reason as `bria/video/background-removal`.",
   "fal-ai/birefnet": "Background removal — same family and same reason as `fal-ai/imageutils/rembg`.",

@@ -24,8 +24,8 @@ export const availability = {
   },
   "muse-spark-1.1": {
     "meta": "muse-spark-1.1",
-    "openrouter": "meta/muse-spark-1.1",
-    "vercel": { id: "meta/muse-spark-1.1", narrows: { drops: ["video"] } },
+    "openrouter": { id: "meta/muse-spark-1.1", narrows: { drops: ["audio"] } },
+    "vercel": { id: "meta/muse-spark-1.1", narrows: { drops: ["video", "audio"] } },
   },
   "muse-spark-1.2": {
     "meta": "muse-spark-1.2",

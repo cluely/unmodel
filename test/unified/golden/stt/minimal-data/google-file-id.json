@@ -1,5 +1,5 @@
 {
-  "ref": "google/gemini-2.5-flash",
+  "ref": "google/gemini-3.5-flash-lite",
   "audio": { "fileId": "abc123" },
   "params": {
     "contents": [
@@ -14,6 +14,6 @@
       }
     ]
   },
-  "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+  "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
   "headers": { "content-type": "application/json" }
 }

@@ -3,16 +3,36 @@
 // Committed snapshots:
 //   data/fal/openapi/alibaba__qwen-image-3__edit.json
 //   data/fal/openapi/argil__avatars__audio-to-video.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__edit-image.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__fast__edit-image.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__fast__text-to-image.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__text-to-image.json
 //   data/fal/openapi/blackforestlabs__flux-video-upscale.json
 //   data/fal/openapi/bria__fibo-edit__relight.json
+//   data/fal/openapi/bytedance__seed-audio-1.5__text-to-audio.json
+//   data/fal/openapi/bytedance__seed-tts__v3.json
+//   data/fal/openapi/bytedance__seedance-2.0__fast__image-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__fast__reference-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__fast__text-to-video.json
 //   data/fal/openapi/bytedance__seedance-2.0__image-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__mini__image-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__mini__reference-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__mini__text-to-video.json
 //   data/fal/openapi/bytedance__seedance-2.0__text-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__us__image-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__us__reference-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.0__us__text-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.5__draft__complete.json
 //   data/fal/openapi/bytedance__seedance-2.5__flash__image-to-video.json
 //   data/fal/openapi/bytedance__seedance-2.5__flash__reference-to-video.json
 //   data/fal/openapi/bytedance__seedance-2.5__flash__text-to-video.json
 //   data/fal/openapi/bytedance__seedance-2.5__image-to-video.json
 //   data/fal/openapi/bytedance__seedance-2.5__reference-to-video.json
 //   data/fal/openapi/bytedance__seedance-2.5__text-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.5__us__draft__complete.json
+//   data/fal/openapi/bytedance__seedance-2.5__us__image-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.5__us__reference-to-video.json
+//   data/fal/openapi/bytedance__seedance-2.5__us__text-to-video.json
 //   data/fal/openapi/bytedance__seedream__v5__pro__edit.json
 //   data/fal/openapi/bytedance__seedream__v5__pro__text-to-image.json
 //   data/fal/openapi/cassetteai__sound-effects-generator.json
@@ -152,6 +172,7 @@
 //   data/fal/openapi/google__gemini-omni-flash.json
 //   data/fal/openapi/google__nano-banana-2-lite.json
 //   data/fal/openapi/hitem3d__hi3d__v3.0__image-to-3d.json
+//   data/fal/openapi/hunyuan-3d__v3.6__image-to-3d.json
 //   data/fal/openapi/ideogram__v4.json
 //   data/fal/openapi/krea__v2__large__text-to-image.json
 //   data/fal/openapi/krea__v2__medium__text-to-image.json
@@ -300,6 +321,32 @@ export interface FalBasicAnimations {
   running_fbx?: FalFile | null;
   /** Running armature only in GLB format. */
   running_armature_glb?: FalFile | null;
+}
+
+/** fal's `Box` component. */
+export interface FalBox {
+  /** Left edge as a fraction of the image width (0-1). */
+  x_min: number;
+  /** Top edge as a fraction of the image height (0-1). */
+  y_min: number;
+  /** Right edge as a fraction of the image width (0-1). */
+  x_max: number;
+  /** Bottom edge as a fraction of the image height (0-1). */
+  y_max: number;
+}
+
+/** fal's `BoundingBox` component. */
+export interface FalBoundingBox {
+  /**
+   * Short name for the object in this box, e.g. `fox`. Write `<fox>` in the prompt to tie
+   * the box to those words; a box the prompt doesn't name is added to the scene. Defaults to
+   * `obj_<n>`.
+   */
+  label?: string | null;
+  /** What to draw in this box: the object and its look. */
+  description: string;
+  /** Where the object goes in the output image. */
+  box: FalBox;
 }
 
 /** fal's `RGBColor` component. */
@@ -490,6 +537,35 @@ export interface FalEasyControlWeight {
   image_url: string;
   /** Control type of the image. Must be one of `spatial` or `subject`. */
   image_control_type: "subject" | "spatial";
+}
+
+/** fal's `EditBoundingBox` component. */
+export interface FalEditBoundingBox {
+  /**
+   * Short name for the object in this box, e.g. `dragon`. Write `<dragon>` in the prompt to
+   * tie the box to those words; a box the prompt doesn't name is added to the scene.
+   * Defaults to `obj_<n>`.
+   */
+  label?: string | null;
+  /** What to draw in this box: the object and its look. */
+  description: string;
+  /**
+   * Where the object goes in the output image, as on text-to-image. Use instead of
+   * `source_box`/`target_box`.
+   */
+  box?: FalBox | null;
+  /**
+   * 0-based index into `image_urls` of the reference the object comes from. Leave unset for
+   * a new object.
+   */
+  source_image_index?: number | null;
+  /** Where the object is in the reference image. Requires `source_image_index`. */
+  source_box?: FalBox | null;
+  /**
+   * Where the object goes in the output image. Leave unset to remove a referenced object;
+   * set both boxes to move or resize it.
+   */
+  target_box?: FalBox | null;
 }
 
 /** fal's `ElementInput` component. */
@@ -1004,6 +1080,17 @@ export interface FalVideoFile {
   duration?: number | null;
   /** The number of frames in the video. */
   num_frames?: number | null;
+}
+
+/** fal's `ViewImage` component. */
+export interface FalViewImage {
+  /** Camera view of the image. */
+  view: "back" | "left" | "right" | "top" | "bottom" | "left_front" | "right_front";
+  /**
+   * Image of the object from this view. JPG or PNG, 128-5000 px per side. Carries a image
+   * reference — an https URL or a `data:` URI.
+   */
+  image_url: string;
 }
 
 /** fal's `VoiceModify` component. */

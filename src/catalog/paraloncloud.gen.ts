@@ -5,34 +5,33 @@
 import type { ModelInfo, ProviderInfo } from "../core/catalog-types";
 
 export const provider = {
-  id: "llmtech",
-  name: "LLM Tech",
-  env: ["LLMTECH_API_KEY"],
-  doc: "https://llmtech.eu/models/qwen3.8-27b",
-  api: "https://api.llmtech.eu/v1",
+  id: "paraloncloud",
+  name: "ParalonCloud",
+  env: ["PARALONCLOUD_API_KEY"],
+  doc: "https://paraloncloud.com/docs/inference-api",
+  api: "https://paraloncloud.com/v1",
 } as const satisfies ProviderInfo;
 
 export const models = {
-  "nvidia/Qwen3.8-27B-NVFP4": {
-    id: "nvidia/Qwen3.8-27B-NVFP4",
+  "qwen3.8-27b": {
+    id: "qwen3.8-27b",
     name: "Qwen3.8 27B",
     family: "qwen",
     attachment: true,
     reasoning: true,
     toolCall: true,
-    structuredOutput: true,
     temperature: true,
     openWeights: true,
     releaseDate: "2026-08-14",
     lastUpdated: "2026-08-14",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 262144, output: 32768 },
-    cost: { input: 0.25, output: 2.09, cacheRead: 0.04 },
+    limit: { context: 131072, output: 131072 },
+    cost: { input: 0.12, output: 1.7, reasoning: 1.7 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
-export type LlmtechModelId = keyof typeof models;
-export type LlmtechTextModelId = "nvidia/Qwen3.8-27B-NVFP4";
-export type LlmtechImageModelId = never;
-export type LlmtechAudioModelId = never;
-export type LlmtechVideoModelId = never;
+export type ParaloncloudModelId = keyof typeof models;
+export type ParaloncloudTextModelId = "qwen3.8-27b";
+export type ParaloncloudImageModelId = never;
+export type ParaloncloudAudioModelId = never;
+export type ParaloncloudVideoModelId = never;

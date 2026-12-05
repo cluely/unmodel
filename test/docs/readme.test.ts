@@ -230,20 +230,20 @@ describe("README.md provider directory & surface counts", () => {
     expect(CHAT_PROVIDERS.length).toBe(33);
     expect(image.providers.length).toBe(19);
     expect(imageEdit.providers.length).toBe(9);
-    expect(upscale.providers.length).toBe(3);
-    expect(video.providers.length).toBe(16);
+    expect(upscale.providers.length).toBe(4);
+    expect(video.providers.length).toBe(17);
     expect(lipsync.providers.length).toBe(5);
     expect(avatar.providers.length).toBe(5);
     expect(threeD.providers.length).toBe(2);
-    expect(tts.providers.length).toBe(20);
+    expect(tts.providers.length).toBe(21);
     expect(stt.providers.length).toBe(13);
     expect(sts.providers.length).toBe(2);
     expect(voiceClone.providers.length).toBe(6);
     expect(voiceDesign.providers.length).toBe(4);
     expect(music.providers.length).toBe(6);
     expect(sfx.providers.length).toBe(2);
-    expect(FAL_ENDPOINTS.length).toBe(186);
-    expect(Object.keys(atlasModels).length).toBe(27);
+    expect(FAL_ENDPOINTS.length).toBe(207);
+    expect(Object.keys(atlasModels).length).toBe(36);
   });
 });
 

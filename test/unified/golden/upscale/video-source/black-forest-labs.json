@@ -1,0 +1,11 @@
+{
+  "ref": "black-forest-labs/flux-tools/video-upscale-v1",
+  "params": {
+    "input_video": "https://example.com/take-3.mp4",
+    "upscale_factor": 2
+  },
+  "url": "https://api.bfl.ai/v1/flux-tools/video-upscale-v1",
+  "headers": {
+    "content-type": "application/json"
+  }
+}

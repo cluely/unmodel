@@ -146,9 +146,9 @@ function imageTypeTests(): void {
     model: "nano-banana-pro",
     input: { prompt: "a fox", resolution: "2K", aspect_ratio: "21:9", num_images: 2, image_urls: [IMG] },
   });
-  image({ model: "gpt-image-1", input: { prompt: "a", quality: "high", aspect_ratio: "3:2", n: 2 } });
-  // @ts-expect-error — gpt-image-1's qualities are high / low / medium.
-  image({ model: "gpt-image-1", input: { prompt: "a", quality: "ultra" } });
+  image({ model: "gpt-image-1.5", input: { prompt: "a", quality: "high", aspect_ratio: "3:2", n: 2 } });
+  // @ts-expect-error — gpt-image-1.5's qualities are high / low / medium.
+  image({ model: "gpt-image-1.5", input: { prompt: "a", quality: "ultra" } });
   // @ts-expect-error — imagen-4 is text-to-image only.
   image({ model: "imagen-4", input: { prompt: "a", image_url: IMG } });
   // @ts-expect-error — a picture has no duration.

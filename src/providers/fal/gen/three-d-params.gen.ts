@@ -12,6 +12,7 @@
 //   data/fal/openapi/fal-ai__trellis-2.json
 //   data/fal/openapi/fal-ai__triposr.json
 //   data/fal/openapi/hitem3d__hi3d__v3.0__image-to-3d.json
+//   data/fal/openapi/hunyuan-3d__v3.6__image-to-3d.json
 //   data/fal/openapi/meshy__v7__image-to-3d.json
 //   data/fal/openapi/meshy__v7__text-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__image-to-3d.json
@@ -51,6 +52,7 @@ import type {
   FalAiTrellisInput,
   FalAiTriposrInput,
   Hitem3dHi3dV30ImageTo3dInput,
+  Hunyuan3dV36ImageTo3dInput,
   MeshyV7ImageTo3dInput,
   MeshyV7TextTo3dInput,
   Tripo3dH31ImageTo3dInput,
@@ -87,6 +89,31 @@ const ROW_00b04c = {
   extras: {
     face_limit: EXTRA as Tripo3dP1TextTo3dInput["face_limit"],
     texture: EXTRA as Tripo3dP1TextTo3dInput["texture"],
+  },
+} as const;
+
+/**
+ * hunyuan-3d/v3.6/image-to-3d.
+ *
+ * The extras are typed from `Hunyuan3dV36ImageTo3dInput`, so the value an editor offers
+ * here and the value `fal.threeD` validates are one declaration.
+ */
+const ROW_262bb6 = {
+  classes: ["fixedGeometry"],
+  keys: ["image_url", "view_images", "generate_type", "face_count", "face_strict_mode", "enable_pbr", "texture_resolution", "texture_format", "seamless_texture", "bake_lighting", "ao_strength"],
+  inputs: ["image"],
+  imageWire: "image_url",
+  extras: {
+    view_images: EXTRA as Hunyuan3dV36ImageTo3dInput["view_images"],
+    generate_type: EXTRA as Hunyuan3dV36ImageTo3dInput["generate_type"],
+    face_count: EXTRA as Hunyuan3dV36ImageTo3dInput["face_count"],
+    face_strict_mode: EXTRA as Hunyuan3dV36ImageTo3dInput["face_strict_mode"],
+    enable_pbr: EXTRA as Hunyuan3dV36ImageTo3dInput["enable_pbr"],
+    texture_resolution: EXTRA as Hunyuan3dV36ImageTo3dInput["texture_resolution"],
+    texture_format: EXTRA as Hunyuan3dV36ImageTo3dInput["texture_format"],
+    seamless_texture: EXTRA as Hunyuan3dV36ImageTo3dInput["seamless_texture"],
+    bake_lighting: EXTRA as Hunyuan3dV36ImageTo3dInput["bake_lighting"],
+    ao_strength: EXTRA as Hunyuan3dV36ImageTo3dInput["ao_strength"],
   },
 } as const;
 
@@ -536,6 +563,7 @@ export const FAL_THREE_D_PARAM_SHAPES = {
   "fal-ai/trellis-2": ROW_81b3e0,
   "fal-ai/triposr": ROW_44f57e,
   "hitem3d/hi3d/v3.0/image-to-3d": ROW_7ed3a9,
+  "hunyuan-3d/v3.6/image-to-3d": ROW_262bb6,
   "meshy/v7/image-to-3d": ROW_7e658e,
   "meshy/v7/text-to-3d": ROW_ef0112,
   "tripo3d/h3.1/image-to-3d": ROW_a41072,
@@ -555,4 +583,4 @@ export const FAL_THREE_D_PARAM_SHAPES = {
  * ids remain in the provider-native artifacts.
  */
 
-export const FAL_THREE_D_MODELS = ["fal-ai/hunyuan-3d/v3.1/pro/image-to-3d", "fal-ai/hunyuan-3d/v3.1/pro/text-to-3d", "fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d", "fal-ai/hunyuan3d/v2", "fal-ai/hunyuan3d/v2/turbo", "fal-ai/hyper3d/rodin/v2.5", "fal-ai/hyper3d/rodin/v2.5/text-to-3d", "fal-ai/trellis", "fal-ai/trellis-2", "fal-ai/triposr", "hitem3d/hi3d/v3.0/image-to-3d", "meshy/v7/image-to-3d", "meshy/v7/text-to-3d", "tripo3d/h3.1/image-to-3d", "tripo3d/h3.1/text-to-3d", "tripo3d/p1/image-to-3d", "tripo3d/p1/text-to-3d", "tripo3d/tripo/v2.5/image-to-3d", "tripo3d/tripo/v2.5/multiview-to-3d"] as const;
+export const FAL_THREE_D_MODELS = ["fal-ai/hunyuan-3d/v3.1/pro/image-to-3d", "fal-ai/hunyuan-3d/v3.1/pro/text-to-3d", "fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d", "fal-ai/hunyuan3d/v2", "fal-ai/hunyuan3d/v2/turbo", "fal-ai/hyper3d/rodin/v2.5", "fal-ai/hyper3d/rodin/v2.5/text-to-3d", "fal-ai/trellis", "fal-ai/trellis-2", "fal-ai/triposr", "hitem3d/hi3d/v3.0/image-to-3d", "hunyuan-3d/v3.6/image-to-3d", "meshy/v7/image-to-3d", "meshy/v7/text-to-3d", "tripo3d/h3.1/image-to-3d", "tripo3d/h3.1/text-to-3d", "tripo3d/p1/image-to-3d", "tripo3d/p1/text-to-3d", "tripo3d/tripo/v2.5/image-to-3d", "tripo3d/tripo/v2.5/multiview-to-3d"] as const;

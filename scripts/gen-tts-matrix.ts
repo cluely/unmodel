@@ -63,6 +63,7 @@ export const TTS_MATRIX_SAMPLES = [
   { provider: "stepfun", params: { model: "stepfun/stepaudio-2.5-tts", text: "Sample.", voice: "vibrant-youth" } },
   { provider: "breezeblue", params: { model: "breezeblue/breeze-tts-2", text: "Sample.", voice: "VOICE_ID" } },
   { provider: "alibaba", params: { model: "alibaba/qwen3-tts-flash", text: "Sample.", voice: "Cherry" } },
+  { provider: "bytedance", params: { model: "bytedance/dola-seed-audio-1-5-261128", text: "Sample." } },
   { provider: "inworld", params: { model: "inworld/inworld-tts-1.5", text: "Sample.", voice: "VOICE_ID" } },
   // The aggregator. Its URL is the endpoint id, verbatim, appended to one queue
   // host — which is what makes the row worth generating rather than writing

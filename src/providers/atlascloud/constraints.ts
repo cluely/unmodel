@@ -139,6 +139,42 @@ export const SEEDANCE_20_SMALL_RESOLUTIONS = [
 ] as const;
 
 /**
+ * `bytedance/seedance-2.0-fast/image-to-video`: adds `1080p-esr` alongside the
+ * `-SR` ladder (schema verified 2026-12-04).
+ */
+export const SEEDANCE_20_FAST_I2V_RESOLUTIONS = [
+  "480p",
+  "720p",
+  "720p-SR",
+  "1080p-SR",
+  "1080p-esr",
+  "1440p-SR",
+] as const;
+
+/** Seedance 2.5 Flash text/reference resolution ladder (verified 2026-12-04). */
+export const SEEDANCE_25_FLASH_RESOLUTIONS = [
+  "480p",
+  "720p",
+  "720p-esr",
+  "1080p-esr",
+] as const;
+
+/** Seedance 2.5 Flash image-to-video adds `1080p-esr & 60fps` (verified 2026-12-04). */
+export const SEEDANCE_25_FLASH_I2V_RESOLUTIONS = [
+  "480p",
+  "720p",
+  "720p-esr",
+  "1080p-esr",
+  "1080p-esr & 60fps",
+] as const;
+
+/** US-hosted Seedance 2.5: native resolutions only (no `-sr`/`-esr`, verified 2026-12-04). */
+export const SEEDANCE_25_US_RESOLUTIONS = ["480p", "720p", "1080p"] as const;
+
+/** US-hosted Seedance 2.0: native resolutions only (no `-SR`, verified 2026-12-04). */
+export const SEEDANCE_20_US_RESOLUTIONS = ["480p", "720p", "1080p", "4k"] as const;
+
+/**
  * Wan 3.0 prime `resolution`: the same lower-case list, `-esr` ladder
  * included, that Wan 3.0 publishes: "Output resolution. Native tiers: 480p,
  * 720p, 1080p. ESR tiers: 720p-esr, 1080p-esr, 1440p-esr, 4k-esr." (both prime
@@ -415,6 +451,50 @@ export const videoShapeRules: Readonly<Partial<Record<string, VideoShapeRule>>> 
     supportsAudioOnlyReference: true,
     forcesAdaptiveRatio: false,
   },
+  "bytedance/seedance-2.5-flash/text-to-video": {
+    ...SEEDANCE_25_BASE,
+    ...NO_REFERENCES,
+    required: ["prompt"],
+    forcesAdaptiveRatio: false,
+  },
+  "bytedance/seedance-2.5-flash/image-to-video": {
+    ...SEEDANCE_25_BASE,
+    ...NO_REFERENCES,
+    required: ["image"],
+    forcesAdaptiveRatio: true,
+  },
+  "bytedance/seedance-2.5-flash/reference-to-video": {
+    ...SEEDANCE_25_BASE,
+    required: [],
+    maxReferenceImages: 10,
+    minReferenceImages: 0,
+    maxReferenceVideos: 5,
+    maxReferenceAudios: 5,
+    supportsAudioOnlyReference: true,
+    forcesAdaptiveRatio: false,
+  },
+  "bytedance/seedance-2.5-us/text-to-video": {
+    ...SEEDANCE_25_BASE,
+    ...NO_REFERENCES,
+    required: ["prompt"],
+    forcesAdaptiveRatio: false,
+  },
+  "bytedance/seedance-2.5-us/image-to-video": {
+    ...SEEDANCE_25_BASE,
+    ...NO_REFERENCES,
+    required: ["image"],
+    forcesAdaptiveRatio: true,
+  },
+  "bytedance/seedance-2.5-us/reference-to-video": {
+    ...SEEDANCE_25_BASE,
+    required: [],
+    maxReferenceImages: 30,
+    minReferenceImages: 0,
+    maxReferenceVideos: 10,
+    maxReferenceAudios: 10,
+    supportsAudioOnlyReference: true,
+    forcesAdaptiveRatio: false,
+  },
   "bytedance/seedance-2.0/text-to-video": {
     ...SEEDANCE_20_BASE,
     ...NO_REFERENCES,
@@ -464,6 +544,24 @@ export const videoShapeRules: Readonly<Partial<Record<string, VideoShapeRule>>> 
     forcesAdaptiveRatio: false,
   },
   "bytedance/seedance-2.0-fast/reference-to-video": {
+    ...SEEDANCE_20_BASE,
+    ...SEEDANCE_20_REFERENCES,
+    required: [],
+    forcesAdaptiveRatio: false,
+  },
+  "bytedance/seedance-2.0-us/text-to-video": {
+    ...SEEDANCE_20_BASE,
+    ...NO_REFERENCES,
+    required: ["prompt"],
+    forcesAdaptiveRatio: false,
+  },
+  "bytedance/seedance-2.0-us/image-to-video": {
+    ...SEEDANCE_20_BASE,
+    ...NO_REFERENCES,
+    required: ["image"],
+    forcesAdaptiveRatio: false,
+  },
+  "bytedance/seedance-2.0-us/reference-to-video": {
     ...SEEDANCE_20_BASE,
     ...SEEDANCE_20_REFERENCES,
     required: [],
@@ -731,10 +829,29 @@ const seedance25Base: Record<string, DenyRule> = {
   ...denyTable(SEED_ABSENT, VIDEO_API_SOURCE),
 };
 
+const DRAFT_ONLY = {
+  draft: "`draft` (a 480p preview completed later at 1080p) is a Seedance 2.5 parameter on Atlas (not on Flash or US)",
+} as const;
+
+const seedance25FlashBase: Record<string, DenyRule> = {
+  ...seedance25Base,
+  ...denyTable(DRAFT_ONLY, VIDEO_API_SOURCE),
+};
+
+const seedance25UsBase: Record<string, DenyRule> = {
+  ...seedance25FlashBase,
+  ...denyTable(SEEDANCE_2X_ONLY, VIDEO_API_SOURCE),
+};
+
 const seedance20Base: Record<string, DenyRule> = {
   ...seedance2xDeny,
   ...denyTable(SEEDANCE_25_ONLY, VIDEO_API_SOURCE),
   ...denyTable(OMNI_ONLY, VIDEO_API_SOURCE),
+};
+
+const seedance20UsBase: Record<string, DenyRule> = {
+  ...seedance20Base,
+  ...denyTable(SEEDANCE_2X_ONLY, VIDEO_API_SOURCE),
 };
 
 /** Every Wan 3.0 route's deny, before the `refers` group splits them. */
@@ -819,6 +936,40 @@ export const videoConstraints: Readonly<Partial<Record<string, EndpointConstrain
       omni_reference_task_type: OMNI_REFERENCE_TASK_TYPES,
     },
   },
+  "bytedance/seedance-2.5-flash/text-to-video": {
+    deny: { ...denyFrames(denyReferences(seedance25FlashBase)), ...denyTable(OMNI_ONLY, VIDEO_API_SOURCE) },
+    enums: { resolution: SEEDANCE_25_FLASH_RESOLUTIONS, ratio: VIDEO_RATIOS, output_format: VIDEO_OUTPUT_FORMATS },
+  },
+  "bytedance/seedance-2.5-flash/image-to-video": {
+    deny: { ...denyReferences(seedance25FlashBase), ...denyTable(OMNI_ONLY, VIDEO_API_SOURCE) },
+    enums: { resolution: SEEDANCE_25_FLASH_I2V_RESOLUTIONS, ratio: ["adaptive"], output_format: VIDEO_OUTPUT_FORMATS },
+  },
+  "bytedance/seedance-2.5-flash/reference-to-video": {
+    deny: denyFrames(seedance25FlashBase),
+    enums: {
+      resolution: SEEDANCE_25_FLASH_RESOLUTIONS,
+      ratio: VIDEO_RATIOS,
+      output_format: VIDEO_OUTPUT_FORMATS,
+      omni_reference_task_type: OMNI_REFERENCE_TASK_TYPES,
+    },
+  },
+  "bytedance/seedance-2.5-us/text-to-video": {
+    deny: { ...denyFrames(denyReferences(seedance25UsBase)), ...denyTable(OMNI_ONLY, VIDEO_API_SOURCE) },
+    enums: { resolution: SEEDANCE_25_US_RESOLUTIONS, ratio: VIDEO_RATIOS, output_format: VIDEO_OUTPUT_FORMATS },
+  },
+  "bytedance/seedance-2.5-us/image-to-video": {
+    deny: { ...denyReferences(seedance25UsBase), ...denyTable(OMNI_ONLY, VIDEO_API_SOURCE) },
+    enums: { resolution: SEEDANCE_25_US_RESOLUTIONS, ratio: ["adaptive"], output_format: VIDEO_OUTPUT_FORMATS },
+  },
+  "bytedance/seedance-2.5-us/reference-to-video": {
+    deny: denyFrames(seedance25UsBase),
+    enums: {
+      resolution: SEEDANCE_25_US_RESOLUTIONS,
+      ratio: VIDEO_RATIOS,
+      output_format: VIDEO_OUTPUT_FORMATS,
+      omni_reference_task_type: OMNI_REFERENCE_TASK_TYPES,
+    },
+  },
   "bytedance/seedance-2.0/text-to-video": {
     deny: denyFrames(denyReferences(seedance20Base)),
     enums: { resolution: SEEDANCE_20_RESOLUTIONS, ratio: VIDEO_RATIOS, bitrate_mode: BITRATE_MODES },
@@ -849,11 +1000,23 @@ export const videoConstraints: Readonly<Partial<Record<string, EndpointConstrain
   },
   "bytedance/seedance-2.0-fast/image-to-video": {
     deny: denyReferences(seedance20Base),
-    enums: { resolution: SEEDANCE_20_SMALL_RESOLUTIONS, ratio: VIDEO_RATIOS, bitrate_mode: BITRATE_MODES },
+    enums: { resolution: SEEDANCE_20_FAST_I2V_RESOLUTIONS, ratio: VIDEO_RATIOS, bitrate_mode: BITRATE_MODES },
   },
   "bytedance/seedance-2.0-fast/reference-to-video": {
     deny: denyFrames(seedance20Base),
     enums: { resolution: SEEDANCE_20_SMALL_RESOLUTIONS, ratio: VIDEO_RATIOS, bitrate_mode: BITRATE_MODES },
+  },
+  "bytedance/seedance-2.0-us/text-to-video": {
+    deny: denyFrames(denyReferences(seedance20UsBase)),
+    enums: { resolution: SEEDANCE_20_US_RESOLUTIONS, ratio: VIDEO_RATIOS, bitrate_mode: BITRATE_MODES },
+  },
+  "bytedance/seedance-2.0-us/image-to-video": {
+    deny: denyReferences(seedance20UsBase),
+    enums: { resolution: SEEDANCE_20_US_RESOLUTIONS, ratio: VIDEO_RATIOS, bitrate_mode: BITRATE_MODES },
+  },
+  "bytedance/seedance-2.0-us/reference-to-video": {
+    deny: denyFrames(seedance20UsBase),
+    enums: { resolution: SEEDANCE_20_US_RESOLUTIONS, ratio: VIDEO_RATIOS, bitrate_mode: BITRATE_MODES },
   },
   "alibaba/wan-3.0-prime/text-to-video": {
     deny: denyFrames(wanDeny),

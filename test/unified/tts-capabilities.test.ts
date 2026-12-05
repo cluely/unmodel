@@ -51,6 +51,7 @@ import type {
 } from "../../src/core/unified/vocabulary/tts";
 import { tts } from "../../src/unified/tts";
 import { tts as alibaba } from "../../src/providers/alibaba/unified-tts";
+import { tts as bytedance } from "../../src/providers/bytedance/unified-tts";
 import { tts as cartesia } from "../../src/providers/cartesia/unified-tts";
 import { tts as deepgram } from "../../src/providers/deepgram/unified-tts";
 import { tts as elevenlabs } from "../../src/providers/elevenlabs/unified-tts";
@@ -416,6 +417,17 @@ const TABLE: Readonly<Record<string, Capability>> = {
     language: "native",
     delivery: { kinds: ["url"], by: [] },
   },
+  bytedance: {
+    ref: "bytedance/dola-seed-audio-1-5-261128",
+    voice_id: "narrator",
+    adapter: bytedance,
+    voice: "unsupported",
+    speed: "derived",
+    language: "unsupported",
+    format: { shape: "codec", at: "output_format" },
+    delivery: { kinds: ["url"], by: [] },
+    probe: "mp3",
+  },
 };
 
 /**
@@ -438,7 +450,7 @@ function compile(row: Capability, extra: Partial<TtsParams>): Compiled | string[
   const result = tts.safe({
     model: row.ref,
     text: "A probe.",
-    voice: row.voice_id,
+    ...(row.voice === "unsupported" ? {} : { voice: row.voice_id }),
     ...row.base,
     ...extra,
   } as never);
@@ -671,10 +683,10 @@ test("murf is the one provider whose delivery the model ref decides", () => {
 });
 
 test("both speed spellings that are not the identity are exercised", () => {
-  // Rime's reciprocal and Murf's percentage delta are the two conversions in
-  // this category; the rest are renames.
+  // Rime's reciprocal and Murf's / ByteDance's percentage delta are the two
+  // conversions in this category; the rest are renames.
   const derived = rows.filter(([, row]) => row.speed === "derived").map(([provider]) => provider);
-  expect(derived.sort()).toEqual(["murf", "rime"]);
+  expect(derived.sort()).toEqual(["bytedance", "murf", "rime"]);
 });
 
 // ---------------------------------------------------------------------------

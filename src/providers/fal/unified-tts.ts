@@ -84,9 +84,11 @@ interface FalTtsRow {
   readonly languageOpen?: true;
   readonly languages?: readonly string[];
   readonly languageValues?: Readonly<Record<string, string>>;
+  readonly languageExact?: Readonly<Record<string, string>>;
   readonly formatWire?: string;
   readonly codecs?: readonly string[];
   readonly codecValues?: Readonly<Record<string, string>>;
+  readonly pcmRawWire?: string;
   readonly bounds?: Readonly<Record<string, { readonly min?: number; readonly max?: number }>>;
 }
 
@@ -141,9 +143,10 @@ function takers(pick: (row: FalTtsRow) => unknown): number {
  * the sample rate — where an endpoint has one — is a SEPARATE wire field
  * (`sample_rate`, `sample_rate_hertz`) reachable as a per-model extra.
  */
-function formatSpec(row: Pick<FalTtsRow, "codecValues"> | undefined, model: string): AudioFormatSpec {
+function formatSpec(row: Pick<FalTtsRow, "codecValues" | "pcmRawWire"> | undefined, model: string): AudioFormatSpec {
   return {
     codecs: (row?.codecValues ?? {}) as Readonly<Partial<Record<AudioFormatCodec, string>>>,
+    ...(row?.pcmRawWire === undefined ? {} : { containers: { pcm_s16le: ["wav", "raw"] as const } }),
     unavailable: ["sampleRate", "bitrate"],
     ...(docs(model) === undefined ? {} : { source: docs(model) as string }),
   };
@@ -159,15 +162,19 @@ function applyVoice(
   const wire = row?.voiceWire ?? "voice";
   ctx.from([wire], "voice");
   if (row !== undefined && row.voiceWire === undefined) {
+    const nestedVoiceSetting = row.keys.includes("voice_setting");
     ctx.fail({
       code: "unsupported_param",
       path: ["voice"],
-      message:
-        `"${ctx.model}" has no top-level voice parameter — it selects a speaker inside a nested object ` +
-        "(`voice_setting.voice_id` at MiniMax), and unmodel does not flatten a wire object into a " +
-        "canonical word. Set it with `providerOptions: { fal: { voice_setting: { voice_id: … } } }`, " +
-        `where the value is typed from this endpoint's own interface. ${takers((r) => r.voiceWire)} of ` +
-        `the ${Object.keys(ROWS).length} fal speech endpoints do take a flat one.`,
+      message: nestedVoiceSetting
+        ? `"${ctx.model}" has no top-level voice parameter — it selects a speaker inside a nested object ` +
+          "(`voice_setting.voice_id` at MiniMax), and unmodel does not flatten a wire object into a " +
+          "canonical word. Set it with `providerOptions: { fal: { voice_setting: { voice_id: … } } }`, " +
+          `where the value is typed from this endpoint's own interface. ${takers((r) => r.voiceWire)} of ` +
+          `the ${Object.keys(ROWS).length} fal speech endpoints do take a flat one.`
+        : `"${ctx.model}" declares no voice parameter — steer the voice through the text prompt or ` +
+          "endpoint-specific reference inputs via `providerOptions.fal`. " +
+          `${takers((r) => r.voiceWire)} of the ${Object.keys(ROWS).length} fal speech endpoints do take a flat one.`,
       meta: { source: docs(ctx.model), declared: [...row.keys] },
     });
     return;
@@ -246,6 +253,15 @@ function applyLanguage(
     return;
   }
 
+  // Exact BCP-47 regional/dialect match (e.g. `pt-BR`, `en-GB`, `es-MX`,
+  // `zh-CN-x-*` on Seed TTS v3) goes straight through without stripping the
+  // regional subtag.
+  const exact = row?.languageExact?.[input.language.trim().toLowerCase()];
+  if (exact !== undefined) {
+    write(body, wire, exact);
+    return;
+  }
+
   const primary = ctx.take(
     toPrimaryLanguage(
       input.language,
@@ -312,7 +328,13 @@ function applyFormat(
       warn: ctx.warn,
     }),
   );
-  if (format !== undefined) write(body, wire, format.wire);
+  if (format !== undefined) {
+    const wireValue =
+      format.codec === "pcm_s16le" && format.container === "raw" && row?.pcmRawWire !== undefined
+        ? row.pcmRawWire
+        : format.wire;
+    write(body, wire, wireValue);
+  }
 }
 
 /**

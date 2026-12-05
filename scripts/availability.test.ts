@@ -539,6 +539,11 @@ const REAL: AvailabilityBuild = buildAvailability(REAL_SNAPSHOT, REAL_OVERRIDES)
  */
 const COLLISION_ALLOWLIST: Collision[] = [
   {
+    group: "glm-5-2||glm5.2",
+    provider: "alibaba",
+    ids: ["ZHIPU/GLM-5.2", "glm-5.2"],
+  },
+  {
     group: "gpt-oss-120b||gptoss120b",
     provider: "amazon-bedrock",
     ids: ["openai.gpt-oss-120b", "openai.gpt-oss-120b-1:0"],
@@ -547,6 +552,11 @@ const COLLISION_ALLOWLIST: Collision[] = [
     group: "gpt-oss-20b||gptoss20b",
     provider: "amazon-bedrock",
     ids: ["openai.gpt-oss-20b", "openai.gpt-oss-20b-1:0"],
+  },
+  {
+    group: "kimi-k3||kimik3",
+    provider: "alibaba",
+    ids: ["kimi-k3", "kimi/kimi-k3"],
   },
 ];
 
@@ -559,7 +569,6 @@ describe("availability — real snapshot invariants", () => {
     expect(REAL.aliasLinks).toEqual([
       "anthropic: claude-haiku-4-5 <-> claude-haiku-4-5-20251001",
       "anthropic: claude-opus-4-5 <-> claude-opus-4-5-20251101",
-      "anthropic: claude-sonnet-4-5 <-> claude-sonnet-4-5-20250929",
     ]);
   });
 

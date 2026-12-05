@@ -85,7 +85,7 @@ export const SEEDANCE_2_0_SMALL_ROW = {
 
 export const BYTEDANCE_VIDEO_MODEL_PARAMS = {
   "dreamina-seedance-2-5-260628": {
-    resolutions: ["480p", "720p", "1080p"],
+    resolutions: ["480p", "720p", "1080p", "4k"],
     ratios: RATIOS,
     extras: {
       ...AUDIO_2X_EXTRAS,

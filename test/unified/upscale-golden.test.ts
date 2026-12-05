@@ -121,6 +121,12 @@ describe.each(caseDirs)("golden upscale/%s", (name) => {
         return;
       }
       const model = fixture.ref.slice(fixture.ref.indexOf("/") + 1);
+      if (fixture.ref.startsWith("black-forest-labs/")) {
+        expect(fixture.url).toBe(`https://api.bfl.ai/v1/${model}`);
+        expect(Object.keys(fixture.params)).not.toContain("model");
+        expect(fixture.headers).toEqual({ "content-type": "application/json" });
+        return;
+      }
       if (fixture.ref.startsWith("revana/")) {
         // Revana has ONE url for every media model, so nothing is chosen from
         // the model at all: `model` is a real body field and the body is JSON.

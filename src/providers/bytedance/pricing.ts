@@ -69,15 +69,17 @@ export const SEEDREAM_5_PRO_INPUT_IMAGE_USD = 0.003;
 export const MAX_DECOMPOSED_LAYERS = 16;
 
 /**
- * Seedream 5.5's tier boundary, stated exactly: "921,600 ≤ P ≤ 1536² × 1.05²
- * (2,601,123.84): $0.020 · 1536² × 1.05² (2,601,123.84) < P ≤ 2048² × 1.05²
- * (4,624,220.16): $0.035" —
- * https://docs.byteplus.com/docs/en/modelark/model-pricing.md, 2026-11-12.
+ * Seedream 5.5's tier boundaries, stated exactly:
+ * "921,600 ≤ P ≤ 1536² × 1.05² (2,601,123.84): $0.020 ·
+ *  1536² × 1.05² (2,601,123.84) < P ≤ 2048² × 1.05² (4,624,220.16): $0.035 ·
+ *  2048² × 1.05² (4,624,220.16) < P ≤ 2880² (8,294,400): $0.079" —
+ * https://docs.byteplus.com/docs/en/modelark/model-pricing.md, 2026-12-04.
  */
 export const SEEDREAM_5_5_TIER_PIXELS = 1536 * 1536 * 1.05 * 1.05;
+export const SEEDREAM_5_5_HIGH_TIER_PIXELS = 2048 * 2048 * 1.05 * 1.05;
 
 /** Seedream 5.5 output-image rates (USD per generated image or layer). */
-export const SEEDREAM_5_5_RATES = { low: 0.02, high: 0.035 } as const;
+export const SEEDREAM_5_5_RATES = { low: 0.02, high: 0.035, ultra: 0.079 } as const;
 
 /**
  * "|`dola-seedream-5-5-261028` |$0.008 |…" — every input image bills, no free
@@ -143,9 +145,17 @@ export interface ImagePricingFields {
 export function imageCostUSD(model: string, fields: ImagePricingFields): number | undefined {
   if (model === "dola-seedream-5-5-261028") {
     const pixels = outputPixels(model, fields.size);
-    // `size: "auto"` (layer decomposition) reads as no pixel count: worst case.
-    const high = pixels === undefined ? true : pixels > SEEDREAM_5_5_TIER_PIXELS;
-    const rate = high ? SEEDREAM_5_5_RATES.high : SEEDREAM_5_5_RATES.low;
+    // `size: "auto"` (layer decomposition) clamps at 2K (4,624,220 px), so its
+    // worst case is the `high` ($0.035) tier; explicit pixel sizes above 2K
+    // hit the `ultra` ($0.079) tier.
+    const rate =
+      pixels === undefined
+        ? SEEDREAM_5_5_RATES.high
+        : pixels > SEEDREAM_5_5_HIGH_TIER_PIXELS
+          ? SEEDREAM_5_5_RATES.ultra
+          : pixels > SEEDREAM_5_5_TIER_PIXELS
+            ? SEEDREAM_5_5_RATES.high
+            : SEEDREAM_5_5_RATES.low;
     const inputCost = (fields.inputImages ?? 0) * SEEDREAM_5_5_INPUT_IMAGE_USD;
     // "In Seedream 5.5 and Seedream 5.0 pro layer decomposition, each layer in
     // a single request may fall into a different resolution tier and is
@@ -201,10 +211,11 @@ export function generatedImageCount(fields: ImagePricingFields): number {
  * 16:9 output with no reference video.
  */
 const VIDEO_USD_PER_SECOND: Readonly<Record<string, Readonly<Record<string, number>>>> = {
-  // "|Dreamina Seedance 2.5 |* $0.514 per video · $0.103 per second |*
+  // "|Dreamina-Seedance-2.5 |* $0.514 per video · $0.103 per second |*
   // $1.156 per video · $0.231 per second |* $2.843 per video · $0.569 per
-  // second |" — https://docs.byteplus.com/docs/en/modelark/model-pricing.md, 2026-11-12.
-  "dreamina-seedance-2-5-260628": { "480p": 0.103, "720p": 0.231, "1080p": 0.569 },
+  // second |* $4.568 per video · $0.914 per second |" —
+  // https://docs.byteplus.com/docs/en/modelark/model-pricing.md, 2026-12-04.
+  "dreamina-seedance-2-5-260628": { "480p": 0.103, "720p": 0.231, "1080p": 0.569, "4k": 0.914 },
   // Flash uses $7 per million tokens and width × height × 24 / 1024 tokens per second.
   // 16:9 dimensions: https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md
   // Token price: https://docs.byteplus.com/docs/en/modelark/model-pricing.md (2026-11-24).
@@ -285,4 +296,31 @@ export function videoCostUSD(model: string, fields: VideoPricingFields): number 
   const seconds = billedSeconds(model, fields);
   if (perSecond === undefined || seconds === undefined) return undefined;
   return perSecond * seconds;
+}
+
+// ---------------------------------------------------------------------------
+// Audio (Seed Audio 1.5)
+// ---------------------------------------------------------------------------
+
+/**
+ * Documented USD per output minute (`usage.duration_ms / 60_000`) for
+ * `dola-seed-audio-1-5-261128`.
+ * https://docs.byteplus.com/docs/en/modelark/model-pricing.md (2026-12-04).
+ */
+export const SEED_AUDIO_1_5_RATES_PER_MINUTE = {
+  textToAudio: 0.15,
+  referenceWithoutVideo: 0.15,
+  referenceWithVideo: 0.9,
+  dubbing: 0.6,
+  separation: 0.05,
+} as const;
+
+export type SeedAudioTaskKind = keyof typeof SEED_AUDIO_1_5_RATES_PER_MINUTE;
+
+/** USD for a completed Seed Audio 1.5 response from `usage.duration_ms`. */
+export function audioCostUSD(
+  durationMs: number,
+  task: SeedAudioTaskKind = "textToAudio",
+): number {
+  return (durationMs / 60_000) * SEED_AUDIO_1_5_RATES_PER_MINUTE[task];
 }

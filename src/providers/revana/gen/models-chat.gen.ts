@@ -26,7 +26,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 3.5, output: 17.5, cacheRead: 0.35, cacheWrite: 4.375 },
+    cost: { input: 5.6, output: 28, cacheRead: 0.56, cacheWrite: 7 },
   },
   // Base rates only — Revana also lists: 3× at effort max. `usage.cost_usd` on the response is exact.
   "claude-fable-5-1": {
@@ -38,7 +38,18 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 3.5, output: 17.5, cacheRead: 0.0875, cacheWrite: 4.375 },
+    cost: { input: 5.6, output: 28, cacheRead: 0.14, cacheWrite: 7 },
+  },
+  "claude-fable-5-2": {
+    id: "claude-fable-5-2",
+    name: "Claude Fable 5.2",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    openWeights: false,
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 128000 },
+    cost: { input: 4.48, output: 22.4, cacheRead: 0.112, cacheWrite: 5.6 },
   },
   "claude-haiku-4-5-20251001": {
     id: "claude-haiku-4-5-20251001",
@@ -49,7 +60,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 1, output: 5, cacheRead: 0.1, cacheWrite: 1.25 },
+    cost: { input: 1.44, output: 7.2, cacheRead: 0.144, cacheWrite: 1.8 },
   },
   "claude-haiku-4-5-20251001-thinking": {
     id: "claude-haiku-4-5-20251001-thinking",
@@ -60,9 +71,9 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 1, output: 5, cacheRead: 1, cacheWrite: 1 },
+    cost: { input: 1.44, output: 7.2, cacheRead: 1.44, cacheWrite: 1.44 },
   },
-  // Base rates only — Revana also lists: above 100000 prompt tokens the whole request bills at $0.175 in / $0.875 out. `usage.cost_usd` on the response is exact.
+  // Base rates only — Revana also lists: above 100000 prompt tokens the whole request bills at $0.28 in / $1.4 out. `usage.cost_usd` on the response is exact.
   "claude-haiku-5-5": {
     id: "claude-haiku-5-5",
     name: "Claude Haiku 5.5",
@@ -72,7 +83,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 0.035, output: 0.175, cacheRead: 0.0035, cacheWrite: 0.04375 },
+    cost: { input: 0.056, output: 0.28, cacheRead: 0.0056, cacheWrite: 0.07 },
   },
   "claude-opus-4-5-20251101": {
     id: "claude-opus-4-5-20251101",
@@ -83,7 +94,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 5, output: 25, cacheRead: 5, cacheWrite: 5 },
+    cost: { input: 7.2, output: 36, cacheRead: 7.2, cacheWrite: 7.2 },
   },
   "claude-opus-4-5-20251101-thinking": {
     id: "claude-opus-4-5-20251101-thinking",
@@ -94,7 +105,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 5, output: 25, cacheRead: 5, cacheWrite: 5 },
+    cost: { input: 7.2, output: 36, cacheRead: 7.2, cacheWrite: 7.2 },
   },
   "claude-opus-4-6": {
     id: "claude-opus-4-6",
@@ -105,7 +116,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 1000000 },
-    cost: { input: 5, output: 10, cacheRead: 0.5, cacheWrite: 6.25 },
+    cost: { input: 7.2, output: 14.4, cacheRead: 0.72, cacheWrite: 9 },
   },
   "claude-opus-4-6-thinking": {
     id: "claude-opus-4-6-thinking",
@@ -116,7 +127,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 5, output: 25, cacheRead: 5, cacheWrite: 5 },
+    cost: { input: 7.2, output: 36, cacheRead: 7.2, cacheWrite: 7.2 },
   },
   "claude-opus-4-7": {
     id: "claude-opus-4-7",
@@ -127,7 +138,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 5, output: 25, cacheRead: 0.5, cacheWrite: 6.25 },
+    cost: { input: 7.2, output: 36, cacheRead: 0.72, cacheWrite: 9 },
   },
   "claude-opus-4-8": {
     id: "claude-opus-4-8",
@@ -138,7 +149,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 1.75, output: 8.75, cacheRead: 0.175, cacheWrite: 2.1875 },
+    cost: { input: 2.8, output: 14, cacheRead: 0.28, cacheWrite: 3.5 },
   },
   "claude-opus-5": {
     id: "claude-opus-5",
@@ -149,7 +160,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 1.75, output: 8.75, cacheRead: 0.175, cacheWrite: 2.1875 },
+    cost: { input: 2.8, output: 14, cacheRead: 0.28, cacheWrite: 3.5 },
   },
   "claude-opus-5-5": {
     id: "claude-opus-5-5",
@@ -160,7 +171,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 1.4, output: 7, cacheRead: 0.07, cacheWrite: 1.75 },
+    cost: { input: 2.24, output: 11.2, cacheRead: 0.112, cacheWrite: 2.8 },
   },
   "claude-sonnet-4-5-20250929": {
     id: "claude-sonnet-4-5-20250929",
@@ -171,7 +182,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 3, output: 15, cacheRead: 0.3, cacheWrite: 3.75 },
+    cost: { input: 4.32, output: 21.6, cacheRead: 0.432, cacheWrite: 5.4 },
   },
   "claude-sonnet-4-5-20250929-thinking": {
     id: "claude-sonnet-4-5-20250929-thinking",
@@ -182,7 +193,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 3, output: 15, cacheRead: 3, cacheWrite: 3 },
+    cost: { input: 4.32, output: 21.6, cacheRead: 4.32, cacheWrite: 4.32 },
   },
   "claude-sonnet-4-6": {
     id: "claude-sonnet-4-6",
@@ -193,7 +204,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 3, output: 15, cacheRead: 0.3, cacheWrite: 3.75 },
+    cost: { input: 4.32, output: 21.6, cacheRead: 0.432, cacheWrite: 5.4 },
   },
   "claude-sonnet-4-6-thinking": {
     id: "claude-sonnet-4-6-thinking",
@@ -204,7 +215,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 3, output: 15, cacheRead: 3, cacheWrite: 3 },
+    cost: { input: 4.32, output: 21.6, cacheRead: 4.32, cacheWrite: 4.32 },
   },
   "claude-sonnet-5": {
     id: "claude-sonnet-5",
@@ -215,7 +226,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 0.7, output: 3.5, cacheRead: 0.07, cacheWrite: 0.875 },
+    cost: { input: 1.12, output: 5.6, cacheRead: 0.112, cacheWrite: 1.4 },
   },
   "claude-sonnet-5-5": {
     id: "claude-sonnet-5-5",
@@ -226,7 +237,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 0.7, output: 3.5, cacheRead: 0.035, cacheWrite: 0.875 },
+    cost: { input: 1.12, output: 5.6, cacheRead: 0.056, cacheWrite: 1.4 },
   },
   "deepseek-r1": {
     id: "deepseek-r1",
@@ -237,7 +248,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.56, output: 2.24, cacheRead: 0.56, cacheWrite: 0.56 },
+    cost: { input: 0.8064, output: 3.2256, cacheRead: 0.8064, cacheWrite: 0.8064 },
   },
   "deepseek-v3.2": {
     id: "deepseek-v3.2",
@@ -248,7 +259,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.257, output: 0.3855, cacheRead: 0.257, cacheWrite: 0.257 },
+    cost: { input: 0.3701, output: 0.5552, cacheRead: 0.3701, cacheWrite: 0.3701 },
   },
   "deepseek-v4-flash": {
     id: "deepseek-v4-flash",
@@ -259,7 +270,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 393216 },
-    cost: { input: 0.428571, output: 1.285714, cacheRead: 0.042857, cacheWrite: 0.428571 },
+    cost: { input: 0.6172, output: 1.8515, cacheRead: 0.0618, cacheWrite: 0.6172 },
   },
   // Base rates only — Revana also lists: 2× during weekdays 09:00-12:00 and 14:00-18:00 Beijing time (UTC+8). `usage.cost_usd` on the response is exact.
   "deepseek-v4-pro": {
@@ -271,7 +282,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 393220 },
-    cost: { input: 0.396, output: 1.188, cacheRead: 0.0132, cacheWrite: 0.396 },
+    cost: { input: 0.6336, output: 1.9008, cacheRead: 0.0212, cacheWrite: 0.6336 },
   },
   // Base rates only — Revana also lists: 2× during weekdays 09:00-12:00 and 14:00-18:00 Beijing time (UTC+8). `usage.cost_usd` on the response is exact.
   "deepseek-v4.1-flash": {
@@ -283,7 +294,18 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 393220 },
-    cost: { input: 0.09, output: 0.36, cacheRead: 0.0018, cacheWrite: 0.09 },
+    cost: { input: 0.144, output: 0.576, cacheRead: 0.0029, cacheWrite: 0.144 },
+  },
+  "deepseek-v4.1-flash-cyber": {
+    id: "deepseek-v4.1-flash-cyber",
+    name: "DeepSeek V4.1 Flash Cyber",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    openWeights: false,
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1040000, output: 393216 },
+    cost: { input: 0.4, output: 1.3334, cacheRead: 0.0094, cacheWrite: 0.4 },
   },
   "gemini-3-flash-preview": {
     id: "gemini-3-flash-preview",
@@ -294,7 +316,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.5, output: 3, cacheRead: 0.5, cacheWrite: 0.5 },
+    cost: { input: 0.72, output: 4.32, cacheRead: 0.72, cacheWrite: 0.72 },
   },
   "gemini-3-flash-preview-nothinking": {
     id: "gemini-3-flash-preview-nothinking",
@@ -305,7 +327,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.5, output: 3, cacheRead: 0.5, cacheWrite: 0.5 },
+    cost: { input: 0.72, output: 4.32, cacheRead: 0.72, cacheWrite: 0.72 },
   },
   "gemini-3-flash-preview-thinking": {
     id: "gemini-3-flash-preview-thinking",
@@ -316,7 +338,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.5, output: 3, cacheRead: 0.5, cacheWrite: 0.5 },
+    cost: { input: 0.72, output: 4.32, cacheRead: 0.72, cacheWrite: 0.72 },
   },
   "gemini-3-pro-preview": {
     id: "gemini-3-pro-preview",
@@ -327,7 +349,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 2, output: 12, cacheRead: 2, cacheWrite: 2 },
+    cost: { input: 2.88, output: 17.28, cacheRead: 2.88, cacheWrite: 2.88 },
   },
   "gemini-3-pro-preview-thinking": {
     id: "gemini-3-pro-preview-thinking",
@@ -338,7 +360,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 2, output: 12, cacheRead: 2, cacheWrite: 2 },
+    cost: { input: 2.88, output: 17.28, cacheRead: 2.88, cacheWrite: 2.88 },
   },
   "gemini-3.1-flash-lite-preview": {
     id: "gemini-3.1-flash-lite-preview",
@@ -349,7 +371,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.25, output: 1.5, cacheRead: 0.25, cacheWrite: 0.25 },
+    cost: { input: 0.36, output: 2.16, cacheRead: 0.36, cacheWrite: 0.36 },
   },
   "gemini-3.1-pro-preview": {
     id: "gemini-3.1-pro-preview",
@@ -360,7 +382,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 2, output: 12, cacheRead: 2, cacheWrite: 2 },
+    cost: { input: 2.88, output: 17.28, cacheRead: 2.88, cacheWrite: 2.88 },
   },
   "gemini-3.1-pro-preview-thinking": {
     id: "gemini-3.1-pro-preview-thinking",
@@ -371,7 +393,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 2, output: 12, cacheRead: 2, cacheWrite: 2 },
+    cost: { input: 2.88, output: 17.28, cacheRead: 2.88, cacheWrite: 2.88 },
   },
   "gemini-3.5-flash": {
     id: "gemini-3.5-flash",
@@ -382,7 +404,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 1.5, output: 9, cacheRead: 1.5, cacheWrite: 1.5 },
+    cost: { input: 2.16, output: 12.96, cacheRead: 2.16, cacheWrite: 2.16 },
   },
   "gemini-3.5-flash-lite": {
     id: "gemini-3.5-flash-lite",
@@ -393,7 +415,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.3, output: 2.499, cacheRead: 0.3, cacheWrite: 0.3 },
+    cost: { input: 0.432, output: 3.5986, cacheRead: 0.432, cacheWrite: 0.432 },
   },
   "gemini-3.6-flash": {
     id: "gemini-3.6-flash",
@@ -404,7 +426,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1050000, output: 65536 },
-    cost: { input: 1.5, output: 7.5, cacheRead: 0.15, cacheWrite: 1.5 },
+    cost: { input: 2.16, output: 10.8, cacheRead: 0.216, cacheWrite: 2.16 },
   },
   "gemini-3.7-flash": {
     id: "gemini-3.7-flash",
@@ -415,7 +437,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 65536 },
-    cost: { input: 0.75, output: 3.75, cacheRead: 0.075, cacheWrite: 0.75 },
+    cost: { input: 1.08, output: 5.4, cacheRead: 0.108, cacheWrite: 1.08 },
   },
   "gemini-3.8-flash": {
     id: "gemini-3.8-flash",
@@ -426,7 +448,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 64000 },
-    cost: { input: 0.225, output: 1.125, cacheRead: 0.0225, cacheWrite: 0.225 },
+    cost: { input: 0.36, output: 1.8, cacheRead: 0.036, cacheWrite: 0.36 },
   },
   "gemini-4-argon": {
     id: "gemini-4-argon",
@@ -437,7 +459,29 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 64000 },
-    cost: { input: 0.6, output: 3, cacheRead: 0.03, cacheWrite: 0.6 },
+    cost: { input: 0.96, output: 4.8, cacheRead: 0.048, cacheWrite: 0.96 },
+  },
+  "gemini-4-hydrogen": {
+    id: "gemini-4-hydrogen",
+    name: "Gemini 4 Hydrogen",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    openWeights: false,
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 64000 },
+    cost: { input: 2.16, output: 10.8, cacheRead: 0.108, cacheWrite: 2.16 },
+  },
+  "gemini-4-neon": {
+    id: "gemini-4-neon",
+    name: "Gemini 4 Neon",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    openWeights: false,
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 64000 },
+    cost: { input: 4.32, output: 21.6, cacheRead: 0.216, cacheWrite: 4.32 },
   },
   "glm-5": {
     id: "glm-5",
@@ -448,7 +492,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 1, output: 1.6, cacheRead: 1, cacheWrite: 1 },
+    cost: { input: 1.44, output: 2.304, cacheRead: 1.44, cacheWrite: 1.44 },
   },
   "glm-5.1": {
     id: "glm-5.1",
@@ -459,7 +503,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 200000, output: 128000 },
-    cost: { input: 0.84, output: 2.64, cacheRead: 0.156, cacheWrite: 0.84 },
+    cost: { input: 1.44, output: 2.592, cacheRead: 1.44, cacheWrite: 1.44 },
   },
   "glm-5.2": {
     id: "glm-5.2",
@@ -470,7 +514,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 0.84, output: 2.64, cacheRead: 0.156, cacheWrite: 0.84 },
+    cost: { input: 1.344, output: 4.224, cacheRead: 0.2496, cacheWrite: 1.344 },
   },
   "glm-5.3": {
     id: "glm-5.3",
@@ -481,7 +525,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 0.84, output: 2.64, cacheRead: 0.156, cacheWrite: 0.84 },
+    cost: { input: 1.344, output: 4.224, cacheRead: 0.2496, cacheWrite: 1.344 },
   },
   "glm-5.3-flash": {
     id: "glm-5.3-flash",
@@ -492,7 +536,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 0.09, output: 0.3, cacheRead: 0.018, cacheWrite: 0.09 },
+    cost: { input: 0.108, output: 0.36, cacheRead: 0.0216, cacheWrite: 0.108 },
   },
   "glm-5.3-flashx": {
     id: "glm-5.3-flashx",
@@ -503,7 +547,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 0.222, output: 0.75, cacheRead: 0.045, cacheWrite: 0.222 },
+    cost: { input: 0.3552, output: 1.2, cacheRead: 0.072, cacheWrite: 0.3552 },
   },
   "gpt-4.1": {
     id: "gpt-4.1",
@@ -514,7 +558,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 2, output: 8, cacheRead: 0.5, cacheWrite: 2 },
+    cost: { input: 2.88, output: 11.52, cacheRead: 0.72, cacheWrite: 2.88 },
   },
   "gpt-4.1-mini": {
     id: "gpt-4.1-mini",
@@ -525,7 +569,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 0.4, output: 1.6, cacheRead: 0.1, cacheWrite: 0.4 },
+    cost: { input: 0.576, output: 2.304, cacheRead: 0.144, cacheWrite: 0.576 },
   },
   "gpt-4.1-nano": {
     id: "gpt-4.1-nano",
@@ -536,7 +580,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 0.1, output: 0.4, cacheRead: 0.025, cacheWrite: 0.1 },
+    cost: { input: 0.144, output: 0.576, cacheRead: 0.036, cacheWrite: 0.144 },
   },
   "gpt-4o": {
     id: "gpt-4o",
@@ -547,7 +591,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 2.5, output: 10, cacheRead: 1.25, cacheWrite: 2.5 },
+    cost: { input: 3.6, output: 14.4, cacheRead: 1.8, cacheWrite: 3.6 },
   },
   "gpt-4o-mini": {
     id: "gpt-4o-mini",
@@ -558,7 +602,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.15, output: 0.6, cacheRead: 0.15, cacheWrite: 0.15 },
+    cost: { input: 0.216, output: 0.864, cacheRead: 0.216, cacheWrite: 0.216 },
   },
   "gpt-5": {
     id: "gpt-5",
@@ -569,7 +613,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 1.25, output: 10, cacheRead: 0.125, cacheWrite: 1.25 },
+    cost: { input: 1.8, output: 14.4, cacheRead: 0.18, cacheWrite: 1.8 },
   },
   "gpt-5-mini": {
     id: "gpt-5-mini",
@@ -580,7 +624,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 0.25, output: 2, cacheRead: 0.025, cacheWrite: 0.25 },
+    cost: { input: 0.36, output: 2.88, cacheRead: 0.036, cacheWrite: 0.36 },
   },
   "gpt-5-nano": {
     id: "gpt-5-nano",
@@ -591,7 +635,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 0.05, output: 0.4, cacheRead: 0.005, cacheWrite: 0.05 },
+    cost: { input: 0.072, output: 0.576, cacheRead: 0.0072, cacheWrite: 0.072 },
   },
   "gpt-5.1": {
     id: "gpt-5.1",
@@ -602,7 +646,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 1.25, output: 10, cacheRead: 0.125, cacheWrite: 1.25 },
+    cost: { input: 1.8, output: 14.4, cacheRead: 0.18, cacheWrite: 1.8 },
   },
   "gpt-5.2": {
     id: "gpt-5.2",
@@ -613,7 +657,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 1.75, output: 14, cacheRead: 0.175, cacheWrite: 1.75 },
+    cost: { input: 2.52, output: 20.16, cacheRead: 0.252, cacheWrite: 2.52 },
   },
   "gpt-5.3-codex": {
     id: "gpt-5.3-codex",
@@ -624,9 +668,9 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 1.75, output: 14, cacheRead: 1.75, cacheWrite: 1.75 },
+    cost: { input: 2.52, output: 20.16, cacheRead: 2.52, cacheWrite: 2.52 },
   },
-  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $5 in / $22.5 out. `usage.cost_usd` on the response is exact.
+  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $7.2 in / $32.4 out. `usage.cost_usd` on the response is exact.
   "gpt-5.4": {
     id: "gpt-5.4",
     name: "GPT-5.4",
@@ -636,7 +680,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 12800 },
-    cost: { input: 2.5, output: 15, cacheRead: 0.25, cacheWrite: 2.5 },
+    cost: { input: 3.6, output: 21.6, cacheRead: 0.36, cacheWrite: 3.6 },
   },
   "gpt-5.4-mini": {
     id: "gpt-5.4-mini",
@@ -647,7 +691,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 0.75, output: 4.5, cacheRead: 0.075, cacheWrite: 0.75 },
+    cost: { input: 1.08, output: 6.48, cacheRead: 0.108, cacheWrite: 1.08 },
   },
   "gpt-5.4-nano": {
     id: "gpt-5.4-nano",
@@ -658,9 +702,9 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 0.2, output: 1.25, cacheRead: 0.02, cacheWrite: 0.2 },
+    cost: { input: 0.288, output: 1.8, cacheRead: 0.0288, cacheWrite: 0.288 },
   },
-  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $2.3 in / $10.35 out. `usage.cost_usd` on the response is exact.
+  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $3.68 in / $16.56 out. `usage.cost_usd` on the response is exact.
   "gpt-5.5": {
     id: "gpt-5.5",
     name: "GPT-5.5",
@@ -670,9 +714,9 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1050000, output: 128000 },
-    cost: { input: 1.15, output: 6.9, cacheRead: 0.115, cacheWrite: 1.15 },
+    cost: { input: 1.84, output: 11.04, cacheRead: 0.184, cacheWrite: 1.84 },
   },
-  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $0.4 in / $1.8 out. `usage.cost_usd` on the response is exact.
+  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $0.576 in / $2.592 out. `usage.cost_usd` on the response is exact.
   "gpt-5.6-luna": {
     id: "gpt-5.6-luna",
     name: "GPT-5.6 Luna",
@@ -682,9 +726,9 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 922000, output: 128000 },
-    cost: { input: 0.2, output: 1.2, cacheRead: 0.02, cacheWrite: 0.25 },
+    cost: { input: 0.288, output: 1.728, cacheRead: 0.0288, cacheWrite: 0.36 },
   },
-  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $1.84 in / $6.9 out. `usage.cost_usd` on the response is exact.
+  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $2.944 in / $11.04 out. `usage.cost_usd` on the response is exact.
   "gpt-5.6-sol": {
     id: "gpt-5.6-sol",
     name: "GPT-5.6 Sol",
@@ -694,9 +738,9 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1050000, output: 128000 },
-    cost: { input: 0.92, output: 4.6, cacheRead: 0.092, cacheWrite: 1.15 },
+    cost: { input: 1.472, output: 7.36, cacheRead: 0.1472, cacheWrite: 1.84 },
   },
-  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $0.92 in / $4.14 out. `usage.cost_usd` on the response is exact.
+  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $1.472 in / $6.624 out. `usage.cost_usd` on the response is exact.
   "gpt-5.6-terra": {
     id: "gpt-5.6-terra",
     name: "GPT-5.6 Terra",
@@ -706,9 +750,9 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1050000, output: 128000 },
-    cost: { input: 0.46, output: 2.76, cacheRead: 0.046, cacheWrite: 0.575 },
+    cost: { input: 0.736, output: 4.416, cacheRead: 0.0736, cacheWrite: 0.92 },
   },
-  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $4.6 in / $17.25 out. `usage.cost_usd` on the response is exact.
+  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $7.36 in / $27.6 out. `usage.cost_usd` on the response is exact.
   "gpt-6-astra": {
     id: "gpt-6-astra",
     name: "GPT-6 Astra",
@@ -718,9 +762,9 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1050000, output: 128000 },
-    cost: { input: 2.3, output: 11.5, cacheRead: 0.23, cacheWrite: 2.875 },
+    cost: { input: 3.68, output: 18.4, cacheRead: 0.368, cacheWrite: 4.6 },
   },
-  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $0.2 in / $0.75 out. `usage.cost_usd` on the response is exact.
+  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $0.288 in / $1.08 out. `usage.cost_usd` on the response is exact.
   "gpt-6-luna": {
     id: "gpt-6-luna",
     name: "GPT-6 Luna",
@@ -730,9 +774,9 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 922000, output: 12800 },
-    cost: { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
+    cost: { input: 0.144, output: 0.72, cacheRead: 0.0144, cacheWrite: 0.18 },
   },
-  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $0.92 in / $3.45 out. `usage.cost_usd` on the response is exact.
+  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $1.472 in / $5.52 out. `usage.cost_usd` on the response is exact.
   "gpt-6-sol": {
     id: "gpt-6-sol",
     name: "GPT-6 Sol",
@@ -742,9 +786,9 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1050000, output: 128000 },
-    cost: { input: 0.46, output: 2.3, cacheRead: 0.046, cacheWrite: 0.575 },
+    cost: { input: 0.736, output: 3.68, cacheRead: 0.0736, cacheWrite: 0.92 },
   },
-  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $0.92 in / $3.45 out. `usage.cost_usd` on the response is exact.
+  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $1.472 in / $5.52 out. `usage.cost_usd` on the response is exact.
   "gpt-6.1-sol": {
     id: "gpt-6.1-sol",
     name: "GPT-6.1 Sol",
@@ -754,9 +798,9 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1050000, output: 128000 },
-    cost: { input: 0.46, output: 2.3, cacheRead: 0.023, cacheWrite: 0.575 },
+    cost: { input: 0.736, output: 3.68, cacheRead: 0.0368, cacheWrite: 0.92 },
   },
-  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $0.46 in / $1.725 out. `usage.cost_usd` on the response is exact.
+  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $0.736 in / $2.76 out. `usage.cost_usd` on the response is exact.
   "gpt-6.1-terra": {
     id: "gpt-6.1-terra",
     name: "GPT-6.1 Terra",
@@ -766,7 +810,31 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1050000, output: 128000 },
-    cost: { input: 0.23, output: 1.15, cacheRead: 0.0115, cacheWrite: 0.2875 },
+    cost: { input: 0.368, output: 1.84, cacheRead: 0.0184, cacheWrite: 0.46 },
+  },
+  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $3.7266 in / $13.9747 out. `usage.cost_usd` on the response is exact.
+  "gpt-6.2-astra": {
+    id: "gpt-6.2-astra",
+    name: "GPT-6.2 Astra",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    openWeights: false,
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1050000, output: 128000 },
+    cost: { input: 1.87, output: 9.32, cacheRead: 0.094, cacheWrite: 2.33 },
+  },
+  // Base rates only — Revana also lists: above 272000 prompt tokens the whole request bills at $0.9317 in / $3.4937 out. `usage.cost_usd` on the response is exact.
+  "gpt-6.2-sol": {
+    id: "gpt-6.2-sol",
+    name: "GPT-6.2 Sol",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    openWeights: false,
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1050000, output: 128000 },
+    cost: { input: 0.47, output: 2.33, cacheRead: 0.024, cacheWrite: 0.59 },
   },
   "grok-4.20-0309-non-reasoning": {
     id: "grok-4.20-0309-non-reasoning",
@@ -777,7 +845,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 1.25, output: 2.5, cacheRead: 1.25, cacheWrite: 1.25 },
+    cost: { input: 1.8, output: 3.6, cacheRead: 1.8, cacheWrite: 1.8 },
   },
   "grok-4.20-0309-reasoning": {
     id: "grok-4.20-0309-reasoning",
@@ -788,7 +856,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 1.25, output: 2.5, cacheRead: 1.25, cacheWrite: 1.25 },
+    cost: { input: 1.8, output: 3.6, cacheRead: 1.8, cacheWrite: 1.8 },
   },
   "grok-4.20-multi-agent-0309": {
     id: "grok-4.20-multi-agent-0309",
@@ -799,7 +867,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 1.25, output: 2.5, cacheRead: 1.25, cacheWrite: 1.25 },
+    cost: { input: 1.8, output: 3.6, cacheRead: 1.8, cacheWrite: 1.8 },
   },
   "grok-4.3": {
     id: "grok-4.3",
@@ -810,7 +878,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 1.25, output: 2.5, cacheRead: 1.25, cacheWrite: 1.25 },
+    cost: { input: 1.8, output: 3.6, cacheRead: 1.8, cacheWrite: 1.8 },
   },
   "grok-4.5": {
     id: "grok-4.5",
@@ -821,9 +889,9 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 500000 },
-    cost: { input: 0.6, output: 1.8, cacheRead: 0.09, cacheWrite: 0.6 },
+    cost: { input: 0.96, output: 2.88, cacheRead: 0.144, cacheWrite: 0.96 },
   },
-  // Base rates only — Revana also lists: above 199999 prompt tokens the whole request bills at $4 in / $12 out. `usage.cost_usd` on the response is exact.
+  // Base rates only — Revana also lists: above 199999 prompt tokens the whole request bills at $5.76 in / $17.28 out. `usage.cost_usd` on the response is exact.
   "grok-4.6": {
     id: "grok-4.6",
     name: "Grok 4.6",
@@ -833,7 +901,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 500000, output: 12800 },
-    cost: { input: 2, output: 6, cacheRead: 0.5, cacheWrite: 2 },
+    cost: { input: 2.88, output: 8.64, cacheRead: 0.72, cacheWrite: 2.88 },
   },
   "grok-4.7": {
     id: "grok-4.7",
@@ -844,7 +912,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 500000, output: 12800 },
-    cost: { input: 0.6, output: 1.8, cacheRead: 0.15, cacheWrite: 0.6 },
+    cost: { input: 0.96, output: 2.88, cacheRead: 0.24, cacheWrite: 0.96 },
   },
   "grok-build-0.1": {
     id: "grok-build-0.1",
@@ -855,7 +923,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 1, output: 2, cacheRead: 1, cacheWrite: 1 },
+    cost: { input: 1.44, output: 2.88, cacheRead: 1.44, cacheWrite: 1.44 },
   },
   "kimi-k2.5": {
     id: "kimi-k2.5",
@@ -866,7 +934,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.514, output: 0.6939, cacheRead: 0.514, cacheWrite: 0.514 },
+    cost: { input: 0.7402, output: 0.9993, cacheRead: 0.7402, cacheWrite: 0.7402 },
   },
   "kimi-k2.6": {
     id: "kimi-k2.6",
@@ -877,7 +945,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 256000 },
-    cost: { input: 0.57, output: 2.4, cacheRead: 0.096, cacheWrite: 0.57 },
+    cost: { input: 0.912, output: 3.84, cacheRead: 0.1536, cacheWrite: 0.912 },
   },
   "kimi-k2.7-code": {
     id: "kimi-k2.7-code",
@@ -888,7 +956,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 256000 },
-    cost: { input: 0.57, output: 2.4, cacheRead: 0.114, cacheWrite: 0.57 },
+    cost: { input: 0.912, output: 3.84, cacheRead: 0.1824, cacheWrite: 0.912 },
   },
   "kimi-k3": {
     id: "kimi-k3",
@@ -899,7 +967,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 1000000 },
-    cost: { input: 1.8, output: 9, cacheRead: 0.18, cacheWrite: 1.8 },
+    cost: { input: 2.88, output: 14.4, cacheRead: 0.288, cacheWrite: 2.88 },
   },
   "kimi-k3.1-pro": {
     id: "kimi-k3.1-pro",
@@ -910,7 +978,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 1000000 },
-    cost: { input: 1.2, output: 6, cacheRead: 0.12, cacheWrite: 1.2 },
+    cost: { input: 1.92, output: 9.6, cacheRead: 0.192, cacheWrite: 1.92 },
   },
   "kimi-k3.1-pro-highspeed": {
     id: "kimi-k3.1-pro-highspeed",
@@ -921,7 +989,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 1000000 },
-    cost: { input: 2.4, output: 12, cacheRead: 0.12, cacheWrite: 2.4 },
+    cost: { input: 3.84, output: 19.2, cacheRead: 0.192, cacheWrite: 3.84 },
   },
   "minimax-m2.5": {
     id: "minimax-m2.5",
@@ -932,7 +1000,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.3, output: 1.2, cacheRead: 0.3, cacheWrite: 0.3 },
+    cost: { input: 0.432, output: 1.728, cacheRead: 0.432, cacheWrite: 0.432 },
   },
   "minimax-m3": {
     id: "minimax-m3",
@@ -943,7 +1011,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.3, output: 1.2, cacheRead: 0.3, cacheWrite: 0.3 },
+    cost: { input: 0.432, output: 1.728, cacheRead: 0.432, cacheWrite: 0.432 },
   },
   "o3": {
     id: "o3",
@@ -954,7 +1022,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 2, output: 8, cacheRead: 2, cacheWrite: 2 },
+    cost: { input: 2.88, output: 11.52, cacheRead: 2.88, cacheWrite: 2.88 },
   },
   "o3-mini": {
     id: "o3-mini",
@@ -965,7 +1033,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 1.1, output: 4.4, cacheRead: 0.55, cacheWrite: 1.1 },
+    cost: { input: 1.584, output: 6.336, cacheRead: 0.792, cacheWrite: 1.584 },
   },
   "o3-mini-high": {
     id: "o3-mini-high",
@@ -976,7 +1044,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 1.1, output: 4.4, cacheRead: 1.1, cacheWrite: 1.1 },
+    cost: { input: 1.584, output: 6.336, cacheRead: 1.584, cacheWrite: 1.584 },
   },
   "o3-mini-low": {
     id: "o3-mini-low",
@@ -987,7 +1055,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 1.1, output: 4.4, cacheRead: 1.1, cacheWrite: 1.1 },
+    cost: { input: 1.584, output: 6.336, cacheRead: 1.584, cacheWrite: 1.584 },
   },
   "o3-mini-medium": {
     id: "o3-mini-medium",
@@ -998,7 +1066,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 1.1, output: 4.4, cacheRead: 1.1, cacheWrite: 1.1 },
+    cost: { input: 1.584, output: 6.336, cacheRead: 1.584, cacheWrite: 1.584 },
   },
   "o4-mini": {
     id: "o4-mini",
@@ -1009,7 +1077,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16000 },
-    cost: { input: 1.1, output: 4.4, cacheRead: 0.275, cacheWrite: 1.1 },
+    cost: { input: 1.584, output: 6.336, cacheRead: 0.396, cacheWrite: 1.584 },
   },
   "qwen3.6-flash": {
     id: "qwen3.6-flash",
@@ -1020,7 +1088,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.1714, output: 1.0284, cacheRead: 0.1714, cacheWrite: 0.1714 },
+    cost: { input: 0.2469, output: 1.4809, cacheRead: 0.2469, cacheWrite: 0.2469 },
   },
   "qwen3.6-plus": {
     id: "qwen3.6-plus",
@@ -1031,7 +1099,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.2858, output: 1.7148, cacheRead: 0.2858, cacheWrite: 0.2858 },
+    cost: { input: 0.4116, output: 2.4694, cacheRead: 0.4116, cacheWrite: 0.4116 },
   },
   "qwen3.7-flash": {
     id: "qwen3.7-flash",
@@ -1042,7 +1110,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 983616, output: 131072 },
-    cost: { input: 0.028571, output: 0.114286, cacheRead: 0.005714, cacheWrite: 0.035714 },
+    cost: { input: 0.0412, output: 0.1646, cacheRead: 0.0083, cacheWrite: 0.0515 },
   },
   "qwen3.7-max": {
     id: "qwen3.7-max",
@@ -1053,7 +1121,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 1.7142, output: 5.1426, cacheRead: 1.7142, cacheWrite: 1.7142 },
+    cost: { input: 2.4685, output: 7.4054, cacheRead: 2.4685, cacheWrite: 2.4685 },
   },
   "qwen3.7-plus": {
     id: "qwen3.7-plus",
@@ -1064,7 +1132,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.2858, output: 1.1432, cacheRead: 0.2858, cacheWrite: 0.2858 },
+    cost: { input: 0.4116, output: 1.6463, cacheRead: 0.4116, cacheWrite: 0.4116 },
   },
   "qwen3.8-2.4t-a95b": {
     id: "qwen3.8-2.4t-a95b",
@@ -1075,7 +1143,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 983616, output: 131072 },
-    cost: { input: 1.714286, output: 5.142857, cacheRead: 0.214286, cacheWrite: 2.142857 },
+    cost: { input: 2.4686, output: 7.4058, cacheRead: 0.3086, cacheWrite: 3.0858 },
   },
   "qwen3.8-27b": {
     id: "qwen3.8-27b",
@@ -1086,7 +1154,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 983616, output: 131072 },
-    cost: { input: 0.428571, output: 1.714286, cacheRead: 0.085714, cacheWrite: 0.535714 },
+    cost: { input: 0.6172, output: 2.4686, cacheRead: 0.1235, cacheWrite: 0.7715 },
   },
   "qwen3.8-flash": {
     id: "qwen3.8-flash",
@@ -1097,7 +1165,7 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 983616, output: 131072 },
-    cost: { input: 0.114286, output: 0.385714, cacheRead: 0.014286, cacheWrite: 0.178571 },
+    cost: { input: 0.1646, output: 0.5555, cacheRead: 0.0206, cacheWrite: 0.2572 },
   },
   "qwen3.8-max": {
     id: "qwen3.8-max",
@@ -1108,7 +1176,18 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 1.2, output: 3.6, cacheRead: 0.15, cacheWrite: 1.5 },
+    cost: { input: 1.92, output: 5.76, cacheRead: 0.24, cacheWrite: 2.4 },
+  },
+  "qwen4-max": {
+    id: "qwen4-max",
+    name: "Qwen4-Max",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    openWeights: false,
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 991808, output: 131072 },
+    cost: { input: 2.5715, output: 7.7143, cacheRead: 0.1286, cacheWrite: 3.2143 },
   },
   "step-3.7-flash": {
     id: "step-3.7-flash",
@@ -1119,6 +1198,6 @@ export const chatModels = {
     openWeights: false,
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 0 },
-    cost: { input: 0.1928, output: 1.1568, cacheRead: 0.1928, cacheWrite: 0.1928 },
+    cost: { input: 0.2777, output: 1.6658, cacheRead: 0.2777, cacheWrite: 0.2777 },
   },
 } as const satisfies Record<string, ModelInfo>;

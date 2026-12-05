@@ -58,7 +58,7 @@ export const models = {
     releaseDate: "2026-02-17",
     lastUpdated: "2026-03-13",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
-    limit: { context: 1000000, output: 64000 },
+    limit: { context: 1000000, output: 128000 },
     cost: { input: 3, output: 15, cacheRead: 0.3, cacheWrite: 3.75 },
   },
   "gemini-3.1-pro-preview": {
@@ -103,7 +103,7 @@ export const models = {
     reasoning: true,
     toolCall: true,
     structuredOutput: true,
-    temperature: false,
+    temperature: true,
     openWeights: false,
     knowledge: "2025-12-01",
     releaseDate: "2026-04-23",
@@ -147,7 +147,7 @@ export const models = {
   "kimi-k2.5": {
     id: "kimi-k2.5",
     name: "Kimi K2.5",
-    family: "kimi-k2",
+    family: "kimi",
     attachment: true,
     reasoning: true,
     toolCall: true,

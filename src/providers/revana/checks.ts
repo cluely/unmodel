@@ -60,7 +60,9 @@ const MEDIA_FIELDS = [
   "end_image_url",
   "image_urls",
   "video_url",
+  "video_urls",
   "audio_url",
+  "audio_urls",
 ] as const satisfies readonly RevanaMediaField[];
 
 const SPEECH_FIELDS = [
@@ -91,6 +93,7 @@ const VISUAL_FIELDS: readonly string[] = [
   "num_images",
   "n",
   "task",
+  "generation_id",
 ];
 
 /** Every key the API's `ModelInput` validator recognises. */
@@ -449,13 +452,43 @@ function inputMode(input: Input): InputMode {
 }
 
 function checkVisualMedia(scope: Scope, input: Input, shape: RevanaModelShape): void {
+  if (shape.generationId) {
+    if (!has(input, "generation_id")) {
+      fail(
+        scope,
+        "invalid_shape",
+        "generation_id",
+        `\`input.generation_id\` is required by "${scope.model}".`,
+      );
+    }
+    for (const field of [...MEDIA_FIELDS, "prompt"] as const) {
+      if (has(input, field)) {
+        fail(
+          scope,
+          "unsupported_capability",
+          field,
+          `"${scope.model}" does not take \`input.${field}\`; pass \`input.generation_id\` instead.`,
+        );
+      }
+    }
+    return;
+  }
+  if (has(input, "generation_id")) {
+    fail(
+      scope,
+      "unsupported_capability",
+      "generation_id",
+      `"${scope.model}" does not take \`input.generation_id\`.`,
+    );
+  }
+
   const mode = inputMode(input);
   const offered =
     mode === "prompt"
       ? takesPromptAlone(shape)
-      : // An upscaler takes the thing to enlarge however it is handed over:
-        // `image_urls` alone passed its validation too.
-        shape.media.includes(mode) || isUpscaler(shape);
+      : // Image upscalers (`recraft-crisp-upscale`) accept `image_urls` as well as `image_url`.
+        shape.media.includes(mode) ||
+        (isUpscaler(shape) && shape.media.includes("image_url") && mode === "image_urls");
 
   if (has(input, "end_image_url") && !has(input, "image_url")) {
     fail(scope, "invalid_shape", "end_image_url", "`input.end_image_url` needs `input.image_url` (the first frame).", {
@@ -478,10 +511,26 @@ function checkVisualMedia(scope: Scope, input: Input, shape: RevanaModelShape): 
       scope,
       "unsupported_capability",
       "audio_url",
-      `"${scope.model}" does not take \`input.audio_url\` — only the talking-avatar and lip-sync models animate to a sound.`,
+      `"${scope.model}" does not take \`input.audio_url\`.`,
     );
   }
-  if (shape.media.includes("audio_url") && !has(input, "audio_url")) {
+  if (has(input, "audio_urls") && !shape.media.includes("audio_urls")) {
+    fail(
+      scope,
+      "unsupported_param",
+      "audio_urls",
+      `"${scope.model}" does not take \`input.audio_urls\`.`,
+    );
+  }
+  if (has(input, "video_urls") && !shape.media.includes("video_urls")) {
+    fail(
+      scope,
+      "unsupported_param",
+      "video_urls",
+      `"${scope.model}" does not take \`input.video_urls\`.`,
+    );
+  }
+  if (shape.media.includes("audio_url") && !takesPromptAlone(shape) && !has(input, "audio_url")) {
     fail(scope, "invalid_shape", "audio_url", `"${scope.model}" needs \`input.audio_url\`: the voice or sound it animates to.`);
   }
 

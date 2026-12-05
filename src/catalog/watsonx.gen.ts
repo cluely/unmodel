@@ -15,7 +15,7 @@ export const models = {
   "ibm/granite-4-h-small": {
     id: "ibm/granite-4-h-small",
     name: "Granite-4.0-H-Small",
-    family: "granite",
+    family: "granite-small",
     attachment: false,
     reasoning: false,
     toolCall: true,
@@ -41,7 +41,7 @@ export const models = {
     releaseDate: "2024-12-06",
     lastUpdated: "2024-12-06",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 131072, output: 4096 },
+    limit: { context: 131072, output: 128000 },
     cost: { input: 0.7526, output: 0.7526 },
   },
   "meta-llama/llama-4-maverick-17b-128e-instruct-fp8": {
@@ -74,7 +74,7 @@ export const models = {
     releaseDate: "2025-03-17",
     lastUpdated: "2025-03-17",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 131072, output: 16384 },
+    limit: { context: 128000, output: 16384 },
     cost: { input: 0.106, output: 0.318 },
   },
   "openai/gpt-oss-120b": {
@@ -91,7 +91,7 @@ export const models = {
     releaseDate: "2025-08-05",
     lastUpdated: "2025-08-05",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 131072, output: 32768 },
+    limit: { context: 131072, output: 131072 },
     cost: { input: 0.159, output: 0.636 },
   },
 } as const satisfies Record<string, ModelInfo>;

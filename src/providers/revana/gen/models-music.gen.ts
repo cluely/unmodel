@@ -7,14 +7,24 @@ import type { ModelInfo } from "../../../core/catalog-types";
 
 /** The music rows. */
 export const musicModels = {
-  "suno-v6": {
-    id: "suno-v6",
-    name: "Suno V6",
+  "flowmusic": {
+    id: "flowmusic",
+    name: "FlowMusic",
     attachment: false,
     reasoning: false,
     toolCall: false,
     openWeights: false,
     modalities: { input: ["text"], output: ["audio"] },
+    limit: { context: 0 },
+  },
+  "suno-v6": {
+    id: "suno-v6",
+    name: "Suno V6",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    modalities: { input: ["text", "audio"], output: ["audio"] },
     limit: { context: 0 },
   },
 } as const satisfies Record<string, ModelInfo>;

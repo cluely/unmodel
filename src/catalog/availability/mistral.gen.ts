@@ -30,53 +30,24 @@ export const availability = {
     "baseten": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "cloudflare-workers-ai": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
     "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "google-vertex": { id: "deepseek-ai/deepseek-v4.1-flash-1017-maas", endpoint: "google-vertex.chatMaas", narrows: { context: 1000000 } },
     "huggingface": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "mistral": "deepseek-v4-1-flash-1017",
     "nebius": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "novita-ai": "deepseek/deepseek-v4.1-flash-1017",
     "openrouter": "deepseek/deepseek-v4.1-flash-1017",
     "scaleway": { id: "deepseek-v4.1-flash-1017", narrows: { context: 256000 } },
+    "togetherai": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "vercel": "deepseek/deepseek-v4.1-flash-1017",
-  },
-  "devstral-2512": {
-    "mistral": "devstral-2512",
-    "openrouter": "mistralai/devstral-2512",
-  },
-  "devstral-latest": {
-    "mistral": "devstral-latest",
-  },
-  "devstral-medium-latest": {
-    "mistral": "devstral-medium-latest",
-  },
-  "glm-5-2": {
-    "alibaba": { id: "glm-5.2", narrows: { context: 1000000 } },
-    "baseten": "zai-org/GLM-5.2",
-    "cloudflare-workers-ai": { id: "@cf/zai-org/glm-5.2", narrows: { context: 262144 } },
-    "deepinfra": "zai-org/GLM-5.2",
-    "friendli": "zai-org/GLM-5.2",
-    "google-vertex": { id: "zai-org/glm-5.2-maas", endpoint: "google-vertex.chatMaas", narrows: { context: 1000000 } },
-    "huggingface": { id: "zai-org/GLM-5.2", narrows: { context: 262144 } },
-    "mistral": "glm-5-2",
-    "nebius": "zai-org/GLM-5.2",
-    "novita-ai": "zai-org/glm-5.2",
-    "openrouter": "z-ai/glm-5.2",
-    "scaleway": { id: "glm-5.2", narrows: { context: 256000 } },
-    "siliconflow": "zai-org/GLM-5.2",
-    "togetherai": { id: "zai-org/GLM-5.2", narrows: { context: 1048575 } },
-    "vercel": { id: "zai/glm-5.2", narrows: { context: 1000000 } },
-    "zhipuai": { id: "glm-5.2", narrows: { context: 1000000 } },
-  },
-  "labs-devstral-small-2512": {
-    "mistral": "labs-devstral-small-2512",
-  },
-  "labs-leanstral-1-5-1": {
-    "mistral": "labs-leanstral-1-5-1",
   },
   "magistral-medium-latest": {
     "mistral": "magistral-medium-latest",
   },
   "ministral-14b-2512": {
     "mistral": "ministral-14b-2512",
+  },
+  "ministral-14b-latest": {
+    "mistral": "ministral-14b-latest",
   },
   "ministral-3b-2512": {
     "mistral": "ministral-3b-2512",
@@ -98,18 +69,8 @@ export const availability = {
     "mistral": "mistral-large-4",
     "vercel": { id: "mistral/mistral-large-4", narrows: { drops: ["pdf"] } },
   },
-  "mistral-large-4-0-8": {
-    "mistral": "mistral-large-4-0-8",
-  },
   "mistral-large-latest": {
     "mistral": "mistral-large-latest",
-  },
-  "mistral-medium-2505": {
-    "azure": { id: "mistral-medium-2505", narrows: { context: 128000 } },
-    "mistral": "mistral-medium-2505",
-  },
-  "mistral-medium-2508": {
-    "mistral": "mistral-medium-2508",
   },
   "mistral-medium-2604": {
     "mistral": "mistral-medium-2604",
@@ -117,21 +78,12 @@ export const availability = {
   "mistral-medium-latest": {
     "mistral": "mistral-medium-latest",
   },
-  "mistral-small-2506": {
-    "mistral": "mistral-small-2506",
-  },
   "mistral-small-2603": {
     "mistral": "mistral-small-2603",
     "openrouter": { id: "mistralai/mistral-small-2603", narrows: { drops: ["pdf"] } },
   },
   "mistral-small-latest": {
     "mistral": "mistral-small-latest",
-  },
-  "open-mistral-nemo": {
-    "mistral": "open-mistral-nemo",
-  },
-  "pixtral-12b": {
-    "mistral": "pixtral-12b",
   },
   "voxtral-mini-latest": {
     "mistral": "voxtral-mini-latest",
@@ -142,14 +94,14 @@ export const availability = {
   "voxtral-small-latest": {
     "mistral": "voxtral-small-latest",
   },
-  "zai-glm-5-2": {
-    "mistral": "zai-glm-5-2",
-  },
   "zai-glm-5-3": {
     "mistral": "zai-glm-5-3",
   },
   "zai-glm-5-3-flash": {
     "mistral": "zai-glm-5-3-flash",
+  },
+  "zai-glm-5-4": {
+    "mistral": "zai-glm-5-4",
   },
 } as const satisfies AvailabilityMap;
 

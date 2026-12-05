@@ -27,7 +27,7 @@ export const models = {
     lastUpdated: "2024-12-06",
     status: "deprecated",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 128000, output: 4096 },
+    limit: { context: 128000, output: 128000 },
     cost: { input: 0.72, output: 0.72 },
   },
   "meta.llama-4-maverick-17b-128e-instruct-fp8": {
@@ -161,10 +161,27 @@ export const models = {
     limit: { context: 500000, output: 500000 },
     cost: { input: 2, output: 6, cacheRead: 0.5 },
   },
+  "xai.grok-4.7": {
+    id: "xai.grok-4.7",
+    name: "Grok 4.7",
+    family: "grok",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    knowledge: "2026-05",
+    releaseDate: "2026-09-21",
+    lastUpdated: "2026-09-21",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 500000, output: 500000 },
+    cost: { input: 2, output: 6, cacheRead: 0.5 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type OciModelId = keyof typeof models;
-export type OciTextModelId = "meta.llama-3.3-70b-instruct" | "meta.llama-4-maverick-17b-128e-instruct-fp8" | "meta.llama-4-scout-17b-16e-instruct" | "openai.gpt-oss-120b" | "openai.gpt-oss-20b" | "xai.grok-4.20-non-reasoning" | "xai.grok-4.20-reasoning" | "xai.grok-4.3" | "xai.grok-4.6";
+export type OciTextModelId = "meta.llama-3.3-70b-instruct" | "meta.llama-4-maverick-17b-128e-instruct-fp8" | "meta.llama-4-scout-17b-16e-instruct" | "openai.gpt-oss-120b" | "openai.gpt-oss-20b" | "xai.grok-4.20-non-reasoning" | "xai.grok-4.20-reasoning" | "xai.grok-4.3" | "xai.grok-4.6" | "xai.grok-4.7";
 export type OciImageModelId = never;
 export type OciAudioModelId = never;
 export type OciVideoModelId = never;

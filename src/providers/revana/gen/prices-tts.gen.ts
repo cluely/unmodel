@@ -11,8 +11,9 @@ import type { RevanaListedPrice } from "../shape-types";
  * (`"720p+audio"`, `"1:1-high"`); `../pricing.ts` resolves a request to one.
  */
 export const REVANA_TTS_PRICES = {
-  "elevenlabs-multilingual-v2": { unit: "per_1k_chars", usd: 0.12 },
-  "elevenlabs-turbo-2.5": { unit: "per_1k_chars", usd: 0.06 },
-  "elevenlabs-v3": { unit: "per_1k_chars", usd: 0.12 },
-  "elevenlabs-v4": { unit: "per_1k_chars", usd: 0.12 },
+  "elevenlabs-multilingual-v2": { unit: "per_1k_chars", usd: 0.21 },
+  "elevenlabs-turbo-2.5": { unit: "per_1k_chars", usd: 0.21 },
+  "elevenlabs-v3": { unit: "per_1k_chars", usd: 0.21 },
+  "elevenlabs-v4": { unit: "per_1k_chars", usd: 0.21 },
+  "seed-audio-1.5": { unit: "per_1k_chars", usd: 0.57 },
 } as const satisfies Record<string, RevanaListedPrice>;

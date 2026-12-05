@@ -8,7 +8,7 @@ describe("nvidia", () => {
 
   test("a catalog model validates wire-pure", () => {
     const params = {
-      model: "openai/gpt-oss-20b" as const,
+      model: "z-ai/glm-5.3-flash" as const,
       messages: [{ role: "user" as const, content: "hi" }],
     };
     expect(models[params.model]).toBeDefined();

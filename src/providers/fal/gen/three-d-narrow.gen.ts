@@ -12,6 +12,7 @@
 //   data/fal/openapi/fal-ai__trellis-2.json
 //   data/fal/openapi/fal-ai__triposr.json
 //   data/fal/openapi/hitem3d__hi3d__v3.0__image-to-3d.json
+//   data/fal/openapi/hunyuan-3d__v3.6__image-to-3d.json
 //   data/fal/openapi/meshy__v7__image-to-3d.json
 //   data/fal/openapi/meshy__v7__text-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__image-to-3d.json
@@ -48,6 +49,7 @@ const E_2acaa3 = ["standard", "lowpoly", "smart-topology"] as const;
 const E_2de964 = ["hi3dv3.0"] as const;
 const E_38f5c8 = ["Gen-2.5-Minimum", "Gen-2.5-Extreme-Low", "Gen-2.5-Low", "Gen-2.5-Medium", "Gen-2.5-High", "Gen-2.5-Extreme-High"] as const;
 const E_3964b7 = [512, 1024, 1536] as const;
+const E_510dcc = ["2k", "4k", "8k"] as const;
 const E_521767 = ["default", "align_image"] as const;
 const E_67911a = ["original_image", "geometry"] as const;
 const E_7a56de = ["glb", "usdz", "fbx", "obj", "stl"] as const;
@@ -58,6 +60,7 @@ const E_98acaa = ["standard", "detailed"] as const;
 const E_b8dc83 = ["PBR", "Shaded", "All", "None"] as const;
 const E_b9fec6 = ["glb", "obj", "stl", "fbx", "usdz"] as const;
 const E_be128c = ["2048quality", "2048master"] as const;
+const E_be3407 = ["png", "jpeg", "jpg", "webp"] as const;
 const E_c06595 = ["person:person2cartoon", "object:clay", "object:steampunk", "animal:venom", "object:barbie", "object:christmas", "gold", "ancient_bronze"] as const;
 const E_caa19e = ["legacy", "extreme-low", "low", "medium", "high"] as const;
 const E_d340bc = ["Normal", "Geometry"] as const;
@@ -230,6 +233,22 @@ export const FAL_THREE_D_SHAPES = {
       enable_safety_checker: { t: "boolean", def: true },
       image_url: { t: "string", req: true, media: "image" },
       shading: { t: "number", def: true, min: 0, max: 1 },
+    },
+  },
+  "hunyuan-3d/v3.6/image-to-3d": {
+    order: ["image_url", "view_images", "generate_type", "face_count", "face_strict_mode", "enable_pbr", "texture_resolution", "texture_format", "seamless_texture", "bake_lighting", "ao_strength"],
+    props: {
+      image_url: { t: "string", req: true, media: "image" },
+      view_images: { t: "array", nul: true, maxItems: 7, items: { t: "object" } },
+      generate_type: { t: "string", def: true, enum: E_d340bc },
+      face_count: { t: "integer", def: true, min: 1000, max: 2000000 },
+      face_strict_mode: { t: "boolean", def: true },
+      enable_pbr: { t: "boolean", def: true },
+      texture_resolution: { t: "string", def: true, enum: E_510dcc },
+      texture_format: { t: "string", def: true, enum: E_be3407 },
+      seamless_texture: { t: "boolean", def: true },
+      bake_lighting: { t: "boolean", def: true },
+      ao_strength: { t: "number", def: true, min: 0, max: 1 },
     },
   },
   "meshy/v7/image-to-3d": {
@@ -414,6 +433,11 @@ export const FAL_THREE_D_CONSTRAINTS = {
     model: E_2de964,
     resolution: E_be128c,
     export_format: E_b9fec6,
+  },
+  "hunyuan-3d/v3.6/image-to-3d": {
+    generate_type: E_d340bc,
+    texture_resolution: E_510dcc,
+    texture_format: E_be3407,
   },
   "meshy/v7/image-to-3d": {
     model_type: E_2acaa3,

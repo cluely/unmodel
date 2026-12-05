@@ -87,6 +87,26 @@
       "verb": "avatar",
       "note": "Argil Avatars — the second preset-performer route, and the second witness that `image` is a per-model fact in this category."
     },
+    "blackforestlabs/flux-3.1/edit-image": {
+      "verb": "imageEdit",
+      "textParam": "prompt",
+      "note": "FLUX 3.1 Image editing (Quality tier), up to 10 reference images. Flat per-image pricing by resolution (1K/2K/4K)."
+    },
+    "blackforestlabs/flux-3.1/fast/edit-image": {
+      "verb": "imageEdit",
+      "textParam": "prompt",
+      "note": "FLUX 3.1 Image Fast editing, up to 10 reference images. Flat per-image pricing by resolution (1K/2K/4K)."
+    },
+    "blackforestlabs/flux-3.1/fast/text-to-image": {
+      "verb": "image",
+      "textParam": "prompt",
+      "note": "FLUX 3.1 Image Fast text-to-image. Flat per-image pricing by resolution (1K/2K/4K)."
+    },
+    "blackforestlabs/flux-3.1/text-to-image": {
+      "verb": "image",
+      "textParam": "prompt",
+      "note": "FLUX 3.1 Image text-to-image (Quality tier). Flat per-image pricing by resolution (1K/2K/4K)."
+    },
     "blackforestlabs/flux-video-upscale": {
       "verb": "upscale",
       "textParam": "prompt",
@@ -97,15 +117,75 @@
       "unified": false,
       "note": "Fibo Edit [Relight]. Provider-native only: its request is prompt-less by construction (`image_url`, `light_direction`, `light_type` are required), while the unified image-edit vocabulary requires a prompt and would therefore send a field this endpoint does not declare."
     },
+    "bytedance/seed-audio-1.5/text-to-audio": {
+      "verb": "tts",
+      "textParam": "prompt",
+      "note": "ByteDance Seed Audio 1.5 text-to-audio (speech, narration, music, and foley from prompt with optional reference audio/image)."
+    },
+    "bytedance/seed-tts/v3": {
+      "verb": "tts",
+      "textParam": "text",
+      "note": "ByteDance Seed TTS v3 — successor to Seed Speech v2 with voice_instruction, pitch, volume, speed, and language controls."
+    },
+    "bytedance/seedance-2.0/fast/image-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "Seedance 2.0 Fast image-to-video (480p/720p, first/last frame). Faster Seedance 2.0 tier."
+    },
+    "bytedance/seedance-2.0/fast/reference-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "Seedance 2.0 Fast reference-to-video (480p/720p, multimodal references). Faster Seedance 2.0 tier."
+    },
+    "bytedance/seedance-2.0/fast/text-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "Seedance 2.0 Fast text-to-video (480p/720p). Faster Seedance 2.0 tier."
+    },
     "bytedance/seedance-2.0/image-to-video": {
       "verb": "video",
       "textParam": "prompt",
       "note": "Seedance 2.0 image-to-video, first/last frames."
     },
+    "bytedance/seedance-2.0/mini/image-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "Seedance 2.0 Mini image-to-video (480p/720p, first/last frame). Lower-cost Seedance 2.0 tier."
+    },
+    "bytedance/seedance-2.0/mini/reference-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "Seedance 2.0 Mini reference-to-video (480p/720p, multimodal references). Lower-cost Seedance 2.0 tier."
+    },
+    "bytedance/seedance-2.0/mini/text-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "Seedance 2.0 Mini text-to-video (480p/720p). Lower-cost Seedance 2.0 tier."
+    },
     "bytedance/seedance-2.0/text-to-video": {
       "verb": "video",
       "textParam": "prompt",
       "note": "Seedance 2.0 text-to-video — a 4k resolution tier its 2.5 sibling does not offer."
+    },
+    "bytedance/seedance-2.0/us/image-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "Seedance 2.0 US image-to-video (480p/720p/1080p/4k, first/last frame). US-hosted regional endpoint."
+    },
+    "bytedance/seedance-2.0/us/reference-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "Seedance 2.0 US reference-to-video (480p/720p/1080p/4k, multimodal references). US-hosted regional endpoint."
+    },
+    "bytedance/seedance-2.0/us/text-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "Seedance 2.0 US text-to-video (480p/720p/1080p/4k). US-hosted regional endpoint."
+    },
+    "bytedance/seedance-2.5/draft/complete": {
+      "verb": "video",
+      "unified": false,
+      "note": "Seedance 2.5 draft completion — renders a prior draft_id to 1080p or 4k. Provider-native only (`unified: false`): takes `draft_id` with no prompt or media inputs."
     },
     "bytedance/seedance-2.5/flash/image-to-video": {
       "verb": "video",
@@ -136,6 +216,26 @@
       "verb": "video",
       "textParam": "prompt",
       "note": "Seedance 2.5 text-to-video. `duration` is a string enum whose first member is \"auto\" — a length the model chooses — beside the seconds 4..30, which is why a duration list is filtered to the numeric members."
+    },
+    "bytedance/seedance-2.5/us/draft/complete": {
+      "verb": "video",
+      "unified": false,
+      "note": "Seedance 2.5 US draft completion — renders a prior draft_id to 1080p or 4k. Provider-native only (`unified: false`): takes `draft_id` with no prompt or media inputs."
+    },
+    "bytedance/seedance-2.5/us/image-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "Seedance 2.5 US image-to-video (480p/720p/1080p/4k, first/last frame, draft mode). US-hosted regional endpoint."
+    },
+    "bytedance/seedance-2.5/us/reference-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "Seedance 2.5 US reference-to-video (480p/720p/1080p/4k, multimodal references, draft mode). US-hosted regional endpoint."
+    },
+    "bytedance/seedance-2.5/us/text-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "Seedance 2.5 US text-to-video (480p/720p/1080p/4k, draft mode). US-hosted regional endpoint."
     },
     "bytedance/seedream/v5/pro/edit": {
       "verb": "imageEdit",
@@ -806,6 +906,10 @@
       "allowsModelProperty": true,
       "note": "Hi3D v3.0. `model` is a REAL wire field — a `const \"hi3dv3.0\"` naming the checkpoint — and stays on the wire while the route is still selected by the `endpoint` pseudo-param. Allow-listed under R6, reviewed 2026-08-25 against the live schema."
     },
+    "hunyuan-3d/v3.6/image-to-3d": {
+      "verb": "threeD",
+      "note": "Tencent Hunyuan 3D v3.6 image-to-3d with optional multi-view images, PBR textures, and geometry-only mode."
+    },
     "ideogram/v4": {
       "verb": "image",
       "textParam": "prompt",
@@ -988,6 +1092,9 @@
       "bria/video/background-removal": "Background removal of a VIDEO — nine fal routes (bria/video/background-removal and its /realtime and /v3, fal-ai/ben/v2/video, fal-ai/birefnet/v2/video, pixelcut/video-background-removal, veed/video-background-removal and its /fast and /green-screen). Each takes a `video_url` and no prompt (veed/video-background-removal probed live 2026-08-26) and returns the clip with its subject isolated. No unmodel category has a word for that. `unmodel/image-edit`'s `operation: \"removeBackground\"` is about a still picture — its one content word is `image`, and these routes have no image to give it — so that arm is NOT the path for these and they never join it. `unmodel/video` asks for a clip to be MADE from a prompt or a frame, which is a different question from cutting one out of footage that already exists. A video-matting word would need two independent vendors behind it (decisions.md §8) and a category to live in; neither exists as of 2026-11-24. Wire-only today: `fal.video({ endpoint, video_url })`.",
       "bria/video/background-removal/realtime": "Video background removal — same family and same reason as `bria/video/background-removal`.",
       "bria/video/background-removal/v3": "Video background removal — same family and same reason as `bria/video/background-removal`.",
+      "bytedance/seed-audio-1.5/stem-separation": "Audio stem separation (`audio_url` + optional `prompt` → separated stems, verified live 2026-12-05 at https://fal.ai/models/bytedance/seed-audio-1.5/stem-separation). No unmodel category or fal verb models audio-to-audio stem separation.",
+      "bytedance/seed-audio-1.5/video-dubbing": "Video-to-audio dubbing/foley (`video_url` + `prompt` → audio track, verified live 2026-12-05 at https://fal.ai/models/bytedance/seed-audio-1.5/video-dubbing). No fal verb or unified category models video-to-audio dubbing (`unmodel/tts` is text-to-speech, `unmodel/lipsync` outputs video). Native BytePlus Seed Audio 1.5 covers dubbing via `bytedance.tts`.",
+      "bytedance/seed-audio-1.5/video-translation": "Video speech translation (`video_url` + `target_language` + optional `glossaries`/`subtitle_url`, verified live 2026-12-05 at https://fal.ai/models/bytedance/seed-audio-1.5/video-translation). No unmodel category or fal verb models video translation.",
       "fal-ai/ben/v2/image": "Background removal — same family and same reason as `fal-ai/imageutils/rembg`.",
       "fal-ai/ben/v2/video": "Video background removal — same family and same reason as `bria/video/background-removal`.",
       "fal-ai/birefnet": "Background removal — same family and same reason as `fal-ai/imageutils/rembg`.",
@@ -1000,8 +1107,8 @@
       "fal-ai/ffmpeg-api/images-to-video": "Media plumbing — same family and same reason as `fal-ai/ffmpeg-api/compose`.",
       "fal-ai/ffmpeg-api/merge-audio-video": "Media plumbing — same family and same reason as `fal-ai/ffmpeg-api/compose`.",
       "fal-ai/ffmpeg-api/merge-videos": "Media plumbing — same family and same reason as `fal-ai/ffmpeg-api/compose`.",
-      "fal-ai/hunyuan3d-v21": "Hunyuan 3D 2.1 — the plan named it and fal has since marked it `deprecated` (verified against the live listing 2026-08-25). The 2.0 pair and the 3.1 pair are both active and cover the same ground.",
       "fal-ai/hunyuan_world/image-to-world": "Generates a SCENE (a navigable panorama), not an object. `unmodel/3d`'s vocabulary — one prompt or one image, one mesh out — does not describe it.",
+      "fal-ai/hunyuan3d-v21": "Hunyuan 3D 2.1 — the plan named it and fal has since marked it `deprecated` (verified against the live listing 2026-08-25). The 2.0 pair and the 3.1 pair are both active and cover the same ground.",
       "fal-ai/ideogram/remove-background": "Background removal — same family and same reason as `fal-ai/imageutils/rembg`.",
       "fal-ai/image-editing/age-progression": "A structured task route — same family and same reason as `fal-ai/image-editing/background-change`.",
       "fal-ai/image-editing/baby-version": "A structured task route — same family and same reason as `fal-ai/image-editing/background-change`.",

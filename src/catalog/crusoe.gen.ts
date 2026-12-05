@@ -8,7 +8,7 @@ export const provider = {
   id: "crusoe",
   name: "Crusoe",
   env: ["CRUSOE_API_KEY"],
-  doc: "https://docs.crusoecloud.com/managed-inference/overview",
+  doc: "https://docs.crusoe.ai/serverless-inference/overview/index.html",
   api: "https://api.inference.crusoecloud.com/v1",
 } as const satisfies ProviderInfo;
 
@@ -45,6 +45,23 @@ export const models = {
     limit: { context: 163840, output: 163840 },
     cost: { input: 0.5, output: 1.5, cacheRead: 0.25 },
   },
+  "deepseek-ai/DeepSeek-V4.1-Flash": {
+    id: "deepseek-ai/DeepSeek-V4.1-Flash",
+    name: "DeepSeek V4.1 Flash 1017",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-10-17",
+    lastUpdated: "2026-10-17",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 384000 },
+    cost: { input: 0.29, output: 1.2, cacheRead: 0.007 },
+  },
   "google/gemma-4-31b-it": {
     id: "google/gemma-4-31b-it",
     name: "Gemma 4 31B IT",
@@ -76,13 +93,13 @@ export const models = {
     lastUpdated: "2024-12-06",
     status: "deprecated",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 128000, output: 4096 },
+    limit: { context: 128000, output: 128000 },
     cost: { input: 0.25, output: 0.75, cacheRead: 0.13 },
   },
   "moonshotai/Kimi-K2.6": {
     id: "moonshotai/Kimi-K2.6",
     name: "Kimi K2.6",
-    family: "kimi-k2",
+    family: "kimi",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -100,7 +117,7 @@ export const models = {
   "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B": {
     id: "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
     name: "Nemotron 3 Nano 30B A3B",
-    family: "nemotron",
+    family: "nemotron-nano",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -116,7 +133,7 @@ export const models = {
   "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B": {
     id: "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B",
     name: "Nemotron 3 Super 120B A12B",
-    family: "nemotron",
+    family: "nemotron-super",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -129,10 +146,26 @@ export const models = {
     limit: { context: 262144, output: 262144 },
     cost: { input: 0.3, output: 2.4, cacheRead: 0.15 },
   },
+  "nvidia/NVIDIA-Nemotron-3.5-Super-VL": {
+    id: "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+    name: "Nemotron 3.5 Super VL 120B A12B",
+    family: "nemotron-super",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-10-15",
+    lastUpdated: "2026-10-15",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 262144 },
+    cost: { input: 0.1, output: 0.4, cacheRead: 0.08 },
+  },
   "nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B": {
     id: "nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B",
     name: "Nemotron 3 Nano Omni 30B A3B Reasoning",
-    family: "nemotron",
+    family: "nemotron-nano",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -158,8 +191,24 @@ export const models = {
     releaseDate: "2025-08-05",
     lastUpdated: "2025-08-05",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 131072, output: 32768 },
+    limit: { context: 131072, output: 131072 },
     cost: { input: 0.05, output: 0.25, cacheRead: 0.05 },
+  },
+  "zai-org/GLM-5.3": {
+    id: "zai-org/GLM-5.3",
+    name: "GLM-5.3",
+    family: "glm",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-08-14",
+    lastUpdated: "2026-08-14",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1000000, output: 131072 },
+    cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
   },
   "zai/GLM-5.1": {
     id: "zai/GLM-5.1",
@@ -175,7 +224,7 @@ export const models = {
     lastUpdated: "2026-04-07",
     status: "deprecated",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 200000, output: 131072 },
+    limit: { context: 202752, output: 131072 },
     cost: { input: 1.2, output: 4.4, cacheRead: 0.25 },
   },
   "zai/GLM-5.2": {
@@ -198,7 +247,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type CrusoeModelId = keyof typeof models;
-export type CrusoeTextModelId = "Qwen/Qwen3-235B-A22B-Instruct-2507" | "deepseek-ai/DeepSeek-V3-0324" | "google/gemma-4-31b-it" | "meta-llama/Llama-3.3-70B-Instruct" | "moonshotai/Kimi-K2.6" | "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B" | "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B" | "nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B" | "openai/gpt-oss-120b" | "zai/GLM-5.1" | "zai/GLM-5.2";
+export type CrusoeTextModelId = "Qwen/Qwen3-235B-A22B-Instruct-2507" | "deepseek-ai/DeepSeek-V3-0324" | "deepseek-ai/DeepSeek-V4.1-Flash" | "google/gemma-4-31b-it" | "meta-llama/Llama-3.3-70B-Instruct" | "moonshotai/Kimi-K2.6" | "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B" | "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B" | "nvidia/NVIDIA-Nemotron-3.5-Super-VL" | "nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B" | "openai/gpt-oss-120b" | "zai-org/GLM-5.3" | "zai/GLM-5.1" | "zai/GLM-5.2";
 export type CrusoeImageModelId = never;
 export type CrusoeAudioModelId = never;
 export type CrusoeVideoModelId = never;

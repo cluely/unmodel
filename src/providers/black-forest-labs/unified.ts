@@ -11,7 +11,11 @@ export {
   image,
   type BflImageFlux1Result,
   type BflImageFlux1Wire,
+  type BflImageFlux3Result,
+  type BflImageFlux3Wire,
   type BflImageResult,
   type BflImageWire,
 } from "./unified-image";
 export { imageEdit, type BflImageEditResult, type BflImageEditWire } from "./unified-image-edit";
+export { video, type BflVideoResult, type BflVideoWire } from "./unified-video";
+export { upscale, type BflUpscaleResult, type BflUpscaleWire } from "./unified-upscale";

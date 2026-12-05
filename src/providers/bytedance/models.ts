@@ -88,9 +88,10 @@ export const imageModels = {
     limit: { context: 0 },
     // "|`dola-seedream-5-5-261028` |$0.008 |* 921,600 ≤ P ≤ 1536² × 1.05²
     // (2,601,123.84): $0.020 · 1536² × 1.05² (2,601,123.84) < P ≤ 2048² ×
-    // 1.05² (4,624,220.16): $0.035 |" — the documented `size` default 2K
-    // (4,194,304 px) is the high tier. Input images bill 0.008 each.
-    // https://docs.byteplus.com/docs/en/modelark/model-pricing.md, 2026-11-12.
+    // 1.05² (4,624,220.16): $0.035 · 2048² × 1.05² (4,624,220.16) < P ≤
+    // 2880² (8,294,400): $0.079 |" — the documented `size` default 2K
+    // (4,194,304 px) is the mid tier. Input images bill 0.008 each.
+    // https://docs.byteplus.com/docs/en/modelark/model-pricing.md, 2026-12-04.
     cost: { perImage: 0.035 },
   },
   "dola-seedream-5-0-pro-260628": {
@@ -229,8 +230,9 @@ export const videoModels = {
     limit: { context: 0 },
     // 720p (the documented `resolution` default) 16:9 without input video:
     // 1.156 USD per 5s video = 0.231 USD/s — Pricing 1544106 "Price examples".
-    // 480p is 0.103 USD/s and 1080p 0.569 USD/s; input video adds cost.
-    // ./pricing.ts picks the tier.
+    // 480p is 0.103 USD/s, 1080p 0.569 USD/s, and 4k 0.914 USD/s
+    // (https://docs.byteplus.com/docs/en/modelark/model-pricing.md, 2026-12-04);
+    // input video adds cost. ./pricing.ts picks the tier.
     cost: { perVideoSecond: 0.231 },
   },
   "dreamina-seedance-2-5-flash-261115": {
@@ -325,12 +327,38 @@ export const videoModels = {
   },
 } as const satisfies Record<string, ModelInfo>;
 
+/**
+ * Seed Audio models on `POST /api/v3/contents/generations`.
+ * https://docs.byteplus.com/docs/en/modelark/model-list.md (2026-12-04).
+ */
+export const audioModels = {
+  "dola-seed-audio-1-5-261128": {
+    id: "dola-seed-audio-1-5-261128",
+    name: "Seed Audio 1.5",
+    family: "seed-audio",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    releaseDate: "2026-11-28",
+    modalities: { input: ["text", "image", "audio", "video"], output: ["audio", "video"] },
+    limit: { context: 0, characters: 10_000 },
+    // https://docs.byteplus.com/docs/en/modelark/model-pricing.md (2026-12-04):
+    // "|dola-seed-audio-1-5 |Text-to-audio |$0.15 |" per output minute (same
+    // $0.15/min for reference-to-audio without video; $0.90/min with video,
+    // $0.60/min dubbing, $0.05/min separation — ./pricing.ts picks the task tier).
+    cost: { perAudioMinute: 0.15 },
+  },
+} as const satisfies Record<string, ModelInfo>;
+
 /** Every cataloged BytePlus ModelArk generation model. */
 export const models = {
   ...imageModels,
   ...videoModels,
+  ...audioModels,
 } as const satisfies Record<string, ModelInfo>;
 
 export type BytedanceModelId = keyof typeof models;
 export type BytedanceImageModelId = keyof typeof imageModels;
 export type BytedanceVideoModelId = keyof typeof videoModels;
+export type BytedanceAudioModelId = keyof typeof audioModels;

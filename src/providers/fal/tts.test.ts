@@ -175,15 +175,19 @@ describe("the `model` field that is not the route", () => {
 });
 
 describe("cost", () => {
-  test("twenty-two of the twenty-three publish a per-character rate, and it reaches the catalog", () => {
+  test("per-character rates reach the catalog; token- and generated-minute-billed routes omit cost", () => {
     expect(CATALOG["fal-ai/kokoro/american-english"]?.cost).toEqual({
       perMillionCharacters: 20,
     });
-    // Gemini is the exception: fal quotes it per million TOKENS, doubled for
-    // the pro tier, and no request body counts those.
+    expect(CATALOG["bytedance/seed-tts/v3"]?.cost).toEqual({
+      perMillionCharacters: 20,
+    });
+    // Gemini is billed per million tokens; Seed Audio 1.5 is billed per
+    // generated audio minute — neither has a request-side character rate.
     expect(CATALOG["fal-ai/gemini-tts"]?.cost).toBeUndefined();
+    expect(CATALOG["bytedance/seed-audio-1.5/text-to-audio"]?.cost).toBeUndefined();
     const priced = Object.values(CATALOG).filter((row) => row.cost !== undefined);
-    expect(priced).toHaveLength(22);
+    expect(priced).toHaveLength(23);
   });
 
   test("the estimate is EXACT here, which it is at no other fal address", () => {

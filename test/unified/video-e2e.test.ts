@@ -23,10 +23,11 @@ import { video as klingAdapter } from "../../src/providers/kling/unified-video";
 import { video as openaiAdapter } from "../../src/providers/openai/unified";
 
 describe("the pack", () => {
-  test("registers exactly the sixteen video providers, sorted", () => {
+  test("registers exactly the seventeen video providers, sorted", () => {
     expect([...video.providers]).toEqual([
       "alibaba",
       "atlascloud",
+      "black-forest-labs",
       "bytedance",
       "fal",
       "google",

@@ -49,7 +49,7 @@ export const models = {
   "deepseek/deepseek-v4-pro": {
     id: "deepseek/deepseek-v4-pro",
     name: "DeepSeek V4 Pro",
-    family: "deepseek-thinking",
+    family: "deepseek-pro",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -63,43 +63,10 @@ export const models = {
     limit: { context: 1002000, output: 128000 },
     cost: { input: 1.74, output: 3.48, cacheRead: 0.145 },
   },
-  "minimax/minimax-m2.5": {
-    id: "minimax/minimax-m2.5",
-    name: "MiniMax-M2.5",
-    family: "minimax",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-02-12",
-    lastUpdated: "2026-02-12",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 196000, output: 195000 },
-    cost: { input: 0.3, output: 1.2, cacheRead: 0.03 },
-  },
-  "moonshotai/kimi-k2.5": {
-    id: "moonshotai/kimi-k2.5",
-    name: "Kimi K2.5",
-    family: "kimi-k2",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2025-01",
-    releaseDate: "2026-01-27",
-    lastUpdated: "2026-01-27",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 256000, output: 256000 },
-    cost: { input: 0.6, output: 3, cacheRead: 0.1 },
-  },
   "moonshotai/kimi-k2.7-code": {
     id: "moonshotai/kimi-k2.7-code",
     name: "Kimi K2.7 Code",
-    family: "kimi-k2",
+    family: "kimi-code",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -130,22 +97,6 @@ export const models = {
     limit: { context: 1050000, output: 128000, input: 922000 },
     cost: { input: 5, output: 30, cacheRead: 0.5 },
   },
-  "zai-org/glm-5.1": {
-    id: "zai-org/glm-5.1",
-    name: "GLM 5.1",
-    family: "glm",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-04-07",
-    lastUpdated: "2026-04-07",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 202000, output: 202000 },
-    cost: { input: 0.615, output: 2.46, cacheRead: 0.133 },
-  },
   "zai-org/glm-5.2": {
     id: "zai-org/glm-5.2",
     name: "GLM-5.2",
@@ -165,7 +116,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type HpcAiModelId = keyof typeof models;
-export type HpcAiTextModelId = "anthropic/claude-opus-4.7" | "deepseek/deepseek-v4-flash" | "deepseek/deepseek-v4-pro" | "minimax/minimax-m2.5" | "moonshotai/kimi-k2.5" | "moonshotai/kimi-k2.7-code" | "openai/gpt-5.5" | "zai-org/glm-5.1" | "zai-org/glm-5.2";
+export type HpcAiTextModelId = "anthropic/claude-opus-4.7" | "deepseek/deepseek-v4-flash" | "deepseek/deepseek-v4-pro" | "moonshotai/kimi-k2.7-code" | "openai/gpt-5.5" | "zai-org/glm-5.2";
 export type HpcAiImageModelId = never;
 export type HpcAiAudioModelId = never;
 export type HpcAiVideoModelId = never;

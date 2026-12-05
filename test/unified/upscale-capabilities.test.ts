@@ -26,6 +26,7 @@
 import { describe, expect, test } from "bun:test";
 import type { UpscaleParams } from "../../src/core/unified/vocabulary/upscale";
 import { upscale } from "../../src/unified/upscale";
+import { upscale as blackForestLabs } from "../../src/providers/black-forest-labs/unified-upscale";
 import { upscale as fal } from "../../src/providers/fal/unified-upscale";
 import { upscale as revana } from "../../src/providers/revana/unified-upscale";
 import { upscale as topaz } from "../../src/providers/topaz/unified";
@@ -47,7 +48,7 @@ interface Capability {
    * either; Topaz reads raw bytes only as a multipart file part, which
    * `UpscaleSource` has no way to carry.
    */
-  inline: "derived" | "unsupported";
+  inline: "derived" | "base64" | "unsupported";
   /**
    * How the multiplier is expressed: a wire name plus a RANGE, a wire name plus
    * a closed SET, or nothing at all.
@@ -245,6 +246,16 @@ const TABLE: Readonly<Record<string, Capability>> = {
     prompt: "native",
     creativity: undefined,
   },
+  // ---- black-forest-labs, native FLUX Video Upscale -------------------------
+  "black-forest-labs/video-upscale": {
+    ref: "black-forest-labs/flux-tools/video-upscale-v1",
+    url: "https://api.bfl.ai/v1/flux-tools/video-upscale-v1",
+    inline: "base64",
+    source: { at: "input_video", kind: "video" },
+    factor: { at: "upscale_factor", range: [1.5, 3] },
+    prompt: "native",
+    creativity: "creativity",
+  },
 };
 
 const STILL = { url: "https://example.com/portrait.png" } as const;
@@ -295,8 +306,8 @@ test("the table covers every fal endpoint, and names both providers", () => {
   ]);
 });
 
-test("the pack registers exactly three providers", () => {
-  expect([...upscale.providers]).toEqual(["fal", "revana", "topaz"]);
+test("the pack registers exactly four providers", () => {
+  expect([...upscale.providers]).toEqual(["black-forest-labs", "fal", "revana", "topaz"]);
 });
 
 describe.each(rows)("%s", (name, row) => {
@@ -323,14 +334,23 @@ describe.each(rows)("%s", (name, row) => {
     }
     expect(compiled).not.toBeInstanceOf(Array);
     if (Array.isArray(compiled)) return;
-    expect(compiled.body[row.source.at]).toBe(`data:${mimeType};base64,AAAA`);
+    expect(compiled.body[row.source.at]).toBe(
+      row.inline === "base64" ? "AAAA" : `data:${mimeType};base64,AAAA`,
+    );
   });
 
-  test("inline bytes with no media type are refused, not guessed", () => {
-    // A `data:;base64,` string is a 400 at every one of these routes, so the
-    // refusal names the field rather than building one. At the routes that take
-    // no bytes at all the refusal comes one step earlier and says so instead.
-    expect(compile(row, { source: { data: "AAAA" } } as Partial<UpscaleParams>)).toEqual([
+  test("inline bytes with no media type are handled per provider wire format", () => {
+    // Routes that take a `data:` URI refuse inline bytes without `mimeType`
+    // rather than guessing; routes that take plain base64 (`base64`) accept raw
+    // bytes directly; URL-only routes refuse inline bytes outright.
+    const compiled = compile(row, { source: { data: "AAAA" } } as Partial<UpscaleParams>);
+    if (row.inline === "base64") {
+      expect(compiled).not.toBeInstanceOf(Array);
+      if (Array.isArray(compiled)) return;
+      expect(compiled.body[row.source.at]).toBe("AAAA");
+      return;
+    }
+    expect(compiled).toEqual([
       row.inline === "unsupported" ? "unsupported_param @ source" : "invalid_shape @ source",
     ]);
   });
@@ -428,9 +448,12 @@ describe("no silent drops, over the whole vocabulary", () => {
  * across the roster rather than the same answer repeated.
  */
 test("both source shapes are served, and every row names exactly one", () => {
-  const ROWS = { ...fal.modelParams, ...topaz.modelParams, ...revana.modelParams } as Readonly<
-    Record<string, { readonly sources?: readonly string[] }>
-  >;
+  const ROWS = {
+    ...blackForestLabs.modelParams,
+    ...fal.modelParams,
+    ...topaz.modelParams,
+    ...revana.modelParams,
+  } as Readonly<Record<string, { readonly sources?: readonly string[] }>>;
   const declared = Object.values(ROWS).map((entry) => [...(entry.sources ?? [])]);
   expect(declared.every((sources) => sources.length === 1)).toBe(true);
   expect([...new Set(declared.flat())].sort()).toEqual(["image", "video"]);

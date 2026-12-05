@@ -188,7 +188,7 @@ describe("layer 3 runs against the compiled body", () => {
     // An earlier Claude generation still accepts it.
     expect(
       chat.safe({
-        model: "anthropic/claude-sonnet-4-5",
+        model: "anthropic/claude-opus-4-5",
         messages: MESSAGES,
         maxOutputTokens: 32,
         topK: 5,

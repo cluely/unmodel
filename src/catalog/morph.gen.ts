@@ -8,7 +8,7 @@ export const provider = {
   id: "morph",
   name: "Morph",
   env: ["MORPH_API_KEY"],
-  doc: "https://docs.morphllm.com/api-reference/introduction",
+  doc: "https://docs.morphllm.com/introduction",
   api: "https://api.morphllm.com/v1",
 } as const satisfies ProviderInfo;
 
@@ -79,6 +79,23 @@ export const models = {
     limit: { context: 1048576, output: 1048576 },
     cost: { input: 0.141953125, output: 0.399625, cacheRead: 0.0359375 },
   },
+  "morph-ergo": {
+    id: "morph-ergo",
+    name: "Ergo 1.0",
+    family: "ergo",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2026-05",
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 1, output: 3, cacheRead: 0.03 },
+  },
   "morph-glm52-744b": {
     id: "morph-glm52-744b",
     name: "GLM-5.2",
@@ -93,7 +110,7 @@ export const models = {
     lastUpdated: "2026-06-13",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 1048576 },
-    cost: { input: 1.19, output: 6, cacheRead: 0.1955 },
+    cost: { input: 1.68, output: 5.28, cacheRead: 0.312 },
   },
   "morph-glm53-744b": {
     id: "morph-glm53-744b",
@@ -109,7 +126,7 @@ export const models = {
     lastUpdated: "2026-08-14",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 1048576 },
-    cost: { input: 1.19, output: 6, cacheRead: 0.1955 },
+    cost: { input: 1.68, output: 5.28, cacheRead: 0.312 },
   },
   "morph-glm53flash": {
     id: "morph-glm53flash",
@@ -125,12 +142,12 @@ export const models = {
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1048576, output: 1048576 },
-    cost: { input: 0.2, output: 0.7, cacheRead: 0.04 },
+    cost: { input: 0.18, output: 0.6, cacheRead: 0.036 },
   },
   "morph-kimik3": {
     id: "morph-kimik3",
     name: "Kimi K3",
-    family: "kimi-k3",
+    family: "kimi",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -146,7 +163,7 @@ export const models = {
   "morph-kimik3-fast": {
     id: "morph-kimik3-fast",
     name: "Kimi K3 Fast",
-    family: "kimi-k3",
+    family: "kimi",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -162,7 +179,7 @@ export const models = {
   "morph-kimik31": {
     id: "morph-kimik31",
     name: "Kimi K3.1 Pro",
-    family: "kimi-k3",
+    family: "kimi-pro",
     attachment: true,
     reasoning: true,
     toolCall: true,
@@ -175,10 +192,26 @@ export const models = {
     limit: { context: 1048576, output: 1048576 },
     cost: { input: 2.5, output: 14, cacheRead: 0.29 },
   },
+  "morph-qwen4-35b-a3b": {
+    id: "morph-qwen4-35b-a3b",
+    name: "Qwen4 35B-A3B",
+    family: "qwen",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-12-04",
+    lastUpdated: "2026-12-04",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.06, output: 0.36, cacheRead: 0.003 },
+  },
   "morph-v3-fast": {
     id: "morph-v3-fast",
     name: "Morph V3 Fast",
-    family: "morph",
+    family: "morph-fast",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -193,7 +226,7 @@ export const models = {
   "morph-v3-large": {
     id: "morph-v3-large",
     name: "Morph V3 Large",
-    family: "morph",
+    family: "morph-large",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -208,7 +241,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type MorphModelId = keyof typeof models;
-export type MorphTextModelId = "auto" | "morph-dsv41flash" | "morph-dsv41flash-1017" | "morph-dsv4flash" | "morph-glm52-744b" | "morph-glm53-744b" | "morph-glm53flash" | "morph-kimik3" | "morph-kimik3-fast" | "morph-kimik31" | "morph-v3-fast" | "morph-v3-large";
+export type MorphTextModelId = "auto" | "morph-dsv41flash" | "morph-dsv41flash-1017" | "morph-dsv4flash" | "morph-ergo" | "morph-glm52-744b" | "morph-glm53-744b" | "morph-glm53flash" | "morph-kimik3" | "morph-kimik3-fast" | "morph-kimik31" | "morph-qwen4-35b-a3b" | "morph-v3-fast" | "morph-v3-large";
 export type MorphImageModelId = never;
 export type MorphAudioModelId = never;
 export type MorphVideoModelId = never;

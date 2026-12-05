@@ -41,7 +41,7 @@ import type { ModelInfo } from "../../core/catalog-types";
 export const SPEECH_MAX_INPUT_CHARACTERS = 1000;
 
 const SPEECH_BASE = {
-  family: "step",
+  family: "step-tts",
   attachment: false,
   reasoning: false,
   toolCall: false,

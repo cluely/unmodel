@@ -72,6 +72,7 @@ import type {
 } from "../core/unified/vocabulary/video";
 import { video as alibaba } from "../providers/alibaba/unified-video";
 import { video as atlascloud } from "../providers/atlascloud/unified-video";
+import { video as blackForestLabs } from "../providers/black-forest-labs/unified-video";
 import { video as bytedance } from "../providers/bytedance/unified-video";
 import { video as fal } from "../providers/fal/unified-video";
 import { video as google } from "../providers/google/unified-video";
@@ -177,6 +178,7 @@ export const video = createVideo([
   atlascloud,
   revana,
   higgsfield,
+  blackForestLabs,
 ]);
 
 export type {

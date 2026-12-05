@@ -12,6 +12,7 @@
 //   data/fal/openapi/fal-ai__trellis-2.json
 //   data/fal/openapi/fal-ai__triposr.json
 //   data/fal/openapi/hitem3d__hi3d__v3.0__image-to-3d.json
+//   data/fal/openapi/hunyuan-3d__v3.6__image-to-3d.json
 //   data/fal/openapi/meshy__v7__image-to-3d.json
 //   data/fal/openapi/meshy__v7__text-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__image-to-3d.json
@@ -165,6 +166,17 @@ export type FalThreeDSchemaChecks = [
   AssertExtends<wire.Hitem3dHi3dV30ImageTo3dInput["enable_safety_checker"], Gate["enable_safety_checker"]>,
   AssertExtends<wire.Hitem3dHi3dV30ImageTo3dInput["image_url"], Gate["image_url"]>,
   AssertExtends<wire.Hitem3dHi3dV30ImageTo3dInput["shading"], Gate["shading"]>,
+  // hunyuan-3d/v3.6/image-to-3d
+  AssertExtends<wire.Hunyuan3dV36ImageTo3dInput["image_url"], Gate["image_url"]>,
+  AssertExtends<wire.Hunyuan3dV36ImageTo3dInput["generate_type"], Gate["generate_type"]>,
+  AssertExtends<wire.Hunyuan3dV36ImageTo3dInput["face_count"], Gate["face_count"]>,
+  AssertExtends<wire.Hunyuan3dV36ImageTo3dInput["face_strict_mode"], Gate["face_strict_mode"]>,
+  AssertExtends<wire.Hunyuan3dV36ImageTo3dInput["enable_pbr"], Gate["enable_pbr"]>,
+  AssertExtends<wire.Hunyuan3dV36ImageTo3dInput["texture_resolution"], Gate["texture_resolution"]>,
+  AssertExtends<wire.Hunyuan3dV36ImageTo3dInput["texture_format"], Gate["texture_format"]>,
+  AssertExtends<wire.Hunyuan3dV36ImageTo3dInput["seamless_texture"], Gate["seamless_texture"]>,
+  AssertExtends<wire.Hunyuan3dV36ImageTo3dInput["bake_lighting"], Gate["bake_lighting"]>,
+  AssertExtends<wire.Hunyuan3dV36ImageTo3dInput["ao_strength"], Gate["ao_strength"]>,
   // meshy/v7/image-to-3d
   AssertExtends<wire.MeshyV7ImageTo3dInput["image_url"], Gate["image_url"]>,
   AssertExtends<wire.MeshyV7ImageTo3dInput["model_type"], Gate["model_type"]>,

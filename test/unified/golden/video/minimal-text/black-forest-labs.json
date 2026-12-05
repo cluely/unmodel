@@ -1,0 +1,8 @@
+{
+  "ref": "black-forest-labs/flux-3-video",
+  "params": {
+    "mode": "t2v",
+    "prompt": "a drone shot over a fjord at sunrise"
+  },
+  "url": "https://api.bfl.ai/v1/flux-3-video"
+}

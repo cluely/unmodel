@@ -101,6 +101,8 @@ export interface BflImageEditWire {
 /** What a unified edit call to `black-forest-labs/…` returns. */
 export type BflImageEditResult = ReturnType<typeof validator<BflImageEditWire>>;
 
+const FLUX_3_IMAGE_IDS = new Set(["flux-3.1-image", "flux-3-image", "flux-3-image-klein"]);
+
 export const imageEdit = {
   category: "imageEdit",
   provider: "black-forest-labs",
@@ -125,6 +127,20 @@ export const imageEdit = {
     input: ImageEditParamsFor<"data" | "url">,
     ctx: CompileContext<ImageEditParamsFor<"data" | "url">>,
   ): CompiledCall<BflImageEditWire, BflImageEditResult> {
+    if (FLUX_3_IMAGE_IDS.has(ctx.model)) {
+      ctx.fail({
+        code: "unsupported_capability",
+        path: ["model"],
+        message:
+          `"${ctx.model}" edits via \`images: [...]\` on \`black-forest-labs.imageFlux3\` ` +
+          "(or `fal/blackforestlabs/flux-3.1/edit-image` on `unmodel/image-edit`), not Kontext's " +
+          "`input_image` schema. `black-forest-labs` in `unmodel/image-edit` serves `flux-kontext-pro` and `flux-kontext-max`.",
+        meta: {
+          allowed: [...MODELS],
+          source: "https://api.bfl.ai/openapi.json#/components/schemas/Flux31ImageInputs",
+        },
+      });
+    }
     const body: BflImageEditWire = { model: ctx.model, prompt: input.prompt };
     ctx.from(["input_image"], "image");
     ctx.from(["prompt"], "prompt");

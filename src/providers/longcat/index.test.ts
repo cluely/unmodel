@@ -45,9 +45,9 @@ describe("unmodel/longcat", () => {
     expect(report.warnings).toEqual([]);
   });
 
-  test("LongCat-2.5-Preview validates with an image part and prices from the catalog", () => {
+  test("LongCat-2.5 validates with an image part and prices from the catalog", () => {
     const r = chat.safe({
-      model: "LongCat-2.5-Preview",
+      model: "LongCat-2.5",
       messages: [
         {
           role: "user",
@@ -61,11 +61,8 @@ describe("unmodel/longcat", () => {
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.warnings).toEqual([]);
 
-    // $0.30 / 1M uncached input + $1.20 / 1M output, the "Discounted Price
-    // $/1M Tokens (limited-time)" column of
-    // https://web.archive.org/web/20261018115714/https://longcat.chat/platform/docs/pricing/longcat-2.5
     const report = checkChat({
-      model: "LongCat-2.5-Preview",
+      model: "LongCat-2.5",
       choices: [{ finish_reason: "stop" }],
       usage: { prompt_tokens: 1_000_000, completion_tokens: 1_000_000, total_tokens: 2_000_000 },
     });
@@ -75,7 +72,7 @@ describe("unmodel/longcat", () => {
   // https://longcat.chat/platform/docs/api/model-params (2026-11-12): "Other
   // values are not rejected — they are overridden with the default for the
   // current thinking state."
-  for (const model of ["LongCat-2.0", "LongCat-2.5-Preview"] as const) {
+  for (const model of ["LongCat-2.0", "LongCat-2.5"] as const) {
     test(`${model}: a fixed temperature is overridden, never refused, and top_p stays adjustable`, () => {
       expect(models[model].temperature).toBe(false);
       const r = chat.safe({

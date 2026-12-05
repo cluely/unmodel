@@ -2270,7 +2270,7 @@ getModelTyped("anthropic", "¦");`);
     expect(typed).toContain("claude-opus-5");
     expect(typed).toContain("claude-fable-5-1");
     expect(typed).toContain("claude-opus-5-5");
-    expect(typed.length).toBe(18);
+    expect(typed.length).toBe(16);
 
     // The cheap entry is deliberately unchanged: its `catalog` is annotated,
     // which is what keeps `dist/catalog/index.d.ts` at ~4 KiB instead of
@@ -2384,7 +2384,7 @@ chat({ model: "claude-opus-5", max_tokens: 16, messages: [], ¦ });`);
     const entries = completionsAt(`import { chat } from "./src/providers/anthropic";
 chat({ model: "¦", max_tokens: 16, messages: [] });`);
     expect(entries).toContain("claude-opus-5");
-    expect(entries).toContain("claude-sonnet-4-5");
+    expect(entries).toContain("claude-sonnet-4-6");
     expect(entries.length).toBeGreaterThan(5);
   });
 });

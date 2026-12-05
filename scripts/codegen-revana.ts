@@ -93,11 +93,18 @@ const MEDIA_TASKS = [
   "first_last_frame",
   "reference_to_video",
   "video_to_video",
+  "video_reframe",
   "text_to_image",
   "image_to_image",
   "upscale",
   "text_to_speech",
+  "speech_to_speech",
   "text_to_music",
+  "music_cover",
+  "music_extend",
+  "music_separate",
+  "video_dubbing",
+  "video_to_audio",
 ] as const;
 type MediaTask = (typeof MEDIA_TASKS)[number];
 
@@ -108,11 +115,14 @@ const durationsSchema = z.union([
 
 const optionsSchema = z.strictObject({
   resolutions: z.array(z.string().min(1)).min(1).optional(),
+  default_resolution: z.string().min(1).optional(),
   aspect_ratios: z.array(z.string().min(1)).min(1).optional(),
   durations: durationsSchema.optional(),
   audio: z.boolean().optional(),
+  audio_always: z.union([z.boolean(), z.array(z.string().min(1))]).optional(),
   max_input_images: z.number().int().positive().optional(),
   max_images: z.number().int().positive().optional(),
+  max_prompt: z.number().int().positive().optional(),
   qualities: z.array(z.string().min(1)).min(1).optional(),
   default_quality: z.string().min(1).optional(),
   voices: z
@@ -145,6 +155,9 @@ const mediaPriceSchema = z.strictObject({
   /** A flat fee added once per job, keyed like `usd`. */
   fee_usd: rateSchema.optional(),
   billed: z.enum(["input_and_output_seconds"]).optional(),
+  /** Surcharge per input image (after `free_input_images` free ones). */
+  per_input_image_usd: z.number().nonnegative().optional(),
+  free_input_images: z.number().int().nonnegative().optional(),
 });
 
 const capabilitiesSchema = z.strictObject({
@@ -155,6 +168,7 @@ const capabilitiesSchema = z.strictObject({
   audio_output: z.boolean(),
   first_last_frame: z.boolean(),
   reference_images: z.boolean(),
+  seed: z.boolean().optional(),
   upscale: z.boolean(),
 });
 
@@ -168,6 +182,9 @@ const mediaModelSchema = z.strictObject({
   options: optionsSchema,
   price: mediaPriceSchema,
   capabilities: capabilitiesSchema,
+  // Snapshotted from GET /v1/models for per-model input bounds and schemas.
+  input_limits: z.record(z.string(), z.unknown()).optional(),
+  input_schema: z.record(z.string(), z.unknown()).optional(),
   // Every route's `[usd, fee_usd]`. Snapshotted, deliberately not lowered: which
   // route runs is decided per request, so only the listed price is a fact about
   // the model (src/providers/revana/pricing.ts).
@@ -238,8 +255,10 @@ const curationSchema = z.strictObject({
   views: z.strictObject({
     lipsync: z.record(z.string(), provenanceSchema),
     avatar: z.record(z.string(), provenanceSchema),
+    videoReferenceAudio: z.record(z.string(), provenanceSchema).optional(),
   }),
   excluded: z.strictObject({
+    audioModels: z.record(z.string(), provenanceSchema).optional(),
     routes: z.record(z.string(), provenanceSchema),
   }),
 });
@@ -287,8 +306,15 @@ export interface GenerateInput {
 const SEEDANCE_25 = "seedance-2.5";
 const NEMESIS_IDS: readonly string[] = ["nemesis", "nemesis-lite"];
 
-/** The five media fields of `ModelInput`, in the order the API's own messages list them. */
-type MediaField = "image_url" | "end_image_url" | "image_urls" | "video_url" | "audio_url";
+/** The media fields of `ModelInput` and `SeedanceInput`, in the order the API's own messages list them. */
+type MediaField =
+  | "image_url"
+  | "end_image_url"
+  | "image_urls"
+  | "video_url"
+  | "video_urls"
+  | "audio_url"
+  | "audio_urls";
 
 /**
  * Which media fields a model takes, read off its published `tasks` and
@@ -299,13 +325,34 @@ type MediaField = "image_url" | "end_image_url" | "image_urls" | "video_url" | "
  * that sentence was collected for all 122 `ModelInput` models on 2026-11-12
  * and agrees with this table on every one (docs/research/revana.md).
  */
+function schemaProperties(model: MediaModel): Record<string, unknown> | undefined {
+  const props = model.input_schema?.["properties"];
+  return typeof props === "object" && props !== null && !Array.isArray(props)
+    ? (props as Record<string, unknown>)
+    : undefined;
+}
+
+const SCHEMA_MEDIA_FIELDS: readonly MediaField[] = [
+  "image_url",
+  "end_image_url",
+  "image_urls",
+  "video_url",
+  "video_urls",
+  "audio_url",
+  "audio_urls",
+];
+
 function mediaFields(model: MediaModel): MediaField[] {
+  const props = schemaProperties(model);
+  if (props !== undefined) {
+    return SCHEMA_MEDIA_FIELDS.filter((field) => Object.hasOwn(props, field));
+  }
   const has = (task: MediaTask): boolean => model.tasks.includes(task);
   const fields: MediaField[] = [];
   if (has("image_to_video") || has("image_to_image") || has("upscale")) fields.push("image_url");
   if (has("first_last_frame")) fields.push("end_image_url");
   if (has("reference_to_video") || has("image_to_image")) fields.push("image_urls");
-  if (has("video_to_video") || has("upscale")) fields.push("video_url");
+  if (has("video_to_video") || has("video_reframe") || has("upscale")) fields.push("video_url");
   if (model.capabilities.audio_input) fields.push("audio_url");
   return fields;
 }
@@ -368,6 +415,10 @@ function lowerShape(
     `tasks: ${renderStringArray(model.tasks)}`,
     `media: ${renderStringArray(mediaFields(model))}`,
   ];
+  const props = schemaProperties(model);
+  if (props !== undefined && Object.hasOwn(props, "generation_id")) {
+    fields.push("generationId: true");
+  }
   if (o.resolutions) fields.push(`resolutions: ${vocab.name("R", o.resolutions)}`);
   if (o.aspect_ratios) fields.push(`aspectRatios: ${vocab.name("A", o.aspect_ratios)}`);
   if (o.durations) {
@@ -836,7 +887,9 @@ export function generate(input: GenerateInput): Map<string, string> {
   // --- curation and overlays must name real models ---------------------------
   const lipsync = Object.keys(curation.views.lipsync).sort();
   const avatar = Object.keys(curation.views.avatar).sort();
-  for (const id of [...lipsync, ...avatar]) {
+  const videoReferenceAudio = Object.keys(curation.views.videoReferenceAudio ?? {}).sort();
+  const excludedAudio = Object.keys(curation.excluded.audioModels ?? {}).sort();
+  for (const id of [...lipsync, ...avatar, ...videoReferenceAudio, ...excludedAudio]) {
     if (!mediaIds.has(id)) throw new Error(`curation.json names "${id}", which the catalog no longer lists`);
   }
   for (const id of lipsync) {
@@ -853,24 +906,26 @@ export function generate(input: GenerateInput): Map<string, string> {
       isModelInput(model) &&
       model.capabilities.audio_input &&
       !lipsync.includes(model.id) &&
-      !avatar.includes(model.id)
+      !avatar.includes(model.id) &&
+      !videoReferenceAudio.includes(model.id)
     ) {
       throw new Error(
-        `${model.id}: a video model that takes \`audio_url\` and is filed under neither \`views.lipsync\` ` +
-          "nor `views.avatar` in data/revana/curation.json — classify it (or record why it is neither).",
+        `${model.id}: a video model that takes \`audio_url\` and is filed under neither \`views.lipsync\`, ` +
+          "`views.avatar`, nor `views.videoReferenceAudio` in data/revana/curation.json — classify it (or record why it is neither).",
       );
     }
   }
 
   const of = (kind: MediaModel["kind"]): MediaModel[] => media.filter((m) => m.kind === kind);
   const withTask = (task: MediaTask): MediaModel[] => media.filter((m) => m.tasks.includes(task));
+  const pictures = (task: MediaTask): MediaModel[] => of("image").filter((m) => m.tasks.includes(task));
   const ids = (models: readonly { id: string }[]): string[] => models.map((m) => m.id);
 
   const lists: IdList[] = [
     { constant: "VIDEO", type: "Video", doc: "Every `kind: \"video\"` model — the ids `revana.video` types.", ids: ids(of("video")) },
     { constant: "IMAGE", type: "Image", doc: "Every `kind: \"image\"` model — the ids `revana.image` types.", ids: ids(of("image")) },
-    { constant: "IMAGE_EDIT", type: "ImageEdit", doc: "The image models whose `tasks` include `image_to_image` — `revana.imageEdit`.", ids: ids(withTask("image_to_image")) },
-    { constant: "UPSCALE", type: "Upscale", doc: "The models whose `tasks` include `upscale` — `revana.upscale`.", ids: ids(withTask("upscale")) },
+    { constant: "IMAGE_EDIT", type: "ImageEdit", doc: "The image models whose `tasks` include `image_to_image` — `revana.imageEdit`.", ids: ids(pictures("image_to_image")) },
+    { constant: "UPSCALE", type: "Upscale", doc: "The image models whose `tasks` include `upscale` — `revana.upscale`.", ids: ids(pictures("upscale")) },
     { constant: "LIPSYNC", type: "Lipsync", doc: "Curated (`views.lipsync`): a clip re-voiced to a sound — `revana.lipsync`.", ids: lipsync },
     { constant: "AVATAR", type: "Avatar", doc: "Curated (`views.avatar`): a still animated to a sound — `revana.avatar`.", ids: avatar },
     { constant: "TTS", type: "Tts", doc: "The models whose `tasks` include `text_to_speech` — `revana.tts`.", ids: ids(withTask("text_to_speech")) },
@@ -878,6 +933,7 @@ export function generate(input: GenerateInput): Map<string, string> {
     { constant: "CHAT", type: "Chat", doc: "Every `kind: \"text\"` model — `revana.chat`, on `/v1/chat/completions`.", ids: ids(chat) },
   ];
   for (const model of of("audio")) {
+    if (excludedAudio.includes(model.id)) continue;
     const speech = model.tasks.includes("text_to_speech");
     const music = model.tasks.includes("text_to_music");
     if (speech === music) throw new Error(`${model.id}: an audio model that is not exactly one of speech or music`);
@@ -959,7 +1015,6 @@ export function generate(input: GenerateInput): Map<string, string> {
   // roster is the models that can start from a prompt alone, which is what
   // `unmodel/image` asks of one.
   const viewed = new Set([...lipsync, ...avatar]);
-  const pictures = (task: MediaTask): MediaModel[] => of("image").filter((m) => m.tasks.includes(task));
   const params: ParamsSlice[] = [
     {
       category: "video",
@@ -990,7 +1045,7 @@ export function generate(input: GenerateInput): Map<string, string> {
       address: "revana.upscale",
       rowType: "UpscaleModelParams",
       rowModule: KERNEL_ROWS,
-      models: withTask("upscale"),
+      models: pictures("upscale"),
       lower: lowerUpscaleParams,
     },
     {

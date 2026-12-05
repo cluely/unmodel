@@ -154,7 +154,7 @@ describe("toSdk mapping", () => {
 });
 
 describe("google.chat toApi", () => {
-  const gemini = () => chat({ model: "gemini-2.5-flash", contents: HELLO });
+  const gemini = () => chat({ model: "gemini-2.5-flash-lite", contents: HELLO });
 
   test("toApi/toApiSafe are attached and non-enumerable", () => {
     const validated = gemini();
@@ -170,7 +170,7 @@ describe("google.chat toApi", () => {
     const result = validated.toApiSafe("groq");
     expect(result.ok).toBe(false);
     if (!result.ok) {
-      expect(result.errors[0]?.message).toContain('"gemini-2.5-flash" is not served by groq');
+      expect(result.errors[0]?.message).toContain('"gemini-2.5-flash-lite" is not served by groq');
       // Proof the lookup resolved the source row rather than falling through
       // to the "unknown model" arm.
       expect(result.errors[0]?.message).toContain("openrouter");
@@ -182,7 +182,7 @@ describe("google.chat toApi", () => {
     // it is factory-configured, so every reachable v1 edge is cross-dialect.
     const routed = gemini().toApi("openrouter");
     expect(JSON.parse(JSON.stringify(routed))).toEqual({
-      model: "google/gemini-2.5-flash",
+      model: "google/gemini-2.5-flash-lite",
       messages: [{ role: "user", content: "Hello" }],
     });
     expect(routed.request.url).toBe("https://openrouter.ai/api/v1/chat/completions");
@@ -368,9 +368,9 @@ describe("capability checks (real catalog ids)", () => {
 
 describe("media checks", () => {
   test("video sent to a model without video input modality", () => {
-    expect(models["gemini-2.5-computer-use-preview-10-2025"].modalities.input).toEqual(["text", "image"]);
+    expect(models["gemini-2.5-flash-image"].modalities.input).toEqual(["text", "image"]);
     const result = chat.safe({
-      model: "gemini-2.5-computer-use-preview-10-2025",
+      model: "gemini-2.5-flash-image",
       contents: [
         {
           role: "user",
@@ -711,13 +711,11 @@ describe("estimate and budget", () => {
     expectError(result, "over_context");
   });
 
-  test("gemini-2.5-flash-image takes its documented 65,536-token window, not models.dev's 32,768", () => {
-    // Both halves of the correction: the day the upstream row is fixed, this
-    // says so and the override retires.
+  test("gemini-2.5-flash-image takes its documented 65,536-token window", () => {
     expect(chatModels["gemini-2.5-flash-image"].limit.context).toBe(GEMINI_25_FLASH_IMAGE_CONTEXT_TOKENS);
     expect(GEMINI_25_FLASH_IMAGE_CONTEXT_TOKENS).toBe(65536);
-    expect(models["gemini-2.5-flash-image"].limit.context).toBe(32768);
-    // ~40k tokens: over the generated 32,768, inside the documented 65,536.
+    expect(models["gemini-2.5-flash-image"].limit.context).toBe(65536);
+    // ~40k tokens: inside the documented 65,536.
     const result = expectOk(
       chat.safe({
         model: "gemini-2.5-flash-image",
@@ -933,10 +931,11 @@ describe("generationConfig ranges and enums", () => {
           generationConfig: { thinkingConfig: { thinkingLevel: "XHIGH" } },
         }),
       );
-      expect(r.warnings.map((w) => w.code), model).toEqual(["invalid_enum_value"]);
-      expect(r.warnings[0]?.path).toEqual(["generationConfig", "thinkingConfig", "thinkingLevel"]);
-      expect(r.warnings[0]?.meta?.documentedOn).toEqual(["gemini-4-hydrogen", "gemini-4-neon"]);
-      expect(r.warnings[0]?.message).toContain("not refused");
+      const nonDep = r.warnings.filter((w) => w.code !== "deprecated_model");
+      expect(nonDep.map((w) => w.code), model).toEqual(["invalid_enum_value"]);
+      expect(nonDep[0]?.path).toEqual(["generationConfig", "thinkingConfig", "thinkingLevel"]);
+      expect(nonDep[0]?.meta?.documentedOn).toEqual(["gemini-4-hydrogen", "gemini-4-neon"]);
+      expect(nonDep[0]?.message).toContain("not refused");
     }
   });
 
@@ -1122,7 +1121,7 @@ describe("the 2026-11 hand rows on google.chat", () => {
     for (const model of ["gemini-3-pro-image", "gemini-3.1-flash-image"] as const) {
       expect(models[model].toolCall).toBe(false);
       const result = expectOk(chat.safe({ model, contents: HELLO, tools: [{ googleSearch: {} }] }));
-      expect(result.warnings).toEqual([]);
+      expect(result.warnings.filter((w) => w.code !== "deprecated_model")).toEqual([]);
       const issue = expectError(
         chat.safe({
           model,
@@ -1282,7 +1281,10 @@ describe("image generation config", () => {
             generationConfig: { responseModalities: TEXT_IMAGE, imageConfig: { aspectRatio } },
           }),
         );
-        expect(result.warnings, `aspectRatio ${aspectRatio} should be warning-free`).toEqual([]);
+        expect(
+          result.warnings.filter((w) => w.code !== "deprecated_model"),
+          `aspectRatio ${aspectRatio} should be warning-free`,
+        ).toEqual([]);
       }
     }
     for (const size of GEMINI_IMAGE_SIZES) {
@@ -1295,7 +1297,10 @@ describe("image generation config", () => {
             generationConfig: { responseModalities: TEXT_IMAGE, imageConfig: { imageSize } },
           }),
         );
-        expect(result.warnings, `imageSize ${imageSize} should be warning-free`).toEqual([]);
+        expect(
+          result.warnings.filter((w) => w.code !== "deprecated_model"),
+          `imageSize ${imageSize} should be warning-free`,
+        ).toEqual([]);
       }
     }
 

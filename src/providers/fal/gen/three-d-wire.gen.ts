@@ -12,6 +12,7 @@
 //   data/fal/openapi/fal-ai__trellis-2.json
 //   data/fal/openapi/fal-ai__triposr.json
 //   data/fal/openapi/hitem3d__hi3d__v3.0__image-to-3d.json
+//   data/fal/openapi/hunyuan-3d__v3.6__image-to-3d.json
 //   data/fal/openapi/meshy__v7__image-to-3d.json
 //   data/fal/openapi/meshy__v7__text-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__image-to-3d.json
@@ -40,6 +41,7 @@ import type {
   FalRodinGen25Addons,
   FalRodinGen25BbboxField,
   FalTextureFiles,
+  FalViewImage,
 } from "./shared.gen";
 
 /**
@@ -846,6 +848,74 @@ export interface Hitem3dHi3dV30ImageTo3dOutput {
 }
 
 /**
+ * The request body `hunyuan-3d/v3.6/image-to-3d` accepts.
+ *
+ * Tencent Hunyuan 3D v3.6 image-to-3d with optional multi-view images, PBR textures, and
+ * geometry-only mode.
+ *
+ * fal serves this endpoint at two live routes: the published id above, and the internal
+ * alias `fal-ai/hunyuan-3d-v36/v3.6/image-to-3d` its OpenAPI document is written against.
+ * unmodel submits to the published id — that is the one fal documents and the one this
+ * catalog is keyed on.
+ *
+ * Docs: https://fal.ai/models/fal-ai/hunyuan-3d-v36/v3.6/image-to-3d/api
+ */
+export interface Hunyuan3dV36ImageTo3dInput {
+  /**
+   * Front view image of the object. JPG, PNG or WEBP, 128-5000 px per side, under 10 MB.
+   * Carries a image reference — an https URL or a `data:` URI.
+   */
+  image_url: string;
+  /**
+   * Additional views of the object, at most one image per view. When non-empty, the model
+   * generates from all views.
+   */
+  view_images?: FalViewImage[] | null;
+  /**
+   * Normal generates a textured model. Geometry generates an untextured model and ignores
+   * every texture option. Default: `"Normal"`.
+   */
+  generate_type?: "Normal" | "Geometry";
+  /** Target face count of the generated mesh. Default: `2000000`. */
+  face_count?: number;
+  /**
+   * Force the exact target face count. Otherwise the model adjusts the face count to the
+   * geometric error. Default: `false`.
+   */
+  face_strict_mode?: boolean;
+  /** Generate PBR material maps. Normal only. Default: `false`. */
+  enable_pbr?: boolean;
+  /** Texture map resolution. Normal only. Default: `"4k"`. */
+  texture_resolution?: "2k" | "4k" | "8k";
+  /** Texture map image format. Normal only. Default: `"jpeg"`. */
+  texture_format?: "png" | "jpeg" | "jpg" | "webp";
+  /** Prefer fewer texture seams over retaining detail. Normal only. Default: `false`. */
+  seamless_texture?: boolean;
+  /**
+   * Keep the input image's lighting and shadows in the texture. Otherwise an unlit albedo
+   * texture is generated. Normal only. Default: `false`.
+   */
+  bake_lighting?: boolean;
+  /** Ambient occlusion strength. Normal with view_images only. Default: `0`. */
+  ao_strength?: number;
+}
+
+/**
+ * The result document `hunyuan-3d/v3.6/image-to-3d` produces.
+ *
+ * This is the body of the queue RESULT, fetched from the `response_url` a submit returns —
+ * not the body of the submit response itself, which is the queue envelope.
+ */
+export interface Hunyuan3dV36ImageTo3dOutput {
+  /** Generated 3D model in GLB format. */
+  model_glb: FalFile;
+  /** ZIP archive with the OBJ model, its MTL file and texture maps. */
+  model_obj_zip?: FalFile | null;
+  /** Preview image of the generated model. */
+  thumbnail?: FalFile | null;
+}
+
+/**
  * The request body `meshy/v7/image-to-3d` accepts.
  *
  * Meshy 7, image-driven, and the only row here whose extras reach past geometry into
@@ -1577,7 +1647,7 @@ export interface Tripo3dTripoV25MultiviewTo3dOutput {
 /**
  * Endpoint id → its request body type.
  *
- * A map rather than a union: a union of 19 object types re-instantiates at every
+ * A map rather than a union: a union of 20 object types re-instantiates at every
  * comparison site, while a keyed lookup resolves in one. The per-endpoint narrowing a
  * validator exposes indexes into this, so adding an endpoint costs one line here and
  * nothing at any call site.
@@ -1594,6 +1664,7 @@ export interface FalThreeDBodyById {
   "fal-ai/trellis-2": FalAiTrellis2Input;
   "fal-ai/triposr": FalAiTriposrInput;
   "hitem3d/hi3d/v3.0/image-to-3d": Hitem3dHi3dV30ImageTo3dInput;
+  "hunyuan-3d/v3.6/image-to-3d": Hunyuan3dV36ImageTo3dInput;
   "meshy/v7/image-to-3d": MeshyV7ImageTo3dInput;
   "meshy/v7/text-to-3d": MeshyV7TextTo3dInput;
   "tripo3d/h3.1/image-to-3d": Tripo3dH31ImageTo3dInput;
@@ -1617,6 +1688,7 @@ export interface FalThreeDResultById {
   "fal-ai/trellis-2": FalAiTrellis2Output;
   "fal-ai/triposr": FalAiTriposrOutput;
   "hitem3d/hi3d/v3.0/image-to-3d": Hitem3dHi3dV30ImageTo3dOutput;
+  "hunyuan-3d/v3.6/image-to-3d": Hunyuan3dV36ImageTo3dOutput;
   "meshy/v7/image-to-3d": MeshyV7ImageTo3dOutput;
   "meshy/v7/text-to-3d": MeshyV7TextTo3dOutput;
   "tripo3d/h3.1/image-to-3d": Tripo3dH31ImageTo3dOutput;

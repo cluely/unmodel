@@ -203,8 +203,14 @@ interface VisualInput<S> {
 export interface VideoModelInput<S, Queue extends boolean = false> extends VisualInput<S>, NoAudioModelFields {
   /** "The last frame, on models with first and last frame. Needs image_url." */
   end_image_url?: MediaOf<S, "end_image_url", RevanaMediaUrl>;
-  /** "A sound to drive the video (talking avatars, lip sync)." */
+  /** "Reference clips to follow (look, motion, camera); not edited." */
+  video_urls?: MediaOf<S, "video_urls", RevanaMediaUrl[]>;
+  /** "A sound to drive the video (talking avatars, lip sync) or a single reference sound." */
   audio_url?: MediaOf<S, "audio_url", RevanaMediaUrl>;
+  /** "Voices or sounds for the video to use (one may go as audio_url)." */
+  audio_urls?: MediaOf<S, "audio_urls", RevanaMediaUrl[]>;
+  /** Regeneration source id (`minimax-h3-regeneration`). */
+  generation_id?: S extends { generationId: true } ? string : never;
   /**
    * "Video length in seconds: one of the model's durations. Per-second models
    * are billed for it." On the queue route also fal's strings, `"8"` and `"8s"`.
@@ -345,7 +351,10 @@ export interface ModelInput {
   end_image_url?: RevanaMediaUrl;
   image_urls?: RevanaMediaUrl[];
   video_url?: RevanaMediaUrl;
+  video_urls?: RevanaMediaUrl[];
   audio_url?: RevanaMediaUrl;
+  audio_urls?: RevanaMediaUrl[];
+  generation_id?: string;
   resolution?: string;
   aspect_ratio?: string;
   duration?: number;
@@ -386,7 +395,7 @@ export interface ModelInput {
 export interface SeedanceInput {
   /** Required. 1–30000 characters. */
   prompt: string;
-  /** Default `"720p"`. */
+  /** Default `"720p"`. (`/v1/models` restricts `seedance-2.5` to 480p/720p/1080p; `openapi.json` also lists `"4K"`.) */
   resolution?: "480p" | "720p" | "1080p";
   /**
    * 4–30 whole seconds, default 5. Not with `video_url`: "the edited clip
@@ -422,7 +431,7 @@ export interface SeedanceInput {
   negative_prompt?: never;
   /** "Unrecognized key: "quality"". */
   quality?: never;
-  /** `ModelInput`'s single sound; Seedance 2.5 takes `audio_urls`. */
+  /** `ModelInput`'s single sound; Seedance 2.5 takes `audio_urls` (live API rejects `audio_url` as an unrecognized key). */
   audio_url?: never;
 }
 

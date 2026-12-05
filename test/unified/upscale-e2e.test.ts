@@ -28,8 +28,8 @@ const STILL = { url: "https://example.com/portrait.png" } as const;
 const CLIP = { url: "https://example.com/take-3.mp4" } as const;
 
 describe("the pack", () => {
-  test("registers exactly the three upscale providers", () => {
-    expect([...upscale.providers]).toEqual(["fal", "revana", "topaz"]);
+  test("registers exactly the four upscale providers", () => {
+    expect([...upscale.providers]).toEqual(["black-forest-labs", "fal", "revana", "topaz"]);
   });
 
   test("a provider outside the pack is structural, not a validation error", () => {

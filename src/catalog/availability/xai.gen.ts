@@ -49,17 +49,12 @@ export const availability = {
     "xai": "grok-4.6",
   },
   "grok-4.7": {
-    "amazon-bedrock": "us.xai.grok-4.7",
-    "azure": "grok-4.7",
+    "amazon-bedrock": { id: "us.xai.grok-4.7", narrows: { drops: ["pdf"] } },
+    "azure": { id: "grok-4.7", narrows: { drops: ["pdf"] } },
     "google-vertex": { id: "xai/grok-4.7", endpoint: "google-vertex.chatMaas", narrows: { drops: ["pdf"] } },
     "openrouter": "x-ai/grok-4.7",
     "vercel": { id: "spacexai/grok-4.7", narrows: { drops: ["pdf"] } },
     "xai": "grok-4.7",
-  },
-  "grok-build-0.1": {
-    "openrouter": "x-ai/grok-build-0.1",
-    "vercel": { id: "spacexai/grok-build-0.1", narrows: { drops: ["pdf"] } },
-    "xai": "grok-build-0.1",
   },
 } as const satisfies AvailabilityMap;
 

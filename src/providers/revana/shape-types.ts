@@ -17,19 +17,28 @@ export type RevanaTask =
   | "first_last_frame"
   | "reference_to_video"
   | "video_to_video"
+  | "video_reframe"
   | "text_to_image"
   | "image_to_image"
   | "upscale"
   | "text_to_speech"
-  | "text_to_music";
+  | "speech_to_speech"
+  | "text_to_music"
+  | "music_cover"
+  | "music_extend"
+  | "music_separate"
+  | "video_dubbing"
+  | "video_to_audio";
 
-/** The five media fields of `ModelInput`. */
+/** The media fields of `ModelInput` and `SeedanceInput`. */
 export type RevanaMediaField =
   | "image_url"
   | "end_image_url"
   | "image_urls"
   | "video_url"
-  | "audio_url";
+  | "video_urls"
+  | "audio_url"
+  | "audio_urls";
 
 /** The speech-only fields, which the OpenAPI document does not declare. */
 export type RevanaSpeechField =
@@ -57,6 +66,8 @@ export interface RevanaModelShape {
    * combination of inputs" or "… does not take input.audio_url."
    */
   readonly media: readonly RevanaMediaField[];
+  /** True on regeneration upscalers (`minimax-h3-regeneration`) that take `input.generation_id`. */
+  readonly generationId?: true;
   /** Absent: "<id> takes no input.resolution." Matched case-insensitively by the API. */
   readonly resolutions?: readonly string[];
   /**

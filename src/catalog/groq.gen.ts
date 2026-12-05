@@ -15,6 +15,7 @@ export const models = {
   "allam-2-7b": {
     id: "allam-2-7b",
     name: "ALLaM-2-7b",
+    family: "allam",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -29,7 +30,7 @@ export const models = {
   "canopylabs/orpheus-arabic-saudi": {
     id: "canopylabs/orpheus-arabic-saudi",
     name: "Canopy Labs Orpheus Arabic Saudi",
-    family: "canopylabs",
+    family: "orpheus",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -44,7 +45,7 @@ export const models = {
   "canopylabs/orpheus-v1-english": {
     id: "canopylabs/orpheus-v1-english",
     name: "Canopy Labs Orpheus V1 English",
-    family: "canopylabs",
+    family: "orpheus",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -93,7 +94,7 @@ export const models = {
   "meta-llama/llama-prompt-guard-2-22m": {
     id: "meta-llama/llama-prompt-guard-2-22m",
     name: "Llama Prompt Guard 2 22M",
-    family: "llama",
+    family: "llama-prompt-guard",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -109,7 +110,7 @@ export const models = {
   "meta-llama/llama-prompt-guard-2-86m": {
     id: "meta-llama/llama-prompt-guard-2-86m",
     name: "Prompt Guard 2 86M",
-    family: "llama",
+    family: "llama-prompt-guard",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -137,7 +138,7 @@ export const models = {
     lastUpdated: "2025-08-05",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 131072, output: 65536 },
-    cost: { input: 0.15, output: 0.6, cacheRead: 0.075 },
+    cost: { input: 0.33, output: 0.71, cacheRead: 0.17 },
   },
   "openai/gpt-oss-20b": {
     id: "openai/gpt-oss-20b",
@@ -154,12 +155,12 @@ export const models = {
     lastUpdated: "2025-08-05",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 131072, output: 65536 },
-    cost: { input: 0.075, output: 0.3, cacheRead: 0.0375 },
+    cost: { input: 0.17, output: 0.36, cacheRead: 0.09 },
   },
   "openai/gpt-oss-safeguard-20b": {
     id: "openai/gpt-oss-safeguard-20b",
     name: "Safety GPT OSS 20B",
-    family: "gpt-oss",
+    family: "gpt-oss-safeguard",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -171,24 +172,7 @@ export const models = {
     status: "beta",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 131072, output: 65536 },
-    cost: { input: 0.075, output: 0.3, cacheRead: 0.0375 },
-  },
-  "qwen/qwen3.6-27b": {
-    id: "qwen/qwen3.6-27b",
-    name: "Qwen3.6 27B",
-    family: "qwen",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-04-22",
-    lastUpdated: "2026-04-22",
-    status: "deprecated",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 131072, output: 16384 },
-    cost: { input: 0.6, output: 3, cacheRead: 0.3 },
+    cost: { input: 0.17, output: 0.36, cacheRead: 0.09 },
   },
   "qwen/qwen3.8-27b": {
     id: "qwen/qwen3.8-27b",
@@ -238,7 +222,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type GroqModelId = keyof typeof models;
-export type GroqTextModelId = "allam-2-7b" | "llama-3.1-8b-instant" | "llama-3.3-70b-versatile" | "meta-llama/llama-prompt-guard-2-22m" | "meta-llama/llama-prompt-guard-2-86m" | "openai/gpt-oss-120b" | "openai/gpt-oss-20b" | "openai/gpt-oss-safeguard-20b" | "qwen/qwen3.6-27b" | "qwen/qwen3.8-27b" | "whisper-large-v3" | "whisper-large-v3-turbo";
+export type GroqTextModelId = "allam-2-7b" | "llama-3.1-8b-instant" | "llama-3.3-70b-versatile" | "meta-llama/llama-prompt-guard-2-22m" | "meta-llama/llama-prompt-guard-2-86m" | "openai/gpt-oss-120b" | "openai/gpt-oss-20b" | "openai/gpt-oss-safeguard-20b" | "qwen/qwen3.8-27b" | "whisper-large-v3" | "whisper-large-v3-turbo";
 export type GroqImageModelId = never;
 export type GroqAudioModelId = "canopylabs/orpheus-arabic-saudi" | "canopylabs/orpheus-v1-english";
 export type GroqVideoModelId = never;

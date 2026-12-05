@@ -2,6 +2,8 @@
 // Source: https://api.fal.ai/v1/models?endpoint_id=<id>&expand=openapi-3.0
 // Committed snapshots:
 //   data/fal/openapi/alibaba__qwen-image-3__edit.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__edit-image.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__fast__edit-image.json
 //   data/fal/openapi/bria__fibo-edit__relight.json
 //   data/fal/openapi/bytedance__seedream__v5__pro__edit.json
 //   data/fal/openapi/fal-ai__bytedance__seedream__v4.5__edit.json
@@ -26,7 +28,7 @@
 /**
  * The ONE request schema for every `fal.imageEdit` endpoint.
  *
- * One `z.looseObject` for the whole category, not 20 per-endpoint schemas: zod objects are
+ * One `z.looseObject` for the whole category, not 22 per-endpoint schemas: zod objects are
  * built eagerly, and a hundred of them would be constructed on import for the one the
  * caller actually used.
  *
@@ -43,6 +45,8 @@
 
 import { z } from "zod";
 
+const falBoxSchema = z.looseObject({ x_min: z.number(), y_min: z.number(), x_max: z.number(), y_max: z.number() });
+const falEditBoundingBoxSchema = z.looseObject({ label: z.string().nullable().optional(), description: z.string(), box: falBoxSchema.nullable().optional(), source_image_index: z.number().nullable().optional(), source_box: falBoxSchema.nullable().optional(), target_box: falBoxSchema.nullable().optional() });
 const falImageSizeSchema = z.looseObject({ width: z.number().optional(), height: z.number().optional() });
 
 export const falImageEditInputSchema = z.looseObject({
@@ -58,10 +62,11 @@ export const falImageEditInputSchema = z.looseObject({
   acceleration: z.enum(["none", "regular", "high"]).optional(),
   /**
    * Every `fal.imageEdit` endpoint types `aspect_ratio` as string, but they disagree on the
-   * details (fal-ai/flux-pro/kontext, fal-ai/flux-pro/kontext/max,
-   * fal-ai/flux-pro/kontext/max/multi, fal-ai/nano-banana-2/edit,
-   * fal-ai/nano-banana-pro/edit, fal-ai/nano-banana/edit), so the union takes the bare type
-   * and the exact vocabulary is enforced per endpoint from FAL_IMAGE_EDIT_SHAPES.
+   * details (blackforestlabs/flux-3.1/edit-image, blackforestlabs/flux-3.1/fast/edit-image,
+   * fal-ai/flux-pro/kontext, fal-ai/flux-pro/kontext/max, fal-ai/flux-pro/kontext/max/multi,
+   * fal-ai/nano-banana-2/edit, fal-ai/nano-banana-pro/edit, fal-ai/nano-banana/edit), so the
+   * union takes the bare type and the exact vocabulary is enforced per endpoint from
+   * FAL_IMAGE_EDIT_SHAPES.
    */
   aspect_ratio: z.string().nullable().optional(),
   audio_url: z.string().nullable().optional(),
@@ -72,6 +77,7 @@ export const falImageEditInputSchema = z.looseObject({
    * bare type and the exact vocabulary is enforced per endpoint from FAL_IMAGE_EDIT_SHAPES.
    */
   background: z.string().optional(),
+  bounding_boxes: z.array(falEditBoundingBoxSchema).nullable().optional(),
   enable_prompt_expansion: z.boolean().optional(),
   enable_safety_checker: z.boolean().optional(),
   enable_web_search: z.boolean().optional(),
@@ -108,7 +114,8 @@ export const falImageEditInputSchema = z.looseObject({
   image_url: z.string().optional(),
   /**
    * Every `fal.imageEdit` endpoint types `image_urls` as array, but they disagree on the
-   * details (alibaba/qwen-image-3/edit, bytedance/seedream/v5/pro/edit,
+   * details (alibaba/qwen-image-3/edit, blackforestlabs/flux-3.1/edit-image,
+   * blackforestlabs/flux-3.1/fast/edit-image, bytedance/seedream/v5/pro/edit,
    * fal-ai/bytedance/seedream/v4.5/edit, fal-ai/flux-2-pro/edit, fal-ai/flux-2/edit,
    * fal-ai/flux-pro/kontext/max/multi, fal-ai/gpt-image-1.5/edit, fal-ai/nano-banana-2/edit,
    * fal-ai/nano-banana-pro/edit, fal-ai/nano-banana/edit, fal-ai/qwen-image-edit-2511,
@@ -151,7 +158,8 @@ export const falImageEditInputSchema = z.looseObject({
   num_inference_steps: z.number().optional(),
   /**
    * Every `fal.imageEdit` endpoint types `output_format` as string, but they disagree on the
-   * details (alibaba/qwen-image-3/edit, bytedance/seedream/v5/pro/edit,
+   * details (alibaba/qwen-image-3/edit, blackforestlabs/flux-3.1/edit-image,
+   * blackforestlabs/flux-3.1/fast/edit-image, bytedance/seedream/v5/pro/edit,
    * fal-ai/flux-2-pro/edit, fal-ai/flux-2/edit, fal-ai/flux-kontext/dev,
    * fal-ai/flux-pro/kontext, fal-ai/flux-pro/kontext/max, fal-ai/flux-pro/kontext/max/multi,
    * fal-ai/flux-pro/v1/fill, fal-ai/flux/dev/image-to-image, fal-ai/gpt-image-1.5/edit,
@@ -164,7 +172,8 @@ export const falImageEditInputSchema = z.looseObject({
   pdf_url: z.string().nullable().optional(),
   /**
    * Every `fal.imageEdit` endpoint types `prompt` as string, but they disagree on the
-   * details (alibaba/qwen-image-3/edit, bytedance/seedream/v5/pro/edit,
+   * details (alibaba/qwen-image-3/edit, blackforestlabs/flux-3.1/edit-image,
+   * blackforestlabs/flux-3.1/fast/edit-image, bytedance/seedream/v5/pro/edit,
    * fal-ai/bytedance/seedream/v4.5/edit, fal-ai/flux-2-pro/edit, fal-ai/flux-2/edit,
    * fal-ai/flux-kontext/dev, fal-ai/flux-pro/kontext, fal-ai/flux-pro/kontext/max,
    * fal-ai/flux-pro/kontext/max/multi, fal-ai/flux-pro/v1/fill,
@@ -183,26 +192,32 @@ export const falImageEditInputSchema = z.looseObject({
   quality: z.string().optional(),
   /**
    * Every `fal.imageEdit` endpoint types `resolution` as string, but they disagree on the
-   * details (fal-ai/nano-banana-2/edit, fal-ai/nano-banana-pro/edit,
-   * microsoft/mai-image-2.7/edit, microsoft/mai-image-2.7/flash/edit), so the union takes
-   * the bare type and the exact vocabulary is enforced per endpoint from
-   * FAL_IMAGE_EDIT_SHAPES.
+   * details (blackforestlabs/flux-3.1/edit-image, blackforestlabs/flux-3.1/fast/edit-image,
+   * fal-ai/nano-banana-2/edit, fal-ai/nano-banana-pro/edit, microsoft/mai-image-2.7/edit,
+   * microsoft/mai-image-2.7/flash/edit), so the union takes the bare type and the exact
+   * vocabulary is enforced per endpoint from FAL_IMAGE_EDIT_SHAPES.
    */
   resolution: z.string().optional(),
   resolution_mode: z.enum(["auto", "match_input", "1:1", "16:9", "21:9", "3:2", "2:3", "4:5", "5:4", "3:4", "4:3", "9:16", "9:21"]).optional(),
   /**
-   * Every `fal.imageEdit` endpoint types `safety_tolerance` as string, but they disagree on
-   * the details (fal-ai/flux-2-pro/edit, fal-ai/flux-pro/kontext,
-   * fal-ai/flux-pro/kontext/max, fal-ai/flux-pro/kontext/max/multi, fal-ai/flux-pro/v1/fill,
-   * fal-ai/nano-banana-2/edit, fal-ai/nano-banana-pro/edit, fal-ai/nano-banana/edit), so the
-   * union takes the bare type and the exact vocabulary is enforced per endpoint from
-   * FAL_IMAGE_EDIT_SHAPES.
+   * `safety_tolerance` means different things at different endpoints — number at
+   * blackforestlabs/flux-3.1/edit-image, number at blackforestlabs/flux-3.1/fast/edit-image,
+   * string at fal-ai/flux-2-pro/edit, string at fal-ai/flux-pro/kontext, string at
+   * fal-ai/flux-pro/kontext/max, string at fal-ai/flux-pro/kontext/max/multi, string at
+   * fal-ai/flux-pro/v1/fill, string at fal-ai/nano-banana-2/edit, string at
+   * fal-ai/nano-banana-pro/edit, string at fal-ai/nano-banana/edit.
+   *
+   * Typed `unknown` here deliberately: a union that accepted both would let an endpoint's
+   * wrong-typed value through the shape gate. FAL_IMAGE_EDIT_SHAPES carries the real type
+   * per endpoint and the hand check battery enforces it. This is also why no “common fal
+   * params” fragment is ever hoisted.
    */
-  safety_tolerance: z.string().optional(),
+  safety_tolerance: z.unknown().optional(),
   seed: z.number().nullable().optional(),
   strength: z.number().optional(),
   sync_mode: z.boolean().optional(),
   system_prompt: z.string().optional(),
   thinking_level: z.enum(["minimal", "high"]).nullable().optional(),
+  version: z.enum(["latest"]).optional(),
   video_url: z.string().nullable().optional(),
 });

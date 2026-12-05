@@ -23,7 +23,10 @@ const A_60fd4b = ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "21:9", "9:
 const A_6c14d7 = ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "5:4", "4:5", "21:9"] as const;
 const A_7d8ab7 = ["2:3", "3:2", "1:1", "16:9", "9:16"] as const;
 const A_90aa39 = ["1:1", "4:3", "3:4", "16:9", "9:16", "3:2", "2:3", "21:9", "2:1", "1:2", "9:21"] as const;
+const A_9b5a3d = ["1:1", "4:3", "3:4", "16:9", "9:16", "3:2", "2:3"] as const;
 const A_adc96f = ["1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9"] as const;
+const A_c4b74b = ["1:1", "4:3", "3:4", "16:9", "9:16", "3:2", "2:3", "21:9", "9:21"] as const;
+const A_fa203d = ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3"] as const;
 const Q_4080d9 = ["fast", "relax", "turbo"] as const;
 const Q_6f6e5a = ["balanced", "quality", "turbo"] as const;
 const Q_a393c0 = ["high", "low", "medium"] as const;
@@ -41,7 +44,7 @@ const X_82c010 = { quality: EXTRA as (typeof Q_4080d9)[number] } as const;
 const X_f55a30 = { quality: EXTRA as (typeof Q_6f6e5a)[number] } as const;
 
 /** The ids `unmodel/image` addresses as `revana/<id>` — each one finishes in `revana.image`. */
-export const REVANA_IMAGE_UNIFIED_MODELS = ["flux-2-flex", "flux-2-max", "flux-2-pro", "flux-3", "flux-3-klein", "flux-kontext-max", "flux-kontext-pro", "gpt-4o-image", "gpt-image-1", "gpt-image-1.5", "gpt-image-2", "gpt-image-2.5-flare", "gpt-image-2.5-sunburst", "gpt-image-2.6-flare", "gpt-image-2.6-sunburst", "grok-imagine-image", "grok-imagine-image-2.0", "grok-imagine-image-quality", "hunyuan-image-3.5-preview", "ideogram-v3", "ideogram-v4", "imagen-4", "imagen-4-fast", "imagen-4-ultra", "mai-image-2.6", "mai-image-2.6-flash", "marketing-studio-image", "midjourney-v7", "minimax-h3-image", "nano-banana", "nano-banana-2", "nano-banana-2-lite", "nano-banana-2.1", "nano-banana-pro", "qwen-image", "qwen-image-2.0", "qwen-image-2.0-pro", "qwen-image-2.1", "qwen-image-3.0", "qwen-image-3.0-pro", "recraft-v4.1", "recraft-v4.1-utility", "seedream-3.0", "seedream-4.0", "seedream-4.5", "seedream-5.0-flash", "seedream-5.0-lite", "seedream-5.0-pro", "seedream-5.5", "soul", "soul-2", "soul-cinema", "wan-2.7-image", "wan-2.7-image-pro", "z-image", "z-image-turbo"] as const;
+export const REVANA_IMAGE_UNIFIED_MODELS = ["flux-2-flex", "flux-2-max", "flux-2-pro", "flux-3", "flux-3-klein", "flux-kontext-max", "flux-kontext-pro", "gpt-4o-image", "gpt-image-1.5", "gpt-image-2", "gpt-image-2.5-flare", "gpt-image-2.5-sunburst", "gpt-image-2.6-flare", "gpt-image-2.6-sunburst", "grok-imagine-image", "grok-imagine-image-2.0", "grok-imagine-image-quality", "hunyuan-image-3.5-preview", "ideogram-v3", "imagen-4", "imagen-4-fast", "imagen-4-ultra", "kling-image-4.0", "kling-webpage-image", "mai-image-2.6", "mai-image-2.6-flash", "mai-image-2.7", "mai-image-2.7-flash", "midjourney-v7", "minimax-h3-image", "muse-image", "nano-banana", "nano-banana-2", "nano-banana-2-lite", "nano-banana-2.1", "nano-banana-pro", "qwen-image", "qwen-image-2.0", "qwen-image-2.0-pro", "qwen-image-2.1", "qwen-image-3.0", "qwen-image-3.0-pro", "seedream-3.0", "seedream-4.0", "seedream-4.5", "seedream-5.0-flash", "seedream-5.0-lite", "seedream-5.0-pro", "seedream-5.5", "wan-2.7-image", "wan-2.7-image-pro", "z-image", "z-image-turbo"] as const;
 
 /**
  * What each of those models narrows in `unmodel/image`'s vocabulary — the
@@ -54,10 +57,9 @@ export const REVANA_IMAGE_UNIFIED_PARAMS = {
   "flux-2-pro": { ratios: A_60fd4b, tiers: [], tierWire: W_65b825 },
   "flux-3": { tiers: T_0ce46f, tierWire: W_8dce7b },
   "flux-3-klein": { ratios: A_38172b, tiers: T_0ce46f, tierWire: W_8dce7b },
-  "flux-kontext-max": { tiers: [] },
-  "flux-kontext-pro": { tiers: [] },
+  "flux-kontext-max": { ratios: A_c4b74b, tiers: [] },
+  "flux-kontext-pro": { ratios: A_c4b74b, tiers: [] },
   "gpt-4o-image": { tiers: [] },
-  "gpt-image-1": { ratios: A_3e93a1, tiers: [], extras: X_2dcc8c },
   "gpt-image-1.5": { ratios: A_3e93a1, tiers: [], extras: X_2dcc8c },
   "gpt-image-2": { ratios: A_54c9ae, tiers: T_0ce46f, tierWire: W_8dce7b },
   "gpt-image-2.5-flare": { ratios: A_54c9ae, tiers: T_0ce46f, tierWire: W_8dce7b },
@@ -69,28 +71,29 @@ export const REVANA_IMAGE_UNIFIED_PARAMS = {
   "grok-imagine-image-quality": { tiers: T_df305e, tierWire: W_991bbd },
   "hunyuan-image-3.5-preview": { ratios: A_adc96f, tiers: T_0ce46f, tierWire: W_8dce7b },
   "ideogram-v3": { tiers: [], extras: X_f55a30 },
-  "ideogram-v4": { tiers: [], extras: X_f55a30 },
   "imagen-4": { ratios: A_373ecf, tiers: [] },
   "imagen-4-fast": { tiers: [] },
   "imagen-4-ultra": { tiers: [] },
+  "kling-image-4.0": { tiers: T_2e79bf, tierWire: W_e59c5d },
+  "kling-webpage-image": { tiers: T_df305e, tierWire: W_991bbd },
   "mai-image-2.6": { tiers: T_df305e, tierWire: W_991bbd },
   "mai-image-2.6-flash": { tiers: T_df305e, tierWire: W_991bbd },
-  "marketing-studio-image": { tiers: [], extras: X_2dcc8c },
+  "mai-image-2.7": { tiers: T_df305e, tierWire: W_991bbd },
+  "mai-image-2.7-flash": { tiers: T_df305e, tierWire: W_991bbd },
   "midjourney-v7": { tiers: [], extras: X_82c010 },
   "minimax-h3-image": { tiers: T_0ce46f, tierWire: W_8dce7b },
+  "muse-image": { ratios: A_fa203d, tiers: [] },
   "nano-banana": { tiers: [] },
   "nano-banana-2": { ratios: A_090fcb, tiers: T_0ce46f, tierWire: W_8dce7b },
   "nano-banana-2-lite": { ratios: A_6c14d7, tiers: T_e78c51, tierWire: W_a8604f },
   "nano-banana-2.1": { ratios: A_090fcb, tiers: T_0ce46f, tierWire: W_8dce7b },
   "nano-banana-pro": { ratios: A_6c14d7, tiers: T_0ce46f, tierWire: W_8dce7b },
   "qwen-image": { tiers: [] },
-  "qwen-image-2.0": { tiers: T_df305e, tierWire: W_991bbd },
-  "qwen-image-2.0-pro": { tiers: T_df305e, tierWire: W_991bbd },
+  "qwen-image-2.0": { ratios: A_9b5a3d, tiers: T_df305e, tierWire: W_991bbd },
+  "qwen-image-2.0-pro": { ratios: A_9b5a3d, tiers: T_df305e, tierWire: W_991bbd },
   "qwen-image-2.1": { tiers: T_df305e, tierWire: W_991bbd },
-  "qwen-image-3.0": { tiers: T_df305e, tierWire: W_991bbd },
-  "qwen-image-3.0-pro": { tiers: T_df305e, tierWire: W_991bbd },
-  "recraft-v4.1": { tiers: T_df305e, tierWire: W_991bbd },
-  "recraft-v4.1-utility": { tiers: T_df305e, tierWire: W_991bbd },
+  "qwen-image-3.0": { ratios: A_9b5a3d, tiers: T_df305e, tierWire: W_991bbd },
+  "qwen-image-3.0-pro": { ratios: A_9b5a3d, tiers: T_df305e, tierWire: W_991bbd },
   "seedream-3.0": { tiers: [] },
   "seedream-4.0": { tiers: T_0ce46f, tierWire: W_8dce7b },
   "seedream-4.5": { tiers: T_2e79bf, tierWire: W_e59c5d },
@@ -98,9 +101,6 @@ export const REVANA_IMAGE_UNIFIED_PARAMS = {
   "seedream-5.0-lite": { ratios: A_6c14d7, tiers: T_2e79bf, tierWire: W_e59c5d },
   "seedream-5.0-pro": { ratios: A_6c14d7, tiers: T_df305e, tierWire: W_991bbd },
   "seedream-5.5": { ratios: A_90aa39, tiers: T_df305e, tierWire: W_991bbd },
-  "soul": { tiers: [], tierWire: W_65b825 },
-  "soul-2": { tiers: [], tierWire: W_65b825 },
-  "soul-cinema": { tiers: [], tierWire: W_65b825 },
   "wan-2.7-image": { tiers: [] },
   "wan-2.7-image-pro": { tiers: T_0ce46f, tierWire: W_8dce7b },
   "z-image": { tiers: [] },

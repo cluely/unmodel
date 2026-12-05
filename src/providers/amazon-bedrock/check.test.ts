@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { checkChat } from "./check";
 
 // anthropic.claude-sonnet-4-5-20250929-v1:0 catalog rates (USD per 1M):
-//   input 3, output 15, cacheRead 0.3, cacheWrite 3.75
+//   input 3.3, output 16.5, cacheRead 0.33, cacheWrite 4.125
 const SONNET = "anthropic.claude-sonnet-4-5-20250929-v1:0";
 
 describe("amazon-bedrock.checkChat", () => {
@@ -17,8 +17,8 @@ describe("amazon-bedrock.checkChat", () => {
     expect(report.warnings).toEqual([]);
     expect(report.finishReason).toBe("end_turn");
     expect(report.usage).toEqual({ inputTokens: 100, outputTokens: 50, totalTokens: 150 });
-    // 100 * $3/M + 50 * $15/M
-    expect(report.costUSD).toBeCloseTo(0.00105, 8);
+    // 100 * $3.3/M + 50 * $16.5/M
+    expect(report.costUSD).toBeCloseTo(0.001155, 8);
   });
 
   test("max_tokens stopReason warns over_output_limit", () => {
@@ -72,8 +72,8 @@ describe("amazon-bedrock.checkChat", () => {
       cacheWriteTokens: 200,
       totalTokens: 1050,
     });
-    // 100*$3/M fresh + 700*$0.3/M cacheRead + 200*$3.75/M cacheWrite + 50*$15/M output
-    expect(report.costUSD).toBeCloseTo((300 + 210 + 750 + 750) / 1_000_000, 10);
+    // 100*$3.3/M fresh + 700*$0.33/M cacheRead + 200*$4.125/M cacheWrite + 50*$16.5/M output
+    expect(report.costUSD).toBeCloseTo((330 + 231 + 825 + 825) / 1_000_000, 10);
   });
 
   test("regional-prefix and ARN model ids still price via resolution", () => {
@@ -81,7 +81,7 @@ describe("amazon-bedrock.checkChat", () => {
       { usage: { inputTokens: 1_000_000, outputTokens: 0, totalTokens: 1_000_000 } },
       `arn:aws:bedrock:us-east-1::foundation-model/${SONNET}`,
     );
-    expect(report.costUSD).toBeCloseTo(3, 6);
+    expect(report.costUSD).toBeCloseTo(3.3, 6);
   });
 
   test("Claude Opus 5.5 prices from its global row and its geo profile's", () => {

@@ -175,6 +175,36 @@
       "source": "https://www.atlascloud.ai/models/bytedance/seedance-2.0-mini/text-to-video",
       "verified": "2026-11-12"
     },
+    "bytedance/seedance-2.0-us/image-to-video": {
+      "unpriced": "Atlas publishes no unit-bearing rate for this model. Its catalog row carries a bare `base_price` with no `price.actual.unit`, and Atlas's billing page (https://www.atlascloud.ai/docs/models/price, read 2026-12-04) says video pricing \"Varies by model, duration, and resolution; some models are billed by output video tokens\" — so the model page's single per-second figure is not a rate that holds across the resolutions this id renders. unmodel ships no `cost` for this model rather than a guess; see the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
+      "listed": {
+        "actual": 0.094,
+        "origin": 0.135,
+        "discount": 70
+      },
+      "source": "https://www.atlascloud.ai/models/bytedance/seedance-2.0-us/image-to-video",
+      "verified": "2026-12-04"
+    },
+    "bytedance/seedance-2.0-us/reference-to-video": {
+      "unpriced": "Atlas publishes no unit-bearing rate for this model. Its catalog row carries a bare `base_price` with no `price.actual.unit`, and Atlas's billing page (https://www.atlascloud.ai/docs/models/price, read 2026-12-04) says video pricing \"Varies by model, duration, and resolution; some models are billed by output video tokens\" — so the model page's single per-second figure is not a rate that holds across the resolutions this id renders. unmodel ships no `cost` for this model rather than a guess; see the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
+      "listed": {
+        "actual": 0.094,
+        "origin": 0.135,
+        "discount": 70
+      },
+      "source": "https://www.atlascloud.ai/models/bytedance/seedance-2.0-us/reference-to-video",
+      "verified": "2026-12-04"
+    },
+    "bytedance/seedance-2.0-us/text-to-video": {
+      "unpriced": "Atlas publishes no unit-bearing rate for this model. Its catalog row carries a bare `base_price` with no `price.actual.unit`, and Atlas's billing page (https://www.atlascloud.ai/docs/models/price, read 2026-12-04) says video pricing \"Varies by model, duration, and resolution; some models are billed by output video tokens\" — so the model page's single per-second figure is not a rate that holds across the resolutions this id renders. unmodel ships no `cost` for this model rather than a guess; see the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
+      "listed": {
+        "actual": 0.094,
+        "origin": 0.135,
+        "discount": 70
+      },
+      "source": "https://www.atlascloud.ai/models/bytedance/seedance-2.0-us/text-to-video",
+      "verified": "2026-12-04"
+    },
     "bytedance/seedance-2.0/image-to-video": {
       "unpriced": "Atlas publishes no unit-bearing rate for this model. Its catalog row carries a bare `base_price` with no `price.actual.unit`, and Atlas's billing page (https://www.atlascloud.ai/docs/models/price, read 2026-11-12) says video pricing \"Varies by model, duration, and resolution; some models are billed by output video tokens\" — so the model page's single per-second figure is not a rate that holds across the resolutions this id renders. unmodel ships no `cost` for this model rather than a guess; see the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
       "listed": {
@@ -204,6 +234,66 @@
       },
       "source": "https://www.atlascloud.ai/models/bytedance/seedance-2.0/text-to-video",
       "verified": "2026-11-12"
+    },
+    "bytedance/seedance-2.5-flash/image-to-video": {
+      "unpriced": "Atlas publishes no unit-bearing rate for this model. Its catalog row carries a bare `base_price` with no `price.actual.unit`, and Atlas's billing page (https://www.atlascloud.ai/docs/models/price, read 2026-12-04) says video pricing \"Varies by model, duration, and resolution; some models are billed by output video tokens\" — so the model page's single per-second figure is not a rate that holds across the resolutions this id renders. unmodel ships no `cost` for this model rather than a guess; see the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
+      "listed": {
+        "actual": 0.117,
+        "origin": 0.167,
+        "discount": 70
+      },
+      "source": "https://www.atlascloud.ai/models/bytedance/seedance-2.5-flash/image-to-video",
+      "verified": "2026-12-04"
+    },
+    "bytedance/seedance-2.5-flash/reference-to-video": {
+      "unpriced": "Atlas publishes no unit-bearing rate for this model. Its catalog row carries a bare `base_price` with no `price.actual.unit`, and Atlas's billing page (https://www.atlascloud.ai/docs/models/price, read 2026-12-04) says video pricing \"Varies by model, duration, and resolution; some models are billed by output video tokens\" — so the model page's single per-second figure is not a rate that holds across the resolutions this id renders. unmodel ships no `cost` for this model rather than a guess; see the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
+      "listed": {
+        "actual": 0.117,
+        "origin": 0.167,
+        "discount": 70
+      },
+      "source": "https://www.atlascloud.ai/models/bytedance/seedance-2.5-flash/reference-to-video",
+      "verified": "2026-12-04"
+    },
+    "bytedance/seedance-2.5-flash/text-to-video": {
+      "unpriced": "Atlas publishes no unit-bearing rate for this model. Its catalog row carries a bare `base_price` with no `price.actual.unit`, and Atlas's billing page (https://www.atlascloud.ai/docs/models/price, read 2026-12-04) says video pricing \"Varies by model, duration, and resolution; some models are billed by output video tokens\" — so the model page's single per-second figure is not a rate that holds across the resolutions this id renders. unmodel ships no `cost` for this model rather than a guess; see the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
+      "listed": {
+        "actual": 0.117,
+        "origin": 0.167,
+        "discount": 70
+      },
+      "source": "https://www.atlascloud.ai/models/bytedance/seedance-2.5-flash/text-to-video",
+      "verified": "2026-12-04"
+    },
+    "bytedance/seedance-2.5-us/image-to-video": {
+      "unpriced": "Atlas publishes no unit-bearing rate for this model. Its catalog row carries a bare `base_price` with no `price.actual.unit`, and Atlas's billing page (https://www.atlascloud.ai/docs/models/price, read 2026-12-04) says video pricing \"Varies by model, duration, and resolution; some models are billed by output video tokens\" — so the model page's single per-second figure is not a rate that holds across the resolutions this id renders. unmodel ships no `cost` for this model rather than a guess; see the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
+      "listed": {
+        "actual": 0.14,
+        "origin": 0.2,
+        "discount": 70
+      },
+      "source": "https://www.atlascloud.ai/models/bytedance/seedance-2.5-us/image-to-video",
+      "verified": "2026-12-04"
+    },
+    "bytedance/seedance-2.5-us/reference-to-video": {
+      "unpriced": "Atlas publishes no unit-bearing rate for this model. Its catalog row carries a bare `base_price` with no `price.actual.unit`, and Atlas's billing page (https://www.atlascloud.ai/docs/models/price, read 2026-12-04) says video pricing \"Varies by model, duration, and resolution; some models are billed by output video tokens\" — so the model page's single per-second figure is not a rate that holds across the resolutions this id renders. unmodel ships no `cost` for this model rather than a guess; see the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
+      "listed": {
+        "actual": 0.14,
+        "origin": 0.2,
+        "discount": 70
+      },
+      "source": "https://www.atlascloud.ai/models/bytedance/seedance-2.5-us/reference-to-video",
+      "verified": "2026-12-04"
+    },
+    "bytedance/seedance-2.5-us/text-to-video": {
+      "unpriced": "Atlas publishes no unit-bearing rate for this model. Its catalog row carries a bare `base_price` with no `price.actual.unit`, and Atlas's billing page (https://www.atlascloud.ai/docs/models/price, read 2026-12-04) says video pricing \"Varies by model, duration, and resolution; some models are billed by output video tokens\" — so the model page's single per-second figure is not a rate that holds across the resolutions this id renders. unmodel ships no `cost` for this model rather than a guess; see the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
+      "listed": {
+        "actual": 0.14,
+        "origin": 0.2,
+        "discount": 70
+      },
+      "source": "https://www.atlascloud.ai/models/bytedance/seedance-2.5-us/text-to-video",
+      "verified": "2026-12-04"
     },
     "bytedance/seedance-2.5/draft-complete": {
       "unpriced": "Atlas publishes no unit-bearing rate for this model. Its catalog row carries a bare `base_price` with no `price.actual.unit`, and Atlas's billing page (https://www.atlascloud.ai/docs/models/price, read 2026-11-12) says video pricing \"Varies by model, duration, and resolution; some models are billed by output video tokens\" — so the model page's single per-second figure is not a rate that holds across the resolutions this id renders. unmodel ships no `cost` for this model rather than a guess; see the $comment above and ATLASCLOUD_PRICING_CAVEAT.",

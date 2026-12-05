@@ -1,0 +1,10 @@
+{
+  "ref": "black-forest-labs/flux-3-video",
+  "params": {
+    "mode": "i2v",
+    "prompt": "the fox turns and walks into the snow",
+    "duration": 8,
+    "keyframes": "https://example.com/frame.png"
+  },
+  "url": "https://api.bfl.ai/v1/flux-3-video"
+}

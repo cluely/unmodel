@@ -9,10 +9,26 @@ export const provider = {
   name: "Hetzner",
   env: ["HETZNER_API_KEY"],
   doc: "https://experiments.hetzner.com/docs/inference",
-  api: "https://inference.hetzner.com/api/v1",
+  api: "https://inference.hetzner.com/v1",
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "Aleph-Alpha/Kolibri-1": {
+    id: "Aleph-Alpha/Kolibri-1",
+    name: "Kolibri 1",
+    family: "kolibri",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2026-06-18",
+    releaseDate: "2026-10-03",
+    lastUpdated: "2026-10-03",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 262144, output: 262144 },
+  },
   "Qwen/Qwen3.6-35B-A3B-FP8": {
     id: "Qwen/Qwen3.6-35B-A3B-FP8",
     name: "Qwen3.6 35B A3B FP8",
@@ -25,7 +41,7 @@ export const models = {
     openWeights: true,
     releaseDate: "2026-04-17",
     lastUpdated: "2026-04-17",
-    status: "beta",
+    status: "deprecated",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
     cost: { input: 0, output: 0, cacheRead: 0 },
@@ -42,15 +58,45 @@ export const models = {
     openWeights: true,
     releaseDate: "2026-08-14",
     lastUpdated: "2026-08-14",
-    status: "beta",
+    status: "deprecated",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
+  "zai-org/GLM-5.3": {
+    id: "zai-org/GLM-5.3",
+    name: "GLM-5.3",
+    family: "glm",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-08-14",
+    lastUpdated: "2026-08-14",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+  },
+  "zai-org/GLM-5.3-Flash": {
+    id: "zai-org/GLM-5.3-Flash",
+    name: "GLM-5.3-Flash",
+    family: "glm-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-08-26",
+    lastUpdated: "2026-08-26",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type HetznerModelId = keyof typeof models;
-export type HetznerTextModelId = "Qwen/Qwen3.6-35B-A3B-FP8" | "Qwen3.8-27B";
+export type HetznerTextModelId = "Aleph-Alpha/Kolibri-1" | "Qwen/Qwen3.6-35B-A3B-FP8" | "Qwen3.8-27B" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash";
 export type HetznerImageModelId = never;
 export type HetznerAudioModelId = never;
 export type HetznerVideoModelId = never;

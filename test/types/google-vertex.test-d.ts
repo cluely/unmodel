@@ -15,7 +15,7 @@ import { expectAssignable, expectTrue, type IsNever, type KeyIn } from "./helper
 const vertex = createGoogleVertex({ project: "my-project", location: "us-central1" });
 
 const validated = vertex.chat({
-  model: "gemini-2.5-flash",
+  model: "gemini-3.5-flash",
   contents: [{ role: "user", parts: [{ text: "hi" }] }],
   generationConfig: { temperature: 0.2 },
   labels: { team: "search" },
@@ -32,13 +32,13 @@ type Equals<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B 
   : false;
 
 expectTrue<Equals<VertexGenerateContentBody["model"], string> extends true ? false : true>();
-expectAssignable<VertexGenerateContentBody["model"]>("gemini-2.5-flash");
+expectAssignable<VertexGenerateContentBody["model"]>("gemini-3.5-flash");
 
 // ---------------------------------------------------------------------------
 // `.toSdk(target)` — @google/genai with `vertexai: true`, and nothing else.
 // ---------------------------------------------------------------------------
 
-expectAssignable<{ model: "gemini-2.5-flash" }>(validated.toSdk("google-vertex"));
+expectAssignable<{ model: "gemini-3.5-flash" }>(validated.toSdk("google-vertex"));
 // @ts-expect-error — the zero-arg form is gone.
 validated.toSdk();
 // @ts-expect-error — the AI Studio client is a different target id.

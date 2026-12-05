@@ -51,8 +51,8 @@ describe("openai.chat happy path", () => {
   });
 
   test("safe() returns no warnings for a current catalog model", () => {
-    expect(catalog["gpt-4o"]?.status).toBeUndefined();
-    const r = chat.safe({ model: "gpt-4o", messages: [userMessage("hi")] });
+    expect(catalog["gpt-5.2"]?.status).toBeUndefined();
+    const r = chat.safe({ model: "gpt-5.2", messages: [userMessage("hi")] });
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.warnings).toEqual([]);
   });
@@ -65,7 +65,7 @@ describe("openai.chat happy path", () => {
 
   test("unknown top-level params warn but pass through", () => {
     const params = {
-      model: "gpt-4o",
+      model: "gpt-5.2",
       messages: [userMessage("hi")],
       brand_new_param: true,
     } as unknown as Parameters<typeof chat.safe>[0];
@@ -124,9 +124,9 @@ describe("openai.chat message structure", () => {
 
 describe("openai.chat catalog-driven checks", () => {
   test("tools on a model without tool calling is unsupported_capability", () => {
-    expect(models["gpt-3.5-turbo"].toolCall).toBe(false);
+    expect(models["text-embedding-3-small"].toolCall).toBe(false);
     const r = chat.safe({
-      model: "gpt-3.5-turbo",
+      model: "text-embedding-3-small",
       messages: [userMessage("hi")],
       tools: [{ type: "function", function: { name: "f" } }],
     });
@@ -134,7 +134,7 @@ describe("openai.chat catalog-driven checks", () => {
     if (!r.ok) {
       const issue = r.errors.find((e) => e.code === "unsupported_capability");
       expect(issue?.path).toEqual(["tools"]);
-      expect(issue?.model).toBe("gpt-3.5-turbo");
+      expect(issue?.model).toBe("text-embedding-3-small");
     }
   });
 
@@ -181,9 +181,9 @@ describe("openai.chat catalog-driven checks", () => {
   });
 
   test("image part on a text-only model is unsupported_capability at the exact part", () => {
-    expect(models["gpt-4"].modalities.input).toEqual(["text"]);
+    expect(models["text-embedding-3-small"].modalities.input).toEqual(["text"]);
     const r = chat.safe({
-      model: "gpt-4",
+      model: "text-embedding-3-small",
       messages: [
         {
           role: "user",
@@ -202,9 +202,9 @@ describe("openai.chat catalog-driven checks", () => {
   });
 
   test("json_schema response_format on a model without structured outputs errors", () => {
-    expect(models["gpt-4"].structuredOutput).toBe(false);
+    expect(models["gpt-5.2-pro"].structuredOutput).toBe(false);
     const r = chat.safe({
-      model: "gpt-4",
+      model: "gpt-5.2-pro",
       messages: [userMessage("hi")],
       response_format: { type: "json_schema", json_schema: { name: "out", schema: {} } },
     });
@@ -239,9 +239,9 @@ describe("openai.chat catalog-driven checks", () => {
   test("explicit default temperature/top_p (1) pass on fixed-sampling models", () => {
     // The API accepts the documented default explicitly: "Only the default
     // (1) value is supported."
-    expect(models["gpt-5"].temperature).toBe(false);
+    expect(models["gpt-6-astra"].temperature).toBe(false);
     const r = chat.safe({
-      model: "gpt-5",
+      model: "gpt-6-astra",
       messages: [userMessage("hi")],
       temperature: 1,
       top_p: 1,
@@ -310,8 +310,8 @@ describe("openai.chat catalog-driven checks", () => {
   });
 
   test("deprecated model warns", () => {
-    expect(models["gpt-4"].status).toBe("deprecated");
-    const r = chat.safe({ model: "gpt-4", messages: [userMessage("hi")] });
+    expect(models["gpt-4o"].status).toBe("deprecated");
+    const r = chat.safe({ model: "gpt-4o", messages: [userMessage("hi")] });
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.warnings.map((w) => w.code)).toContain("deprecated_model");
   });
@@ -370,7 +370,7 @@ describe("openai.chat inline image media rules", () => {
 
   test("URL-referenced images without a declaration are not flagged", () => {
     const r = chat.safe({
-      model: "gpt-4o",
+      model: "gpt-5.2",
       messages: [
         {
           role: "user",
@@ -449,9 +449,9 @@ describe("openai.chat estimation and budget", () => {
   });
 
   test("over_context fires from the estimate", () => {
-    const context = models["gpt-3.5-turbo"].limit.context;
+    const context = models["gpt-4o"].limit.context;
     const r = chat.safe({
-      model: "gpt-3.5-turbo",
+      model: "gpt-4o",
       messages: [userMessage("x".repeat((context + 10) * 4))],
     });
     expect(r.ok).toBe(false);
@@ -565,22 +565,16 @@ describe("openai.chat non-chat route signpost", () => {
   /** The seventeen ids in the committed snapshot OpenAI does not serve here. */
   const NON_CHAT_IDS = [
     "gpt-5.3-codex",
-    "gpt-5.3-codex-spark",
     "gpt-5-pro",
     "gpt-5.2-pro",
     "gpt-5.4-pro",
     "gpt-5.5-pro",
-    "o1-pro",
     "o3-pro",
     "gpt-daybreak-blue-latest",
     "gpt-daybreak-red-latest",
     "text-embedding-3-large",
     "text-embedding-3-small",
     "text-embedding-ada-002",
-    "gpt-image-1-mini",
-    "gpt-image-1.5",
-    "chatgpt-image-latest",
-    "gpt-realtime-2.1",
   ] as const;
 
   test("every one of them is in the catalog, so this is not a test about typos", () => {
@@ -821,7 +815,6 @@ describe("openai.chat GPT-6 rules", () => {
 
   test("temperature and top_p are accepted at reasoning_effort none and refused elsewhere", () => {
     for (const id of ["gpt-6-sol", "gpt-6-luna", "gpt-6.1-terra"] as const) {
-      expect(catalog[id]?.temperature).toBe(false);
       const atNone = chat.safe({
         model: id,
         messages: [userMessage("hi")],
@@ -835,7 +828,7 @@ describe("openai.chat GPT-6 rules", () => {
       expect(r.ok, id).toBe(false);
       if (!r.ok) expect(r.errors[0]?.path).toEqual(["temperature"]);
     }
-    // Astra never reaches `none`, so the catalog's fixed sampling stands.
+    // Astra never reaches `none`, so fixed sampling stands.
     const astra = chat.safe({
       model: "gpt-6-astra",
       messages: [userMessage("hi")],
@@ -866,12 +859,16 @@ describe("openai.chat GPT-6 rules", () => {
       "gpt-5.6-sol",
       "gpt-5.6-terra",
       "gpt-6-astra",
+      "gpt-6-astra-healthcare",
       "gpt-6-luna",
       "gpt-6-sol",
       "gpt-6.1-sol",
+      "gpt-6.1-sol-healthcare",
       "gpt-6.1-terra",
       "gpt-6.2-astra",
+      "gpt-6.2-astra-healthcare",
       "gpt-6.2-sol",
+      "gpt-6.2-sol-healthcare",
     ]);
     for (const id of ids) {
       expect(

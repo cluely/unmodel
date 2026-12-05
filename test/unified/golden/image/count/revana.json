@@ -1,7 +1,7 @@
 {
-  "ref": "revana/gpt-image-1",
+  "ref": "revana/gpt-image-1.5",
   "params": {
-    "model": "gpt-image-1",
+    "model": "gpt-image-1.5",
     "input": {
       "prompt": "a lighthouse in fog",
       "aspect_ratio": "1:1",

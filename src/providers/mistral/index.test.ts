@@ -74,7 +74,7 @@ describe("mistral.chat — the 2026-11 models", () => {
     const r = chat.safe({ model, messages: hi });
     expect(r.ok).toBe(true);
     if (r.ok) {
-      const deprecated = model.startsWith("mistral-medium-3");
+      const deprecated = model.startsWith("mistral-medium-3") || model.startsWith("codestral-");
       expect(r.warnings.map((w) => w.code)).toEqual(deprecated ? ["deprecated_model"] : []);
     }
     expect(millionEachUSD(model)).toBeCloseTo(usd, 10);

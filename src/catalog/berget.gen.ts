@@ -13,22 +13,6 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
-  "Qwen/Qwen3.8-27B-FP8": {
-    id: "Qwen/Qwen3.8-27B-FP8",
-    name: "Qwen3.8 27B",
-    family: "qwen",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-08-14",
-    lastUpdated: "2026-08-14",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 262144, output: 65536 },
-    cost: { input: 0.46, output: 3.48 },
-  },
   "google/gemma-4-31B-it": {
     id: "google/gemma-4-31B-it",
     name: "Gemma 4 31B Instruct",
@@ -63,38 +47,21 @@ export const models = {
     limit: { context: 32000, output: 8192 },
     cost: { input: 0.33645, output: 0.33645 },
   },
-  "moonshotai/Kimi-K3": {
-    id: "moonshotai/Kimi-K3",
-    name: "Kimi K3",
-    family: "kimi-k3",
+  "moonshotai/Kimi-K3.1-Pro": {
+    id: "moonshotai/Kimi-K3.1-Pro",
+    name: "Kimi K3.1 Pro",
+    family: "kimi-pro",
     attachment: true,
     reasoning: true,
     toolCall: true,
     structuredOutput: true,
     temperature: false,
     openWeights: true,
-    releaseDate: "2026-07-16",
-    lastUpdated: "2026-07-16",
+    releaseDate: "2026-10-23",
+    lastUpdated: "2026-10-23",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 327680, output: 32768 },
-    cost: { input: 3.3645, output: 16.8225, cacheRead: 1.00935 },
-  },
-  "zai-org/GLM-5.2": {
-    id: "zai-org/GLM-5.2",
-    name: "GLM-5.2",
-    family: "glm",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
-    status: "deprecated",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 524288, output: 32768 },
-    cost: { input: 1.54, output: 4.84 },
+    cost: { input: 3.2967, output: 10.989, cacheRead: 0.98901 },
   },
   "zai-org/GLM-5.3-Flash": {
     id: "zai-org/GLM-5.3-Flash",
@@ -115,7 +82,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type BergetModelId = keyof typeof models;
-export type BergetTextModelId = "Qwen/Qwen3.8-27B-FP8" | "google/gemma-4-31B-it" | "mistralai/Mistral-Small-3.2-24B-Instruct-2506" | "moonshotai/Kimi-K3" | "zai-org/GLM-5.2" | "zai-org/GLM-5.3-Flash";
+export type BergetTextModelId = "google/gemma-4-31B-it" | "mistralai/Mistral-Small-3.2-24B-Instruct-2506" | "moonshotai/Kimi-K3.1-Pro" | "zai-org/GLM-5.3-Flash";
 export type BergetImageModelId = never;
 export type BergetAudioModelId = never;
 export type BergetVideoModelId = never;

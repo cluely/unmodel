@@ -160,14 +160,14 @@ describe("per-modality prompt tokens", () => {
         { modality: "AUDIO", tokenCount: 1 },
       ],
     },
-    modelVersion: "gemini-2.5-flash",
+    modelVersion: "gemini-2.5-flash-lite",
   };
 
   test("the AUDIO slice is billed at the model's inputAudio rate", () => {
-    const cost = models["gemini-2.5-flash"].cost!;
+    const cost = models["gemini-2.5-flash-lite"].cost!;
     expect(cost.inputAudio).toBeDefined();
     const report = checkChat(LIVE_PROBE);
-    // 5 text tokens at $0.30/M + 1 audio token at $1.00/M + 10 output at $2.50/M
+    // 5 text tokens at $0.10/M + 1 audio token at $0.30/M + 10 output at $0.40/M
     expect(report.costUSD).toBeCloseTo(
       (5 * cost.input!) / 1_000_000 + (1 * cost.inputAudio!) / 1_000_000 + (10 * cost.output!) / 1_000_000,
       15,

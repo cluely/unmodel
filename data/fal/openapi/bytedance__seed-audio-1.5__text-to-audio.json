@@ -1,0 +1,573 @@
+{
+  "metadata": {
+    "category": "text-to-audio",
+    "date": "2026-11-30T10:55:07.524Z",
+    "description": "Seed Audio 1.5 generates speech, music, and sound effects from text, with optional audio or image references. It supports up to six reference audio clips and controls for speech speed, volume, and pitch.",
+    "display_name": "Seed Audio 1.5",
+    "group": {
+      "key": "seed-audio",
+      "label": "1.5 Text to Audio"
+    },
+    "highlighted": false,
+    "is_favorited": null,
+    "kind": "inference",
+    "license_type": "commercial",
+    "model_url": "https://fal.run/bytedance/seed-audio-1.5/text-to-audio",
+    "pinned": false,
+    "status": "active",
+    "tags": [
+      "audio",
+      "speech",
+      "music",
+      "sound-effects",
+      "text-to-audio",
+      "voice-reference"
+    ],
+    "thumbnail_url": "https://v3b.fal.media/files/b/0ab51cde/Y96EKmycHrqCbpnTGxnCr.jpg",
+    "updated_at": "2026-12-04T20:23:56.193Z"
+  },
+  "openapi": {
+    "components": {
+      "schemas": {
+        "AudioFile": {
+          "properties": {
+            "bitrate": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The bitrate of the audio (e.g., '192k' or 192000)",
+              "title": "Bitrate"
+            },
+            "channels": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The number of channels in the audio",
+              "title": "Channels"
+            },
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ],
+              "title": "Content Type"
+            },
+            "duration": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The duration of the audio",
+              "title": "Duration"
+            },
+            "file_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "title": "File Name"
+            },
+            "file_size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ],
+              "title": "File Size"
+            },
+            "sample_rate": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The sample rate of the audio",
+              "title": "Sample Rate"
+            },
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "AudioFile",
+          "type": "object",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "duration",
+            "channels",
+            "sample_rate",
+            "bitrate"
+          ]
+        },
+        "QueueStatus": {
+          "properties": {
+            "cancel_url": {
+              "description": "The cancel url.",
+              "type": "string"
+            },
+            "logs": {
+              "additionalProperties": true,
+              "description": "The logs.",
+              "type": "object"
+            },
+            "metrics": {
+              "additionalProperties": true,
+              "description": "The metrics.",
+              "type": "object"
+            },
+            "queue_position": {
+              "description": "The queue position.",
+              "type": "integer"
+            },
+            "request_id": {
+              "description": "The request id.",
+              "type": "string"
+            },
+            "response_url": {
+              "description": "The response url.",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ],
+              "type": "string"
+            },
+            "status_url": {
+              "description": "The status url.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ],
+          "type": "object"
+        },
+        "SeedAudio15TextToAudioInput": {
+          "properties": {
+            "audio_urls": {
+              "description": "Up to 6 reference audio URLs constraining timbre or performance. Each clip: wav or mp3, 2-30s, up to 15MB; total audio up to 180s.",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 6,
+              "title": "Audio URLs",
+              "type": "array"
+            },
+            "enable_safety_checker": {
+              "default": true,
+              "description": "Authorized callers may set false to request relaxed screening.",
+              "title": "Enable Safety Checker",
+              "type": "boolean"
+            },
+            "image_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "A single reference image URL (jpeg, png, webp, bmp, tiff, gif, heic or heif; 300-6000px per side, aspect ratio 0.4-2.5, up to 10MB). Cannot be combined with audio references.",
+              "title": "Image URL"
+            },
+            "output_format": {
+              "default": "mp3",
+              "description": "Output audio format.",
+              "enum": [
+                "wav",
+                "mp3",
+                "pcm",
+                "ogg_opus"
+              ],
+              "title": "Output Format",
+              "type": "string"
+            },
+            "pitch": {
+              "default": 0,
+              "description": "Voice pitch shift in semitones. 0 is normal pitch, -12 lowers by one octave, 12 raises by one octave.",
+              "maximum": 12,
+              "minimum": -12,
+              "title": "Pitch",
+              "type": "integer"
+            },
+            "prompt": {
+              "description": "Lines to perform plus the speaker, language, emotion, pace, music and sound effects. With several reference audios, state in the prompt which reference each speaker uses, in input order.",
+              "examples": [
+                "Read with a gentle, restrained female English voice: 'The sea surface is calm today.' Use a slightly slow speaking rate, no background music."
+              ],
+              "maxLength": 10000,
+              "title": "Prompt",
+              "type": "string"
+            },
+            "sample_rate": {
+              "anyOf": [
+                {
+                  "enum": [
+                    8000,
+                    16000,
+                    24000,
+                    32000,
+                    44100,
+                    48000
+                  ],
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Sample rate of the output audio in Hz. Defaults to 44100, or 48000 for ogg_opus (the only rate ogg_opus supports).",
+              "title": "Sample Rate"
+            },
+            "speed": {
+              "default": 1,
+              "description": "Speech speed. 1.0 is normal speed, 0.5 is half speed, 2.0 is double speed.",
+              "maximum": 2,
+              "minimum": 0.5,
+              "title": "Speed",
+              "type": "number"
+            },
+            "volume": {
+              "default": 1,
+              "description": "Volume. 1.0 is normal volume, 0.5 is half, 2.0 is double.",
+              "maximum": 2,
+              "minimum": 0.5,
+              "title": "Volume",
+              "type": "number"
+            }
+          },
+          "required": [
+            "prompt"
+          ],
+          "title": "SeedAudio15TextToAudioInput",
+          "type": "object",
+          "x-fal-order-properties": [
+            "prompt",
+            "audio_urls",
+            "image_url",
+            "output_format",
+            "sample_rate",
+            "speed",
+            "volume",
+            "pitch",
+            "enable_safety_checker"
+          ]
+        },
+        "SeedAudio15TextToAudioOutput": {
+          "properties": {
+            "audio": {
+              "$ref": "#/components/schemas/AudioFile",
+              "description": "The generated audio file.",
+              "examples": [
+                {
+                  "url": "https://v3b.fal.media/files/b/0aa97081/TYxWX8Yp1jjq9qObOdSRn_speech.mp3"
+                }
+              ]
+            }
+          },
+          "required": [
+            "audio"
+          ],
+          "title": "SeedAudioOutput",
+          "type": "object",
+          "x-fal-order-properties": [
+            "audio"
+          ]
+        }
+      },
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "description": "Fal Key",
+          "in": "header",
+          "name": "Authorization",
+          "type": "apiKey"
+        }
+      }
+    },
+    "info": {
+      "description": "The OpenAPI schema for the fal-ai/seed-audio-1.5/text-to-audio queue.",
+      "title": "Queue OpenAPI for fal-ai/seed-audio-1.5/text-to-audio",
+      "version": "1.0.0",
+      "x-fal-metadata": {
+        "about": "Text To Audio",
+        "documentationUrl": "https://fal.ai/models/fal-ai/seed-audio-1.5/text-to-audio/api",
+        "endpointId": "fal-ai/seed-audio-1.5/text-to-audio",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/seed-audio-1.5/text-to-audio"
+      }
+    },
+    "openapi": "3.1.0",
+    "paths": {
+      "/fal-ai/seed-audio-1.5/text-to-audio": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeedAudio15TextToAudioInput"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              },
+              "description": "The request status."
+            }
+          }
+        }
+      },
+      "/fal-ai/seed-audio-1.5/text-to-audio/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/SeedAudio15TextToAudioOutput"
+                  }
+                }
+              },
+              "description": "Result of the request."
+            }
+          }
+        }
+      },
+      "/fal-ai/seed-audio-1.5/text-to-audio/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "OK"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "OK"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request was in the queue. fal removed it from the queue."
+            },
+            "202": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "CANCELLATION_REQUESTED"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "CANCELLATION_REQUESTED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request is in progress. fal sent a cancellation signal to the runner."
+            },
+            "400": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "ALREADY_COMPLETED"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "ALREADY_COMPLETED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request is already complete."
+            },
+            "404": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "NOT_FOUND"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "NOT_FOUND"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request was not found, or you do not have access to it."
+            }
+          }
+        }
+      },
+      "/fal-ai/seed-audio-1.5/text-to-audio/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            },
+            {
+              "in": "query",
+              "name": "logs",
+              "required": false,
+              "schema": {
+                "description": "Whether to include logs (`1`) in the response or not (`0`).",
+                "type": "number"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              },
+              "description": "The request status."
+            }
+          }
+        }
+      }
+    },
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ],
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ]
+  }
+}

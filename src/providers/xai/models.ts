@@ -73,6 +73,7 @@ export const VIDEO_1_5_LITE_PER_SECOND_USD = 0.02;
 export const imageModels = {
   "grok-imagine-image": {
     ...IMAGINE_BASE,
+    family: "grok-imagine-image",
     id: "grok-imagine-image",
     name: "Grok Imagine Image",
     releaseDate: "2026-01-28",
@@ -126,6 +127,7 @@ export const imageModels = {
 export const videoModels = {
   "grok-imagine-video": {
     ...IMAGINE_BASE,
+    family: "grok-imagine-video",
     id: "grok-imagine-video",
     name: "Grok Imagine Video",
     releaseDate: "2026-01-28",
@@ -136,6 +138,7 @@ export const videoModels = {
   },
   "grok-imagine-video-1.5": {
     ...IMAGINE_BASE,
+    family: "grok-imagine-video",
     id: "grok-imagine-video-1.5",
     name: "Grok Imagine Video 1.5",
     releaseDate: "2026-05-30",
@@ -151,6 +154,7 @@ export const videoModels = {
   // this id.
   "grok-imagine-video-1.5-lite": {
     ...IMAGINE_BASE,
+    family: "grok-imagine-video-lite",
     id: "grok-imagine-video-1.5-lite",
     name: "Grok Imagine Video 1.5 Lite",
     releaseDate: "2026-10-01",

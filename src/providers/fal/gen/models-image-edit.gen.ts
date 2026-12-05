@@ -2,6 +2,8 @@
 // Source: https://api.fal.ai/v1/models?endpoint_id=<id>&expand=openapi-3.0
 // Committed snapshots:
 //   data/fal/openapi/alibaba__qwen-image-3__edit.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__edit-image.json
+//   data/fal/openapi/blackforestlabs__flux-3.1__fast__edit-image.json
 //   data/fal/openapi/bria__fibo-edit__relight.json
 //   data/fal/openapi/bytedance__seedream__v5__pro__edit.json
 //   data/fal/openapi/fal-ai__bytedance__seedream__v4.5__edit.json
@@ -57,6 +59,54 @@ export const imageEditModels = {
     toolCall: false,
     openWeights: false,
     lastUpdated: "2026-08-28",
+    modalities: { input: ["image", "text"], output: ["image"] },
+    limit: { context: 0 },
+  },
+  /**
+   * Conditional pricing on resolution (1K / 2K / 4K):
+   *   $0.03 — per image at 1K
+   *   $0.06 — per image at 2K
+   *   $0.28 — per image at 4K
+   * Not on `cost`: a rate that depends on the request cannot be a scalar. It belongs in the
+   * hand pricing table, where the estimate can read the body or honestly return undefined.
+   *
+   * Source: https://fal.ai/models/blackforestlabs/flux-3.1/edit-image — verified 2026-12-05.
+   * Quote: “Your request will cost **$0.03** at 1K, **$0.06** at 2K, and **$0.28** at 4K per
+   * image. The price depends only on the selected `resolution`; aspect ratio and the number
+   * of reference images (up to 10) do not change it.”
+   */
+  "blackforestlabs/flux-3.1/edit-image": {
+    id: "blackforestlabs/flux-3.1/edit-image",
+    name: "Flux 3.1 Image",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-12-03",
+    modalities: { input: ["image", "text"], output: ["image"] },
+    limit: { context: 0 },
+  },
+  /**
+   * Conditional pricing on resolution (1K / 2K / 4K):
+   *   $0.015 — per image at 1K
+   *   $0.04 — per image at 2K
+   *   $0.11 — per image at 4K
+   * Not on `cost`: a rate that depends on the request cannot be a scalar. It belongs in the
+   * hand pricing table, where the estimate can read the body or honestly return undefined.
+   *
+   * Source: https://fal.ai/models/blackforestlabs/flux-3.1/fast/edit-image — verified
+   * 2026-12-05. Quote: “Your request will cost **$0.015** at 1K, **$0.04** at 2K, and
+   * **$0.11** at 4K per image. The price depends only on the selected `resolution`; aspect
+   * ratio and the number of reference images (up to 10) do not change it.”
+   */
+  "blackforestlabs/flux-3.1/fast/edit-image": {
+    id: "blackforestlabs/flux-3.1/fast/edit-image",
+    name: "Flux 3.1 Image Fast",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-12-04",
     modalities: { input: ["image", "text"], output: ["image"] },
     limit: { context: 0 },
   },

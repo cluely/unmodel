@@ -2447,12 +2447,16 @@ interface UnifiedRow {
   languages?: readonly string[];
   /** tts / stt: canonical primary subtag → this endpoint's own spelling of it. */
   languageValues?: Readonly<Record<string, string>>;
+  /** tts / stt: lowercased regional/dialect BCP-47 tag → exact enum spelling (e.g. `pt-br` → `pt-BR`). */
+  languageExact?: Readonly<Record<string, string>>;
   /** tts / music: the wire parameter the output codec goes in. */
   formatWire?: string;
   /** tts / music: the canonical codecs this endpoint can emit; `[]` = no flat field. */
   codecs?: readonly string[];
   /** tts / music: canonical codec → this endpoint's own spelling of it. */
   codecValues?: Readonly<Record<string, string>>;
+  /** tts: wire spelling for raw `pcm_s16le` when the endpoint offers both `wav` and `pcm`. */
+  pcmRawWire?: string;
   /** stt: the timing granularities this route can be ASKED for; `[]` = no switch. */
   timestamps?: readonly string[];
   /** stt: canonical granularity → this endpoint's own spelling of it. */
@@ -2918,6 +2922,9 @@ function applyFormatRow(
   if (values.length > 0) {
     (row as { codecValues?: Readonly<Record<string, string>> }).codecValues = wire;
   }
+  if (members.includes("wav") && members.includes("pcm")) {
+    (row as { pcmRawWire?: string }).pcmRawWire = "pcm";
+  }
   // A CLOSED enum is a limit, so every member of it has to be accounted for.
   // See assertCodecsComplete.
   if (prop.node.k === "prim" && prop.node.open !== true) {
@@ -2953,6 +2960,15 @@ function applyLanguageRow(model: EndpointModel, row: UnifiedRow, names: readonly
   const mapped = valueMap(members, canonicalLanguage);
   (row as { languages?: readonly string[] }).languages = sorted(mapped.values);
   (row as { languageValues?: Readonly<Record<string, string>> }).languageValues = mapped.wire;
+  const exact: Record<string, string> = {};
+  for (const member of members) {
+    if (member.includes("-") && /^[a-zA-Z]{2,3}(-[a-zA-Z0-9]+)+$/.test(member)) {
+      exact[member.toLowerCase()] = member;
+    }
+  }
+  if (Object.keys(exact).length > 0) {
+    (row as { languageExact?: Readonly<Record<string, string>> }).languageExact = exact;
+  }
 }
 
 /** The wire names a language can land on, per category, in preference order. */
@@ -3389,9 +3405,11 @@ function renderParamsFile(verb: Verb, models: readonly EndpointModel[]): string 
       if (row.languageOpen === true) fields.push("  languageOpen: true,");
       if (row.languages !== undefined) fields.push(`  languages: ${renderStringArray(row.languages)},`);
       if (row.languageValues !== undefined) fields.push(renderWireMap("languageValues", row.languageValues));
+      if (row.languageExact !== undefined) fields.push(renderWireMap("languageExact", row.languageExact));
       if (row.formatWire !== undefined) fields.push(`  formatWire: ${quote(row.formatWire)},`);
       if (row.codecs !== undefined) fields.push(`  codecs: ${renderStringArray(row.codecs)},`);
       if (row.codecValues !== undefined) fields.push(renderWireMap("codecValues", row.codecValues));
+      if (row.pcmRawWire !== undefined) fields.push(`  pcmRawWire: ${quote(row.pcmRawWire)},`);
       if (row.timestamps !== undefined) fields.push(`  timestamps: ${renderStringArray(row.timestamps)},`);
       if (row.timestampValues !== undefined) {
         fields.push(renderWireMap("timestampValues", row.timestampValues));

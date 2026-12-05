@@ -149,6 +149,42 @@ export const videoModels = {
     family: "seedance-2.5",
     ...DRAFT_TO_VIDEO,
   },
+  "bytedance/seedance-2.5-flash/text-to-video": {
+    id: "bytedance/seedance-2.5-flash/text-to-video",
+    name: "Seedance 2.5 Flash Text-to-Video",
+    family: "seedance-2.5-flash",
+    ...TEXT_TO_VIDEO,
+  },
+  "bytedance/seedance-2.5-flash/image-to-video": {
+    id: "bytedance/seedance-2.5-flash/image-to-video",
+    name: "Seedance 2.5 Flash Image-to-Video",
+    family: "seedance-2.5-flash",
+    ...IMAGE_TO_VIDEO,
+  },
+  "bytedance/seedance-2.5-flash/reference-to-video": {
+    id: "bytedance/seedance-2.5-flash/reference-to-video",
+    name: "Seedance 2.5 Flash Reference-to-Video",
+    family: "seedance-2.5-flash",
+    ...OMNI_TO_VIDEO,
+  },
+  "bytedance/seedance-2.5-us/text-to-video": {
+    id: "bytedance/seedance-2.5-us/text-to-video",
+    name: "Seedance 2.5 US Text-to-Video",
+    family: "seedance-2.5",
+    ...TEXT_TO_VIDEO,
+  },
+  "bytedance/seedance-2.5-us/image-to-video": {
+    id: "bytedance/seedance-2.5-us/image-to-video",
+    name: "Seedance 2.5 US Image-to-Video",
+    family: "seedance-2.5",
+    ...IMAGE_TO_VIDEO,
+  },
+  "bytedance/seedance-2.5-us/reference-to-video": {
+    id: "bytedance/seedance-2.5-us/reference-to-video",
+    name: "Seedance 2.5 US Reference-to-Video",
+    family: "seedance-2.5",
+    ...OMNI_TO_VIDEO,
+  },
   "bytedance/seedance-2.0/text-to-video": {
     id: "bytedance/seedance-2.0/text-to-video",
     name: "Seedance 2.0 Text-to-Video",
@@ -200,6 +236,24 @@ export const videoModels = {
   "bytedance/seedance-2.0-fast/reference-to-video": {
     id: "bytedance/seedance-2.0-fast/reference-to-video",
     name: "Seedance 2.0 Fast Reference-to-Video",
+    family: "seedance2",
+    ...OMNI_TO_VIDEO,
+  },
+  "bytedance/seedance-2.0-us/text-to-video": {
+    id: "bytedance/seedance-2.0-us/text-to-video",
+    name: "Seedance 2.0 US Text-to-Video",
+    family: "seedance2",
+    ...TEXT_TO_VIDEO,
+  },
+  "bytedance/seedance-2.0-us/image-to-video": {
+    id: "bytedance/seedance-2.0-us/image-to-video",
+    name: "Seedance 2.0 US Image-to-Video",
+    family: "seedance2",
+    ...IMAGE_TO_VIDEO,
+  },
+  "bytedance/seedance-2.0-us/reference-to-video": {
+    id: "bytedance/seedance-2.0-us/reference-to-video",
+    name: "Seedance 2.0 US Reference-to-Video",
     family: "seedance2",
     ...OMNI_TO_VIDEO,
   },

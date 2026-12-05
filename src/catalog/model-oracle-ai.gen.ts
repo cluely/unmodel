@@ -90,7 +90,7 @@ export const models = {
   "deepseek-v4-pro": {
     id: "deepseek-v4-pro",
     name: "DeepSeek V4 Pro",
-    family: "deepseek-thinking",
+    family: "deepseek-pro",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -222,7 +222,7 @@ export const models = {
     reasoning: true,
     toolCall: true,
     structuredOutput: true,
-    temperature: false,
+    temperature: true,
     openWeights: false,
     knowledge: "2025-12-01",
     releaseDate: "2026-04-23",
@@ -230,26 +230,10 @@ export const models = {
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
   },
-  "o4-mini": {
-    id: "o4-mini",
-    name: "o4-mini",
-    family: "o-mini",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: false,
-    openWeights: false,
-    knowledge: "2024-05",
-    releaseDate: "2025-04-16",
-    lastUpdated: "2025-04-16",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 200000, output: 100000 },
-  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type ModelOracleAiModelId = keyof typeof models;
-export type ModelOracleAiTextModelId = "auto" | "claude-fable-5" | "claude-haiku-4.5" | "claude-opus-4.8" | "claude-sonnet-5" | "deepseek-v4-pro" | "glm-5.2" | "gpt-4.1" | "gpt-4.1-mini" | "gpt-5" | "gpt-5.4" | "gpt-5.4-mini" | "gpt-5.4-nano" | "gpt-5.5" | "o4-mini";
+export type ModelOracleAiTextModelId = "auto" | "claude-fable-5" | "claude-haiku-4.5" | "claude-opus-4.8" | "claude-sonnet-5" | "deepseek-v4-pro" | "glm-5.2" | "gpt-4.1" | "gpt-4.1-mini" | "gpt-5" | "gpt-5.4" | "gpt-5.4-mini" | "gpt-5.4-nano" | "gpt-5.5";
 export type ModelOracleAiImageModelId = never;
 export type ModelOracleAiAudioModelId = never;
 export type ModelOracleAiVideoModelId = never;

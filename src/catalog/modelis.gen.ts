@@ -58,7 +58,7 @@ export const models = {
     releaseDate: "2026-02-17",
     lastUpdated: "2026-03-13",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
-    limit: { context: 1000000, output: 64000 },
+    limit: { context: 1000000, output: 128000 },
     cost: { input: 3, output: 15 },
   },
   "deepseek-v4-flash": {
@@ -81,7 +81,7 @@ export const models = {
   "deepseek-v4-pro": {
     id: "deepseek-v4-pro",
     name: "DeepSeek V4 Pro",
-    family: "deepseek-thinking",
+    family: "deepseek-pro",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -132,7 +132,7 @@ export const models = {
   "qwen/qwen3.7-max": {
     id: "qwen/qwen3.7-max",
     name: "Qwen3.7 Max",
-    family: "qwen",
+    family: "qwen-max",
     attachment: false,
     reasoning: true,
     toolCall: true,
@@ -147,17 +147,16 @@ export const models = {
   "qwen/qwen3.7-plus": {
     id: "qwen/qwen3.7-plus",
     name: "Qwen3.7 Plus",
-    family: "qwen",
+    family: "qwen-plus",
     attachment: true,
     reasoning: true,
     toolCall: true,
     temperature: true,
     openWeights: false,
-    knowledge: "2025-04",
     releaseDate: "2026-06-02",
     lastUpdated: "2026-06-02",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1000000, output: 64000 },
+    limit: { context: 1000000, output: 131072 },
     cost: { input: 0.768, output: 3.072 },
   },
 } as const satisfies Record<string, ModelInfo>;

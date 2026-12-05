@@ -221,13 +221,16 @@ describe("bytedance.video per-model param enforcement", () => {
     expect(
       safeUnchecked({ model: "dreamina-seedance-2-0-260128", content: [TEXT], resolution: "4k" }).ok,
     ).toBe(true);
-    // Dreamina Seedance 2.5 goes to 1080p, not 4K.
+    // Dreamina Seedance 2.5 supports 480p, 720p, 1080p, and 4k.
     expect(
       safeUnchecked({ model: "dreamina-seedance-2-5-260628", content: [TEXT], resolution: "1080p" }).ok,
     ).toBe(true);
-    const v25 = safeUnchecked({ model: "dreamina-seedance-2-5-260628", content: [TEXT], resolution: "4k" });
+    expect(
+      safeUnchecked({ model: "dreamina-seedance-2-5-260628", content: [TEXT], resolution: "4k" }).ok,
+    ).toBe(true);
+    const v25 = safeUnchecked({ model: "dreamina-seedance-2-5-260628", content: [TEXT], resolution: "8k" });
     expect(v25.ok).toBe(false);
-    if (!v25.ok) expect(v25.errors[0]?.meta?.["allowed"]).toEqual(["480p", "720p", "1080p"]);
+    if (!v25.ok) expect(v25.errors[0]?.meta?.["allowed"]).toEqual(["480p", "720p", "1080p", "4k"]);
     const fast = safeUnchecked({
       model: "dreamina-seedance-2-0-fast-260128",
       content: [TEXT],
@@ -399,16 +402,18 @@ describe("bytedance.video content rules", () => {
     );
   });
 
-  test("draft task references are Dreamina Seedance 2.5 only", () => {
-    const final = video.safe({
-      model: "dreamina-seedance-2-5-260628",
-      content: [{ type: "draft_task", draft_task: { id: "cgt-123" } }],
-      resolution: "1080p",
-      return_last_frame: true,
-      watermark: false,
-    });
-    expect(final.ok).toBe(true);
-    if (final.ok) expect(final.warnings).toEqual([]);
+  test("draft task references are Dreamina Seedance 2.5 only (1080p or 4k)", () => {
+    for (const resolution of ["1080p", "4k"] as const) {
+      const final = video.safe({
+        model: "dreamina-seedance-2-5-260628",
+        content: [{ type: "draft_task", draft_task: { id: "cgt-123" } }],
+        resolution,
+        return_last_frame: true,
+        watermark: false,
+      });
+      expect(final.ok, resolution).toBe(true);
+      if (final.ok) expect(final.warnings).toEqual([]);
+    }
     const r = safeUnchecked({
       model: "seedance-1-0-pro-250528",
       content: [{ type: "draft_task", draft_task: { id: "cgt-123" } }],
@@ -417,7 +422,7 @@ describe("bytedance.video content rules", () => {
     if (!r.ok) expect(r.errors[0]?.message).toContain("draft mode is a Dreamina Seedance 2.5 capability");
   });
 
-  test("a final video from a draft needs 1080p and re-sends nothing the draft fixed", () => {
+  test("a final video from a draft needs 1080p or 4k and re-sends nothing the draft fixed", () => {
     const DRAFT_TASK = { type: "draft_task", draft_task: { id: "cgt-123" } };
     const missing = safeUnchecked({ model: "dreamina-seedance-2-5-260628", content: [DRAFT_TASK] });
     expect(missing.ok).toBe(false);
@@ -521,6 +526,9 @@ describe("bytedance.video cost estimation", () => {
     expect(
       videoUsdPerSecond("dreamina-seedance-2-5-260628", { resolution: "1080p" }),
     ).toBeCloseTo(0.569, 10);
+    expect(
+      videoUsdPerSecond("dreamina-seedance-2-5-260628", { resolution: "4k" }),
+    ).toBeCloseTo(0.914, 10);
   });
 
   test("a Dreamina Seedance 2.5 draft prices as a normal 480p video", () => {

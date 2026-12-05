@@ -19,5 +19,6 @@ import type { RevanaModelShape } from "../shape-types";
  * `../shape-types.ts` for what each one means on the wire.
  */
 export const REVANA_MUSIC_SHAPES = {
-  "suno-v6": { kind: "audio", tasks: ["text_to_music"], media: [], instrumental: true, outputsPerJob: 2 },
+  "flowmusic": { kind: "audio", tasks: ["text_to_music"], media: [], outputsPerJob: 1 },
+  "suno-v6": { kind: "audio", tasks: ["text_to_music", "music_cover", "music_extend"], media: ["audio_url"], durations: { min: 10, max: 360 }, instrumental: true, outputsPerJob: 2 },
 } as const satisfies Record<string, RevanaModelShape>;

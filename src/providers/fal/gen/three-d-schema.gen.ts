@@ -12,6 +12,7 @@
 //   data/fal/openapi/fal-ai__trellis-2.json
 //   data/fal/openapi/fal-ai__triposr.json
 //   data/fal/openapi/hitem3d__hi3d__v3.0__image-to-3d.json
+//   data/fal/openapi/hunyuan-3d__v3.6__image-to-3d.json
 //   data/fal/openapi/meshy__v7__image-to-3d.json
 //   data/fal/openapi/meshy__v7__text-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__image-to-3d.json
@@ -25,7 +26,7 @@
 /**
  * The ONE request schema for every `fal.threeD` endpoint.
  *
- * One `z.looseObject` for the whole category, not 19 per-endpoint schemas: zod objects are
+ * One `z.looseObject` for the whole category, not 20 per-endpoint schemas: zod objects are
  * built eagerly, and a hundred of them would be constructed on import for the one the
  * caller actually used.
  *
@@ -44,6 +45,7 @@ import { z } from "zod";
 
 const falRodinGen25AddonsSchema = z.looseObject({ high_pack: z.boolean().optional() });
 const falRodinGen25BbboxFieldSchema = z.looseObject({ width: z.number().optional(), height: z.number().optional(), length: z.number().optional() });
+const falViewImageSchema = z.looseObject({ view: z.enum(["back", "left", "right", "top", "bottom", "left_front", "right_front"]), image_url: z.string() });
 
 export const falThreeDInputSchema = z.looseObject({
   /**
@@ -58,8 +60,10 @@ export const falThreeDInputSchema = z.looseObject({
   TAPose: z.boolean().optional(),
   addons: falRodinGen25AddonsSchema.nullable().optional(),
   animation_action_id: z.number().optional(),
+  ao_strength: z.number().optional(),
   auto_size: z.boolean().nullable().optional(),
   back_image_url: z.string().nullable().optional(),
+  bake_lighting: z.boolean().optional(),
   bbox_condition: falRodinGen25BbboxFieldSchema.nullable().optional(),
   bottom_image_url: z.string().nullable().optional(),
   decimation_target: z.number().optional(),
@@ -76,8 +80,8 @@ export const falThreeDInputSchema = z.looseObject({
   /**
    * Every `fal.threeD` endpoint types `face_count` as number, but they disagree on the
    * details (fal-ai/hunyuan-3d/v3.1/pro/image-to-3d, fal-ai/hunyuan-3d/v3.1/pro/text-to-3d,
-   * hitem3d/hi3d/v3.0/image-to-3d), so the union takes the bare type and the exact
-   * vocabulary is enforced per endpoint from FAL_THREE_D_SHAPES.
+   * hitem3d/hi3d/v3.0/image-to-3d, hunyuan-3d/v3.6/image-to-3d), so the union takes the bare
+   * type and the exact vocabulary is enforced per endpoint from FAL_THREE_D_SHAPES.
    */
   face_count: z.number().nullable().optional(),
   /**
@@ -88,6 +92,7 @@ export const falThreeDInputSchema = z.looseObject({
    * vocabulary is enforced per endpoint from FAL_THREE_D_SHAPES.
    */
   face_limit: z.number().nullable().optional(),
+  face_strict_mode: z.boolean().optional(),
   foreground_ratio: z.number().optional(),
   front_image_url: z.string().optional(),
   generate_type: z.enum(["Normal", "Geometry"]).optional(),
@@ -144,6 +149,7 @@ export const falThreeDInputSchema = z.looseObject({
   rigging_height_meters: z.number().optional(),
   right_front_image_url: z.string().nullable().optional(),
   right_image_url: z.string().nullable().optional(),
+  seamless_texture: z.boolean().optional(),
   /**
    * Every `fal.threeD` endpoint types `seed` as number, but they disagree on the details
    * (fal-ai/hunyuan3d/v2, fal-ai/hunyuan3d/v2/turbo, fal-ai/hyper3d/rodin/v2.5,
@@ -193,10 +199,12 @@ export const falThreeDInputSchema = z.looseObject({
   texture: z.unknown().optional(),
   texture_alignment: z.enum(["original_image", "geometry"]).nullable().optional(),
   texture_delight: z.boolean().optional(),
+  texture_format: z.enum(["png", "jpeg", "jpg", "webp"]).optional(),
   texture_image_url: z.string().nullable().optional(),
   texture_mode: z.enum(["legacy", "extreme-low", "low", "medium", "high"]).nullable().optional(),
   texture_prompt: z.string().nullable().optional(),
   texture_quality: z.enum(["standard", "detailed"]).optional(),
+  texture_resolution: z.enum(["2k", "4k", "8k"]).optional(),
   texture_seed: z.number().nullable().optional(),
   /**
    * Every `fal.threeD` endpoint types `texture_size` as number, but they disagree on the
@@ -214,4 +222,5 @@ export const falThreeDInputSchema = z.looseObject({
   uv_unwrap_global_iterations: z.number().optional(),
   uv_unwrap_refine_iterations: z.number().optional(),
   uv_unwrap_smooth_strength: z.number().optional(),
+  view_images: z.array(falViewImageSchema).nullable().optional(),
 });

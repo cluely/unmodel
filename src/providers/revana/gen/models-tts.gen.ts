@@ -16,7 +16,7 @@ export const ttsModels = {
     openWeights: false,
     modalities: { input: ["text"], output: ["audio"] },
     limit: { context: 0, characters: 5000 },
-    cost: { perMillionCharacters: 120 },
+    cost: { perMillionCharacters: 210 },
   },
   "elevenlabs-turbo-2.5": {
     id: "elevenlabs-turbo-2.5",
@@ -27,7 +27,7 @@ export const ttsModels = {
     openWeights: false,
     modalities: { input: ["text"], output: ["audio"] },
     limit: { context: 0, characters: 5000 },
-    cost: { perMillionCharacters: 60 },
+    cost: { perMillionCharacters: 210 },
   },
   "elevenlabs-v3": {
     id: "elevenlabs-v3",
@@ -38,7 +38,7 @@ export const ttsModels = {
     openWeights: false,
     modalities: { input: ["text"], output: ["audio"] },
     limit: { context: 0, characters: 5000 },
-    cost: { perMillionCharacters: 120 },
+    cost: { perMillionCharacters: 210 },
   },
   "elevenlabs-v4": {
     id: "elevenlabs-v4",
@@ -49,6 +49,17 @@ export const ttsModels = {
     openWeights: false,
     modalities: { input: ["text"], output: ["audio"] },
     limit: { context: 0, characters: 5000 },
-    cost: { perMillionCharacters: 120 },
+    cost: { perMillionCharacters: 210 },
+  },
+  "seed-audio-1.5": {
+    id: "seed-audio-1.5",
+    name: "Seed Audio 1.5",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    modalities: { input: ["text"], output: ["audio"] },
+    limit: { context: 0, characters: 1000 },
+    cost: { perMillionCharacters: 570 },
   },
 } as const satisfies Record<string, ModelInfo>;

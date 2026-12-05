@@ -8,7 +8,7 @@ export const provider = {
   id: "echo",
   name: "Echo",
   env: ["ECHO_API_KEY"],
-  doc: "https://echo.tracerml.ai/docs/api",
+  doc: "https://app.tracerml.ai/docs",
   api: "https://echo.tracerml.ai/v1",
 } as const satisfies ProviderInfo;
 

@@ -201,35 +201,35 @@ describe("createChat rejects a malformed registry", () => {
  */
 describe("a custom catalog is a registered validator, not an option", () => {
   const OVERRIDE: Record<string, ModelInfo> = {
-    "gpt-3.5-turbo": {
-      id: "gpt-3.5-turbo",
-      name: "Overridden 3.5",
+    "mancer/weaver": {
+      id: "mancer/weaver",
+      name: "Overridden Weaver",
       attachment: false,
       reasoning: false,
       toolCall: true,
       structuredOutput: true,
       openWeights: false,
       modalities: { input: ["text"], output: ["text"] },
-      limit: { context: 128_000, output: 8192 },
+      limit: { context: 128_000, output: 16384 },
     },
   };
   const custom = createChat({
-    openai: createOpenAICompatible<string, never, "openai">({
-      id: "openai",
-      baseUrl: "https://api.openai.com/v1",
+    openrouter: createOpenAICompatible<string, never, "openrouter">({
+      id: "openrouter",
+      baseUrl: "https://openrouter.ai/api/v1",
       catalog: OVERRIDE,
     }).chat,
   });
 
   test("the registered validator's catalog wins over the bundled one", () => {
     const params = {
-      model: "openai/gpt-3.5-turbo" as const,
+      model: "openrouter/mancer/weaver" as const,
       messages: MESSAGES,
       tools: { t: { inputSchema: { type: "object" } } },
       maxOutputTokens: 8192,
     };
-    // The bundled catalog says gpt-3.5-turbo cannot call tools and caps output
-    // at 4096; the override says otherwise, and there is no second table.
+    // The bundled catalog says mancer/weaver cannot call tools and caps output
+    // at 6000; the override says otherwise, and there is no second table.
     const bundled = chat.safe(params);
     expect(bundled.ok).toBe(false);
     if (!bundled.ok) {
@@ -246,10 +246,10 @@ describe("a custom catalog is a registered validator, not an option", () => {
   });
 
   test("a model the override omits is unknown, even though the bundled table has it", () => {
-    const outcome = custom.safe({ model: "openai/gpt-5.2", messages: MESSAGES });
+    const outcome = custom.safe({ model: "openrouter/openai/gpt-5.2", messages: MESSAGES });
     expect(outcome.ok).toBe(true);
     if (!outcome.ok) return;
     expect(outcome.warnings.map((w) => w.code)).toEqual(["unknown_model"]);
-    expect(chat.safe({ model: "openai/gpt-5.2", messages: MESSAGES }).warnings).toEqual([]);
+    expect(chat.safe({ model: "openrouter/openai/gpt-5.2", messages: MESSAGES }).warnings).toEqual([]);
   });
 });

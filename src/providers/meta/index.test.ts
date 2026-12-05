@@ -291,10 +291,9 @@ describe("meta.chat — muse-spark-1.1 audio input", () => {
     if (r.ok) expect(r.warnings).toEqual([]);
   });
 
-  test("chatModels states the correction; models stays the generated row", () => {
+  test("chatModels and models both list audio input on muse-spark-1.1", () => {
     expect(chatModels["muse-spark-1.1"].modalities.input).toContain("audio");
-    // Fails once models.dev lists audio for 1.1 — then delete the correction in ./index.ts.
-    expect(models["muse-spark-1.1"].modalities.input).not.toContain("audio");
+    expect(models["muse-spark-1.1"].modalities.input).toContain("audio");
     expect(chatModels["muse-spark-1.2"]).toBe(models["muse-spark-1.2"]);
   });
 });

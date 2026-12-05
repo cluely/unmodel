@@ -106,6 +106,10 @@ describe("computeCostUSD", () => {
     expect(computeCostUSD({ cacheWrite: 3.75 }, { cacheWriteTokens: 1_000_000 })).toBe(3.75);
   });
 
+  test("cache write tokens fall back to the input rate when the catalog has no cacheWrite rate", () => {
+    expect(computeCostUSD({ input: 2, cacheRead: 0.2 }, { cacheWriteTokens: 1_000_000 })).toBe(2);
+  });
+
   test("reasoning tokens billed only with an explicit reasoning rate", () => {
     expect(computeCostUSD({ output: 10 }, { outputTokens: 0, reasoningTokens: 1_000_000 })).toBe(0);
     expect(computeCostUSD({ reasoning: 5 }, { reasoningTokens: 1_000_000 })).toBe(5);

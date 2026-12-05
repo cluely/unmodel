@@ -77,4 +77,19 @@ describe("unmodel/openrouter", () => {
     const expected = (200_000 * cost.input! + 800_000 * cost.inputAudio!) / 1_000_000;
     expect(report.costUSD).toBeCloseTo(expected, 10);
   });
+
+  test("checkChat bills cache_write_tokens at the input rate when the row has no cacheWrite rate", () => {
+    const cost = models["deepseek/deepseek-v4-flash"].cost!;
+    expect("cacheWrite" in cost).toBe(false);
+    const report = checkChat({
+      model: "deepseek/deepseek-v4-flash",
+      choices: [{ finish_reason: "stop" }],
+      usage: {
+        prompt_tokens: 1_000_000,
+        completion_tokens: 0,
+        prompt_tokens_details: { cached_tokens: 0, cache_write_tokens: 400_000 },
+      },
+    });
+    expect(report.costUSD).toBeCloseTo((1_000_000 * cost.input!) / 1_000_000, 10);
+  });
 });

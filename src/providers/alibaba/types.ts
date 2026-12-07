@@ -100,6 +100,7 @@ export type {
   AlibabaVideoMedia,
   AlibabaVideoMediaType,
   AlibabaVideoResolution,
+  AlibabaVideoReferenceTaskType,
   AlibabaVideoModelRule,
 } from "./video";
 

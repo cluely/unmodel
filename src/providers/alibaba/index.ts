@@ -2,7 +2,7 @@
 // OpenAI-compatible dialect (POST
 // https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions —
 // see ./chat, a dedicated leaf so `unmodel/chat` never walks this barrel),
-// plus the DashScope video-synthesis (Wan + HappyHorse) and Qwen-TTS
+// plus the DashScope video-synthesis (HappyWan + Wan + HappyHorse) and Qwen-TTS
 // validators. This is DashScope's international platform (the China endpoint
 // is the separate alibaba-cn catalog).
 
@@ -23,7 +23,7 @@ export const CHAT_COMPLETIONS_URL = chatUrl;
 export { chat, checkChat, estimateChatTokens } from "./chat";
 export type { AlibabaChatBody, AlibabaChatUserMessage, AlibabaVideoPart } from "./chat";
 
-// --- Video (Wan + HappyHorse, DashScope video-synthesis) -------------------
+// --- Video (HappyWan + Wan + HappyHorse, DashScope video-synthesis) --------
 export {
   video,
   videoSynthesisUrl,
@@ -36,6 +36,7 @@ export {
   VIDEO_HEADERS,
   VIDEO_RESOLUTIONS,
   VIDEO_MEDIA_TYPES,
+  VIDEO_REFERENCE_TASK_TYPES,
   VIDEO_MODEL_RULES,
   VIDEO_PRICE_PER_SECOND_USD,
   SIZES_480P,
@@ -44,6 +45,7 @@ export {
   SIZE_TIER,
   NEGATIVE_PROMPT_MAX_CHARACTERS,
   DEFAULT_VIDEO_DURATION,
+  HAPPY_WAN_DURATIONS,
   WAN3_DURATIONS,
   WAN27_DURATIONS,
   WAN27_R2V_VIDEO_DURATIONS,
@@ -57,6 +59,7 @@ export type {
   AlibabaVideoMedia,
   AlibabaVideoMediaType,
   AlibabaVideoResolution,
+  AlibabaVideoReferenceTaskType,
   AlibabaVideoModelRule,
 } from "./video";
 

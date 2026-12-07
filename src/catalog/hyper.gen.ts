@@ -107,6 +107,22 @@ export const models = {
     limit: { context: 1048576, output: 131072 },
     cost: { input: 0.16332, output: 0.5444, cacheRead: 0.031575 },
   },
+  "glm-5.4": {
+    id: "glm-5.4",
+    name: "GLM-5.4",
+    family: "glm",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-11-23",
+    lastUpdated: "2026-11-23",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 128000 },
+    cost: { input: 1.7, output: 5, cacheRead: 0.16 },
+  },
   "gpt-oss-120b": {
     id: "gpt-oss-120b",
     name: "GPT OSS 120B",
@@ -322,7 +338,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type HyperModelId = keyof typeof models;
-export type HyperTextModelId = "deepseek-v4-pro-0813" | "deepseek-v4.1-flash-1017" | "deepseek-v4.1-flash-1017-economy" | "gemma-4-26b-a4b-it" | "glm-5.3" | "glm-5.3-flash" | "gpt-oss-120b" | "kimi-k3" | "kimi-k3.1-pro" | "minimax-m3" | "muse-spark-open" | "prism" | "prism-core" | "prism-flash" | "qwen3.8-2.4t-a95b" | "qwen3.8-27b" | "qwen3.8-flash" | "qwen3.8-max" | "qwen4-35b-a3b" | "qwen4-max";
+export type HyperTextModelId = "deepseek-v4-pro-0813" | "deepseek-v4.1-flash-1017" | "deepseek-v4.1-flash-1017-economy" | "gemma-4-26b-a4b-it" | "glm-5.3" | "glm-5.3-flash" | "glm-5.4" | "gpt-oss-120b" | "kimi-k3" | "kimi-k3.1-pro" | "minimax-m3" | "muse-spark-open" | "prism" | "prism-core" | "prism-flash" | "qwen3.8-2.4t-a95b" | "qwen3.8-27b" | "qwen3.8-flash" | "qwen3.8-max" | "qwen4-35b-a3b" | "qwen4-max";
 export type HyperImageModelId = never;
 export type HyperAudioModelId = never;
 export type HyperVideoModelId = never;

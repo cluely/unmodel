@@ -205,7 +205,7 @@ export const availability = {
     "xai": { id: "grok-4.6", narrows: { context: 500000 } },
   },
   "xai/grok-4.7": {
-    "amazon-bedrock": { id: "us.xai.grok-4.7", narrows: { context: 500000 } },
+    "amazon-bedrock": "us.xai.grok-4.7",
     "azure": { id: "grok-4.7", narrows: { context: 500000 } },
     "google-vertex": { id: "xai/grok-4.7", endpoint: "google-vertex.chatMaas" },
     "openrouter": { id: "x-ai/grok-4.7", narrows: { context: 500000 } },

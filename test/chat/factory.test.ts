@@ -201,9 +201,9 @@ describe("createChat rejects a malformed registry", () => {
  */
 describe("a custom catalog is a registered validator, not an option", () => {
   const OVERRIDE: Record<string, ModelInfo> = {
-    "mancer/weaver": {
-      id: "mancer/weaver",
-      name: "Overridden Weaver",
+    "tencent/hy-mt2-1.8b": {
+      id: "tencent/hy-mt2-1.8b",
+      name: "Overridden HY-MT2",
       attachment: false,
       reasoning: false,
       toolCall: true,
@@ -223,13 +223,13 @@ describe("a custom catalog is a registered validator, not an option", () => {
 
   test("the registered validator's catalog wins over the bundled one", () => {
     const params = {
-      model: "openrouter/mancer/weaver" as const,
+      model: "openrouter/tencent/hy-mt2-1.8b" as const,
       messages: MESSAGES,
       tools: { t: { inputSchema: { type: "object" } } },
       maxOutputTokens: 8192,
     };
-    // The bundled catalog says mancer/weaver cannot call tools and caps output
-    // at 6000; the override says otherwise, and there is no second table.
+    // The bundled catalog says tencent/hy-mt2-1.8b cannot call tools and caps output
+    // at 4096; the override says otherwise, and there is no second table.
     const bundled = chat.safe(params);
     expect(bundled.ok).toBe(false);
     if (!bundled.ok) {

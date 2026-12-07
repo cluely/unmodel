@@ -118,6 +118,13 @@ const optionsSchema = z.strictObject({
   default_resolution: z.string().min(1).optional(),
   aspect_ratios: z.array(z.string().min(1)).min(1).optional(),
   durations: durationsSchema.optional(),
+  // A narrower `durations` for some of the model's tasks (`veo-3.1-fast`:
+  // `reference_to_video: [8]` beside `[4, 6, 8]`). Parsed and checked to only
+  // NARROW `durations` (`checkDurationsByTask`), deliberately not lowered: no
+  // page says how the router picks a request's task from its inputs, so
+  // `durations` — the union — is what the battery enforces, and a per-task
+  // refusal is left to the API rather than guessed at.
+  durations_by_task: z.partialRecord(z.enum(MEDIA_TASKS), durationsSchema).optional(),
   audio: z.boolean().optional(),
   audio_always: z.union([z.boolean(), z.array(z.string().min(1))]).optional(),
   max_input_images: z.number().int().positive().optional(),
@@ -154,6 +161,13 @@ const mediaPriceSchema = z.strictObject({
   usd: rateSchema,
   /** A flat fee added once per job, keyed like `usd`. */
   fee_usd: rateSchema.optional(),
+  /**
+   * The rate, keyed like `usd`, when the request sends a first frame
+   * (`image_url`): "Some inputs cost more than the listed per-second rate
+   * (Seedance 2.5 with a first frame)" (https://revana.si/llms-full.txt, read
+   * 2026-12-07).
+   */
+  first_frame_usd: rateSchema.optional(),
   billed: z.enum(["input_and_output_seconds"]).optional(),
   /** Surcharge per input image (after `free_input_images` free ones). */
   per_input_image_usd: z.number().nonnegative().optional(),
@@ -177,6 +191,11 @@ const mediaModelSchema = z.strictObject({
   object: z.literal("model"),
   name: z.string().min(1),
   maker: z.string().min(1),
+  // Other names the catalog lists for the model (`wan-4-preview`:
+  // `["happywan", "happy-wan"]`). Snapshotted, deliberately not lowered: no
+  // page says `POST /v1/generations` takes them as `model`, and an id the
+  // shape rows do not key is passed through the battery unrefused anyway.
+  aliases: z.array(z.string().min(1)).min(1).optional(),
   kind: z.enum(["video", "image", "audio"]),
   tasks: z.array(z.enum(MEDIA_TASKS)).min(1),
   options: optionsSchema,
@@ -428,6 +447,7 @@ function lowerShape(
         : `durations: { min: ${num(o.durations.min)}, max: ${num(o.durations.max)} }`,
     );
   }
+  checkDurationsByTask(model);
   if (o.audio !== undefined) fields.push(`audio: ${o.audio}`);
   if (o.max_input_images !== undefined) fields.push(`maxInputImages: ${num(o.max_input_images)}`);
   if (o.max_images !== undefined) fields.push(`maxImages: ${num(o.max_images)}`);
@@ -479,6 +499,30 @@ function lowerShape(
   return `  ${quote(model.id)}: { ${fields.join(", ")} },`;
 }
 
+/**
+ * `durations_by_task` is unlowered only while every entry NARROWS `durations`:
+ * then the union the battery enforces never refuses a length a task takes. An
+ * entry outside it, or for a task the model lacks, stops the generator.
+ */
+function checkDurationsByTask(model: MediaModel): void {
+  const byTask = model.options.durations_by_task;
+  if (byTask === undefined) return;
+  const all = model.options.durations;
+  const within = (seconds: number): boolean =>
+    all !== undefined && (Array.isArray(all) ? all.includes(seconds) : seconds >= all.min && seconds <= all.max);
+  for (const [task, durations] of Object.entries(byTask)) {
+    if (!model.tasks.includes(task as MediaTask)) {
+      throw new Error(`${model.id}: durations_by_task names "${task}", which is not one of its tasks`);
+    }
+    const ends = Array.isArray(durations) ? durations : [durations.min, durations.max];
+    if (!ends.every(within)) {
+      throw new Error(
+        `${model.id}: durations_by_task.${task} reaches outside durations — lower it before the battery refuses a length the API takes`,
+      );
+    }
+  }
+}
+
 function renderRate(rate: number | Record<string, number>): string {
   if (typeof rate === "number") return num(rate);
   return `{ ${Object.entries(rate)
@@ -489,6 +533,9 @@ function renderRate(rate: number | Record<string, number>): string {
 function lowerPrice(model: MediaModel): string {
   const fields = [`unit: ${quote(model.price.unit)}`, `usd: ${renderRate(model.price.usd)}`];
   if (model.price.fee_usd !== undefined) fields.push(`feeUsd: ${renderRate(model.price.fee_usd)}`);
+  if (model.price.first_frame_usd !== undefined) {
+    fields.push(`firstFrameUsd: ${renderRate(model.price.first_frame_usd)}`);
+  }
   if (model.price.billed !== undefined) fields.push(`billed: ${quote(model.price.billed)}`);
   return `  ${quote(model.id)}: { ${fields.join(", ")} },`;
 }
@@ -513,8 +560,10 @@ function inputModalities(model: MediaModel): string[] {
  * has no field for, so it is priced the same way.
  */
 function flatCost(model: MediaModel): string | undefined {
-  const { unit, usd, fee_usd: fee, billed } = model.price;
-  if (typeof usd !== "number" || fee !== undefined || billed !== undefined) return undefined;
+  const { unit, usd, fee_usd: fee, first_frame_usd: firstFrame, billed } = model.price;
+  if (typeof usd !== "number" || fee !== undefined || firstFrame !== undefined || billed !== undefined) {
+    return undefined;
+  }
   return renderMediaCost({
     ...(unit === "per_image" && { perImage: usd }),
     ...(unit === "per_second" && { perVideoSecond: usd }),

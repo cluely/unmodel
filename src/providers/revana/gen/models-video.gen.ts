@@ -343,6 +343,16 @@ export const videoModels = {
     modalities: { input: ["text", "image"], output: ["video"] },
     limit: { context: 0 },
   },
+  "longcat-avatar-1.6": {
+    id: "longcat-avatar-1.6",
+    name: "LongCat Avatar 1.6",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    modalities: { input: ["text", "image", "audio"], output: ["video"] },
+    limit: { context: 0 },
+  },
   "ltx-2.5-fast": {
     id: "ltx-2.5-fast",
     name: "LTX 2.5 Fast",
@@ -803,6 +813,16 @@ export const videoModels = {
     toolCall: false,
     openWeights: false,
     modalities: { input: ["text", "image", "audio"], output: ["video"] },
+    limit: { context: 0 },
+  },
+  "wan-4-preview": {
+    id: "wan-4-preview",
+    name: "HappyWan (Wan 4)",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    modalities: { input: ["text", "image", "video"], output: ["video"] },
     limit: { context: 0 },
   },
 } as const satisfies Record<string, ModelInfo>;

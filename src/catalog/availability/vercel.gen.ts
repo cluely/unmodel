@@ -155,6 +155,7 @@ export const availability = {
   "alibaba/qwen4-35b-a3b": {
     "alibaba": "qwen4-35b-a3b",
     "huggingface": "Qwen/Qwen4-35B-A3B",
+    "novita-ai": "qwen/qwen4-35b-a3b",
     "openrouter": "qwen/qwen4-35b-a3b",
     "vercel": "alibaba/qwen4-35b-a3b",
   },
@@ -1377,6 +1378,10 @@ export const availability = {
   "stealth/glyph-cluster": {
     "vercel": "stealth/glyph-cluster",
   },
+  "stealth/tinsel-alpha": {
+    "openrouter": "stealth/tinsel-alpha",
+    "vercel": "stealth/tinsel-alpha",
+  },
   "stepfun/step-3.7-flash": {
     "novita-ai": "stepfun/step-3.7-flash",
     "openrouter": "stepfun/step-3.7-flash",
@@ -1384,6 +1389,7 @@ export const availability = {
     "vercel": "stepfun/step-3.7-flash",
   },
   "stepfun/step-5": {
+    "novita-ai": "stepfun/step-5",
     "openrouter": "stepfun/step-5",
     "stepfun": "step-5",
     "togetherai": "stepfun-ai/Step-5",
@@ -1640,6 +1646,8 @@ export const availability = {
     "zhipuai": "glm-5.3-flashx-legal",
   },
   "zai/glm-5.4": {
+    "alibaba": "glm-5.4",
+    "amazon-bedrock": { id: "us.zai.glm-5.4", narrows: { context: 1000000 } },
     "baseten": "zai-org/GLM-5.4",
     "friendli": "zai-org/GLM-5.4",
     "nebius": { id: "zai-org/GLM-5.4", narrows: { drops: ["image"] } },

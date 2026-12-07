@@ -940,8 +940,8 @@ export const models = {
     releaseDate: "2026-12-04",
     lastUpdated: "2026-12-04",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1000000, output: 131072 },
-    cost: { input: 0.057, output: 0.339, cacheRead: 0.057 },
+    limit: { context: 131072, output: 33792 },
+    cost: { input: 0.057, output: 0.339, cacheRead: 0.0028 },
   },
   "qwen4-max": {
     id: "qwen4-max",

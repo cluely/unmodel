@@ -638,7 +638,7 @@ export const models = {
     lastUpdated: "2026-10-13",
     modalities: { input: ["text", "image", "video", "audio", "pdf"], output: ["text"] },
     limit: { context: 1048576, output: 65536 },
-    cost: { input: 3.4, output: 17, cacheRead: 0.17, inputAudio: 3.4 },
+    cost: { input: 3.4, output: 17, cacheRead: 0.17, cacheWrite: 4.25, inputAudio: 3.4 },
   },
   "google/gemini-4-hydrogen": {
     id: "google/gemini-4-hydrogen",
@@ -655,7 +655,7 @@ export const models = {
     lastUpdated: "2026-11-12",
     modalities: { input: ["text", "image", "video", "audio", "pdf"], output: ["text"] },
     limit: { context: 1048576, output: 65536 },
-    cost: { input: 1.275, output: 6.375, cacheRead: 0.0637, inputAudio: 1.275 },
+    cost: { input: 1.275, output: 6.375, cacheRead: 0.0637, cacheWrite: 1.5937, inputAudio: 1.275 },
   },
   "minimax/minimax-m2.5": {
     id: "minimax/minimax-m2.5",
@@ -704,6 +704,22 @@ export const models = {
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1048576, output: 524288 },
     cost: { input: 0.6, output: 2.4, cacheRead: 0.12 },
+  },
+  "minimax/minimax-m4": {
+    id: "minimax/minimax-m4",
+    name: "MiniMax-M4",
+    family: "minimax-m",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: false,
+    temperature: false,
+    openWeights: false,
+    releaseDate: "2026-12-03",
+    lastUpdated: "2026-12-03",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 262144 },
+    cost: { input: 0.8, output: 3.1, cacheRead: 0.05 },
   },
   "moonshotai/kimi-k2.6": {
     id: "moonshotai/kimi-k2.6",
@@ -797,7 +813,7 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: false,
-    knowledge: "2023-09",
+    knowledge: "2023-10",
     releaseDate: "2024-05-13",
     lastUpdated: "2024-08-06",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
@@ -831,7 +847,7 @@ export const models = {
     structuredOutput: true,
     temperature: false,
     openWeights: false,
-    knowledge: "2024-05-30",
+    knowledge: "2024-05-31",
     releaseDate: "2025-08-07",
     lastUpdated: "2025-08-07",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -848,7 +864,7 @@ export const models = {
     structuredOutput: true,
     temperature: false,
     openWeights: false,
-    knowledge: "2024-05-30",
+    knowledge: "2024-05-31",
     releaseDate: "2025-08-07",
     lastUpdated: "2025-08-07",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -1694,7 +1710,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type OfoxModelId = keyof typeof models;
-export type OfoxTextModelId = "anthropic/claude-fable-5" | "anthropic/claude-fable-5.1" | "anthropic/claude-fable-5.2" | "anthropic/claude-haiku-5.5" | "anthropic/claude-opus-4.7" | "anthropic/claude-opus-4.8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5.5" | "anthropic/claude-sonnet-4.6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5.5" | "bailian/qwen-flash" | "bailian/qwen-plus" | "bailian/qwen3.5-flash" | "bailian/qwen3.6-flash" | "bailian/qwen3.7-max" | "bailian/qwen3.7-plus" | "bailian/qwen3.8-27b" | "bailian/qwen3.8-flash" | "bailian/qwen3.8-max" | "bailian/qwen3.8-max-0902" | "deepseek/deepseek-v4-flash-0423" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-pro-0423" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-1017" | "google/gemini-2.5-flash" | "google/gemini-2.5-flash-lite" | "google/gemini-2.5-pro" | "google/gemini-3-flash-preview" | "google/gemini-3.1-flash-lite" | "google/gemini-3.1-pro-preview" | "google/gemini-3.5-flash" | "google/gemini-3.5-flash-lite" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "google/gemini-4-argon" | "google/gemini-4-hydrogen" | "minimax/minimax-m2.5" | "minimax/minimax-m2.7" | "minimax/minimax-m3" | "moonshotai/kimi-k2.6" | "moonshotai/kimi-k2.7-code" | "moonshotai/kimi-k2.7-code-highspeed" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "openai/gpt-4o" | "openai/gpt-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5.1" | "openai/gpt-5.2" | "openai/gpt-5.3-codex" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.4-pro" | "openai/gpt-5.5" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "qwen/qwen-flash" | "qwen/qwen-plus" | "qwen/qwen3.5-flash" | "qwen/qwen3.6-flash" | "qwen/qwen3.7-max" | "qwen/qwen3.7-plus" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-flash" | "qwen/qwen3.8-max" | "qwen/qwen3.8-max-0902" | "qwen/qwen4-max" | "volcengine/doubao-seed-2.0-code" | "volcengine/doubao-seed-2.0-pro" | "volcengine/doubao-seed-2.1-pro" | "volcengine/doubao-seed-2.1-turbo" | "volcengine/doubao-seed-character" | "volcengine/doubao-seed-evolving" | "x-ai/grok-4.1-fast" | "x-ai/grok-4.3" | "x-ai/grok-4.5" | "x-ai/grok-4.6" | "x-ai/grok-4.7" | "z-ai/glm-4.7" | "z-ai/glm-4.7-flashx" | "z-ai/glm-5" | "z-ai/glm-5-turbo" | "z-ai/glm-5.1" | "z-ai/glm-5.2" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash" | "z-ai/glm-5.3-flashx" | "z-ai/glm-5.4" | "z-ai/glm-5v-turbo";
+export type OfoxTextModelId = "anthropic/claude-fable-5" | "anthropic/claude-fable-5.1" | "anthropic/claude-fable-5.2" | "anthropic/claude-haiku-5.5" | "anthropic/claude-opus-4.7" | "anthropic/claude-opus-4.8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5.5" | "anthropic/claude-sonnet-4.6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5.5" | "bailian/qwen-flash" | "bailian/qwen-plus" | "bailian/qwen3.5-flash" | "bailian/qwen3.6-flash" | "bailian/qwen3.7-max" | "bailian/qwen3.7-plus" | "bailian/qwen3.8-27b" | "bailian/qwen3.8-flash" | "bailian/qwen3.8-max" | "bailian/qwen3.8-max-0902" | "deepseek/deepseek-v4-flash-0423" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-pro-0423" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-1017" | "google/gemini-2.5-flash" | "google/gemini-2.5-flash-lite" | "google/gemini-2.5-pro" | "google/gemini-3-flash-preview" | "google/gemini-3.1-flash-lite" | "google/gemini-3.1-pro-preview" | "google/gemini-3.5-flash" | "google/gemini-3.5-flash-lite" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "google/gemini-4-argon" | "google/gemini-4-hydrogen" | "minimax/minimax-m2.5" | "minimax/minimax-m2.7" | "minimax/minimax-m3" | "minimax/minimax-m4" | "moonshotai/kimi-k2.6" | "moonshotai/kimi-k2.7-code" | "moonshotai/kimi-k2.7-code-highspeed" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "openai/gpt-4o" | "openai/gpt-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5.1" | "openai/gpt-5.2" | "openai/gpt-5.3-codex" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.4-pro" | "openai/gpt-5.5" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "qwen/qwen-flash" | "qwen/qwen-plus" | "qwen/qwen3.5-flash" | "qwen/qwen3.6-flash" | "qwen/qwen3.7-max" | "qwen/qwen3.7-plus" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-flash" | "qwen/qwen3.8-max" | "qwen/qwen3.8-max-0902" | "qwen/qwen4-max" | "volcengine/doubao-seed-2.0-code" | "volcengine/doubao-seed-2.0-pro" | "volcengine/doubao-seed-2.1-pro" | "volcengine/doubao-seed-2.1-turbo" | "volcengine/doubao-seed-character" | "volcengine/doubao-seed-evolving" | "x-ai/grok-4.1-fast" | "x-ai/grok-4.3" | "x-ai/grok-4.5" | "x-ai/grok-4.6" | "x-ai/grok-4.7" | "z-ai/glm-4.7" | "z-ai/glm-4.7-flashx" | "z-ai/glm-5" | "z-ai/glm-5-turbo" | "z-ai/glm-5.1" | "z-ai/glm-5.2" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash" | "z-ai/glm-5.3-flashx" | "z-ai/glm-5.4" | "z-ai/glm-5v-turbo";
 export type OfoxImageModelId = never;
 export type OfoxAudioModelId = never;
 export type OfoxVideoModelId = never;

@@ -178,6 +178,22 @@ export const models = {
     limit: { context: 1000000, output: 131072 },
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
   },
+  "glm-5.4": {
+    id: "glm-5.4",
+    name: "GLM-5.4",
+    family: "glm",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-11-23",
+    lastUpdated: "2026-11-23",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+  },
   "happyhorse-1.1-i2v": {
     id: "happyhorse-1.1-i2v",
     name: "HappyHorse 1.1 Image-to-Video",
@@ -445,7 +461,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type AlibabaTokenPlanCnModelId = keyof typeof models;
-export type AlibabaTokenPlanCnTextModelId = "MiniMax-M2.5" | "deepseek-v4-flash-0731" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "glm-5" | "glm-5.1" | "glm-5.2" | "glm-5.3" | "kimi-k2.5" | "kimi-k2.6" | "kimi-k2.7-code" | "qwen3.6-flash" | "qwen3.6-plus" | "qwen3.7-max" | "qwen3.7-plus" | "qwen3.8-flash" | "qwen3.8-max" | "qwen4-max";
+export type AlibabaTokenPlanCnTextModelId = "MiniMax-M2.5" | "deepseek-v4-flash-0731" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "glm-5" | "glm-5.1" | "glm-5.2" | "glm-5.3" | "glm-5.4" | "kimi-k2.5" | "kimi-k2.6" | "kimi-k2.7-code" | "qwen3.6-flash" | "qwen3.6-plus" | "qwen3.7-max" | "qwen3.7-plus" | "qwen3.8-flash" | "qwen3.8-max" | "qwen4-max";
 export type AlibabaTokenPlanCnImageModelId = "qwen-image-2.0" | "qwen-image-2.0-pro" | "wan2.7-image" | "wan2.7-image-pro";
 export type AlibabaTokenPlanCnAudioModelId = never;
 export type AlibabaTokenPlanCnVideoModelId = "happyhorse-1.1-i2v" | "happyhorse-1.1-r2v" | "happyhorse-1.1-t2v";

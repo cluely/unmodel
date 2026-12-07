@@ -1506,7 +1506,7 @@ export const models = {
     releaseDate: "2026-09-21",
     lastUpdated: "2026-09-28",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 500000, output: 500000 },
+    limit: { context: 524288, output: 524288 },
     cost: { input: 2, output: 6, cacheRead: 0.5 },
   },
   "global.zai.glm-5.3": {
@@ -1524,6 +1524,22 @@ export const models = {
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
     cost: { input: 1.68, output: 5.28, cacheRead: 0.312, cacheWrite: 2.1 },
+  },
+  "global.zai.glm-5.4": {
+    id: "global.zai.glm-5.4",
+    name: "GLM-5.4 (Global)",
+    family: "glm",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-11-23",
+    lastUpdated: "2026-11-23",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1000000, output: 131072 },
+    cost: { input: 1.4, output: 4.4, cacheRead: 0.26, cacheWrite: 1.75 },
   },
   "google.gemma-3-12b-it": {
     id: "google.gemma-3-12b-it",
@@ -3242,6 +3258,40 @@ export const models = {
     limit: { context: 1048576, output: 1048576 },
     cost: { input: 4.4, output: 22, cacheRead: 0.22, cacheWrite: 5.5 },
   },
+  "us.openai.gpt-5.4": {
+    id: "us.openai.gpt-5.4",
+    name: "GPT-5.4 (US)",
+    family: "gpt",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    knowledge: "2025-08-31",
+    releaseDate: "2026-03-05",
+    lastUpdated: "2026-03-05",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1050000, output: 128000 },
+    cost: { input: 2.75, output: 16.5, cacheRead: 0.275 },
+  },
+  "us.openai.gpt-5.5": {
+    id: "us.openai.gpt-5.5",
+    name: "GPT-5.5 (US)",
+    family: "gpt",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    knowledge: "2025-12-01",
+    releaseDate: "2026-04-23",
+    lastUpdated: "2026-04-23",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1050000, output: 128000 },
+    cost: { input: 5.5, output: 33, cacheRead: 0.55 },
+  },
   "us.openai.gpt-5.6-luna": {
     id: "us.openai.gpt-5.6-luna",
     name: "GPT-5.6 Luna (US)",
@@ -3477,7 +3527,7 @@ export const models = {
     releaseDate: "2026-09-21",
     lastUpdated: "2026-09-28",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 500000, output: 500000 },
+    limit: { context: 524288, output: 524288 },
     cost: { input: 2.2, output: 6.6, cacheRead: 0.55 },
   },
   "us.zai.glm-5.3": {
@@ -3495,6 +3545,22 @@ export const models = {
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
     cost: { input: 1.848, output: 5.808, cacheRead: 0.3432, cacheWrite: 2.31 },
+  },
+  "us.zai.glm-5.4": {
+    id: "us.zai.glm-5.4",
+    name: "GLM-5.4 (US)",
+    family: "glm",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-11-23",
+    lastUpdated: "2026-11-23",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1000000, output: 131072 },
+    cost: { input: 1.54, output: 4.84, cacheRead: 0.286, cacheWrite: 1.925 },
   },
   "writer.palmyra-vision-7b": {
     id: "writer.palmyra-vision-7b",
@@ -3634,7 +3700,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type AmazonBedrockModelId = keyof typeof models;
-export type AmazonBedrockTextModelId = "amazon.nova-2-lite-v1:0" | "amazon.nova-lite-v1:0" | "amazon.nova-micro-v1:0" | "amazon.nova-pro-v1:0" | "anthropic.claude-fable-5" | "anthropic.claude-fable-5-1" | "anthropic.claude-fable-5-2" | "anthropic.claude-haiku-4-5-20251001-v1:0" | "anthropic.claude-haiku-5-5" | "anthropic.claude-opus-4-1-20250805-v1:0" | "anthropic.claude-opus-4-5-20251101-v1:0" | "anthropic.claude-opus-4-6-v1" | "anthropic.claude-opus-4-7" | "anthropic.claude-opus-4-8" | "anthropic.claude-opus-5" | "anthropic.claude-opus-5-5" | "anthropic.claude-sonnet-4-5-20250929-v1:0" | "anthropic.claude-sonnet-4-6" | "anthropic.claude-sonnet-5" | "anthropic.claude-sonnet-5-5" | "apac.amazon.nova-lite-v1:0" | "apac.amazon.nova-micro-v1:0" | "apac.amazon.nova-pro-v1:0" | "au.anthropic.claude-haiku-4-5-20251001-v1:0" | "au.anthropic.claude-haiku-5-5" | "au.anthropic.claude-opus-4-6-v1" | "au.anthropic.claude-opus-4-7" | "au.anthropic.claude-opus-4-8" | "au.anthropic.claude-opus-5" | "au.anthropic.claude-opus-5-5" | "au.anthropic.claude-sonnet-4-5-20250929-v1:0" | "au.anthropic.claude-sonnet-4-6" | "au.anthropic.claude-sonnet-5" | "au.anthropic.claude-sonnet-5-5" | "ca.amazon.nova-lite-v1:0" | "ca.anthropic.claude-haiku-5-5" | "ca.anthropic.claude-sonnet-5-5" | "deepseek.r1-v1:0" | "deepseek.v3-v1:0" | "deepseek.v3.2" | "eu.amazon.nova-2-lite-v1:0" | "eu.amazon.nova-lite-v1:0" | "eu.amazon.nova-micro-v1:0" | "eu.amazon.nova-pro-v1:0" | "eu.anthropic.claude-haiku-4-5-20251001-v1:0" | "eu.anthropic.claude-haiku-5-5" | "eu.anthropic.claude-opus-4-5-20251101-v1:0" | "eu.anthropic.claude-opus-4-6-v1" | "eu.anthropic.claude-opus-4-7" | "eu.anthropic.claude-opus-4-8" | "eu.anthropic.claude-opus-5" | "eu.anthropic.claude-opus-5-5" | "eu.anthropic.claude-sonnet-4-5-20250929-v1:0" | "eu.anthropic.claude-sonnet-4-6" | "eu.anthropic.claude-sonnet-5" | "eu.anthropic.claude-sonnet-5-5" | "eu.mistral.pixtral-large-2502-v1:0" | "global.amazon.ergo-1.0" | "global.amazon.nova-2-lite-v1:0" | "global.anthropic.claude-fable-5" | "global.anthropic.claude-fable-5-1" | "global.anthropic.claude-fable-5-2" | "global.anthropic.claude-haiku-4-5-20251001-v1:0" | "global.anthropic.claude-haiku-5-5" | "global.anthropic.claude-opus-4-5-20251101-v1:0" | "global.anthropic.claude-opus-4-6-v1" | "global.anthropic.claude-opus-4-7" | "global.anthropic.claude-opus-4-8" | "global.anthropic.claude-opus-5" | "global.anthropic.claude-opus-5-5" | "global.anthropic.claude-sonnet-4-5-20250929-v1:0" | "global.anthropic.claude-sonnet-4-6" | "global.anthropic.claude-sonnet-5" | "global.anthropic.claude-sonnet-5-5" | "global.moonshotai.kimi-k3" | "global.moonshotai.kimi-k3.1" | "global.openai.gpt-5.6-luna" | "global.openai.gpt-5.6-sol" | "global.openai.gpt-5.6-terra" | "global.openai.gpt-6-astra" | "global.openai.gpt-6-luna" | "global.openai.gpt-6-sol" | "global.openai.gpt-6.1-sol" | "global.openai.gpt-6.1-terra" | "global.openai.gpt-6.2-astra" | "global.openai.gpt-6.2-sol" | "global.xai.grok-4.6" | "global.xai.grok-4.7" | "global.zai.glm-5.3" | "google.gemma-3-12b-it" | "google.gemma-3-27b-it" | "google.gemma-3-4b-it" | "google.gemma-4-26b-a4b" | "google.gemma-4-31b" | "google.gemma-4-e2b" | "in.anthropic.claude-haiku-4-5-20251001-v1:0" | "in.anthropic.claude-opus-5" | "in.anthropic.claude-sonnet-5" | "in.moonshotai.kimi-k3" | "in.moonshotai.kimi-k3.1" | "in.openai.gpt-5.6-luna" | "in.openai.gpt-5.6-terra" | "jp.amazon.nova-2-lite-v1:0" | "jp.anthropic.claude-haiku-4-5-20251001-v1:0" | "jp.anthropic.claude-haiku-5-5" | "jp.anthropic.claude-opus-4-7" | "jp.anthropic.claude-opus-4-8" | "jp.anthropic.claude-opus-5-5" | "jp.anthropic.claude-sonnet-4-5-20250929-v1:0" | "jp.anthropic.claude-sonnet-4-6" | "meta.llama3-1-70b-instruct-v1:0" | "meta.llama3-1-8b-instruct-v1:0" | "meta.llama3-3-70b-instruct-v1:0" | "meta.llama4-maverick-17b-instruct-v1:0" | "meta.llama4-scout-17b-instruct-v1:0" | "minimax.minimax-m2" | "minimax.minimax-m2.1" | "minimax.minimax-m2.5" | "mistral.devstral-2-123b" | "mistral.magistral-small-2509" | "mistral.ministral-3-14b-instruct" | "mistral.ministral-3-3b-instruct" | "mistral.ministral-3-8b-instruct" | "mistral.mistral-large-3-675b-instruct" | "mistral.pixtral-large-2502-v1:0" | "mistral.voxtral-mini-3b-2507" | "mistral.voxtral-small-24b-2507" | "moonshot.kimi-k2-thinking" | "moonshotai.kimi-k2.5" | "nvidia.nemotron-nano-12b-v2" | "nvidia.nemotron-nano-3-30b" | "nvidia.nemotron-nano-9b-v2" | "nvidia.nemotron-super-3-120b" | "openai.gpt-5.4" | "openai.gpt-5.5" | "openai.gpt-5.6-luna" | "openai.gpt-5.6-sol" | "openai.gpt-5.6-terra" | "openai.gpt-6-astra" | "openai.gpt-6-luna" | "openai.gpt-6-sol" | "openai.gpt-6.1-sol" | "openai.gpt-6.1-terra" | "openai.gpt-6.2-astra" | "openai.gpt-6.2-sol" | "openai.gpt-oss-120b" | "openai.gpt-oss-120b-1:0" | "openai.gpt-oss-20b" | "openai.gpt-oss-20b-1:0" | "openai.gpt-oss-safeguard-120b" | "openai.gpt-oss-safeguard-20b" | "qwen.qwen3-235b-a22b-2507-v1:0" | "qwen.qwen3-32b-v1:0" | "qwen.qwen3-coder-30b-a3b-v1:0" | "qwen.qwen3-coder-480b-a35b-v1:0" | "qwen.qwen3-coder-next" | "qwen.qwen3-next-80b-a3b" | "qwen.qwen3-vl-235b-a22b" | "us-gov.openai.gpt-oss-120b-1:0" | "us-gov.openai.gpt-oss-20b-1:0" | "us.amazon.ergo-1.0" | "us.amazon.nova-2-lite-v1:0" | "us.amazon.nova-lite-v1:0" | "us.amazon.nova-micro-v1:0" | "us.amazon.nova-pro-v1:0" | "us.anthropic.claude-fable-5" | "us.anthropic.claude-fable-5-1" | "us.anthropic.claude-fable-5-2" | "us.anthropic.claude-haiku-4-5-20251001-v1:0" | "us.anthropic.claude-haiku-5-5" | "us.anthropic.claude-opus-4-1-20250805-v1:0" | "us.anthropic.claude-opus-4-5-20251101-v1:0" | "us.anthropic.claude-opus-4-6-v1" | "us.anthropic.claude-opus-4-7" | "us.anthropic.claude-opus-4-8" | "us.anthropic.claude-opus-5" | "us.anthropic.claude-opus-5-5" | "us.anthropic.claude-sonnet-4-5-20250929-v1:0" | "us.anthropic.claude-sonnet-4-6" | "us.anthropic.claude-sonnet-5" | "us.anthropic.claude-sonnet-5-5" | "us.deepseek.r1-v1:0" | "us.meta.llama3-1-70b-instruct-v1:0" | "us.meta.llama3-1-8b-instruct-v1:0" | "us.meta.llama3-3-70b-instruct-v1:0" | "us.meta.llama4-maverick-17b-instruct-v1:0" | "us.meta.llama4-scout-17b-instruct-v1:0" | "us.mistral.pixtral-large-2502-v1:0" | "us.moonshotai.kimi-k3" | "us.moonshotai.kimi-k3.1" | "us.openai.gpt-5.6-luna" | "us.openai.gpt-5.6-sol" | "us.openai.gpt-5.6-terra" | "us.openai.gpt-6-astra" | "us.openai.gpt-6-luna" | "us.openai.gpt-6-sol" | "us.openai.gpt-6.1-sol" | "us.openai.gpt-6.1-terra" | "us.openai.gpt-6.2-astra" | "us.openai.gpt-6.2-sol" | "us.writer.palmyra-x4-v1:0" | "us.writer.palmyra-x5-v1:0" | "us.xai.grok-4.6" | "us.xai.grok-4.7" | "us.zai.glm-5.3" | "writer.palmyra-vision-7b" | "writer.palmyra-x4-v1:0" | "writer.palmyra-x5-v1:0" | "xai.grok-4.3" | "xai.grok-4.6" | "zai.glm-4.7" | "zai.glm-4.7-flash" | "zai.glm-5";
+export type AmazonBedrockTextModelId = "amazon.nova-2-lite-v1:0" | "amazon.nova-lite-v1:0" | "amazon.nova-micro-v1:0" | "amazon.nova-pro-v1:0" | "anthropic.claude-fable-5" | "anthropic.claude-fable-5-1" | "anthropic.claude-fable-5-2" | "anthropic.claude-haiku-4-5-20251001-v1:0" | "anthropic.claude-haiku-5-5" | "anthropic.claude-opus-4-1-20250805-v1:0" | "anthropic.claude-opus-4-5-20251101-v1:0" | "anthropic.claude-opus-4-6-v1" | "anthropic.claude-opus-4-7" | "anthropic.claude-opus-4-8" | "anthropic.claude-opus-5" | "anthropic.claude-opus-5-5" | "anthropic.claude-sonnet-4-5-20250929-v1:0" | "anthropic.claude-sonnet-4-6" | "anthropic.claude-sonnet-5" | "anthropic.claude-sonnet-5-5" | "apac.amazon.nova-lite-v1:0" | "apac.amazon.nova-micro-v1:0" | "apac.amazon.nova-pro-v1:0" | "au.anthropic.claude-haiku-4-5-20251001-v1:0" | "au.anthropic.claude-haiku-5-5" | "au.anthropic.claude-opus-4-6-v1" | "au.anthropic.claude-opus-4-7" | "au.anthropic.claude-opus-4-8" | "au.anthropic.claude-opus-5" | "au.anthropic.claude-opus-5-5" | "au.anthropic.claude-sonnet-4-5-20250929-v1:0" | "au.anthropic.claude-sonnet-4-6" | "au.anthropic.claude-sonnet-5" | "au.anthropic.claude-sonnet-5-5" | "ca.amazon.nova-lite-v1:0" | "ca.anthropic.claude-haiku-5-5" | "ca.anthropic.claude-sonnet-5-5" | "deepseek.r1-v1:0" | "deepseek.v3-v1:0" | "deepseek.v3.2" | "eu.amazon.nova-2-lite-v1:0" | "eu.amazon.nova-lite-v1:0" | "eu.amazon.nova-micro-v1:0" | "eu.amazon.nova-pro-v1:0" | "eu.anthropic.claude-haiku-4-5-20251001-v1:0" | "eu.anthropic.claude-haiku-5-5" | "eu.anthropic.claude-opus-4-5-20251101-v1:0" | "eu.anthropic.claude-opus-4-6-v1" | "eu.anthropic.claude-opus-4-7" | "eu.anthropic.claude-opus-4-8" | "eu.anthropic.claude-opus-5" | "eu.anthropic.claude-opus-5-5" | "eu.anthropic.claude-sonnet-4-5-20250929-v1:0" | "eu.anthropic.claude-sonnet-4-6" | "eu.anthropic.claude-sonnet-5" | "eu.anthropic.claude-sonnet-5-5" | "eu.mistral.pixtral-large-2502-v1:0" | "global.amazon.ergo-1.0" | "global.amazon.nova-2-lite-v1:0" | "global.anthropic.claude-fable-5" | "global.anthropic.claude-fable-5-1" | "global.anthropic.claude-fable-5-2" | "global.anthropic.claude-haiku-4-5-20251001-v1:0" | "global.anthropic.claude-haiku-5-5" | "global.anthropic.claude-opus-4-5-20251101-v1:0" | "global.anthropic.claude-opus-4-6-v1" | "global.anthropic.claude-opus-4-7" | "global.anthropic.claude-opus-4-8" | "global.anthropic.claude-opus-5" | "global.anthropic.claude-opus-5-5" | "global.anthropic.claude-sonnet-4-5-20250929-v1:0" | "global.anthropic.claude-sonnet-4-6" | "global.anthropic.claude-sonnet-5" | "global.anthropic.claude-sonnet-5-5" | "global.moonshotai.kimi-k3" | "global.moonshotai.kimi-k3.1" | "global.openai.gpt-5.6-luna" | "global.openai.gpt-5.6-sol" | "global.openai.gpt-5.6-terra" | "global.openai.gpt-6-astra" | "global.openai.gpt-6-luna" | "global.openai.gpt-6-sol" | "global.openai.gpt-6.1-sol" | "global.openai.gpt-6.1-terra" | "global.openai.gpt-6.2-astra" | "global.openai.gpt-6.2-sol" | "global.xai.grok-4.6" | "global.xai.grok-4.7" | "global.zai.glm-5.3" | "global.zai.glm-5.4" | "google.gemma-3-12b-it" | "google.gemma-3-27b-it" | "google.gemma-3-4b-it" | "google.gemma-4-26b-a4b" | "google.gemma-4-31b" | "google.gemma-4-e2b" | "in.anthropic.claude-haiku-4-5-20251001-v1:0" | "in.anthropic.claude-opus-5" | "in.anthropic.claude-sonnet-5" | "in.moonshotai.kimi-k3" | "in.moonshotai.kimi-k3.1" | "in.openai.gpt-5.6-luna" | "in.openai.gpt-5.6-terra" | "jp.amazon.nova-2-lite-v1:0" | "jp.anthropic.claude-haiku-4-5-20251001-v1:0" | "jp.anthropic.claude-haiku-5-5" | "jp.anthropic.claude-opus-4-7" | "jp.anthropic.claude-opus-4-8" | "jp.anthropic.claude-opus-5-5" | "jp.anthropic.claude-sonnet-4-5-20250929-v1:0" | "jp.anthropic.claude-sonnet-4-6" | "meta.llama3-1-70b-instruct-v1:0" | "meta.llama3-1-8b-instruct-v1:0" | "meta.llama3-3-70b-instruct-v1:0" | "meta.llama4-maverick-17b-instruct-v1:0" | "meta.llama4-scout-17b-instruct-v1:0" | "minimax.minimax-m2" | "minimax.minimax-m2.1" | "minimax.minimax-m2.5" | "mistral.devstral-2-123b" | "mistral.magistral-small-2509" | "mistral.ministral-3-14b-instruct" | "mistral.ministral-3-3b-instruct" | "mistral.ministral-3-8b-instruct" | "mistral.mistral-large-3-675b-instruct" | "mistral.pixtral-large-2502-v1:0" | "mistral.voxtral-mini-3b-2507" | "mistral.voxtral-small-24b-2507" | "moonshot.kimi-k2-thinking" | "moonshotai.kimi-k2.5" | "nvidia.nemotron-nano-12b-v2" | "nvidia.nemotron-nano-3-30b" | "nvidia.nemotron-nano-9b-v2" | "nvidia.nemotron-super-3-120b" | "openai.gpt-5.4" | "openai.gpt-5.5" | "openai.gpt-5.6-luna" | "openai.gpt-5.6-sol" | "openai.gpt-5.6-terra" | "openai.gpt-6-astra" | "openai.gpt-6-luna" | "openai.gpt-6-sol" | "openai.gpt-6.1-sol" | "openai.gpt-6.1-terra" | "openai.gpt-6.2-astra" | "openai.gpt-6.2-sol" | "openai.gpt-oss-120b" | "openai.gpt-oss-120b-1:0" | "openai.gpt-oss-20b" | "openai.gpt-oss-20b-1:0" | "openai.gpt-oss-safeguard-120b" | "openai.gpt-oss-safeguard-20b" | "qwen.qwen3-235b-a22b-2507-v1:0" | "qwen.qwen3-32b-v1:0" | "qwen.qwen3-coder-30b-a3b-v1:0" | "qwen.qwen3-coder-480b-a35b-v1:0" | "qwen.qwen3-coder-next" | "qwen.qwen3-next-80b-a3b" | "qwen.qwen3-vl-235b-a22b" | "us-gov.openai.gpt-oss-120b-1:0" | "us-gov.openai.gpt-oss-20b-1:0" | "us.amazon.ergo-1.0" | "us.amazon.nova-2-lite-v1:0" | "us.amazon.nova-lite-v1:0" | "us.amazon.nova-micro-v1:0" | "us.amazon.nova-pro-v1:0" | "us.anthropic.claude-fable-5" | "us.anthropic.claude-fable-5-1" | "us.anthropic.claude-fable-5-2" | "us.anthropic.claude-haiku-4-5-20251001-v1:0" | "us.anthropic.claude-haiku-5-5" | "us.anthropic.claude-opus-4-1-20250805-v1:0" | "us.anthropic.claude-opus-4-5-20251101-v1:0" | "us.anthropic.claude-opus-4-6-v1" | "us.anthropic.claude-opus-4-7" | "us.anthropic.claude-opus-4-8" | "us.anthropic.claude-opus-5" | "us.anthropic.claude-opus-5-5" | "us.anthropic.claude-sonnet-4-5-20250929-v1:0" | "us.anthropic.claude-sonnet-4-6" | "us.anthropic.claude-sonnet-5" | "us.anthropic.claude-sonnet-5-5" | "us.deepseek.r1-v1:0" | "us.meta.llama3-1-70b-instruct-v1:0" | "us.meta.llama3-1-8b-instruct-v1:0" | "us.meta.llama3-3-70b-instruct-v1:0" | "us.meta.llama4-maverick-17b-instruct-v1:0" | "us.meta.llama4-scout-17b-instruct-v1:0" | "us.mistral.pixtral-large-2502-v1:0" | "us.moonshotai.kimi-k3" | "us.moonshotai.kimi-k3.1" | "us.openai.gpt-5.4" | "us.openai.gpt-5.5" | "us.openai.gpt-5.6-luna" | "us.openai.gpt-5.6-sol" | "us.openai.gpt-5.6-terra" | "us.openai.gpt-6-astra" | "us.openai.gpt-6-luna" | "us.openai.gpt-6-sol" | "us.openai.gpt-6.1-sol" | "us.openai.gpt-6.1-terra" | "us.openai.gpt-6.2-astra" | "us.openai.gpt-6.2-sol" | "us.writer.palmyra-x4-v1:0" | "us.writer.palmyra-x5-v1:0" | "us.xai.grok-4.6" | "us.xai.grok-4.7" | "us.zai.glm-5.3" | "us.zai.glm-5.4" | "writer.palmyra-vision-7b" | "writer.palmyra-x4-v1:0" | "writer.palmyra-x5-v1:0" | "xai.grok-4.3" | "xai.grok-4.6" | "zai.glm-4.7" | "zai.glm-4.7-flash" | "zai.glm-5";
 export type AmazonBedrockImageModelId = never;
 export type AmazonBedrockAudioModelId = never;
 export type AmazonBedrockVideoModelId = never;

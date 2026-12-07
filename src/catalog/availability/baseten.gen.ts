@@ -178,6 +178,8 @@ export const availability = {
     "zhipuai": { id: "glm-5.3-flash", narrows: { context: 1000000 } },
   },
   "zai-org/GLM-5.4": {
+    "alibaba": { id: "glm-5.4", narrows: { drops: ["video"] } },
+    "amazon-bedrock": { id: "us.zai.glm-5.4", narrows: { context: 1000000 } },
     "baseten": "zai-org/GLM-5.4",
     "friendli": "zai-org/GLM-5.4",
     "nebius": { id: "zai-org/GLM-5.4", narrows: { drops: ["image", "video"] } },

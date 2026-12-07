@@ -19,6 +19,11 @@
         "source": "https://api.revana.si/v1/models + https://revana.si/openapi.json (ModelInput.audio_url)",
         "date": "2026-11-12"
       },
+      "longcat-avatar-1.6": {
+        "reason": "Animates a still to a sound: \"one picture and a voice or singing track (1 second to 3 minutes) become a 480p or 720p video of that person, cartoon or 3D character talking or singing along\"; tasks is [\"image_to_video\"], capabilities.audio_input is true, and its input_schema has required: [\"audio_url\"].",
+        "source": "https://revana.si/llms-full.txt (LongCat Avatar 1.6 API) + https://api.revana.si/v1/models (input_schema)",
+        "date": "2026-12-07"
+      },
       "omnihuman-1.5": {
         "reason": "Animates a still to a sound: tasks is [\"image_to_video\"], capabilities.audio_input is true, and the API answers a picture without a sound with \"omnihuman-1.5 needs input.audio_url: the voice or sound it animates to.\"",
         "source": "https://api.revana.si/v1/models + POST /v1/generations/quote",

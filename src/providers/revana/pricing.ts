@@ -156,7 +156,10 @@ export function revanaCostUSD(
   const input = admittedInput(sent);
 
   const key = typeof price.usd === "number" ? undefined : settingKey(price.usd, shape, input);
-  const usd = rateAt(price.usd, key);
+  // "Some inputs cost more than the listed per-second rate (Seedance 2.5 with
+  // a first frame)" — the catalog lists that rate as `first_frame_usd`.
+  const firstFrame = input["image_url"] !== undefined && price.firstFrameUsd !== undefined;
+  const usd = rateAt(firstFrame ? price.firstFrameUsd : price.usd, key);
   const fee = rateAt(price.feeUsd, key);
   if (usd === undefined || fee === undefined) return undefined;
 

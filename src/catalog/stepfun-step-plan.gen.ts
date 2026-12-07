@@ -95,7 +95,7 @@ export const models = {
     id: "step-router-v1",
     name: "Step Router v1",
     attachment: false,
-    reasoning: false,
+    reasoning: true,
     toolCall: true,
     temperature: true,
     openWeights: false,

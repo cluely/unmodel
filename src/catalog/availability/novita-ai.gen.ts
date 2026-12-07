@@ -379,6 +379,13 @@ export const availability = {
     "novita-ai": "qwen/qwen3.8-max",
     "vercel": { id: "alibaba/qwen3.8-max", narrows: { drops: ["video"] } },
   },
+  "qwen/qwen4-35b-a3b": {
+    "alibaba": "qwen4-35b-a3b",
+    "huggingface": { id: "Qwen/Qwen4-35B-A3B", narrows: { drops: ["video"] } },
+    "novita-ai": "qwen/qwen4-35b-a3b",
+    "openrouter": "qwen/qwen4-35b-a3b",
+    "vercel": { id: "alibaba/qwen4-35b-a3b", narrows: { drops: ["video"] } },
+  },
   "qwen/qwen4-max": {
     "alibaba": "qwen4-max",
     "deepinfra": "Qwen/Qwen4-Max",
@@ -393,6 +400,13 @@ export const availability = {
     "openrouter": { id: "stepfun/step-3.7-flash", narrows: { context: 256000 } },
     "stepfun": { id: "step-3.7-flash", narrows: { context: 256000 } },
     "vercel": { id: "stepfun/step-3.7-flash", narrows: { context: 256000, drops: ["video"] } },
+  },
+  "stepfun/step-5": {
+    "novita-ai": "stepfun/step-5",
+    "openrouter": "stepfun/step-5",
+    "stepfun": "step-5",
+    "togetherai": { id: "stepfun-ai/Step-5", narrows: { drops: ["video"] } },
+    "vercel": { id: "stepfun/step-5", narrows: { drops: ["video"] } },
   },
   "stepfun/step-5-preview": {
     "novita-ai": "stepfun/step-5-preview",

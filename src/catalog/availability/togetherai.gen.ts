@@ -184,6 +184,7 @@ export const availability = {
     "togetherai": "ricursive-ai/Ripple-65B-Preview",
   },
   "stepfun-ai/Step-5": {
+    "novita-ai": { id: "stepfun/step-5", narrows: { context: 1000000 } },
     "openrouter": "stepfun/step-5",
     "stepfun": { id: "step-5", narrows: { context: 1000000 } },
     "togetherai": "stepfun-ai/Step-5",

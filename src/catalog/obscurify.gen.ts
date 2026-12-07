@@ -105,7 +105,7 @@ export const models = {
     lastUpdated: "2024-12-06",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 128000, output: 128000 },
-    cost: { input: 0.0585, output: 0.2691 },
+    cost: { input: 0.117, output: 0.3744 },
   },
   "minimax/minimax-m3.1-flash": {
     id: "minimax/minimax-m3.1-flash",
@@ -243,7 +243,7 @@ export const models = {
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
-    cost: { input: 0.0546, output: 0.2392 },
+    cost: { input: 0.0845, output: 0.312 },
   },
 } as const satisfies Record<string, ModelInfo>;
 

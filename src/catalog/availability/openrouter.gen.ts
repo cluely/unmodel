@@ -57,10 +57,6 @@ export const availability = {
   "amazon/nova-pro-v1": {
     "openrouter": "amazon/nova-pro-v1",
   },
-  "anthracite-org/magnum-v4-72b": {
-    "huggingface": "anthracite-org/magnum-v4-72b",
-    "openrouter": "anthracite-org/magnum-v4-72b",
-  },
   "anthropic/claude-fable-5": {
     "amazon-bedrock": "anthropic.claude-fable-5",
     "anthropic": "claude-fable-5",
@@ -152,8 +148,8 @@ export const availability = {
     "openrouter": "anthropic/claude-sonnet-5.5",
     "vercel": "anthropic/claude-sonnet-5.5",
   },
-  "baidu/ernie-5.5-flash-preview:free": {
-    "openrouter": "baidu/ernie-5.5-flash-preview:free",
+  "baidu/ernie-5.5-flash-preview": {
+    "openrouter": "baidu/ernie-5.5-flash-preview",
   },
   "baidu/ernie-light-dt-1.0-intl": {
     "openrouter": "baidu/ernie-light-dt-1.0-intl",
@@ -478,7 +474,7 @@ export const availability = {
   },
   "gryphe/mythomax-l2-13b": {
     "huggingface": "Gryphe/MythoMax-L2-13b",
-    "novita-ai": { id: "gryphe/mythomax-l2-13b", narrows: { context: 4096 } },
+    "novita-ai": "gryphe/mythomax-l2-13b",
     "openrouter": "gryphe/mythomax-l2-13b",
   },
   "ibm-granite/granite-4.2-8b": {
@@ -508,6 +504,9 @@ export const availability = {
   "inclusionai/ling-3.2-air": {
     "openrouter": "inclusionai/ling-3.2-air",
   },
+  "inclusionai/ling-3.2-flash": {
+    "openrouter": "inclusionai/ling-3.2-flash",
+  },
   "inclusionai/lingsante-3.1-air-vl": {
     "deepinfra": "inclusionAI/LingSante-3.1-air-VL",
     "huggingface": "inclusionAI/LingSante-3.1-air-VL",
@@ -532,9 +531,6 @@ export const availability = {
   },
   "liquid/lfm-3-1.7b:free": {
     "openrouter": "liquid/lfm-3-1.7b:free",
-  },
-  "mancer/weaver": {
-    "openrouter": "mancer/weaver",
   },
   "meta-llama/llama-3.1-70b-instruct": {
     "huggingface": "meta-llama/Llama-3.1-70B-Instruct",
@@ -663,9 +659,6 @@ export const availability = {
     "mistral": "codestral-2508",
     "openrouter": "mistralai/codestral-2508",
   },
-  "mistralai/devstral-2512": {
-    "openrouter": "mistralai/devstral-2512",
-  },
   "mistralai/ministral-14b-2512": {
     "openrouter": "mistralai/ministral-14b-2512",
   },
@@ -674,12 +667,6 @@ export const availability = {
   },
   "mistralai/ministral-8b-2512": {
     "openrouter": "mistralai/ministral-8b-2512",
-  },
-  "mistralai/mistral-large": {
-    "openrouter": "mistralai/mistral-large",
-  },
-  "mistralai/mistral-large-2407": {
-    "openrouter": "mistralai/mistral-large-2407",
   },
   "mistralai/mistral-large-2512": {
     "mistral": "mistral-large-2512",
@@ -695,9 +682,6 @@ export const availability = {
     "openrouter": "mistralai/mistral-nemo",
     "vercel": "mistral/mistral-nemo",
   },
-  "mistralai/mistral-saba": {
-    "openrouter": "mistralai/mistral-saba",
-  },
   "mistralai/mistral-small-24b-instruct-2501": {
     "deepinfra": "mistralai/Mistral-Small-24B-Instruct-2501",
     "openrouter": "mistralai/mistral-small-24b-instruct-2501",
@@ -711,9 +695,6 @@ export const availability = {
   },
   "mistralai/mistral-small-3.2-24b-instruct": {
     "openrouter": "mistralai/mistral-small-3.2-24b-instruct",
-  },
-  "mistralai/mixtral-8x22b-instruct": {
-    "openrouter": "mistralai/mixtral-8x22b-instruct",
   },
   "mistralai/pixtral-large-2502": {
     "amazon-bedrock": "mistral.pixtral-large-2502-v1:0",
@@ -822,15 +803,6 @@ export const availability = {
   },
   "nvidia/nemotron-3.5-super-vl:free": {
     "openrouter": "nvidia/nemotron-3.5-super-vl:free",
-  },
-  "openai/gpt-3.5-turbo-0613": {
-    "openrouter": "openai/gpt-3.5-turbo-0613",
-  },
-  "openai/gpt-3.5-turbo-16k": {
-    "openrouter": "openai/gpt-3.5-turbo-16k",
-  },
-  "openai/gpt-4": {
-    "openrouter": "openai/gpt-4",
   },
   "openai/gpt-4.1": {
     "azure": "gpt-4.1",
@@ -1399,6 +1371,7 @@ export const availability = {
   "qwen/qwen4-35b-a3b": {
     "alibaba": { id: "qwen4-35b-a3b", narrows: { context: 1000000 } },
     "huggingface": { id: "Qwen/Qwen4-35B-A3B", narrows: { drops: ["video"] } },
+    "novita-ai": { id: "qwen/qwen4-35b-a3b", narrows: { context: 1000000 } },
     "openrouter": "qwen/qwen4-35b-a3b",
     "vercel": { id: "alibaba/qwen4-35b-a3b", narrows: { context: 1000000, drops: ["video"] } },
   },
@@ -1462,6 +1435,10 @@ export const availability = {
     "openrouter": "scaledown/toolcall:free",
     "vercel": "scaledown/toolcall",
   },
+  "stealth/tinsel-alpha": {
+    "openrouter": "stealth/tinsel-alpha",
+    "vercel": { id: "stealth/tinsel-alpha", narrows: { drops: ["video", "audio"] } },
+  },
   "stepfun/step-3.7-flash": {
     "novita-ai": "stepfun/step-3.7-flash",
     "openrouter": "stepfun/step-3.7-flash",
@@ -1469,6 +1446,7 @@ export const availability = {
     "vercel": { id: "stepfun/step-3.7-flash", narrows: { drops: ["video"] } },
   },
   "stepfun/step-5": {
+    "novita-ai": { id: "stepfun/step-5", narrows: { context: 1000000 } },
     "openrouter": "stepfun/step-5",
     "stepfun": { id: "step-5", narrows: { context: 1000000 } },
     "togetherai": { id: "stepfun-ai/Step-5", narrows: { drops: ["video"] } },
@@ -1548,10 +1526,6 @@ export const availability = {
   },
   "tngtech/deepseek-r1t2-chimera": {
     "openrouter": "tngtech/deepseek-r1t2-chimera",
-  },
-  "undi95/remm-slerp-l2-13b": {
-    "huggingface": "Undi95/ReMM-SLERP-L2-13B",
-    "openrouter": "undi95/remm-slerp-l2-13b",
   },
   "upstage/solar-mini-4-5": {
     "openrouter": "upstage/solar-mini-4-5",
@@ -1751,6 +1725,8 @@ export const availability = {
     "openrouter": "z-ai/glm-5.3-prime",
   },
   "z-ai/glm-5.4": {
+    "alibaba": { id: "glm-5.4", narrows: { drops: ["video"] } },
+    "amazon-bedrock": { id: "us.zai.glm-5.4", narrows: { context: 1000000 } },
     "baseten": "zai-org/GLM-5.4",
     "friendli": "zai-org/GLM-5.4",
     "nebius": { id: "zai-org/GLM-5.4", narrows: { drops: ["image", "video"] } },

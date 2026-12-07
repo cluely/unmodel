@@ -204,8 +204,8 @@ const TABLE: Readonly<Record<string, Capability>> = {
   },
 
   // ---- Revana, a second router ---------------------------------------------
-  // Four models, one body (`{ model, input }`, on the route every Revana media
-  // model shares) and therefore one row four times: the facts below are the
+  // Five models, one body (`{ model, input }`, on the route every Revana media
+  // model shares) and therefore one row five times: the facts below are the
   // WIRE's, not a model's. Every one takes a still — Revana has no catalogued
   // performer to name instead — every one takes a `seed`, and none takes
   // inline bytes, because Revana fetches each reference itself.
@@ -221,6 +221,16 @@ const TABLE: Readonly<Record<string, Capability>> = {
   },
   "revana/kling-avatar-std": {
     ref: "revana/kling-avatar-std",
+    url: "https://api.revana.si/v1/generations",
+    imageAt: "input.image_url",
+    inline: "unsupported",
+    image: "required",
+    audio: { at: "input.audio_url", support: "native" },
+    seed: "native",
+    seedAt: "input.seed",
+  },
+  "revana/longcat-avatar-1.6": {
+    ref: "revana/longcat-avatar-1.6",
     url: "https://api.revana.si/v1/generations",
     imageAt: "input.image_url",
     inline: "unsupported",
@@ -321,10 +331,10 @@ test("the pack registers exactly five providers", () => {
  * field the type reads is the same one the adapter reads, so a drift between
  * "what compiles" and "what the editor offers" is not expressible.
  */
-test("thirteen endpoints take a still and two take a catalogued performer", () => {
+test("fourteen endpoints take a still and two take a catalogued performer", () => {
   const still = rows.filter(([, row]) => row.image === "required");
   const preset = rows.filter(([, row]) => row.image === "forbidden");
-  expect(still).toHaveLength(13);
+  expect(still).toHaveLength(14);
   expect(preset).toHaveLength(2);
   for (const [, row] of still) {
     expect([...(ROWS[bare(row.ref)]?.sources ?? [])]).toEqual(["image"]);

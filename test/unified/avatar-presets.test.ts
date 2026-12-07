@@ -63,8 +63,8 @@ test("the sweep covers the whole roster", () => {
   expect(syncRefs).toHaveLength(1);
   expect(veedRefs).toHaveLength(1);
   expect(heygenRefs).toHaveLength(1);
-  expect(revanaRefs).toHaveLength(4);
-  expect(refs).toHaveLength(15);
+  expect(revanaRefs).toHaveLength(5);
+  expect(refs).toHaveLength(16);
 });
 
 /**

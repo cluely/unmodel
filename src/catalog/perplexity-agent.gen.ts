@@ -421,7 +421,7 @@ export const models = {
     toolCall: true,
     temperature: false,
     openWeights: false,
-    knowledge: "2024-05-30",
+    knowledge: "2024-05-31",
     releaseDate: "2025-08-07",
     lastUpdated: "2025-08-07",
     status: "deprecated",

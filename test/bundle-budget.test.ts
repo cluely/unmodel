@@ -291,8 +291,12 @@ const BUDGET_KIB: Readonly<Record<string, number>> = {
    * 89.0 measured, 2026-11-12: eight more per-model surfaces (Veo 3.1 Fast /
    * Lite, Seedance 2.5 draft-complete, the Wan 3.0 reference routes); 98 is
    * 89.0 × 1.1, the same multiple as every row above.
+   *
+   * 104.8 measured, 2026-12-07 (macOS; confirm on Linux CI): five HappyWan
+   * routes (`alibaba/happywan/*`) plus the `video` field and `requiredAnyOf`
+   * checks; 116 is 104.8 × 1.1.
    */
-  atlascloud: 98,
+  atlascloud: 116,
   /**
    * `unmodel/revana` — 312.5 KiB measured at landing (macOS; an entry's
    * transitive bytes, which has matched the Linux figure on every row above —
@@ -981,8 +985,12 @@ const IMAGE_PACK_CATALOGS: string[] = ["src/catalog/google.gen.ts", "src/catalog
  * 3.6 KiB a ref. The cost is the roster's, and it grows with the weekly
  * refresh by design. None of the image half is here (asserted below). 1890 is
  * the measurement × 1.1.
+ *
+ * 1911.9 measured, 2026-12-07 (macOS; confirm on Linux CI): native Alibaba
+ * HappyWan / HappyWan Prime, ten fal HappyWan routes, five AtlasCloud HappyWan
+ * routes, and Revana `wan-4-preview`; 2105 is 1911.9 × 1.1.
  */
-const VIDEO_PACK_BUDGET_KIB = 1890;
+const VIDEO_PACK_BUDGET_KIB = 2105;
 
 /**
  * The two generated catalogs this pack legitimately reaches.
@@ -1252,8 +1260,12 @@ const MUSIC_PACK_BUDGET_KIB = 580;
  * platform-stable (upscale and 3d both run ~1.7% under their pins on Linux and
  * macOS alike), so 360 should hold; the declaration budget below is the one
  * with a recorded platform artefact.
+ *
+ * 364.9 measured, 2026-12-07 (macOS; confirm on Linux CI): fal's shared
+ * endpoint and pricing tables grew by ten HappyWan rows (+7.5 KiB across fal
+ * media packs); 402 is 364.9 × 1.1.
  */
-const SFX_PACK_BUDGET_KIB = 360;
+const SFX_PACK_BUDGET_KIB = 402;
 
 /** The two providers `unmodel/sfx`'s ready-made pack is allowed to reach. */
 const SFX_PACK_PROVIDERS: string[] = ["elevenlabs", "fal"];

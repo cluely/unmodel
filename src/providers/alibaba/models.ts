@@ -3,6 +3,7 @@
 // is `never` and AlibabaAudioModelId names only the qwen-omni chat ids), so
 // the DashScope video-synthesis and Qwen-TTS ids live here. Refresh from
 //   https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-api-reference   (wan3.0-video, wan3.0-video-prime)
+//   https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference (happywan, happywan-prime)
 //   https://www.alibabacloud.com/help/en/model-studio/wan-video-to-video-api-reference      (wan2.7 r2v)
 //   https://www.alibabacloud.com/help/en/model-studio/text-to-video-api-reference           (wan t2v ids + protocols)
 //   https://www.alibabacloud.com/help/en/model-studio/image-to-video-general-api-reference  (wan2.7 i2v)
@@ -16,8 +17,9 @@
 //   https://www.alibabacloud.com/help/en/model-studio/qwen-audio-tts-http-api (Qwen-Audio-TTS over HTTP)
 //   https://www.alibabacloud.com/help/en/model-studio/model-pricing   (USD list prices, Singapore tables)
 // (last checked 2026-08-24; the wan3.0 pair, wan2.7-r2v and HappyHorse 1.1
-// 480P rows 2026-11-12). This is the INTERNATIONAL platform; the China
-// (Beijing) deployment publishes different prices and extra ids.
+// 480P rows 2026-11-12; the HappyWan pair 2026-12-07). This is the
+// INTERNATIONAL platform; the China (Beijing) deployment publishes different
+// prices and extra ids.
 //
 // MODEL IDS: two of the video ids below — `wan2.7-t2v-2026-04-25` and
 // `wan2.7-i2v` — appear (as International, with USD rates) only on the
@@ -45,6 +47,11 @@
 //   ("both input and output videos are billed by video duration"); its
 //   `perVideoSecond` is the output rate, and ./video produces no estimate for
 //   it because the request does not carry either duration.
+// - `happywan` / `happywan-prime` bill "input video duration × input unit
+//   price + output video duration × output unit price"; "If no input video is
+//   provided, only the output video duration is billed". `perVideoSecond` is
+//   the 1080P OUTPUT rate; ./video withholds the estimate when the request
+//   carries a `reference_video` or leaves `duration` at its smart default (-1).
 // - TTS is quoted per 10,000 input characters (output audio is free):
 //   qwen3-tts-flash $0.10/10K → $10 per 1M characters ($0.10 / 10_000 ×
 //   1_000_000); qwen3-tts-flash-realtime $0.13/10K → $13/M;
@@ -107,6 +114,33 @@ export const videoModels = {
     id: "wan3.0-video-prime",
     name: "Wan 3.0 Video Prime",
     family: "wan3.0",
+    ...VIDEO,
+    modalities: { input: ["text", "image", "video", "audio"], output: ["video"] },
+    cost: { perVideoSecond: 0.28 },
+  },
+  // HappyWan all-in-one (t2v / i2v / reference / edit / extend through one
+  // `media` array). Pricing page, Singapore (2026-12-07): "happywan | 480P |
+  // $0.05/ s | $0.05/ s | None | 720P | $0.1/ s | $0.1/ s | None | 1080P |
+  // $0.2/ s | $0.2/ s | None" (input | output | free quota) → default-config
+  // (1080P) output rate 0.2.
+  "happywan": {
+    id: "happywan",
+    name: "HappyWan",
+    family: "happywan",
+    ...VIDEO,
+    modalities: { input: ["text", "image", "video", "audio"], output: ["video"] },
+    cost: { perVideoSecond: 0.2 },
+  },
+  // "`happywan-prime`: The fast version, which completes tasks faster and has
+  // the same capabilities as the standard version" (happywan reference,
+  // checked 2026-12-07). Pricing page, Singapore (2026-12-07): "happywan-prime
+  // | 480P | $0.0408/ s | $0.068/ s | None | 720P | $0.084/ s | $0.14/ s |
+  // None | 1080P | $0.168/ s | $0.28/ s | None" → default-config (1080P)
+  // output rate 0.28.
+  "happywan-prime": {
+    id: "happywan-prime",
+    name: "HappyWan Prime",
+    family: "happywan",
     ...VIDEO,
     modalities: { input: ["text", "image", "video", "audio"], output: ["video"] },
     cost: { perVideoSecond: 0.28 },

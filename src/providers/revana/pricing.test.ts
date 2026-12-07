@@ -53,6 +53,21 @@ describe("revanaCostUSD", () => {
     expect(revanaCostUSD(nemesis, shape, { resolution: "720p", duration: 5 })).toBeUndefined();
   });
 
+  test("a first frame is priced at `firstFrameUsd` — and second names reach it", () => {
+    const price: RevanaListedPrice = {
+      unit: "per_second",
+      usd: { "720p": 0.21, "720p+video_input": 0.15 },
+      firstFrameUsd: { "720p": 0.25 },
+    };
+    const shape: RevanaModelShape = { ...VIDEO, audio: undefined };
+    const frame = "https://example.com/a.jpg";
+    expect(revanaCostUSD(price, shape, { resolution: "720p", duration: 4 })).toBe(0.84);
+    expect(revanaCostUSD(price, shape, { resolution: "720p", duration: 4, image_url: frame })).toBe(1);
+    expect(revanaCostUSD(price, shape, { resolution: "720p", duration: 4, first_frame_url: frame })).toBe(1);
+    // References are not a first frame.
+    expect(revanaCostUSD(price, shape, { resolution: "720p", duration: 4, image_urls: [frame] })).toBe(0.84);
+  });
+
   test("a per-job fee is added once", () => {
     const price: RevanaListedPrice = {
       unit: "per_second",

@@ -337,6 +337,90 @@ describe("alibaba.video input rules", () => {
     }
   });
 
+  test("HappyWan takes prompt OR media: frames or references, never both", () => {
+    for (const model of ["happywan", "happywan-prime"]) {
+      expect(video.safe({ model, input: { prompt: "hi" } }).ok, model).toBe(true);
+      const neither = video.safe({ model, input: {} });
+      expect(neither.ok, model).toBe(false);
+      if (!neither.ok) expect(neither.errors[0]?.path).toEqual(["input"]);
+      expect(
+        video.safe({
+          model,
+          input: {
+            media: [
+              { type: "first_frame", url: IMAGE },
+              { type: "last_frame", url: IMAGE },
+            ],
+          },
+        }).ok,
+        model,
+      ).toBe(true);
+      // References combine freely.
+      expect(
+        video.safe({
+          model,
+          input: {
+            prompt: "Image 1 sings Audio 1 in Video 1's room",
+            media: [
+              { type: "reference_image", url: IMAGE },
+              { type: "reference_video", url: CLIP },
+              { type: "reference_audio", url: "https://cdn.example/a.mp3" },
+            ],
+          },
+        }).ok,
+        model,
+      ).toBe(true);
+      for (const type of ["reference_image", "reference_video", "reference_audio"] as const) {
+        const mixed = video.safe({
+          model,
+          input: {
+            media: [
+              { type: "first_frame", url: IMAGE },
+              { type, url: CLIP },
+            ],
+          },
+        });
+        expect(mixed.ok, `${model} first_frame + ${type}`).toBe(false);
+        if (!mixed.ok) {
+          expect(mixed.errors.map((e) => e.code)).toEqual(["invalid_shape"]);
+          expect(mixed.errors[0]?.path).toEqual(["input", "media"]);
+        }
+      }
+    }
+  });
+
+  test("HappyWan caps: 50 reference images, 10 clips, 10 audio; no file/link, negative_prompt or audio_url", () => {
+    const of = (type: string, n: number) => Array.from({ length: n }, () => ({ type, url: IMAGE }));
+    const ok = (input: Record<string, unknown>) => safeUnchecked({ model: "happywan", input }).ok;
+    expect(ok({ media: of("reference_image", 50) })).toBe(true);
+    expect(ok({ media: of("reference_image", 51) })).toBe(false);
+    expect(ok({ media: [...of("reference_video", 10), ...of("reference_audio", 10)] })).toBe(true);
+    expect(ok({ media: of("reference_video", 11) })).toBe(false);
+    expect(ok({ media: of("reference_audio", 11) })).toBe(false);
+    expect(ok({ media: of("first_frame", 2) })).toBe(false);
+    // wan3.0 types HappyWan does not document.
+    for (const type of ["file", "link"]) {
+      const r = safeUnchecked({ model: "happywan", input: { media: [{ type, url: IMAGE }] } });
+      expect(r.ok, type).toBe(false);
+      if (!r.ok) expect(r.errors[0]?.path).toEqual(["input", "media", 0, "type"]);
+    }
+    expect(ok({ prompt: "hi", negative_prompt: "blurry" })).toBe(false);
+    expect(ok({ prompt: "hi", audio_url: "https://cdn.example/a.mp3" })).toBe(false);
+  });
+
+  test("a HappyWan prompt over 25,000 characters warns: the excess is truncated, not refused", () => {
+    expect(video.safe({ model: "happywan", input: { prompt: "x".repeat(25000) } }).warnings).toEqual(
+      [],
+    );
+    const r = video.safe({ model: "happywan-prime", input: { prompt: "x".repeat(25001) } });
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.warnings.map((w) => w.code)).toEqual(["over_output_limit"]);
+      expect(r.warnings[0]?.meta?.truncated).toBe(true);
+      expect(r.warnings[0]?.meta?.limitCharacters).toBe(25000);
+    }
+  });
+
   test("wan2.7-r2v caps reference images + reference videos at 5 combined", () => {
     const media = [
       ...Array.from({ length: 3 }, () => ({ type: "reference_image" as const, url: IMAGE })),
@@ -565,6 +649,89 @@ describe("alibaba.video parameters rules", () => {
     ).toBe(true);
   });
 
+  test("HappyWan: duration 2–45 or -1, the wan3 ratio list, and three parameters of its own", () => {
+    const ok = (model: string, parameters: Record<string, unknown>) =>
+      safeUnchecked({ model, input: { prompt: "hi" }, parameters }).ok;
+    for (const model of ["happywan", "happywan-prime"]) {
+      expect(ok(model, { duration: 45, resolution: "480P", ratio: "21:9" }), model).toBe(true);
+      expect(ok(model, { duration: 2 }), model).toBe(true);
+      expect(ok(model, { duration: -1, ratio: "adaptive" }), model).toBe(true);
+      expect(ok(model, { duration: 46 }), model).toBe(false);
+      expect(ok(model, { duration: 1 }), model).toBe(false);
+      expect(ok(model, { ratio: "9:21" }), model).toBe(false);
+      expect(
+        ok(model, { audio: false, watermark: true, return_last_frame: true, output_format: "mov" }),
+        model,
+      ).toBe(true);
+      expect(ok(model, { output_format: "webm" }), model).toBe(false);
+      const extend = safeUnchecked({ model, input: { prompt: "hi" }, parameters: { prompt_extend: true } });
+      expect(extend.ok, model).toBe(false);
+      if (!extend.ok) expect(extend.errors[0]?.code).toBe("unsupported_param");
+    }
+    for (const field of ["reference_task_type", "return_last_frame", "output_format"] as const) {
+      const value = { reference_task_type: "auto", return_last_frame: true, output_format: "mp4" }[field];
+      const r = safeUnchecked({
+        model: "wan3.0-video",
+        input: { prompt: "hi" },
+        parameters: { [field]: value },
+      });
+      expect(r.ok, field).toBe(false);
+      if (!r.ok) {
+        expect(r.errors[0]?.code, field).toBe("unsupported_param");
+        expect(r.errors[0]?.path, field).toEqual(["parameters", field]);
+      }
+    }
+  });
+
+  test("HappyWan reference_task_type: edit/extend need a reference video and an adaptive ratio", () => {
+    const run = (
+      media: Array<{ type: string; url: string }> | undefined,
+      parameters: Record<string, unknown>,
+    ) => safeUnchecked({ model: "happywan", input: { prompt: "hi", media }, parameters });
+    const clip = { type: "reference_video", url: CLIP };
+
+    expect(run([clip], { reference_task_type: "edit", duration: -1, ratio: "adaptive" }).ok).toBe(true);
+    const editNoClip = run([{ type: "reference_image", url: IMAGE }], { reference_task_type: "edit" });
+    expect(editNoClip.ok).toBe(false);
+    if (!editNoClip.ok) {
+      expect(editNoClip.errors[0]?.path).toEqual(["parameters", "reference_task_type"]);
+    }
+    const editDuration = run([clip], { reference_task_type: "edit", duration: 10 });
+    expect(editDuration.ok).toBe(false);
+    if (!editDuration.ok) {
+      expect(editDuration.errors[0]?.path).toEqual(["parameters", "duration"]);
+      expect(editDuration.errors[0]?.meta?.allowed).toEqual([-1]);
+    }
+
+    // Extend pairs a clip with reference images and audio (the page's own
+    // media-combinations table) and takes an explicit duration.
+    expect(
+      run(
+        [clip, { type: "reference_image", url: IMAGE }, { type: "reference_audio", url: "https://cdn.example/a.mp3" }],
+        { reference_task_type: "extend", duration: 10 },
+      ).ok,
+    ).toBe(true);
+    for (const taskType of ["edit", "extend"]) {
+      const r = run([clip], { reference_task_type: taskType, ratio: "16:9" });
+      expect(r.ok, taskType).toBe(false);
+      if (!r.ok) expect(r.errors[0]?.path, taskType).toEqual(["parameters", "ratio"]);
+    }
+
+    // "For text-to-video and image-to-video tasks, reference_task_type must be auto."
+    expect(run(undefined, { reference_task_type: "auto" }).ok).toBe(true);
+    expect(run(undefined, { reference_task_type: "reference" }).ok).toBe(false);
+    expect(run([{ type: "first_frame", url: IMAGE }], { reference_task_type: "reference" }).ok).toBe(
+      false,
+    );
+    expect(
+      run([{ type: "reference_audio", url: "https://cdn.example/a.mp3" }], {
+        reference_task_type: "reference",
+        ratio: "16:9",
+        duration: 20,
+      }).ok,
+    ).toBe(true);
+  });
+
   test("seed outside [0, 2147483647] is invalid_shape", () => {
     const r = safeUnchecked({
       model: "wan2.7-t2v",
@@ -648,13 +815,50 @@ describe("alibaba.video pricing (Singapore USD tables, 2026-08-24)", () => {
     expect(videoModels["wan3.0-video-prime"].cost?.perVideoSecond).toBeCloseTo(0.28, 10);
     expect(videoModels["wan2.7-r2v"].cost?.perVideoSecond).toBeCloseTo(0.15, 10);
     expect(videoModels["wan3.0-video"].cost?.perVideoSecond).toBeCloseTo(0.2, 10);
+    expect(videoModels.happywan.cost?.perVideoSecond).toBeCloseTo(0.2, 10);
+    expect(videoModels["happywan-prime"].cost?.perVideoSecond).toBeCloseTo(0.28, 10);
   });
 
   test("every catalogued video model produces an estimate unless its bill depends on the input", () => {
     for (const model of Object.keys(videoModels)) {
       if (model === "happyhorse-1.0-video-edit") continue;
-      expect(videoPriceUSD(model), model).toBeGreaterThan(0);
+      // Smart duration (-1) is HappyWan's default; an explicit length prices.
+      const parameters = VIDEO_MODEL_RULES[model]?.defaultDuration === -1 ? { duration: 5 } : {};
+      expect(videoPriceUSD(model, parameters), model).toBeGreaterThan(0);
     }
+  });
+
+  test("HappyWan prices an explicit duration at the output rate, and nothing it cannot know", () => {
+    // 1080P (default) output: $0.2/s standard, $0.28/s prime.
+    expect(videoPriceUSD("happywan", { duration: 10 })).toBeCloseTo(2, 10);
+    expect(videoPriceUSD("happywan-prime", { duration: 10 })).toBeCloseTo(2.8, 10);
+    expect(videoPriceUSD("happywan", { resolution: "480P", duration: 10 })).toBeCloseTo(0.5, 10);
+    expect(videoPriceUSD("happywan-prime", { resolution: "720P", duration: 5 })).toBeCloseTo(0.7, 10);
+    // The default is smart duration: the length is decided at run time.
+    expect(videoPriceUSD("happywan")).toBeUndefined();
+    expect(videoPriceUSD("happywan", { duration: -1 })).toBeUndefined();
+    // Reference images and audio are not billed; an input video is.
+    expect(
+      videoPriceUSD("happywan", { duration: 10 }, { media: [{ type: "reference_image", url: IMAGE }] }),
+    ).toBeCloseTo(2, 10);
+    expect(
+      videoPriceUSD("happywan", { duration: 10 }, { media: [{ type: "reference_video", url: CLIP }] }),
+    ).toBeUndefined();
+
+    const withClip = video.safe({
+      model: "happywan-prime",
+      input: { prompt: "Video 1, extended", media: [{ type: "reference_video", url: CLIP }] },
+      parameters: { duration: 10, reference_task_type: "extend" },
+    });
+    expect(withClip.ok).toBe(true);
+    if (withClip.ok) expect(withClip.estimate.costUSD).toBeUndefined();
+    const textOnly = video.safe({
+      model: "happywan-prime",
+      input: { prompt: "hi" },
+      parameters: { duration: 10, resolution: "480P" },
+    });
+    expect(textOnly.ok).toBe(true);
+    if (textOnly.ok) expect(textOnly.estimate.costUSD).toBeCloseTo(0.68, 10);
   });
 
   test("the throwing form throws UnmodelValidationError", () => {
@@ -722,5 +926,63 @@ describe("alibaba video through unmodel/video", () => {
     });
     expect(imageOnly.ok).toBe(false);
     if (!imageOnly.ok) expect(imageOnly.errors[0]?.code).toBe("unsupported_capability");
+  });
+
+  test("happywan serves every route; a video is a reference clip and its extras nest under parameters", () => {
+    const r = unifiedVideo.safe({
+      model: "alibaba/happywan",
+      prompt: "Extend Video 1 by ten seconds",
+      video: { url: CLIP },
+      duration: 10,
+      reference_task_type: "extend",
+      return_last_frame: true,
+      output_format: "mov",
+    });
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.params.input.media).toEqual([{ type: "reference_video", url: CLIP }]);
+      expect(r.params.parameters).toEqual({
+        duration: 10,
+        reference_task_type: "extend",
+        return_last_frame: true,
+        output_format: "mov",
+      });
+      expect(r.estimate.costUSD).toBeUndefined();
+    }
+
+    const frame = unifiedVideo.safe({
+      model: "alibaba/happywan-prime",
+      image: { url: IMAGE },
+      resolution: "720p",
+      aspectRatio: "21:9",
+      duration: 45,
+    });
+    expect(frame.ok).toBe(true);
+    if (frame.ok) {
+      expect(frame.params.input.media).toEqual([{ type: "first_frame", url: IMAGE }]);
+      expect(frame.params.parameters).toEqual({ duration: 45, resolution: "720P", ratio: "21:9" });
+      expect(frame.estimate.costUSD).toBeCloseTo(6.3, 10);
+    }
+
+    const negative = unifiedVideo.safe({
+      model: "alibaba/happywan",
+      prompt: "hi",
+      negativePrompt: "blurry",
+    });
+    expect(negative.ok).toBe(false);
+    if (!negative.ok) expect(negative.errors[0]?.code).toBe("unsupported_param");
+  });
+
+  test("a HappyWan extra on wan3.0 is refused, naming the models that take it", () => {
+    const r = unifiedVideo.safe({
+      model: "alibaba/wan3.0-video",
+      prompt: "hi",
+      output_format: "mov",
+    } as Parameters<typeof unifiedVideo.safe>[0]);
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.errors[0]?.code).toBe("unsupported_param");
+      expect(r.errors[0]?.meta?.models).toEqual(["happywan", "happywan-prime"]);
+    }
   });
 });

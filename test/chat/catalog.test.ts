@@ -31,11 +31,11 @@ import { chatProfiles } from "../../src/catalog/chat-profiles.gen";
 const MESSAGES = [{ role: "user" as const, content: "hi" }];
 
 /**
- * `openrouter/mancer/weaver`: no tool calling, no structured output,
- * not a reasoning model, text input only, 6000-token output ceiling, 8000-token
+ * `openrouter/tencent/hy-mt2-1.8b`: no tool calling, no structured output,
+ * not a reasoning model, text input only, 4096-token output ceiling, 8192-token
  * context window. Exercises every model-dependent capability and limit check.
  */
-const LEGACY = "openrouter/mancer/weaver";
+const LEGACY = "openrouter/tencent/hy-mt2-1.8b";
 /** Deprecated OpenAI model for deprecation-warning coverage. */
 const DEPRECATED = "openai/gpt-4o";
 
@@ -214,7 +214,7 @@ describe("capability checks", () => {
     if (outcome.ok) return;
     const issue = outcome.errors.find((e) => e.code === "over_output_limit");
     expect(issue?.path).toEqual(["maxOutputTokens"]);
-    expect(issue?.meta).toEqual({ value: 8192, limit: 6000 });
+    expect(issue?.meta).toEqual({ value: 8192, limit: 4096 });
   });
 });
 
@@ -232,7 +232,7 @@ describe("estimation, context and budget", () => {
   });
 
   test("a prompt past the context window errors", () => {
-    // mancer/weaver's window is 8000 tokens; the heuristic is ~4 chars/token.
+    // tencent/hy-mt2-1.8b's window is 8192 tokens; the heuristic is ~4 chars/token.
     const outcome = chat.safe({
       model: LEGACY,
       messages: [{ role: "user", content: "x".repeat(4 * 10_000) }],
@@ -240,7 +240,7 @@ describe("estimation, context and budget", () => {
     expect(outcome.ok).toBe(false);
     if (outcome.ok) return;
     const issue = outcome.errors.find((e) => e.code === "over_context");
-    expect(issue?.meta?.["limit"]).toBe(8000);
+    expect(issue?.meta?.["limit"]).toBe(8192);
     // An estimate finding still has to say *where*: `(root)` tells a caller
     // nothing about what to shorten.
     expect(issue?.path).toEqual(["messages"]);

@@ -394,7 +394,7 @@ npx unmodel validate unified.stt transcription.json --json
 | `unmodel/anthropic` | chat (`/v1/messages`) |
 | `unmodel/google` | chat, image (Imagen), video (Veo), music (Lyria), tts, stt |
 | `unmodel/xai` | chat, image, video (Grok Imagine) |
-| `unmodel/alibaba` | chat, tts (Qwen3-TTS), video (Wan) |
+| `unmodel/alibaba` | chat, tts (Qwen3-TTS), video (HappyWan / Wan / HappyHorse) |
 | `unmodel/minimax` | chat, tts, voice-clone, voice-design, video (Hailuo / H3) |
 | `unmodel/mistral` | chat, stt (Voxtral) |
 | `unmodel/stepfun` | chat, tts (StepAudio) |
@@ -404,10 +404,10 @@ npx unmodel validate unified.stt transcription.json --json
 
 | Subpath | Surfaces & coverage |
 | --- | --- |
-| `unmodel/fal` | 207 curated endpoints across 11 media verbs (`image`, `imageEdit`, `video`, `lipsync`, `avatar`, `upscale`, `threeD`, `tts`, `stt`, `music`, `sfx`) |
-| `unmodel/revana` | 249 models across 13 addresses (`chat`, `image`, `imageEdit`, `video`, `lipsync`, `avatar`, `upscale`, `tts`, `music`, `*Queue` webhooks, `verifyWebhook`) |
+| `unmodel/fal` | 217 curated endpoints across 11 media verbs (`image`, `imageEdit`, `video`, `lipsync`, `avatar`, `upscale`, `threeD`, `tts`, `stt`, `music`, `sfx`) |
+| `unmodel/revana` | 253 models across 13 addresses (`chat`, `image`, `imageEdit`, `video`, `lipsync`, `avatar`, `upscale`, `tts`, `music`, `*Queue` webhooks, `verifyWebhook`) |
 | `unmodel/higgsfield` | 24 image + 87 video routes (`image`, `imageEdit`, `video`, Soul / Cinema Studio / Genjutsu + hosted Seedance, Kling, Wan, Recraft, Ideogram, Soul ID training) |
-| `unmodel/atlascloud` | 36 video models on one route (Seedance, Wan, Veo) |
+| `unmodel/atlascloud` | 41 video models on one route (Seedance, Wan, HappyWan, Veo) |
 | `unmodel/openrouter` | chat (400+ models) |
 | `unmodel/vercel` | chat (Vercel AI Gateway) |
 | `unmodel/huggingface` | chat (HF Inference Router) |

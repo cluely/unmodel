@@ -1,0 +1,574 @@
+{
+  "metadata": {
+    "category": "video-to-video",
+    "date": "2026-12-07T16:50:32.887Z",
+    "description": "HappyWan Prime continues an existing video from a text prompt and optional image, video, and audio references. It returns the newly generated segment.",
+    "display_name": "HappyWan Prime",
+    "group": {
+      "key": "happy-wan-prime",
+      "label": "Extend Video"
+    },
+    "highlighted": false,
+    "is_favorited": null,
+    "kind": "inference",
+    "license_type": "commercial",
+    "model_url": "https://fal.run/alibaba/happy-wan/prime/extend-video",
+    "pinned": false,
+    "status": "active",
+    "tags": [
+      "video",
+      "extend-video",
+      "happy-wan"
+    ],
+    "thumbnail_url": "https://v3b.fal.media/files/b/0ab5619d/oDvpT5dpa3u8c4gTPl5s7.jpg",
+    "updated_at": "2026-12-07T17:34:42.546Z"
+  },
+  "openapi": {
+    "components": {
+      "schemas": {
+        "HappyWanPrimeExtendVideoInput": {
+          "description": "Standalone schema so an edit-only field is not published on extension.",
+          "properties": {
+            "audio": {
+              "default": true,
+              "description": "Include an audio track on the output video.",
+              "title": "Audio",
+              "type": "boolean"
+            },
+            "duration": {
+              "anyOf": [
+                {
+                  "maximum": 45,
+                  "minimum": 2,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": 5,
+              "description": "Length of the new segment in seconds. Null lets the model choose. The original clip is not included in the output, but its duration is still billed.",
+              "title": "Duration"
+            },
+            "enable_safety_checker": {
+              "default": true,
+              "description": "Enable fal content moderation for input and output. Disabling it requires account authorization; unauthorized requests are always checked. The upstream safety check cannot be disabled.",
+              "title": "Enable Safety Checker",
+              "type": "boolean"
+            },
+            "prompt": {
+              "description": "How to continue the video. The result is only the new segment, not the original clip.",
+              "examples": [
+                "Extend Video 1: the camera follows the subject indoors."
+              ],
+              "maxLength": 20000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "title": "Prompt",
+              "type": "string"
+            },
+            "reference_audio_urls": {
+              "description": "Up to 10 reference audio URLs (wav or mp3), each 2-45 seconds and at most 15 MB, totaling at most 45 seconds. Audio 1 is the first URL.",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10,
+              "title": "Reference Audio URLs",
+              "type": "array"
+            },
+            "reference_image_urls": {
+              "description": "Up to 50 reference image URLs. Image 1 is the first URL.",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 50,
+              "title": "Reference Image URLs",
+              "type": "array"
+            },
+            "reference_video_urls": {
+              "description": "Extra reference videos. Video 1 is video_url; these continue from Video 2. All clips together must total at most 45 seconds.",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 9,
+              "title": "Reference Video URLs",
+              "type": "array"
+            },
+            "resolution": {
+              "default": "1080p",
+              "description": "Output video resolution tier.",
+              "enum": [
+                "480p",
+                "720p",
+                "1080p"
+              ],
+              "title": "Resolution",
+              "type": "string"
+            },
+            "video_url": {
+              "description": "Video to extend. This is Video 1. The original clip is billed, and the output is only the newly generated segment.",
+              "title": "Video URL",
+              "type": "string"
+            }
+          },
+          "required": [
+            "prompt",
+            "video_url"
+          ],
+          "title": "HappyWanVideoExtensionInput",
+          "type": "object",
+          "x-fal-order-properties": [
+            "prompt",
+            "video_url",
+            "reference_image_urls",
+            "reference_video_urls",
+            "reference_audio_urls",
+            "resolution",
+            "duration",
+            "audio",
+            "enable_safety_checker"
+          ]
+        },
+        "HappyWanPrimeExtendVideoOutput": {
+          "properties": {
+            "duration": {
+              "description": "Generated video duration in seconds.",
+              "title": "Duration",
+              "type": "number"
+            },
+            "video": {
+              "$ref": "#/components/schemas/VideoFile",
+              "description": "The generated video file.",
+              "title": "Video"
+            }
+          },
+          "required": [
+            "video",
+            "duration"
+          ],
+          "title": "HappyWanOutput",
+          "type": "object",
+          "x-fal-order-properties": [
+            "video",
+            "duration"
+          ]
+        },
+        "QueueStatus": {
+          "properties": {
+            "cancel_url": {
+              "description": "The cancel url.",
+              "type": "string"
+            },
+            "logs": {
+              "additionalProperties": true,
+              "description": "The logs.",
+              "type": "object"
+            },
+            "metrics": {
+              "additionalProperties": true,
+              "description": "The metrics.",
+              "type": "object"
+            },
+            "queue_position": {
+              "description": "The queue position.",
+              "type": "integer"
+            },
+            "request_id": {
+              "description": "The request id.",
+              "type": "string"
+            },
+            "response_url": {
+              "description": "The response url.",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ],
+              "type": "string"
+            },
+            "status_url": {
+              "description": "The status url.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ],
+          "type": "object"
+        },
+        "VideoFile": {
+          "properties": {
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ],
+              "title": "Content Type"
+            },
+            "duration": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The duration of the video",
+              "title": "Duration"
+            },
+            "file_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "title": "File Name"
+            },
+            "file_size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ],
+              "title": "File Size"
+            },
+            "fps": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The FPS of the video",
+              "title": "Fps"
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The height of the video",
+              "title": "Height"
+            },
+            "num_frames": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The number of frames in the video",
+              "title": "Num Frames"
+            },
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url",
+              "type": "string"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The width of the video",
+              "title": "Width"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "VideoFile",
+          "type": "object",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height",
+            "fps",
+            "duration",
+            "num_frames"
+          ]
+        }
+      },
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "description": "Fal Key",
+          "in": "header",
+          "name": "Authorization",
+          "type": "apiKey"
+        }
+      }
+    },
+    "info": {
+      "description": "The OpenAPI schema for the fal-ai/happy-wan/prime/extend-video queue.",
+      "title": "Queue OpenAPI for fal-ai/happy-wan/prime/extend-video",
+      "version": "1.0.0",
+      "x-fal-metadata": {
+        "about": "Extend a video with Prime. The output is only the new segment.",
+        "documentationUrl": "https://fal.ai/models/fal-ai/happy-wan/prime/extend-video/api",
+        "endpointId": "fal-ai/happy-wan/prime/extend-video",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/happy-wan/prime/extend-video"
+      }
+    },
+    "openapi": "3.1.0",
+    "paths": {
+      "/fal-ai/happy-wan/prime/extend-video": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HappyWanPrimeExtendVideoInput"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              },
+              "description": "The request status."
+            }
+          }
+        }
+      },
+      "/fal-ai/happy-wan/prime/extend-video/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HappyWanPrimeExtendVideoOutput"
+                  }
+                }
+              },
+              "description": "Result of the request."
+            }
+          }
+        }
+      },
+      "/fal-ai/happy-wan/prime/extend-video/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "OK"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "OK"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request was in the queue. fal removed it from the queue."
+            },
+            "202": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "CANCELLATION_REQUESTED"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "CANCELLATION_REQUESTED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request is in progress. fal sent a cancellation signal to the runner."
+            },
+            "400": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "ALREADY_COMPLETED"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "ALREADY_COMPLETED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request is already complete."
+            },
+            "404": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "NOT_FOUND"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "NOT_FOUND"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request was not found, or you do not have access to it."
+            }
+          }
+        }
+      },
+      "/fal-ai/happy-wan/prime/extend-video/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            },
+            {
+              "in": "query",
+              "name": "logs",
+              "required": false,
+              "schema": {
+                "description": "Whether to include logs (`1`) in the response or not (`0`).",
+                "type": "number"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              },
+              "description": "The request status."
+            }
+          }
+        }
+      }
+    },
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ],
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ]
+  }
+}

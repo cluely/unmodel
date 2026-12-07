@@ -163,6 +163,7 @@ describe("duration", () => {
       "bytedance/seedance-2.0-fast/text-to-video",
       "alibaba/wan-3.0/text-to-video",
       "alibaba/wan-3.0-prime/text-to-video",
+      "alibaba/happywan/text-to-video",
     ]) {
       const result = safeUnchecked({ model, prompt: "hi", duration: -1 });
       expect(codes(result), model).toEqual([]);
@@ -176,7 +177,7 @@ describe("duration", () => {
     expect(noSentinel.ok).toBe(false);
     if (noSentinel.ok) return;
     expect(noSentinel.errors[0]).toMatchObject({ code: "invalid_enum_value", path: ["duration"] });
-    expect(noSentinel.errors[0]!.message).toContain("Seedance 2.x and Wan 3.0");
+    expect(noSentinel.errors[0]!.message).toContain("Seedance 2.x, Wan 3.0 and HappyWan");
     expect(noSentinel.errors[0]!.message).toContain("4–8 seconds");
     expect(codes(safeUnchecked({ model: "google/veo3.1/text-to-video", prompt: "p", duration: 6 })))
       .toEqual([]);
@@ -646,7 +647,7 @@ describe("degradation", () => {
 
 describe("the roster and its tables agree", () => {
   test("every curated id has a catalog row, a shape rule, a constraint row and a listed price", () => {
-    expect(Object.keys(models)).toHaveLength(36);
+    expect(Object.keys(models)).toHaveLength(41);
     for (const id of Object.keys(models)) {
       expect(videoShapeRules[id], `${id} shape rule`).toBeDefined();
       expect(videoConstraints[id], `${id} constraints`).toBeDefined();
@@ -655,7 +656,7 @@ describe("the roster and its tables agree", () => {
   });
 
   test("`unmodel/video` reaches every catalogued id but the wire-only draft completion", () => {
-    expect(MODELS).toHaveLength(35);
+    expect(MODELS).toHaveLength(40);
     for (const id of MODELS) {
       expect(videoModels[id as keyof typeof videoModels], `${id} catalog`).toBeDefined();
     }
@@ -1022,5 +1023,245 @@ describe("Seedance 2.5 Flash, Seedance 2.5 US, Seedance 2.0 US, and 2.0 Fast i2v
         }),
       ),
     ).toEqual(["unsupported_param@return_last_frame"]);
+  });
+});
+
+describe("HappyWan: one model behind five routes", () => {
+  const t2v = "alibaba/happywan/text-to-video";
+  const i2v = "alibaba/happywan/image-to-video";
+  const r2v = "alibaba/happywan/reference-to-video";
+  const edit = "alibaba/happywan/video-edit";
+  const extend = "alibaba/happywan/video-extend";
+  const AUDIO_URL = "https://example.com/voice.mp3";
+  const many = (url: string, length: number): string[] =>
+    Array.from({ length }, (_, index) => `${url}?${index}`);
+
+  test("each route validates its own minimal body, and the body is sent verbatim", () => {
+    expect(codes(safeUnchecked({ model: t2v, prompt: "p" }))).toEqual([]);
+    expect(codes(safeUnchecked({ model: i2v, image: IMAGE_URL }))).toEqual([]);
+    expect(codes(safeUnchecked({ model: r2v, prompt: "图1 walks", reference_images: [IMAGE_URL] }))).toEqual([]);
+    expect(codes(safeUnchecked({ model: extend, prompt: "向后延长", video: CLIP_URL }))).toEqual([]);
+
+    const result = safeUnchecked({
+      model: edit,
+      prompt: "去掉背景里的车",
+      video: CLIP_URL,
+      reference_images: [IMAGE_URL],
+      reference_audios: [AUDIO_URL],
+      resolution: "720p",
+      aspect_ratio: "auto",
+      duration: -1,
+      generate_audio: false,
+      output_format: "mov",
+      return_last_frame: true,
+      watermark: false,
+    });
+    expect(codes(result)).toEqual([]);
+    if (!result.ok) return;
+    expect(JSON.parse(JSON.stringify(result.params))).toEqual({
+      model: edit,
+      prompt: "去掉背景里的车",
+      video: CLIP_URL,
+      reference_images: [IMAGE_URL],
+      reference_audios: [AUDIO_URL],
+      resolution: "720p",
+      aspect_ratio: "auto",
+      duration: -1,
+      generate_audio: false,
+      output_format: "mov",
+      return_last_frame: true,
+      watermark: false,
+    });
+  });
+
+  test("`prompt` is required everywhere but the image route, which needs a frame instead", () => {
+    expect(codes(safeUnchecked({ model: t2v }))).toEqual(["invalid_shape@prompt"]);
+    expect(codes(safeUnchecked({ model: r2v, reference_images: [IMAGE_URL] }))).toEqual(["invalid_shape@prompt"]);
+    expect(codes(safeUnchecked({ model: edit, video: CLIP_URL }))).toEqual(["invalid_shape@prompt"]);
+    expect(codes(safeUnchecked({ model: extend, prompt: "p" }))).toEqual(["invalid_shape@video"]);
+    expect(codes(safeUnchecked({ model: edit, prompt: "p" }))).toEqual(["invalid_shape@video"]);
+    // "Provide image, last_image, or both." — a last frame alone is legal.
+    expect(codes(safeUnchecked({ model: i2v, last_image: IMAGE_URL }))).toEqual([]);
+    expect(codes(safeUnchecked({ model: i2v, image: IMAGE_URL, last_image: IMAGE_URL }))).toEqual([]);
+    const frameless = safeUnchecked({ model: i2v, prompt: "p" });
+    expect(codes(frameless)).toEqual(["invalid_shape@image"]);
+    if (frameless.ok) return;
+    expect(frameless.errors[0]!.message).toContain("at least one of `image`, `last_image`");
+  });
+
+  test("the reference route needs one reference of any kind, and audio alone counts", () => {
+    expect(codes(safeUnchecked({ model: r2v, prompt: "p", reference_audios: [AUDIO_URL] }))).toEqual([]);
+    expect(codes(safeUnchecked({ model: r2v, prompt: "p", reference_videos: [CLIP_URL] }))).toEqual([]);
+    expect(codes(safeUnchecked({ model: r2v, prompt: "p" }))).toEqual(["invalid_shape@reference_images"]);
+    // An empty array is not a reference.
+    expect(codes(safeUnchecked({ model: r2v, prompt: "p", reference_images: [] })))
+      .toEqual(["invalid_shape@reference_images"]);
+  });
+
+  test("the caps: 50 images, 10 clips, 10 audio clips", () => {
+    expect(codes(safeUnchecked({
+      model: r2v,
+      prompt: "p",
+      reference_images: many(IMAGE_URL, 50),
+      reference_videos: many(CLIP_URL, 10),
+      reference_audios: many(AUDIO_URL, 10),
+    }))).toEqual([]);
+    expect(codes(safeUnchecked({ model: r2v, prompt: "p", reference_images: many(IMAGE_URL, 51) })))
+      .toEqual(["unsupported_capability@reference_images"]);
+    expect(codes(safeUnchecked({ model: r2v, prompt: "p", reference_videos: many(CLIP_URL, 11) })))
+      .toEqual(["unsupported_capability@reference_videos"]);
+    expect(codes(safeUnchecked({ model: r2v, prompt: "p", reference_audios: many(AUDIO_URL, 11) })))
+      .toEqual(["unsupported_capability@reference_audios"]);
+    expect(codes(safeUnchecked({
+      model: extend,
+      prompt: "p",
+      video: CLIP_URL,
+      reference_images: many(IMAGE_URL, 51),
+    }))).toEqual(["unsupported_capability@reference_images"]);
+  });
+
+  test("edit and extend take ONE source `video`, never `reference_videos` or frames", () => {
+    for (const model of [edit, extend]) {
+      const clips = safeUnchecked({ model, prompt: "p", video: CLIP_URL, reference_videos: [CLIP_URL] });
+      expect(codes(clips), model).toEqual(["unsupported_param@reference_videos"]);
+      if (!clips.ok) expect(clips.errors[0]!.message).toContain("alibaba/happywan/reference-to-video");
+      expect(codes(safeUnchecked({ model, prompt: "p", video: CLIP_URL, image: IMAGE_URL })), model)
+        .toEqual(["unsupported_param@image"]);
+      expect(codes(safeUnchecked({ model, prompt: "p", video: CLIP_URL, reference_audios: [AUDIO_URL] })), model)
+        .toEqual([]);
+    }
+  });
+
+  test("`video` is edit's and extend's alone, on HappyWan and everywhere else", () => {
+    for (const body of [
+      { model: t2v, prompt: "p", video: CLIP_URL },
+      { model: r2v, prompt: "p", reference_images: [IMAGE_URL], video: CLIP_URL },
+      { model: "bytedance/seedance-2.5/reference-to-video", reference_images: [IMAGE_URL], video: CLIP_URL },
+      { model: "alibaba/wan-3.0/text-to-video", prompt: "p", video: CLIP_URL },
+      { model: "google/veo3.1/text-to-video", prompt: "p", video: CLIP_URL },
+      { model: "bytedance/seedance-2.5/draft-complete", draft_id: "d", video: CLIP_URL },
+    ]) {
+      expect(codes(safeUnchecked(body)), body.model).toEqual(["unsupported_param@video"]);
+    }
+  });
+
+  test("duration: 2–45 or -1, except video-edit, where -1 is the only member", () => {
+    for (const model of [t2v, extend]) {
+      const base = model === extend ? { model, prompt: "p", video: CLIP_URL } : { model, prompt: "p" };
+      expect(codes(safeUnchecked({ ...base, duration: 2 })), model).toEqual([]);
+      expect(codes(safeUnchecked({ ...base, duration: 45 })), model).toEqual([]);
+      expect(codes(safeUnchecked({ ...base, duration: -1 })), model).toEqual([]);
+      expect(codes(safeUnchecked({ ...base, duration: 1 })), model).toEqual(["invalid_enum_value@duration"]);
+      expect(codes(safeUnchecked({ ...base, duration: 46 })), model).toEqual(["invalid_enum_value@duration"]);
+    }
+    expect(codes(safeUnchecked({ model: edit, prompt: "p", video: CLIP_URL, duration: -1 }))).toEqual([]);
+    const fixed = safeUnchecked({ model: edit, prompt: "p", video: CLIP_URL, duration: 5 });
+    expect(codes(fixed)).toEqual(["invalid_enum_value@duration"]);
+    if (fixed.ok) return;
+    expect(fixed.errors[0]!.message).toContain("fixed to -1");
+    expect(fixed.errors[0]!.meta).toMatchObject({ allowed: [-1], value: 5 });
+  });
+
+  test("`aspect_ratio`: `auto` plus six shapes, `auto` alone on edit and extend", () => {
+    for (const aspect_ratio of ["auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"]) {
+      expect(codes(safeUnchecked({ model: t2v, prompt: "p", aspect_ratio })), aspect_ratio).toEqual([]);
+    }
+    expect(codes(safeUnchecked({ model: i2v, image: IMAGE_URL, aspect_ratio: "9:16" }))).toEqual([]);
+    expect(codes(safeUnchecked({ model: t2v, prompt: "p", aspect_ratio: "2:3" })))
+      .toEqual(["invalid_enum_value@aspect_ratio"]);
+    for (const model of [edit, extend]) {
+      expect(codes(safeUnchecked({ model, prompt: "p", video: CLIP_URL, aspect_ratio: "16:9" })), model)
+        .toEqual(["invalid_enum_value@aspect_ratio"]);
+    }
+    expect(video.constraintsFor(edit)[0]!.enums?.["aspect_ratio"]).toEqual(["auto"]);
+    // HappyWan spells it Veo's way, so Seedance's `ratio` is refused by name.
+    const ratio = safeUnchecked({ model: t2v, prompt: "p", ratio: "16:9" });
+    expect(codes(ratio)).toEqual(["unsupported_param@ratio"]);
+    if (!ratio.ok) expect(ratio.errors[0]!.message).toContain("HappyWan spell it `aspect_ratio`");
+  });
+
+  test("native 480p / 720p / 1080p only, and the delivery fields are HappyWan's", () => {
+    for (const resolution of ["480p", "720p", "1080p"]) {
+      expect(codes(safeUnchecked({ model: t2v, prompt: "p", resolution })), resolution).toEqual([]);
+    }
+    expect(codes(safeUnchecked({ model: t2v, prompt: "p", resolution: "1080p-esr" })))
+      .toEqual(["invalid_enum_value@resolution"]);
+    expect(codes(safeUnchecked({
+      model: i2v,
+      image: IMAGE_URL,
+      generate_audio: true,
+      output_format: "mp4",
+      return_last_frame: true,
+      watermark: true,
+    }))).toEqual([]);
+  });
+
+  test("no seed, no draft, no other family's fields", () => {
+    const seed = safeUnchecked({ model: t2v, prompt: "p", seed: 7 });
+    expect(codes(seed)).toEqual(["unsupported_param@seed"]);
+    if (!seed.ok) expect(seed.errors[0]!.message).toContain("Seed Not available");
+    expect(codes(safeUnchecked({ model: t2v, prompt: "p", draft: true }))).toEqual(["unsupported_param@draft"]);
+    expect(codes(safeUnchecked({ model: t2v, prompt: "p", audio: true }))).toEqual(["unsupported_param@audio"]);
+    expect(codes(safeUnchecked({ model: t2v, prompt: "p", negative_prompt: "x" })))
+      .toEqual(["unsupported_param@negative_prompt"]);
+    expect(codes(safeUnchecked({ model: r2v, prompt: "p", reference_images: [IMAGE_URL], omni_reference_task_type: "auto" })))
+      .toEqual(["unsupported_param@omni_reference_task_type"]);
+  });
+
+  test("unmodel/video: `aspectRatio` lands on `aspect_ratio`, and a last frame alone is an image request", () => {
+    expect(compile({
+      model: `atlascloud/${t2v}`,
+      prompt: "p",
+      aspectRatio: "21:9",
+      resolution: "720p",
+      duration: 45,
+      generate_audio: false,
+      output_format: "mov",
+    })).toEqual({
+      model: t2v,
+      prompt: "p",
+      aspect_ratio: "21:9",
+      resolution: "720p",
+      duration: 45,
+      generate_audio: false,
+      output_format: "mov",
+    });
+    expect(compile({ model: `atlascloud/${i2v}`, image: [{ url: IMAGE_URL, role: "last" }] }))
+      .toEqual({ model: i2v, last_image: IMAGE_URL });
+    expect(compile({ model: `atlascloud/${t2v}`, prompt: "p", seed: 1 })).toEqual(["unsupported_param@seed"]);
+  });
+
+  test("unmodel/video: the reference route takes clips as references, edit and extend as the source", () => {
+    expect(compile({
+      model: `atlascloud/${r2v}`,
+      prompt: "p",
+      image: [{ url: IMAGE_URL, role: "reference" }],
+      video: { url: CLIP_URL },
+    })).toEqual({ model: r2v, prompt: "p", reference_images: [IMAGE_URL], reference_videos: [CLIP_URL] });
+    expect(compile({
+      model: `atlascloud/${edit}`,
+      prompt: "p",
+      video: { url: CLIP_URL },
+      image: [{ url: IMAGE_URL, role: "reference" }],
+      resolution: "480p",
+    })).toEqual({ model: edit, prompt: "p", video: CLIP_URL, reference_images: [IMAGE_URL], resolution: "480p" });
+    expect(compile({ model: `atlascloud/${extend}`, prompt: "p", video: { url: CLIP_URL }, duration: 10 }))
+      .toEqual({ model: extend, prompt: "p", video: CLIP_URL, duration: 10 });
+    // The source clip decides the shape and, on edit, the length.
+    expect(compile({ model: `atlascloud/${extend}`, prompt: "p", video: { url: CLIP_URL }, aspectRatio: "16:9" }))
+      .toEqual(["unsupported_param@aspectRatio"]);
+    expect(compile({ model: `atlascloud/${edit}`, prompt: "p", video: { url: CLIP_URL }, duration: 5 }))
+      .toEqual(["invalid_enum_value@duration"]);
+    // A clip is not a text request.
+    expect(compile({ model: `atlascloud/${t2v}`, prompt: "p", video: { url: CLIP_URL } }))
+      .toEqual(["unsupported_capability@video"]);
+    expect(compile({ model: `atlascloud/${edit}`, prompt: "p" })).toEqual(["unsupported_capability@prompt"]);
+  });
+
+  test("its listed figure carries a unit, and still no row carries a cost", () => {
+    for (const id of [t2v, i2v, r2v, edit, extend]) {
+      expect(listedPrice(id), id).toEqual({ actual: 0.045, origin: 0.05, discount: 90 });
+      expect((videoModels[id as keyof typeof videoModels] as { cost?: unknown }).cost, id).toBeUndefined();
+    }
   });
 });

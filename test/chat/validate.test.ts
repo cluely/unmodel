@@ -284,7 +284,7 @@ describe("the compiled body terminates in the provider validator", () => {
     // `messages` is `messages` on chat-completions. "(compiled from
     // `messages`)" would read like a bug, so it is not emitted.
     const outcome = chat.safe({
-      model: "openrouter/mancer/weaver",
+      model: "openrouter/tencent/hy-mt2-1.8b",
       messages: [{ role: "user", content: "x".repeat(4 * 10_000) }],
     });
     expect(outcome.ok).toBe(false);
@@ -667,7 +667,7 @@ describe("severity overrides", () => {
 
   test("a layer-2 capability error can be demoted to a warning", () => {
     const params = {
-      model: "openrouter/mancer/weaver" as const,
+      model: "openrouter/tencent/hy-mt2-1.8b" as const,
       messages: MESSAGES,
       tools: { weather: { inputSchema: { type: "object" } } },
     };
@@ -692,10 +692,10 @@ describe("severity overrides", () => {
   });
 
   test("the tokenizer option reaches layer 4", () => {
-    // A tokenizer that counts one token per character blows an 8000-token
+    // A tokenizer that counts one token per character blows an 8192-token
     // window with a 10k-character prompt that the ~4 chars/token default fits.
     const params = {
-      model: "openrouter/mancer/weaver" as const,
+      model: "openrouter/tencent/hy-mt2-1.8b" as const,
       messages: [{ role: "user" as const, content: "x".repeat(10_000) }],
     };
     expect(chat.safe(params).ok).toBe(true);
@@ -711,7 +711,7 @@ describe("error aggregation in the throwing form", () => {
     let thrown: unknown;
     try {
       chat({
-        model: "openrouter/mancer/weaver",
+        model: "openrouter/tencent/hy-mt2-1.8b",
         messages: MESSAGES,
         // Three independent layer-2 failures.
         tools: { weather: { inputSchema: { type: "object" } } },

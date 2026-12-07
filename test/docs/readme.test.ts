@@ -242,8 +242,8 @@ describe("README.md provider directory & surface counts", () => {
     expect(voiceDesign.providers.length).toBe(4);
     expect(music.providers.length).toBe(6);
     expect(sfx.providers.length).toBe(2);
-    expect(FAL_ENDPOINTS.length).toBe(207);
-    expect(Object.keys(atlasModels).length).toBe(36);
+    expect(FAL_ENDPOINTS.length).toBe(217);
+    expect(Object.keys(atlasModels).length).toBe(41);
   });
 });
 

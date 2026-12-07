@@ -845,7 +845,7 @@ export const models = {
     lastUpdated: "2026-11-19",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 131072, output: 32768 },
-    cost: { input: 0.06, output: 0.18, cacheRead: 0.012 },
+    cost: { input: 0.12, output: 0.36, cacheRead: 0.024 },
   },
   "meta-llama/Llama-3.3-70B-Instruct-Turbo": {
     id: "meta-llama/Llama-3.3-70B-Instruct-Turbo",

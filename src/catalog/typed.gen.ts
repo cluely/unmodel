@@ -101,6 +101,7 @@ import * as gisooGen from "./gisoo.gen";
 import * as githubCopilotGen from "./github-copilot.gen";
 import * as gitlabGen from "./gitlab.gen";
 import * as gmicloudGen from "./gmicloud.gen";
+import * as gnaniGen from "./gnani.gen";
 import * as googleGen from "./google.gen";
 import * as googleVertexGen from "./google-vertex.gen";
 import * as googleVertexAnthropicGen from "./google-vertex-anthropic.gen";
@@ -435,6 +436,7 @@ export type ProviderId =
   | "github-copilot"
   | "gitlab"
   | "gmicloud"
+  | "gnani"
   | "google"
   | "google-vertex"
   | "google-vertex-anthropic"
@@ -777,6 +779,7 @@ export const catalogTyped = {
   "github-copilot": githubCopilotGen,
   "gitlab": gitlabGen,
   "gmicloud": gmicloudGen,
+  "gnani": gnaniGen,
   "google": googleGen,
   "google-vertex": googleVertexGen,
   "google-vertex-anthropic": googleVertexAnthropicGen,

@@ -28,7 +28,7 @@ export const models = {
     lastUpdated: "2026-12-01",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
-    cost: { input: 0.9, output: 2.7, cacheRead: 0.027 },
+    cost: { input: 0.8, output: 2.5, cacheRead: 0.03 },
   },
   "ByteDance-Seed/UI-TARS-1.5-7B": {
     id: "ByteDance-Seed/UI-TARS-1.5-7B",
@@ -76,7 +76,7 @@ export const models = {
     releaseDate: "2023-08-10",
     lastUpdated: "2023-08-10",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 8192, output: 3200 },
+    limit: { context: 4096, output: 3200 },
     cost: { input: 0.08, output: 0.11 },
   },
   "LiquidAI/LFM2.5-24B-A2B": {
@@ -94,6 +94,22 @@ export const models = {
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 128000, output: 128000 },
     cost: { input: 0.05, output: 0.7, cacheRead: 0.025 },
+  },
+  "LiquidAI/LFM3-1.7B": {
+    id: "LiquidAI/LFM3-1.7B",
+    name: "LFM3-1.7B",
+    family: "lfm",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-10-27",
+    lastUpdated: "2026-10-27",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 262144, output: 8192 },
+    cost: { input: 0.08, output: 0.2, cacheRead: 0.02 },
   },
   "MiniMaxAI/MiniMax-M2.5": {
     id: "MiniMaxAI/MiniMax-M2.5",
@@ -684,7 +700,7 @@ export const models = {
     lastUpdated: "2026-09-27",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
-    cost: { input: 0.25, output: 0.5, cacheRead: 0.025 },
+    cost: { input: 0.5, output: 1, cacheRead: 0.05 },
   },
   "XiaomiMiMo/MiMo-V2.6-Flash-RL": {
     id: "XiaomiMiMo/MiMo-V2.6-Flash-RL",
@@ -767,6 +783,22 @@ export const models = {
     limit: { context: 163840, output: 8192 },
     cost: { input: 0.32, output: 0.89 },
   },
+  "deepseek-ai/DeepSeek-V3-0324": {
+    id: "deepseek-ai/DeepSeek-V3-0324",
+    name: "DeepSeek V3 0324",
+    family: "deepseek",
+    attachment: false,
+    reasoning: false,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2025-03-24",
+    lastUpdated: "2025-03-24",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 131072, output: 131072 },
+    cost: { input: 1, output: 2.625, cacheRead: 0.02 },
+  },
   "deepseek-ai/DeepSeek-V3.1": {
     id: "deepseek-ai/DeepSeek-V3.1",
     name: "DeepSeek-V3.1",
@@ -831,7 +863,7 @@ export const models = {
     lastUpdated: "2026-07-31",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 384000 },
-    cost: { input: 0.07, output: 0.14, cacheRead: 0.014 },
+    cost: { input: 0.06, output: 0.18, cacheRead: 0.015 },
   },
   "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp": {
     id: "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
@@ -864,7 +896,7 @@ export const models = {
     lastUpdated: "2026-04-24",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 393216 },
-    cost: { input: 0.6153, output: 1.5075, cacheRead: 0.22 },
+    cost: { input: 0.75726, output: 1.5851, cacheRead: 0.21 },
   },
   "deepseek-ai/DeepSeek-V4-Pro-0813": {
     id: "deepseek-ai/DeepSeek-V4-Pro-0813",
@@ -1014,7 +1046,7 @@ export const models = {
     lastUpdated: "2026-04-02",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 32768 },
-    cost: { input: 0.0675, output: 0.225, cacheRead: 0.0375 },
+    cost: { input: 0.07, output: 0.24, cacheRead: 0.046 },
   },
   "google/gemma-4-31B-it": {
     id: "google/gemma-4-31B-it",
@@ -1094,7 +1126,7 @@ export const models = {
     lastUpdated: "2026-11-19",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 131072, output: 32768 },
-    cost: { input: 0.06, output: 0.18, cacheRead: 0.012 },
+    cost: { input: 0.12, output: 0.36, cacheRead: 0.024 },
   },
   "meta-llama/Llama-3.1-70B-Instruct": {
     id: "meta-llama/Llama-3.1-70B-Instruct",
@@ -1358,7 +1390,7 @@ export const models = {
     lastUpdated: "2026-10-23",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 1048576 },
-    cost: { input: 1.34, output: 6.7, cacheRead: 0.134 },
+    cost: { input: 0.253, output: 8.1, cacheRead: 0.18 },
   },
   "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16": {
     id: "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
@@ -1731,12 +1763,12 @@ export const models = {
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
-    cost: { input: 0.0356, output: 0.0815, cacheRead: 0.03 },
+    cost: { input: 0.0399, output: 0.0784, cacheRead: 0.03 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type HuggingfaceModelId = keyof typeof models;
-export type HuggingfaceTextModelId = "Amazon-FMR/Ergo" | "ByteDance-Seed/UI-TARS-1.5-7B" | "CohereLabs/command-a-plus-05-2026-bf16" | "Gryphe/MythoMax-L2-13b" | "LiquidAI/LFM2.5-24B-A2B" | "MiniMaxAI/MiniMax-M2.5" | "MiniMaxAI/MiniMax-M2.7" | "MiniMaxAI/MiniMax-M3" | "MiniMaxAI/MiniMax-M3.1-Flash" | "NousResearch/Hermes-4-405B" | "Qwen/Qwen2.5-72B-Instruct" | "Qwen/Qwen2.5-Coder-32B-Instruct" | "Qwen/Qwen2.5-VL-72B-Instruct" | "Qwen/Qwen3-14B" | "Qwen/Qwen3-235B-A22B-Instruct-2507" | "Qwen/Qwen3-30B-A3B" | "Qwen/Qwen3-30B-A3B-Instruct-2507" | "Qwen/Qwen3-32B" | "Qwen/Qwen3-Coder-30B-A3B-Instruct" | "Qwen/Qwen3-Coder-480B-A35B-Instruct" | "Qwen/Qwen3-Coder-Next" | "Qwen/Qwen3-Embedding-4B" | "Qwen/Qwen3-Embedding-8B" | "Qwen/Qwen3-Next-80B-A3B-Instruct" | "Qwen/Qwen3-VL-235B-A22B-Instruct" | "Qwen/Qwen3-VL-30B-A3B-Instruct" | "Qwen/Qwen3-VL-8B-Instruct" | "Qwen/Qwen3.5-27B" | "Qwen/Qwen3.5-35B-A3B" | "Qwen/Qwen3.5-397B-A17B" | "Qwen/Qwen3.5-9B" | "Qwen/Qwen3.6-27B" | "Qwen/Qwen3.6-35B-A3B" | "Qwen/Qwen3.8-2.4T-A95B" | "Qwen/Qwen3.8-27B" | "Qwen/Qwen3.8-Flash-Next" | "Qwen/Qwen4-35B-A3B" | "RadixArk/DaisyRose-27B" | "RekaAI/reka-edge-2603" | "Sao10K/L3-8B-Lunaris-v1" | "Undi95/ReMM-SLERP-L2-13B" | "XiaomiMiMo/MiMo-V2.6-Flash-MOPD" | "XiaomiMiMo/MiMo-V2.6-Flash-RL" | "XiaomiMiMo/MiMo-V2.6-Pro-RL" | "anthracite-org/magnum-v4-72b" | "deepseek-ai/DeepSeek-R1-0528" | "deepseek-ai/DeepSeek-V3" | "deepseek-ai/DeepSeek-V3.1" | "deepseek-ai/DeepSeek-V3.2" | "deepseek-ai/DeepSeek-V4-Flash" | "deepseek-ai/DeepSeek-V4-Flash-0731" | "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp" | "deepseek-ai/DeepSeek-V4-Pro" | "deepseek-ai/DeepSeek-V4-Pro-0813" | "deepseek-ai/DeepSeek-V4.1-Flash" | "deepseek-ai/DeepSeek-V4.1-Flash-1017" | "dphn/Dolphin-Mistral-24B-Venice-Edition" | "google/gemma-2-27b-it" | "google/gemma-3-12b-it" | "google/gemma-3-27b-it" | "google/gemma-3-4b-it" | "google/gemma-4-26B-A4B-it" | "google/gemma-4-31B-it" | "ibm-granite/granite-4.2-8b" | "inclusionAI/Ling-3.0-flash" | "inclusionAI/Ling-3.0-flash-VL" | "inclusionAI/LingSante-3.1-air-VL" | "meta-llama/Llama-3.1-70B-Instruct" | "meta-llama/Llama-3.1-8B-Instruct" | "meta-llama/Llama-3.2-3B-Instruct" | "meta-llama/Llama-3.3-70B-Instruct" | "meta-llama/Llama-4-Maverick-17B-128E-Instruct" | "meta-llama/Llama-4-Scout-17B-16E-Instruct" | "meta-llama/Llama-Guard-4-12B" | "meta-models/Muse-Glimmer-30B" | "meta-models/Muse-Spark-Open-816B-A42B" | "microsoft/phi-4" | "mistralai/Mistral-Large-4-1T-A52B" | "moonshotai/Kimi-K2.5" | "moonshotai/Kimi-K2.6" | "moonshotai/Kimi-K2.7-Code" | "moonshotai/Kimi-K3" | "moonshotai/Kimi-K3.1-Pro" | "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16" | "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8" | "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16" | "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16" | "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16" | "openai/gpt-oss-120b" | "openai/gpt-oss-20b" | "openai/gpt-oss-safeguard-20b" | "reflection/Beam-1.0-501B-A23B" | "tencent/Hy4" | "tencent/Hy4-flash" | "thinkingmachines/Inkling" | "thinkingmachines/Inkling-2-Mini" | "thinkingmachines/Inkling-2-Small" | "thinkingmachines/Inkling-Small" | "tngtech/DeepSeek-TNG-R1T2-Chimera" | "zai-org/GLM-4.6" | "zai-org/GLM-4.7" | "zai-org/GLM-4.7-Flash" | "zai-org/GLM-5" | "zai-org/GLM-5.2" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash";
+export type HuggingfaceTextModelId = "Amazon-FMR/Ergo" | "ByteDance-Seed/UI-TARS-1.5-7B" | "CohereLabs/command-a-plus-05-2026-bf16" | "Gryphe/MythoMax-L2-13b" | "LiquidAI/LFM2.5-24B-A2B" | "LiquidAI/LFM3-1.7B" | "MiniMaxAI/MiniMax-M2.5" | "MiniMaxAI/MiniMax-M2.7" | "MiniMaxAI/MiniMax-M3" | "MiniMaxAI/MiniMax-M3.1-Flash" | "NousResearch/Hermes-4-405B" | "Qwen/Qwen2.5-72B-Instruct" | "Qwen/Qwen2.5-Coder-32B-Instruct" | "Qwen/Qwen2.5-VL-72B-Instruct" | "Qwen/Qwen3-14B" | "Qwen/Qwen3-235B-A22B-Instruct-2507" | "Qwen/Qwen3-30B-A3B" | "Qwen/Qwen3-30B-A3B-Instruct-2507" | "Qwen/Qwen3-32B" | "Qwen/Qwen3-Coder-30B-A3B-Instruct" | "Qwen/Qwen3-Coder-480B-A35B-Instruct" | "Qwen/Qwen3-Coder-Next" | "Qwen/Qwen3-Embedding-4B" | "Qwen/Qwen3-Embedding-8B" | "Qwen/Qwen3-Next-80B-A3B-Instruct" | "Qwen/Qwen3-VL-235B-A22B-Instruct" | "Qwen/Qwen3-VL-30B-A3B-Instruct" | "Qwen/Qwen3-VL-8B-Instruct" | "Qwen/Qwen3.5-27B" | "Qwen/Qwen3.5-35B-A3B" | "Qwen/Qwen3.5-397B-A17B" | "Qwen/Qwen3.5-9B" | "Qwen/Qwen3.6-27B" | "Qwen/Qwen3.6-35B-A3B" | "Qwen/Qwen3.8-2.4T-A95B" | "Qwen/Qwen3.8-27B" | "Qwen/Qwen3.8-Flash-Next" | "Qwen/Qwen4-35B-A3B" | "RadixArk/DaisyRose-27B" | "RekaAI/reka-edge-2603" | "Sao10K/L3-8B-Lunaris-v1" | "Undi95/ReMM-SLERP-L2-13B" | "XiaomiMiMo/MiMo-V2.6-Flash-MOPD" | "XiaomiMiMo/MiMo-V2.6-Flash-RL" | "XiaomiMiMo/MiMo-V2.6-Pro-RL" | "anthracite-org/magnum-v4-72b" | "deepseek-ai/DeepSeek-R1-0528" | "deepseek-ai/DeepSeek-V3" | "deepseek-ai/DeepSeek-V3-0324" | "deepseek-ai/DeepSeek-V3.1" | "deepseek-ai/DeepSeek-V3.2" | "deepseek-ai/DeepSeek-V4-Flash" | "deepseek-ai/DeepSeek-V4-Flash-0731" | "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp" | "deepseek-ai/DeepSeek-V4-Pro" | "deepseek-ai/DeepSeek-V4-Pro-0813" | "deepseek-ai/DeepSeek-V4.1-Flash" | "deepseek-ai/DeepSeek-V4.1-Flash-1017" | "dphn/Dolphin-Mistral-24B-Venice-Edition" | "google/gemma-2-27b-it" | "google/gemma-3-12b-it" | "google/gemma-3-27b-it" | "google/gemma-3-4b-it" | "google/gemma-4-26B-A4B-it" | "google/gemma-4-31B-it" | "ibm-granite/granite-4.2-8b" | "inclusionAI/Ling-3.0-flash" | "inclusionAI/Ling-3.0-flash-VL" | "inclusionAI/LingSante-3.1-air-VL" | "meta-llama/Llama-3.1-70B-Instruct" | "meta-llama/Llama-3.1-8B-Instruct" | "meta-llama/Llama-3.2-3B-Instruct" | "meta-llama/Llama-3.3-70B-Instruct" | "meta-llama/Llama-4-Maverick-17B-128E-Instruct" | "meta-llama/Llama-4-Scout-17B-16E-Instruct" | "meta-llama/Llama-Guard-4-12B" | "meta-models/Muse-Glimmer-30B" | "meta-models/Muse-Spark-Open-816B-A42B" | "microsoft/phi-4" | "mistralai/Mistral-Large-4-1T-A52B" | "moonshotai/Kimi-K2.5" | "moonshotai/Kimi-K2.6" | "moonshotai/Kimi-K2.7-Code" | "moonshotai/Kimi-K3" | "moonshotai/Kimi-K3.1-Pro" | "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16" | "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8" | "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16" | "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16" | "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16" | "openai/gpt-oss-120b" | "openai/gpt-oss-20b" | "openai/gpt-oss-safeguard-20b" | "reflection/Beam-1.0-501B-A23B" | "tencent/Hy4" | "tencent/Hy4-flash" | "thinkingmachines/Inkling" | "thinkingmachines/Inkling-2-Mini" | "thinkingmachines/Inkling-2-Small" | "thinkingmachines/Inkling-Small" | "tngtech/DeepSeek-TNG-R1T2-Chimera" | "zai-org/GLM-4.6" | "zai-org/GLM-4.7" | "zai-org/GLM-4.7-Flash" | "zai-org/GLM-5" | "zai-org/GLM-5.2" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash";
 export type HuggingfaceImageModelId = never;
 export type HuggingfaceAudioModelId = never;
 export type HuggingfaceVideoModelId = never;

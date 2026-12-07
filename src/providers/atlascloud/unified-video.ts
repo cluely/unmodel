@@ -29,11 +29,11 @@
  * | `prompt` | `prompt` | required on every text route and every Wan route |
  * | `image` (first / last) | `image` / `last_image` | the `/image-to-video` ids and Veo 3.1 Lite's `/start-end-frame-to-video` |
  * | `image` (reference) | `reference_images` (Seedance) / `images` (Veo 3.1) / `refers` items (Wan 3.0) | the `/reference-to-video` ids |
- * | `video` | `reference_videos` (Seedance) / a `refers` item (Wan 3.0) | the Seedance 2.x and Wan 3.0 reference routes |
+ * | `video` | `reference_videos` (Seedance, HappyWan) / a `refers` item (Wan 3.0) / `video` (HappyWan edit, extend) | the reference routes, and the source clip HappyWan's edit and extend routes rewrite |
  * | `duration` | `duration` | plain seconds via `toDurationNumber`; per-model enums answer on the way out |
  * | `resolution` | `resolution` | **S6** — four spellings across four families, see below |
- * | `aspectRatio` | `ratio` **or** `aspect_ratio` | **S1**, minus `adaptive` |
- * | `seed` | `seed` | absent on Seedance 2.5; refused by name there |
+ * | `aspectRatio` | `ratio` **or** `aspect_ratio` | **S1**, minus `adaptive` (HappyWan: minus `auto`) |
+ * | `seed` | `seed` | absent on Seedance 2.5 and HappyWan; refused by name there |
  * | `negativePrompt` | `negative_prompt` | Veo 3.1 / 3.1 Fast only; refused by name elsewhere |
  *
  * `adaptive` is filtered out of every ratio candidate list, exactly as
@@ -179,6 +179,8 @@ const WAN_TIERS: TierMap = {
 const VEO_TIERS: TierMap = { "720p": "720p", "1080p": "1080p", "4k": "4k" };
 /** "Veo 3.1 Lite does not support 4K." */
 const VEO_LITE_TIERS: TierMap = { "720p": "720p", "1080p": "1080p" };
+/** HappyWan: native tiers only, no ladder. */
+const HAPPYWAN_TIERS: TierMap = { "480p": "480p", "720p": "720p", "1080p": "1080p" };
 
 /** The shapes, per family — every list is the wire's enum minus `adaptive`. */
 const SEEDANCE_SHAPES = ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"] as const;
@@ -208,7 +210,13 @@ interface AtlasWireRow {
    * routes' typed list, which takes the clip too: `{ url, type }` per item.
    */
   readonly referenceField?: "reference_images" | "images" | "refers";
-  /** `seed` is absent from every Seedance 2.5 schema. */
+  /**
+   * Where the canonical `video` clip goes when `referenceField` is not
+   * `refers`: `reference_videos` (absent) or `video`, the source clip
+   * HappyWan's edit and extend routes rewrite.
+   */
+  readonly clipField?: "video";
+  /** `seed` is absent from every Seedance 2.5 and HappyWan schema. */
   readonly seed: boolean;
   /** `negative_prompt` is Veo 3.1's alone. */
   readonly negativePrompt: boolean;
@@ -276,6 +284,27 @@ const WAN_REFERS = { referenceField: "refers" } as const;
 
 /** Veo 3.1 Lite: no 4K and no `negative_prompt`. */
 const VEO_LITE = { resolutions: VEO_LITE_TIERS, negativePrompt: false } as const;
+
+/** The edit and extend routes rewrite a source clip; reference images ride beside it. */
+const SOURCE_VIDEO: readonly VideoRoute[] = ["video"];
+
+/**
+ * HappyWan: Veo's `aspect_ratio` spelling over Seedance's six shapes (its
+ * `auto` is filtered as `adaptive` is), and no `seed`.
+ */
+const happywan = (routes: readonly VideoRoute[], extra: Partial<AtlasWireRow> = {}): AtlasWireRow => ({
+  routes,
+  resolutions: HAPPYWAN_TIERS,
+  ratioField: "aspect_ratio",
+  ratios: SEEDANCE_SHAPES,
+  referenceField: "reference_images",
+  seed: false,
+  negativePrompt: false,
+  ...extra,
+});
+
+/** Edit / extend: `aspect_ratio` is `["auto"]` and the clip is the wire's `video`. */
+const HAPPYWAN_SOURCE = { ...NO_SHAPE, clipField: "video" } as const;
 
 const ROWS: Readonly<Partial<Record<string, AtlasWireRow>>> = {
   "bytedance/seedance-2.5/text-to-video": seedance25(TEXT, {}),
@@ -354,6 +383,11 @@ const ROWS: Readonly<Partial<Record<string, AtlasWireRow>>> = {
   "google/veo3.1-lite/text-to-video": veo(TEXT, VEO_LITE),
   "google/veo3.1-lite/image-to-video": veo(IMAGE, VEO_LITE),
   "google/veo3.1-lite/start-end-frame-to-video": veo(IMAGE, VEO_LITE),
+  "alibaba/happywan/text-to-video": happywan(TEXT),
+  "alibaba/happywan/image-to-video": happywan(IMAGE),
+  "alibaba/happywan/reference-to-video": happywan(REFERENCE_AND_VIDEO),
+  "alibaba/happywan/video-edit": happywan(SOURCE_VIDEO, HAPPYWAN_SOURCE),
+  "alibaba/happywan/video-extend": happywan(SOURCE_VIDEO, HAPPYWAN_SOURCE),
 };
 
 /**
@@ -384,6 +418,7 @@ export interface AtlascloudVideoWire {
   prompt?: string;
   image?: AtlasMediaRef;
   last_image?: AtlasMediaRef;
+  video?: AtlasMediaRef;
   images?: AtlasMediaRef[];
   reference_images?: AtlasMediaRef[];
   reference_videos?: AtlasMediaRef[];
@@ -467,6 +502,9 @@ export const video = {
         const refers = body.refers ?? [];
         ctx.from(["refers", refers.length], "video");
         body.refers = [...refers, { url: clip, type: "video" }];
+      } else if (clip !== undefined && row.clipField === "video") {
+        ctx.from(["video"], "video");
+        body.video = clip;
       } else if (clip !== undefined) {
         ctx.from(["reference_videos"], "video");
         body.reference_videos = [clip];
@@ -542,7 +580,7 @@ export const video = {
         ctx.fail({
           code: "unsupported_param",
           path: ["seed"],
-          message: `"${ctx.model}" declares no \`seed\`: the Seedance 2.5 schemas have no seed field, unlike the 2.0 series, Wan 3.0 and Veo 3.1.`,
+          message: `"${ctx.model}" declares no \`seed\`: the Seedance 2.5 and HappyWan schemas have no seed field, unlike the 2.0 series, Wan 3.0 and Veo 3.1.`,
           meta: { source: VIDEO_API_SOURCE },
         });
       } else {

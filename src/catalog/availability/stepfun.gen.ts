@@ -35,6 +35,7 @@ export const availability = {
     "vercel": { id: "stepfun/step-3.7-flash", narrows: { drops: ["video"] } },
   },
   "step-5": {
+    "novita-ai": "stepfun/step-5",
     "openrouter": "stepfun/step-5",
     "stepfun": "step-5",
     "togetherai": { id: "stepfun-ai/Step-5", narrows: { drops: ["video"] } },

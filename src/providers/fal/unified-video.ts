@@ -126,8 +126,10 @@ export interface FalVideoWire {
   last_frame_url?: string;
   tail_image_url?: string;
   image_urls?: string[];
+  reference_image_urls?: string[];
   video_url?: string;
   video_urls?: string[];
+  reference_video_urls?: string[];
 }
 
 /** What a unified call to `fal/…` returns: `fal.video`'s own `Validated`. */
@@ -362,7 +364,8 @@ function applyMedia(
     } else {
       ctx.from([wire], "video");
       const uri = ctx.take(toMediaUri(input.video, { path: ["video"], warn: ctx.warn }));
-      if (uri !== undefined) writeMedia(body, wire, wire === "video_urls" ? [uri] : uri);
+      // A clip LIST (`video_urls`, `reference_video_urls`) takes the one clip as its only element.
+      if (uri !== undefined) writeMedia(body, wire, wire.endsWith("_urls") ? [uri] : uri);
     }
   }
 

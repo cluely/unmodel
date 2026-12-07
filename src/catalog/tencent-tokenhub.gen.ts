@@ -157,7 +157,7 @@ export const models = {
     openWeights: true,
     releaseDate: "2026-08-26",
     lastUpdated: "2026-08-26",
-    modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 0.15, output: 0.5, cacheRead: 0.03 },
   },

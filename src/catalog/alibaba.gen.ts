@@ -93,6 +93,22 @@ export const models = {
     limit: { context: 1000000, output: 131072 },
     cost: { input: 2.8, output: 8.8, cacheRead: 0.56 },
   },
+  "glm-5.4": {
+    id: "glm-5.4",
+    name: "GLM-5.4",
+    family: "glm",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-11-23",
+    lastUpdated: "2026-11-23",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 1.4, output: 4.4, cacheRead: 0.28 },
+  },
   "kimi-k3": {
     id: "kimi-k3",
     name: "Kimi K3",
@@ -788,12 +804,12 @@ export const models = {
     lastUpdated: "2026-11-16",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
     limit: { context: 1000000, output: 262144 },
-    cost: { input: 1.5, output: 4.5, cacheRead: 0.075, cacheWrite: 1.875 },
+    cost: { input: 1.413, output: 4.24, cacheRead: 0.071, cacheWrite: 1.767 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type AlibabaModelId = keyof typeof models;
-export type AlibabaTextModelId = "ZHIPU/GLM-5.2" | "ZHIPU/GLM-5.3" | "deepseek-v4-flash-0731" | "glm-5.2" | "glm-5.3-prime" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-prime" | "kimi/kimi-k3" | "mindlab/macaron-v1-tall" | "mindlab/macaron-v1.1-coding-venti" | "mindlab/macaron-v1.1-venti" | "mindlab/macaron-v1.1-venti-pro" | "qwen-flash" | "qwen-flash-character" | "qwen-max" | "qwen-mt-flash" | "qwen-mt-lite" | "qwen-mt-plus" | "qwen-plus" | "qwen-plus-character" | "qwen-plus-character-ja" | "qwen-vl-ocr" | "qwen3-asr-flash" | "qwen3-coder-flash" | "qwen3-omni-flash" | "qwen3-vl-30b-a3b" | "qwen3-vl-plus" | "qwen3.5-122b-a10b" | "qwen3.5-27b" | "qwen3.5-35b-a3b" | "qwen3.5-397b-a17b" | "qwen3.5-flash" | "qwen3.5-omni-flash" | "qwen3.5-omni-plus" | "qwen3.5-plus" | "qwen3.6-27b" | "qwen3.6-35b-a3b" | "qwen3.6-flash" | "qwen3.6-plus" | "qwen3.7-flash" | "qwen3.7-max" | "qwen3.7-plus" | "qwen3.8-flash" | "qwen3.8-max" | "qwen3.8-omni-flash" | "qwen4-35b-a3b" | "qwen4-max";
+export type AlibabaTextModelId = "ZHIPU/GLM-5.2" | "ZHIPU/GLM-5.3" | "deepseek-v4-flash-0731" | "glm-5.2" | "glm-5.3-prime" | "glm-5.4" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-prime" | "kimi/kimi-k3" | "mindlab/macaron-v1-tall" | "mindlab/macaron-v1.1-coding-venti" | "mindlab/macaron-v1.1-venti" | "mindlab/macaron-v1.1-venti-pro" | "qwen-flash" | "qwen-flash-character" | "qwen-max" | "qwen-mt-flash" | "qwen-mt-lite" | "qwen-mt-plus" | "qwen-plus" | "qwen-plus-character" | "qwen-plus-character-ja" | "qwen-vl-ocr" | "qwen3-asr-flash" | "qwen3-coder-flash" | "qwen3-omni-flash" | "qwen3-vl-30b-a3b" | "qwen3-vl-plus" | "qwen3.5-122b-a10b" | "qwen3.5-27b" | "qwen3.5-35b-a3b" | "qwen3.5-397b-a17b" | "qwen3.5-flash" | "qwen3.5-omni-flash" | "qwen3.5-omni-plus" | "qwen3.5-plus" | "qwen3.6-27b" | "qwen3.6-35b-a3b" | "qwen3.6-flash" | "qwen3.6-plus" | "qwen3.7-flash" | "qwen3.7-max" | "qwen3.7-plus" | "qwen3.8-flash" | "qwen3.8-max" | "qwen3.8-omni-flash" | "qwen4-35b-a3b" | "qwen4-max";
 export type AlibabaImageModelId = never;
 export type AlibabaAudioModelId = "qwen3-omni-flash" | "qwen3.5-omni-flash" | "qwen3.5-omni-plus";
 export type AlibabaVideoModelId = never;

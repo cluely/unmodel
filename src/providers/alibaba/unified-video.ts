@@ -6,7 +6,7 @@
  *
  * | protocol | shape params | media |
  * |---|---|---|
- * | wan3.0 | `resolution` + `ratio` | typed `media[]` (frames, refs, clips, audio) |
+ * | wan3.0 / HappyWan | `resolution` + `ratio` | typed `media[]` (frames, refs, clips, audio) |
  * | wan2.7 t2v / HappyHorse | `resolution` + `ratio` | none / route-specific `media[]` |
  * | wan2.7 i2v | `resolution` only | `first_frame`/`last_frame`/`first_clip`/`driving_audio` |
  * | wan2.7 r2v | `resolution` + `ratio` | `reference_image`/`reference_video`/`first_frame` |
@@ -22,7 +22,8 @@
  * error listing what the tier does offer.
  *
  * `negativePrompt` is per-model rather than an adapter-level gap: the wan
- * protocols document `input.negative_prompt`, HappyHorse and wan3.0 do not.
+ * protocols document `input.negative_prompt`, HappyHorse, HappyWan and wan3.0
+ * do not.
  */
 import {
   applyExtras,
@@ -89,12 +90,20 @@ const LEGACY_SIZES: Readonly<
   },
 };
 
-/** The wan3.0 pair (standard + prime) shares one request surface. */
-const WAN3_MODELS: ReadonlySet<string> = new Set(["wan3.0-video", "wan3.0-video-prime"]);
+/**
+ * The all-in-one models — the wan3.0 and HappyWan pairs — serve every route
+ * through one typed `media[]`, where a canonical `video` is a reference clip.
+ */
+const ALL_IN_ONE_MODELS: ReadonlySet<string> = new Set([
+  "wan3.0-video",
+  "wan3.0-video-prime",
+  "happywan",
+  "happywan-prime",
+]);
 
 /** The routes each model serves, from its own doc page. */
 function routesOf(model: string): readonly VideoRoute[] {
-  if (WAN3_MODELS.has(model)) return ["text", "image", "reference", "video"];
+  if (ALL_IN_ONE_MODELS.has(model)) return ["text", "image", "reference", "video"];
   if (model.startsWith("wan2.7-i2v")) return ["image", "video"];
   // A reference video alone is a complete wan2.7-r2v request.
   if (model.startsWith("wan2.7-r2v")) return ["reference", "video"];
@@ -106,7 +115,7 @@ function routesOf(model: string): readonly VideoRoute[] {
 
 /** The `media[].type` a canonical `video` input lands in, per model. */
 function videoMediaType(model: string): AlibabaVideoMediaType {
-  if (WAN3_MODELS.has(model) || model.startsWith("wan2.7-r2v")) return "reference_video";
+  if (ALL_IN_ONE_MODELS.has(model) || model.startsWith("wan2.7-r2v")) return "reference_video";
   if (model.includes("video-edit")) return "video";
   return "first_clip";
 }
@@ -159,7 +168,7 @@ export const video = {
           path: ["negativePrompt"],
           message:
             `"${ctx.model}" has no negative-prompt field — the wan t2v/i2v protocols document ` +
-            "`input.negative_prompt`; HappyHorse and wan3.0 do not. Describe what to avoid " +
+            "`input.negative_prompt`; HappyHorse, HappyWan and wan3.0 do not. Describe what to avoid " +
             "inside `prompt`.",
           meta: source !== undefined ? { source } : {},
         });
@@ -201,6 +210,9 @@ export const video = {
         shot_type: ["parameters"],
         audio: ["parameters"],
         audio_setting: ["parameters"],
+        reference_task_type: ["parameters"],
+        return_last_frame: ["parameters"],
+        output_format: ["parameters"],
         audio_url: ["input"],
       },
     });

@@ -4926,6 +4926,18 @@
           "max": 15,
           "min": 3
         },
+        "durations_by_task": {
+          "first_last_frame": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
         "max_input_images": 10,
         "resolutions": [
           "360p",
@@ -5221,6 +5233,29 @@
         "currency": "USD",
         "input": 0.3552,
         "output": 1.2,
+        "unit": "per_million_tokens"
+      },
+      "tasks": [
+        "chat_completions"
+      ]
+    },
+    {
+      "context_tokens": 1000000,
+      "endpoint": "/v1/chat/completions",
+      "id": "glm-5.4",
+      "kind": "text",
+      "maker": "Zhipu GLM",
+      "max_output_tokens": 128000,
+      "name": "GLM-5.4",
+      "object": "model",
+      "owned_by": "Zhipu GLM",
+      "price": {
+        "cache_write": 1.344,
+        "cache_write_1h": 2.688,
+        "cached_input": 0.2496,
+        "currency": "USD",
+        "input": 1.344,
+        "output": 4.224,
         "unit": "per_million_tokens"
       },
       "tasks": [
@@ -11903,6 +11938,121 @@
     },
     {
       "capabilities": {
+        "audio_input": true,
+        "audio_output": true,
+        "edit": false,
+        "first_last_frame": false,
+        "image_input": true,
+        "reference_images": false,
+        "seed": false,
+        "upscale": false,
+        "video_input": false
+      },
+      "id": "longcat-avatar-1.6",
+      "input_limits": {
+        "audio_field": "audio_url",
+        "max_input_audios": 1,
+        "max_input_images": 0,
+        "max_input_videos": 0,
+        "seed": null,
+        "source_audio": {
+          "field": "audio_url",
+          "max_files": 1,
+          "max_seconds": 30,
+          "min_seconds": 2,
+          "total_seconds": 30
+        }
+      },
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "audio": {
+            "description": "Make sound with the video",
+            "type": "boolean"
+          },
+          "audio_url": {
+            "description": "The voice or sound the video speaks or moves to",
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "duration": {
+            "maximum": 180,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "image_url": {
+            "description": "First frame (or the picture to edit / upscale): a public https URL",
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "prompt": {
+            "maxLength": 30000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "resolution": {
+            "default": "720p",
+            "enum": [
+              "480p",
+              "720p"
+            ],
+            "maxLength": 20,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "audio_url"
+        ],
+        "type": "object"
+      },
+      "kind": "video",
+      "maker": "Meituan",
+      "name": "LongCat Avatar 1.6",
+      "object": "model",
+      "options": {
+        "audio": true,
+        "default_resolution": "720p",
+        "durations": {
+          "max": 180,
+          "min": 1
+        },
+        "max_prompt": 2000,
+        "resolutions": [
+          "480p",
+          "720p"
+        ]
+      },
+      "price": {
+        "unit": "per_second",
+        "usd": {
+          "480p": 0.04,
+          "720p": 0.08
+        }
+      },
+      "route_prices": {
+        "480p": [
+          [
+            0.04,
+            0
+          ]
+        ],
+        "720p": [
+          [
+            0.08,
+            0
+          ]
+        ]
+      },
+      "tasks": [
+        "image_to_video"
+      ]
+    },
+    {
+      "capabilities": {
         "audio_input": false,
         "audio_output": true,
         "edit": false,
@@ -13598,6 +13748,29 @@
         "currency": "USD",
         "input": 0.432,
         "output": 1.728,
+        "unit": "per_million_tokens"
+      },
+      "tasks": [
+        "chat_completions"
+      ]
+    },
+    {
+      "context_tokens": 1000000,
+      "endpoint": "/v1/chat/completions",
+      "id": "minimax-m4",
+      "kind": "text",
+      "maker": "MiniMax",
+      "max_output_tokens": 262144,
+      "name": "MiniMax M4",
+      "object": "model",
+      "owned_by": "MiniMax",
+      "price": {
+        "cache_write": 1.152,
+        "cache_write_1h": 1.152,
+        "cached_input": 0.072,
+        "currency": "USD",
+        "input": 1.152,
+        "output": 4.464,
         "unit": "per_million_tokens"
       },
       "tasks": [
@@ -17914,6 +18087,11 @@
         ]
       },
       "price": {
+        "first_frame_usd": {
+          "1080p": 0.55,
+          "480p": 0.11,
+          "720p": 0.25
+        },
         "unit": "per_second",
         "usd": {
           "1080p": 0.52,
@@ -19424,30 +19602,52 @@
       },
       "id": "suno-stem-split",
       "input_limits": {
-        "audio_field": null,
-        "max_input_audios": 0,
+        "audio_field": "audio_url",
+        "max_input_audios": 1,
         "max_input_images": 0,
         "max_input_videos": 0,
-        "seed": null
+        "seed": null,
+        "source_audio": {
+          "field": "audio_url",
+          "max_files": 1,
+          "max_seconds": 480,
+          "min_seconds": 2,
+          "total_seconds": 480
+        }
       },
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "audio_url"
+            ]
+          },
+          {
+            "required": [
+              "generation_id"
+            ]
+          }
+        ],
         "properties": {
-          "lyrics": {
-            "maxLength": 5000,
+          "audio_url": {
+            "description": "The track to split: an upload or a public https URL (or send generation_id instead)",
+            "maxLength": 4096,
             "minLength": 1,
             "type": "string"
           },
-          "prompt": {
-            "maxLength": 3000,
-            "minLength": 1,
+          "generation_id": {
+            "description": "Instead of audio_url: the id of one of your own finished songs (or other sound files)",
+            "pattern": "^[\\w-]{1,80}$",
             "type": "string"
           },
-          "style": {
-            "maxLength": 1000,
-            "minLength": 1,
-            "type": "string"
+          "output": {
+            "default": 1,
+            "description": "With generation_id: which of its tracks to split (1 for the first, 2 for the second)",
+            "maximum": 12,
+            "minimum": 1,
+            "type": "integer"
           }
         },
         "type": "object"
@@ -19598,30 +19798,52 @@
       },
       "id": "suno-vocal-split",
       "input_limits": {
-        "audio_field": null,
-        "max_input_audios": 0,
+        "audio_field": "audio_url",
+        "max_input_audios": 1,
         "max_input_images": 0,
         "max_input_videos": 0,
-        "seed": null
+        "seed": null,
+        "source_audio": {
+          "field": "audio_url",
+          "max_files": 1,
+          "max_seconds": 480,
+          "min_seconds": 2,
+          "total_seconds": 480
+        }
       },
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "audio_url"
+            ]
+          },
+          {
+            "required": [
+              "generation_id"
+            ]
+          }
+        ],
         "properties": {
-          "lyrics": {
-            "maxLength": 5000,
+          "audio_url": {
+            "description": "The track to split: an upload or a public https URL (or send generation_id instead)",
+            "maxLength": 4096,
             "minLength": 1,
             "type": "string"
           },
-          "prompt": {
-            "maxLength": 3000,
-            "minLength": 1,
+          "generation_id": {
+            "description": "Instead of audio_url: the id of one of your own finished songs (or other sound files)",
+            "pattern": "^[\\w-]{1,80}$",
             "type": "string"
           },
-          "style": {
-            "maxLength": 1000,
-            "minLength": 1,
-            "type": "string"
+          "output": {
+            "default": 1,
+            "description": "With generation_id: which of its tracks to split (1 for the first, 2 for the second)",
+            "maximum": 12,
+            "minimum": 1,
+            "type": "integer"
           }
         },
         "type": "object"
@@ -19926,6 +20148,11 @@
           6,
           8
         ],
+        "durations_by_task": {
+          "reference_to_video": [
+            8
+          ]
+        },
         "max_input_images": 3,
         "resolutions": [
           "720p",
@@ -20126,6 +20353,11 @@
           6,
           8
         ],
+        "durations_by_task": {
+          "reference_to_video": [
+            8
+          ]
+        },
         "max_input_images": 3,
         "resolutions": [
           "720p",
@@ -21682,6 +21914,12 @@
           10,
           15
         ],
+        "durations_by_task": {
+          "video_to_video": [
+            5,
+            10
+          ]
+        },
         "resolutions": [
           "720p",
           "1080p"
@@ -21809,6 +22047,12 @@
           10,
           15
         ],
+        "durations_by_task": {
+          "video_to_video": [
+            5,
+            10
+          ]
+        },
         "resolutions": [
           "720p",
           "1080p"
@@ -22210,6 +22454,30 @@
         "durations": {
           "max": 15,
           "min": 2
+        },
+        "durations_by_task": {
+          "reference_to_video": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "video_to_video": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
         },
         "max_input_images": 5,
         "resolutions": [
@@ -23180,6 +23448,176 @@
         "image_to_video",
         "first_last_frame",
         "reference_to_video"
+      ]
+    },
+    {
+      "aliases": [
+        "happywan",
+        "happy-wan"
+      ],
+      "capabilities": {
+        "audio_input": false,
+        "audio_output": true,
+        "edit": true,
+        "first_last_frame": true,
+        "image_input": true,
+        "reference_images": true,
+        "seed": false,
+        "upscale": false,
+        "video_input": true
+      },
+      "id": "wan-4-preview",
+      "input_limits": {
+        "audio_field": null,
+        "max_input_audios": 0,
+        "max_input_images": 50,
+        "max_input_videos": 1,
+        "seed": null,
+        "source_video": {
+          "field": "video_url",
+          "max_files": 1,
+          "max_seconds": 30,
+          "min_seconds": 2,
+          "total_seconds": 30
+        }
+      },
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "aspect_ratio": {
+            "enum": [
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "adaptive"
+            ],
+            "maxLength": 12,
+            "minLength": 1,
+            "type": "string"
+          },
+          "audio": {
+            "description": "Make sound with the video",
+            "type": "boolean"
+          },
+          "duration": {
+            "maximum": 45,
+            "minimum": 2,
+            "type": "integer"
+          },
+          "end_image_url": {
+            "description": "Last frame, with image_url",
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "image_url": {
+            "description": "First frame (or the picture to edit / upscale): a public https URL",
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "image_urls": {
+            "description": "Reference pictures (or pictures to edit)",
+            "items": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "type": "array"
+          },
+          "prompt": {
+            "maxLength": 30000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "resolution": {
+            "default": "720p",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "maxLength": 20,
+            "minLength": 1,
+            "type": "string"
+          },
+          "video_url": {
+            "description": "The clip to edit, reframe, upscale or extend",
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "kind": "video",
+      "maker": "Alibaba",
+      "name": "HappyWan (Wan 4)",
+      "object": "model",
+      "options": {
+        "aspect_ratios": [
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16",
+          "adaptive"
+        ],
+        "audio": true,
+        "default_resolution": "720p",
+        "durations": {
+          "max": 45,
+          "min": 2
+        },
+        "max_input_images": 50,
+        "max_prompt": 20000,
+        "resolutions": [
+          "480p",
+          "720p",
+          "1080p"
+        ]
+      },
+      "price": {
+        "unit": "per_second",
+        "usd": {
+          "1080p": 0.299,
+          "480p": 0.078,
+          "720p": 0.156
+        }
+      },
+      "route_prices": {
+        "1080p": [
+          [
+            0.3,
+            0
+          ]
+        ],
+        "480p": [
+          [
+            0.078,
+            0
+          ]
+        ],
+        "720p": [
+          [
+            0.156,
+            0
+          ]
+        ]
+      },
+      "tasks": [
+        "text_to_video",
+        "image_to_video",
+        "first_last_frame",
+        "reference_to_video",
+        "video_to_video"
       ]
     },
     {

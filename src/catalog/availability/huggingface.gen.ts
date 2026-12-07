@@ -31,12 +31,15 @@ export const availability = {
   },
   "Gryphe/MythoMax-L2-13b": {
     "huggingface": "Gryphe/MythoMax-L2-13b",
-    "novita-ai": { id: "gryphe/mythomax-l2-13b", narrows: { context: 4096 } },
+    "novita-ai": "gryphe/mythomax-l2-13b",
     "openrouter": "gryphe/mythomax-l2-13b",
   },
   "LiquidAI/LFM2.5-24B-A2B": {
     "huggingface": "LiquidAI/LFM2.5-24B-A2B",
     "vercel": "liquid/lfm2.5-24b-a2b",
+  },
+  "LiquidAI/LFM3-1.7B": {
+    "huggingface": "LiquidAI/LFM3-1.7B",
   },
   "MiniMaxAI/MiniMax-M2.5": {
     "amazon-bedrock": "minimax.minimax-m2.5",
@@ -224,6 +227,7 @@ export const availability = {
   "Qwen/Qwen4-35B-A3B": {
     "alibaba": { id: "qwen4-35b-a3b", narrows: { context: 1000000 } },
     "huggingface": "Qwen/Qwen4-35B-A3B",
+    "novita-ai": { id: "qwen/qwen4-35b-a3b", narrows: { context: 1000000 } },
     "openrouter": "qwen/qwen4-35b-a3b",
     "vercel": { id: "alibaba/qwen4-35b-a3b", narrows: { context: 1000000 } },
   },
@@ -240,7 +244,6 @@ export const availability = {
   },
   "Undi95/ReMM-SLERP-L2-13B": {
     "huggingface": "Undi95/ReMM-SLERP-L2-13B",
-    "openrouter": "undi95/remm-slerp-l2-13b",
   },
   "XiaomiMiMo/MiMo-V2.6-Flash-MOPD": {
     "huggingface": "XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
@@ -254,7 +257,6 @@ export const availability = {
   },
   "anthracite-org/magnum-v4-72b": {
     "huggingface": "anthracite-org/magnum-v4-72b",
-    "openrouter": "anthracite-org/magnum-v4-72b",
   },
   "deepseek-ai/DeepSeek-R1-0528": {
     "deepinfra": "deepseek-ai/DeepSeek-R1-0528",
@@ -265,6 +267,9 @@ export const availability = {
   "deepseek-ai/DeepSeek-V3": {
     "deepinfra": "deepseek-ai/DeepSeek-V3",
     "huggingface": "deepseek-ai/DeepSeek-V3",
+  },
+  "deepseek-ai/DeepSeek-V3-0324": {
+    "huggingface": "deepseek-ai/DeepSeek-V3-0324",
   },
   "deepseek-ai/DeepSeek-V3.1": {
     "deepinfra": "deepseek-ai/DeepSeek-V3.1",

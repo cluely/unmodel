@@ -22,7 +22,7 @@ export const models = {
     toolCall: true,
     temperature: true,
     openWeights: false,
-    knowledge: "2023-09",
+    knowledge: "2023-10",
     releaseDate: "2024-07-18",
     lastUpdated: "2024-07-18",
     modalities: { input: ["text", "image"], output: ["text"] },

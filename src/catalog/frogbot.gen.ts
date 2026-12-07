@@ -385,7 +385,7 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: false,
-    knowledge: "2023-09",
+    knowledge: "2023-10",
     releaseDate: "2024-05-13",
     lastUpdated: "2024-08-06",
     modalities: { input: ["text", "image"], output: ["text"] },

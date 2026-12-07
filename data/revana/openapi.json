@@ -25,6 +25,16 @@
           "pattern": "^[\\w-]{1,80}$",
           "type": "string"
         }
+      },
+      "workspace": {
+        "description": "Work in another workspace (team) the key's person belongs to, by its id from GET /v1/account/workspaces. Leave out for the key's own account. The query parameter workspace_id does the same. Not a member: 403 workspace_forbidden.",
+        "in": "header",
+        "name": "X-Revana-Workspace",
+        "required": false,
+        "schema": {
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+          "type": "string"
+        }
       }
     },
     "schemas": {
@@ -739,10 +749,136 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/v1/account/workspaces": {
+      "get": {
+        "description": "The person's own account and every team they joined, with their role in each. current is the workspace this call acts in (the X-Revana-Workspace header or workspace_id parameter, else the key's own account, key_default).",
+        "operationId": "listWorkspaces",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/workspace"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "current": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "items": {
+                        "properties": {
+                          "current": {
+                            "type": "boolean"
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "key_default": {
+                            "type": "boolean"
+                          },
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "owner_email": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "role": {
+                            "enum": [
+                              "owner",
+                              "admin",
+                              "member"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "role",
+                          "current",
+                          "key_default"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "object": {
+                      "const": "list"
+                    },
+                    "person": {
+                      "description": "The email the key acts for.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "object",
+                    "data",
+                    "current"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The workspaces.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid key.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "workspace_forbidden: the key's person is not on that workspace.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          }
+        },
+        "summary": "The workspaces (teams) the key's person can work in"
+      }
+    },
     "/v1/balance": {
       "get": {
         "description": "available is what a new generation can reserve; held is reserved by generations still running; balance is both. Credits are 100 to the dollar, rounded so available never reads higher than it is.",
         "operationId": "getBalance",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/workspace"
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -824,6 +960,21 @@
                 "$ref": "#/components/headers/X-Request-Id"
               }
             }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "workspace_forbidden: the key's person is not on the workspace named by X-Revana-Workspace.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
           }
         },
         "summary": "What the key's account can spend"
@@ -833,6 +984,11 @@
       "post": {
         "description": "OpenAI's Chat Completions request and answer (stream: true for server-sent events), for the language models /v1/models lists with kind text, billed per token on the same credits. Errors here use OpenAI's shape, {error: {message, type, code, param}}, not the Error schema. See https://revana.si/chat for the models and fields.",
         "operationId": "createChatCompletion",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/workspace"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -888,6 +1044,21 @@
           },
           "402": {
             "description": "Not enough credit. Codes: insufficient_credits.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "workspace_forbidden: the key's person is not on the workspace named by X-Revana-Workspace.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -968,6 +1139,9 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/workspace"
           }
         ],
         "responses": {
@@ -1044,6 +1218,21 @@
               }
             }
           },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "workspace_forbidden: the key's person is not on the workspace named by X-Revana-Workspace.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "content": {
               "application/json": {
@@ -1083,6 +1272,9 @@
               "maxLength": 200,
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/workspace"
           }
         ],
         "requestBody": {
@@ -1315,6 +1507,9 @@
               "maxLength": 190,
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/workspace"
           }
         ],
         "requestBody": {
@@ -1426,6 +1621,11 @@
       "post": {
         "description": "Takes the same body as POST /v1/generations and answers what it would cost, worked out exactly as the create will (input admitted, media measured, routes priced). Nothing is created, held or charged, and it answers even before an account may generate. quoted_usd is the first route's price; reserved_usd is the most that can be held, should a backup route (billed at its provider's cost plus one cent) deliver instead.",
         "operationId": "quoteGeneration",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/workspace"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -1588,6 +1788,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/workspace"
           }
         ],
         "responses": {
@@ -1615,6 +1818,21 @@
               }
             },
             "description": "Missing or invalid API key. Codes: unauthorized.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "workspace_forbidden: the key's person is not on the workspace named by X-Revana-Workspace.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -1665,6 +1883,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/workspace"
           }
         ],
         "responses": {
@@ -1715,6 +1936,21 @@
               }
             }
           },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "workspace_forbidden: the key's person is not on the workspace named by X-Revana-Workspace.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "404": {
             "content": {
               "application/json": {
@@ -1753,6 +1989,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/workspace"
           }
         ],
         "responses": {
@@ -1792,6 +2031,21 @@
           },
           "302": {
             "description": "A redirect to a short-lived file URL.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "workspace_forbidden: the key's person is not on the workspace named by X-Revana-Workspace.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -1849,6 +2103,9 @@
               "minimum": 2,
               "type": "integer"
             }
+          },
+          {
+            "$ref": "#/components/parameters/workspace"
           }
         ],
         "responses": {
@@ -1894,6 +2151,21 @@
               }
             }
           },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "workspace_forbidden: the key's person is not on the workspace named by X-Revana-Workspace.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "404": {
             "content": {
               "application/json": {
@@ -1932,6 +2204,11 @@
       "get": {
         "description": "No key needed. Every model /v1/generations accepts at this moment, with its tasks, options and price (the same fields as /data/models.json). A model missing here answers 422 model_not_available. With a customer key (Authorization: Bearer sr_live_...), prices are that account's own (its price book) and the response carries X-Revana-Price-Book; without one, the public prices. Language models (kind text) are listed too; they run on /v1/chat/completions, not /v1/generations. Prices listed per second are the plain rates: some inputs cost more (Seedance 2.5 with a first frame is $0.11 / $0.25 / $0.55 a second), so price a specific request with POST /v1/generations/quote.",
         "operationId": "listModels",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/workspace"
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -2014,6 +2291,21 @@
                 }
               }
             }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "workspace_forbidden: the key's person is not on the workspace named by X-Revana-Workspace.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
           }
         },
         "security": [],
@@ -2051,6 +2343,9 @@
               "maxLength": 200,
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/workspace"
           }
         ],
         "requestBody": {
@@ -2349,6 +2644,9 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/workspace"
           }
         ],
         "responses": {
@@ -2376,6 +2674,21 @@
               }
             },
             "description": "Missing or invalid API key. Codes: unauthorized.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "workspace_forbidden: the key's person is not on the workspace named by X-Revana-Workspace.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -2456,6 +2769,9 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/workspace"
           }
         ],
         "responses": {
@@ -2484,6 +2800,21 @@
               }
             },
             "description": "Missing or invalid API key. Codes: unauthorized.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "workspace_forbidden: the key's person is not on the workspace named by X-Revana-Workspace.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -2556,6 +2887,9 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/workspace"
           }
         ],
         "responses": {
@@ -2621,6 +2955,21 @@
               }
             },
             "description": "Missing or invalid API key. Codes: unauthorized.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "workspace_forbidden: the key's person is not on the workspace named by X-Revana-Workspace.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -2694,6 +3043,11 @@
       "post": {
         "description": "Answers a presigned upload_url: PUT the file's bytes there within an hour with exactly upload_headers (its content type and length are signed). Then pass url, an api.revana.si link good for 14 days that redirects to the file, as a reference to /v1/generations. image/* up to 30 MB, video/* up to 50 MB, audio/* up to 15 MB. Free.",
         "operationId": "createUpload",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/workspace"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -2822,6 +3176,21 @@
               }
             },
             "description": "Missing or invalid key.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "workspace_forbidden: the key's person is not on the workspace named by X-Revana-Workspace.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"

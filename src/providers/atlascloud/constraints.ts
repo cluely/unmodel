@@ -230,7 +230,23 @@ export const DRAFT_COMPLETE_RESOLUTIONS = ["1080p", "4k"] as const;
  */
 export const REFER_TYPES = ["image", "video", "audio"] as const;
 
-/** `output_format` — Seedance 2.5 only. */
+/**
+ * HappyWan's `resolution` on all five routes — "Output resolution tier.",
+ * default `"1080p"`, native tiers only (read 2026-12-07).
+ */
+export const HAPPYWAN_RESOLUTIONS = ["1080p", "720p", "480p"] as const;
+
+/**
+ * HappyWan's `aspect_ratio` on text / image / reference-to-video: Veo's field
+ * name with Seedance's six shapes and an `auto` member, the default — "'auto'
+ * lets the model choose from the prompt" (text), "'auto' (recommended) matches
+ * the input frame's aspect ratio" (image). The edit and extend routes narrow it
+ * to `["auto"]`: "Fixed to 'auto': the output keeps the input video's aspect
+ * ratio." (read 2026-12-07).
+ */
+export const HAPPYWAN_ASPECT_RATIOS = ["auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"] as const;
+
+/** `output_format` — Seedance 2.5 and HappyWan. */
 export const VIDEO_OUTPUT_FORMATS = ["mp4", "mov"] as const;
 
 /** `bitrate_mode` — the Seedance 2.0 series only. "Does not affect token cost." */
@@ -246,8 +262,11 @@ export const VIDEO_SEED_RANGE = { min: -1, max: 4_294_967_295 } as const;
  * The sentinel every Atlas duration enum that has one spells the same way:
  * `-1` = "let the model choose the length".
  *
- * It is a real enum member on the Seedance 2.x and Wan 3.0 families and it is
- * absent from Veo 3.1 (a three-member enum). `unified-video.ts` never invents it: the canonical
+ * It is a real enum member on the Seedance 2.x and Wan 3.0 families, the
+ * default on every HappyWan route (whose schemas say `minimum: 2` beside
+ * `"default": -1` and "Pass -1 for smart duration" — the sentinel is
+ * accepted, because the schema's own default is it) and the ONLY member on
+ * HappyWan's video-edit route; it is absent from Veo 3.1 (a three-member enum). `unified-video.ts` never invents it: the canonical
  * `duration` is "a positive number of seconds" everywhere in this library, so
  * the sentinel is reached wire-side — `atlascloud.video({ duration: -1 })` — or
  * through `providerOptions.atlascloud.duration` from the unified surface.
@@ -266,6 +285,13 @@ export const AUTO_DURATION = -1;
 export interface VideoShapeRule {
   /** Body fields the schema's `required` list names, minus `model`. */
   readonly required: readonly string[];
+  /**
+   * The schema's `allOf: [{ anyOf: [{ required: [a] }, { required: [b] }, …] }]`:
+   * at least one of these fields must be present. HappyWan's image route
+   * ("Provide image, last_image, or both.") and reference route (any mix of
+   * images, clips and audio) are the two that publish one.
+   */
+  readonly requiredAnyOf?: readonly string[];
   /** Inclusive `duration` bounds in seconds, ignoring the `-1` sentinel. */
   readonly minDuration: number;
   readonly maxDuration: number;
@@ -273,9 +299,12 @@ export interface VideoShapeRule {
    * The exact `duration` enum, with `-1` filtered out (it is
    * {@link allowsAutoDuration}'s job).
    *
-   * EMPTY means the route has no `duration` field at all —
-   * `bytedance/seedance-2.5/draft-complete` inherits it from the draft — so
-   * the deny table answers for it and `checkDuration` stays silent.
+   * EMPTY with no auto duration means the route has no `duration` field at
+   * all — `bytedance/seedance-2.5/draft-complete` inherits it from the draft —
+   * so the deny table answers for it and `checkDuration` stays silent. EMPTY
+   * WITH auto duration means `-1` is the only member: `alibaba/happywan/video-edit`'s
+   * `"enum": [-1]`, "Fixed to -1 for video editing: the output length follows
+   * the input video."
    */
   readonly durations: readonly number[];
   /** Whether `duration: -1` ("the model picks") is an enum member. */
@@ -424,6 +453,34 @@ const WAN_PRIME_REFERS: RefersRule = {
   typeRequired: false,
   maxPerType: { image: 10, video: 5, audio: 5 },
 };
+
+/**
+ * HappyWan `duration`: "Video length in seconds (2-45). Pass -1 for smart
+ * duration" — `"type": "integer"`, `minimum: 2`, `maximum: 45`, `"default": -1`
+ * on the text, image, reference and extend routes (read 2026-12-07).
+ */
+const HAPPYWAN_BASE = {
+  minDuration: 2,
+  maxDuration: 45,
+  durations: Array.from({ length: 44 }, (_, index) => index + 2),
+  allowsAutoDuration: true,
+  forcesAdaptiveRatio: false,
+} as const;
+
+/**
+ * HappyWan's flat reference arrays, which carry no `minItems`: "Up to 50
+ * images", "Up to 10 clips, combined duration <= 45s" (videos), "Up to 10
+ * clips, combined duration <= 45s" (audio). Audio alone satisfies the
+ * reference route's `anyOf`, and on edit / extend the source `video` is the
+ * primary input, so audio-only referencing is legal on all three.
+ */
+const HAPPYWAN_REFERENCES = {
+  maxReferenceImages: 50,
+  minReferenceImages: 0,
+  maxReferenceVideos: 10,
+  maxReferenceAudios: 10,
+  supportsAudioOnlyReference: true,
+} as const;
 
 export const videoShapeRules: Readonly<Partial<Record<string, VideoShapeRule>>> = {
   "bytedance/seedance-2.5/text-to-video": {
@@ -645,6 +702,43 @@ export const videoShapeRules: Readonly<Partial<Record<string, VideoShapeRule>>> 
     forcesAdaptiveRatio: false,
     ...NO_REFERENCES,
   },
+
+  // HappyWan: one model behind five routes (schemas read 2026-12-07).
+  "alibaba/happywan/text-to-video": { ...HAPPYWAN_BASE, ...NO_REFERENCES, required: ["prompt"] },
+  // `required: ["model"]` alone — "Optional: the model can animate the
+  // frame(s) on its own." — plus `anyOf` over the two frames.
+  "alibaba/happywan/image-to-video": {
+    ...HAPPYWAN_BASE,
+    ...NO_REFERENCES,
+    required: [],
+    requiredAnyOf: ["image", "last_image"],
+  },
+  "alibaba/happywan/reference-to-video": {
+    ...HAPPYWAN_BASE,
+    ...HAPPYWAN_REFERENCES,
+    required: ["prompt"],
+    requiredAnyOf: ["reference_images", "reference_videos", "reference_audios"],
+  },
+  // The output follows the input clip: `duration` is `"enum": [-1]` and
+  // `aspect_ratio` is `["auto"]`. No `reference_videos` — the clip is `video`.
+  "alibaba/happywan/video-edit": {
+    ...HAPPYWAN_BASE,
+    ...HAPPYWAN_REFERENCES,
+    required: ["prompt", "video"],
+    minDuration: 0,
+    maxDuration: 0,
+    durations: [],
+    maxReferenceVideos: 0,
+  },
+  // "One-way extension (forward or backward): the length of the new segment
+  // only … Two-way extension: the total length of the output including the
+  // input clip" — the same 2–45 (or -1) either way.
+  "alibaba/happywan/video-extend": {
+    ...HAPPYWAN_BASE,
+    ...HAPPYWAN_REFERENCES,
+    required: ["prompt", "video"],
+    maxReferenceVideos: 0,
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -653,7 +747,7 @@ export const videoShapeRules: Readonly<Partial<Record<string, VideoShapeRule>>> 
 
 const SEEDANCE_25_ONLY = {
   output_format:
-    "`output_format` (mp4/mov) is a Seedance 2.5 parameter; every other Atlas video model always returns mp4",
+    "`output_format` (mp4/mov) is a Seedance 2.5 / HappyWan parameter; every other Atlas video model always returns mp4",
   draft: "`draft` (a 480p preview completed later at 1080p) is a Seedance 2.5 parameter on Atlas",
 } as const;
 
@@ -671,17 +765,23 @@ const SEEDANCE_20_ONLY = {
 } as const;
 
 const SEEDANCE_2X_ONLY = {
-  watermark: "`watermark` is a Seedance 2.x parameter on Atlas",
-  return_last_frame: "`return_last_frame` is a Seedance 2.x parameter on Atlas",
+  watermark: "`watermark` is a Seedance 2.x / HappyWan parameter on Atlas",
+  return_last_frame: "`return_last_frame` is a Seedance 2.x / HappyWan parameter on Atlas",
 } as const;
 
 const REFERENCE_ONLY = {
   reference_images:
-    "`reference_images` exists on the Seedance 2.x reference-to-video routes only; at Atlas the ROUTE is the model, so pick the `/reference-to-video` id",
+    "`reference_images` exists on the Seedance 2.x and HappyWan `/reference-to-video` routes (and HappyWan's `/video-edit` and `/video-extend`); at Atlas the ROUTE is the model, so pick one of those ids",
   reference_videos:
-    "`reference_videos` exists on the Seedance 2.x reference-to-video routes only; at Atlas the ROUTE is the model, so pick the `/reference-to-video` id",
+    "`reference_videos` exists on the Seedance 2.x and HappyWan reference-to-video routes only; at Atlas the ROUTE is the model, so pick the `/reference-to-video` id",
   reference_audios:
-    "`reference_audios` exists on the Seedance 2.x reference-to-video routes only; at Atlas the ROUTE is the model, so pick the `/reference-to-video` id",
+    "`reference_audios` exists on the Seedance 2.x and HappyWan `/reference-to-video` routes (and HappyWan's `/video-edit` and `/video-extend`); at Atlas the ROUTE is the model, so pick one of those ids",
+} as const;
+
+/** The source clip HappyWan's edit and extend routes rewrite — no other Atlas schema declares `video`. */
+const SOURCE_VIDEO_ONLY = {
+  video:
+    "`video` (the clip to edit or extend) exists on `alibaba/happywan/video-edit` and `alibaba/happywan/video-extend` only; a reference clip is `reference_videos` on the Seedance 2.x / HappyWan reference routes and a `refers` item on Wan 3.0's",
 } as const;
 
 const FRAME_ONLY = {
@@ -700,12 +800,12 @@ const VEO_ONLY = {
 } as const;
 
 const RATIO_ABSENT = {
-  ratio: "`ratio` is a Seedance 2.x / Wan 3.0 field; Veo 3.1 spells it `aspect_ratio`",
+  ratio: "`ratio` is a Seedance 2.x / Wan 3.0 field; Veo 3.1 and HappyWan spell it `aspect_ratio`",
 } as const;
 
 const ASPECT_RATIO_ABSENT = {
   aspect_ratio:
-    "`aspect_ratio` is a Veo 3.1 field; the Seedance 2.x and Wan 3.0 models spell it `ratio`",
+    "`aspect_ratio` is a Veo 3.1 / HappyWan field; the Seedance 2.x and Wan 3.0 models spell it `ratio`",
 } as const;
 
 const AUDIO_FIELD_ABSENT = {
@@ -795,6 +895,7 @@ const DRAFT_COMPLETE_ABSENT = [
   "enable_thinking",
   "file",
   "link",
+  "video",
 ] as const;
 
 /**
@@ -821,6 +922,7 @@ const seedance2xDeny: Record<string, DenyRule> = {
   ...denyTable(IMAGES_ONLY, VIDEO_API_SOURCE),
   ...denyTable(WAN_REFERENCE_ONLY, VIDEO_API_SOURCE),
   ...denyTable(DRAFT_COMPLETE_ONLY, VIDEO_API_SOURCE),
+  ...denyTable(SOURCE_VIDEO_ONLY, VIDEO_API_SOURCE),
 };
 
 const seedance25Base: Record<string, DenyRule> = {
@@ -865,6 +967,7 @@ const wanFamilyDeny: Record<string, DenyRule> = denyReferences({
   ...denyTable(SEEDANCE_2X_ONLY, VIDEO_API_SOURCE),
   ...denyTable(IMAGES_ONLY, VIDEO_API_SOURCE),
   ...denyTable(DRAFT_COMPLETE_ONLY, VIDEO_API_SOURCE),
+  ...denyTable(SOURCE_VIDEO_ONLY, VIDEO_API_SOURCE),
 });
 
 /** Wan 3.0 text and image routes: `refers` is their reference sibling's. */
@@ -893,6 +996,7 @@ const veoCommonDeny: Record<string, DenyRule> = denyReferences({
   ...denyTable(SEEDANCE_2X_ONLY, VIDEO_API_SOURCE),
   ...denyTable(WAN_REFERENCE_ONLY, VIDEO_API_SOURCE),
   ...denyTable(DRAFT_COMPLETE_ONLY, VIDEO_API_SOURCE),
+  ...denyTable(SOURCE_VIDEO_ONLY, VIDEO_API_SOURCE),
 });
 
 const veoDeny: Record<string, DenyRule> = {
@@ -915,6 +1019,57 @@ const WAN_NO_RATIO = {
   ratio:
     "Wan 3.0 image-to-video has no `ratio` field: the first frame decides the shape. Use the `/text-to-video` id to name one.",
 } as const;
+
+/** What HappyWan's own page says it lacks, beside what its schemas omit. */
+const HAPPYWAN_ABSENT = {
+  seed: "`seed` is absent from every HappyWan schema (\"Seed Not available\" — its model page)",
+  draft:
+    "`draft` (a 480p preview completed later) is a Seedance 2.5 parameter; HappyWan has no draft mode",
+} as const;
+
+const HAPPYWAN_NO_REFERENCE_VIDEOS = {
+  reference_videos:
+    "HappyWan's video-edit and video-extend routes take ONE source clip as `video`; reference clips (`reference_videos`) are `alibaba/happywan/reference-to-video`'s",
+} as const;
+
+/**
+ * Every HappyWan route's deny before the route-group split: the delivery
+ * fields (`aspect_ratio`, `generate_audio`, `output_format`, `watermark`,
+ * `return_last_frame`) are HappyWan's own, and so is the Seedance-style flat
+ * reference vocabulary — the split decides which routes take it.
+ */
+const happyWanDeny: Record<string, DenyRule> = {
+  ...denyTable(VEO_ONLY, VIDEO_API_SOURCE),
+  ...denyTable(RATIO_ABSENT, VIDEO_API_SOURCE),
+  ...denyTable(AUDIO_FIELD_ABSENT, VIDEO_API_SOURCE),
+  ...denyTable(IMAGES_ONLY, VIDEO_API_SOURCE),
+  ...denyTable(OMNI_ONLY, VIDEO_API_SOURCE),
+  ...denyTable(SEEDANCE_20_ONLY, VIDEO_API_SOURCE),
+  ...denyTable(WAN_REFERENCE_ONLY, VIDEO_API_SOURCE),
+  ...denyTable(DRAFT_COMPLETE_ONLY, VIDEO_API_SOURCE),
+  ...denyTable(HAPPYWAN_ABSENT, "https://www.atlascloud.ai/models/alibaba/happywan/text-to-video"),
+};
+
+/** HappyWan's generation routes: no source clip. */
+const happyWanGenerateDeny: Record<string, DenyRule> = {
+  ...happyWanDeny,
+  ...denyTable(SOURCE_VIDEO_ONLY, VIDEO_API_SOURCE),
+};
+
+/** HappyWan's edit and extend routes: one source `video`, no frames, no reference clips. */
+const happyWanSourceVideoDeny: Record<string, DenyRule> = denyFrames({
+  ...happyWanDeny,
+  ...denyTable(HAPPYWAN_NO_REFERENCE_VIDEOS, VIDEO_API_SOURCE),
+});
+
+const HAPPYWAN_ENUMS = {
+  resolution: HAPPYWAN_RESOLUTIONS,
+  aspect_ratio: HAPPYWAN_ASPECT_RATIOS,
+  output_format: VIDEO_OUTPUT_FORMATS,
+} as const;
+
+/** Edit and extend: "Fixed to 'auto': the output keeps the input video's aspect ratio." */
+const HAPPYWAN_SOURCE_VIDEO_ENUMS = { ...HAPPYWAN_ENUMS, aspect_ratio: ["auto"] } as const;
 
 export const videoConstraints: Readonly<Partial<Record<string, EndpointConstraints>>> = {
   "bytedance/seedance-2.5/text-to-video": {
@@ -1100,5 +1255,25 @@ export const videoConstraints: Readonly<Partial<Record<string, EndpointConstrain
   "bytedance/seedance-2.5/draft-complete": {
     deny: draftCompleteDeny,
     enums: { resolution: DRAFT_COMPLETE_RESOLUTIONS, output_format: VIDEO_OUTPUT_FORMATS },
+  },
+  "alibaba/happywan/text-to-video": {
+    deny: denyFrames(denyReferences(happyWanGenerateDeny)),
+    enums: HAPPYWAN_ENUMS,
+  },
+  "alibaba/happywan/image-to-video": {
+    deny: denyReferences(happyWanGenerateDeny),
+    enums: HAPPYWAN_ENUMS,
+  },
+  "alibaba/happywan/reference-to-video": {
+    deny: denyFrames(happyWanGenerateDeny),
+    enums: HAPPYWAN_ENUMS,
+  },
+  "alibaba/happywan/video-edit": {
+    deny: happyWanSourceVideoDeny,
+    enums: HAPPYWAN_SOURCE_VIDEO_ENUMS,
+  },
+  "alibaba/happywan/video-extend": {
+    deny: happyWanSourceVideoDeny,
+    enums: HAPPYWAN_SOURCE_VIDEO_ENUMS,
   },
 };

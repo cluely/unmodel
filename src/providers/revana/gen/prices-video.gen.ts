@@ -44,6 +44,7 @@ export const REVANA_VIDEO_PRICES = {
   "kling-avatar-pro": { unit: "per_second", usd: 0.13 },
   "kling-avatar-std": { unit: "per_second", usd: 0.07 },
   "kling-o1": { unit: "per_second", usd: { "1080p": 0.12, "720p": 0.09 } },
+  "longcat-avatar-1.6": { unit: "per_second", usd: { "480p": 0.04, "720p": 0.08 } },
   "ltx-2.5-fast": { unit: "per_second", usd: { "1080p": 0.18, "2K": 0.26, "4K": 0.4, "720p": 0.12 } },
   "ltx-2.5-pro": { unit: "per_second", usd: { "1080p": 0.23, "720p": 0.16 } },
   "magi-2": { unit: "per_second", usd: { "1080p": 0.075, "1080p+video_input": 0.11 } },
@@ -63,7 +64,7 @@ export const REVANA_VIDEO_PRICES = {
   "seedance-2.0-fast": { unit: "per_second", usd: { "480p": 0.05, "720p": 0.11 } },
   "seedance-2.0-fast-face": { unit: "per_second", usd: { "480p": 0.1, "720p": 0.22 } },
   "seedance-2.0-mini": { unit: "per_second", usd: { "480p": 0.03, "720p": 0.05 } },
-  "seedance-2.5": { unit: "per_second", usd: { "1080p": 0.52, "1080p+video_input": 0.34, "480p": 0.09, "480p+video_input": 0.059, "720p": 0.21, "720p+video_input": 0.15 } },
+  "seedance-2.5": { unit: "per_second", usd: { "1080p": 0.52, "1080p+video_input": 0.34, "480p": 0.09, "480p+video_input": 0.059, "720p": 0.21, "720p+video_input": 0.15 }, firstFrameUsd: { "1080p": 0.55, "480p": 0.11, "720p": 0.25 } },
   "seedance-2.5-flash": { unit: "per_second", usd: { "480p": 0.085, "480p+video_input": 0.053, "720p": 0.185, "720p+video_input": 0.109 } },
   "skyreels-v4-fast": { unit: "per_second", usd: { "1080p": 0.28, "480p": 0.08, "720p": 0.11 } },
   "skyreels-v4-std": { unit: "per_second", usd: { "1080p": 0.35, "480p": 0.11, "720p": 0.14 } },
@@ -90,4 +91,5 @@ export const REVANA_VIDEO_PRICES = {
   "wan-2.7-videoedit": { unit: "per_second", usd: { "1080p": 0.145, "720p": 0.095 } },
   "wan-3.0": { unit: "per_second", usd: { "1080p": 0.145, "480p": 0.045, "720p": 0.075 } },
   "wan-3.0-prime": { unit: "per_second", usd: { "1080p": 0.265, "480p": 0.075, "720p": 0.135 } },
+  "wan-4-preview": { unit: "per_second", usd: { "1080p": 0.299, "480p": 0.078, "720p": 0.156 } },
 } as const satisfies Record<string, RevanaListedPrice>;

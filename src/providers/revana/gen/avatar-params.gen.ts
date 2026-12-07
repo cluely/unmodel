@@ -16,7 +16,7 @@ const EXTRA: never = undefined as never;
 const X_8db736 = { prompt: EXTRA as string } as const;
 
 /** The ids `unmodel/avatar` addresses as `revana/<id>` — each one finishes in `revana.avatar`. */
-export const REVANA_AVATAR_UNIFIED_MODELS = ["kling-avatar-pro", "kling-avatar-std", "omnihuman-1.5", "omnihuman-2.0"] as const;
+export const REVANA_AVATAR_UNIFIED_MODELS = ["kling-avatar-pro", "kling-avatar-std", "longcat-avatar-1.6", "omnihuman-1.5", "omnihuman-2.0"] as const;
 
 /**
  * What each of those models narrows in `unmodel/avatar`'s vocabulary — the
@@ -26,6 +26,7 @@ export const REVANA_AVATAR_UNIFIED_MODELS = ["kling-avatar-pro", "kling-avatar-s
 export const REVANA_AVATAR_UNIFIED_PARAMS = {
   "kling-avatar-pro": { sources: ["image"], extras: X_8db736 },
   "kling-avatar-std": { sources: ["image"], extras: X_8db736 },
+  "longcat-avatar-1.6": { sources: ["image"], extras: X_8db736 },
   "omnihuman-1.5": { sources: ["image"], extras: X_8db736 },
   "omnihuman-2.0": { sources: ["image"], extras: X_8db736 },
 } as const satisfies Record<string, AvatarModelParams>;

@@ -4,7 +4,7 @@
  *
  * Wire notes (transcribed from the international API references on
  * 2026-08-24 — the wan3 / text-to-video / image-to-video-general /
- * happyhorse-* pages listed in ./models.ts):
+ * happyhorse-* pages listed in ./models.ts; the happywan page 2026-12-07):
  * - ASYNC ONLY: the `X-DashScope-Async: enable` header is mandatory (its
  *   absence returns "current user api does not support synchronous calls"),
  *   so it ships as a static header on `.request.headers`. The response is
@@ -25,12 +25,14 @@
  *   first_frame/last_frame/driving_audio/first_clip), wan2.7 r2v (a `media`
  *   array of reference_image/reference_video/first_frame + `resolution` +
  *   `ratio`), the legacy wan2.6-and-earlier protocol (`size` strings like
- *   "1920*1080"), and HappyHorse (`resolution` + `ratio`, `media` on the
- *   i2v/r2v/edit routes).
+ *   "1920*1080"), HappyHorse (`resolution` + `ratio`, `media` on the
+ *   i2v/r2v/edit routes), and HappyWan (the wan3 shape plus
+ *   `reference_task_type` / `return_last_frame` / `output_format`).
  * - PRICING: USD per second of output video, per resolution tier, from the
  *   Singapore tables of the model-pricing page (VIDEO_PRICE_PER_SECOND_USD).
  *   happyhorse-1.0-video-edit bills input+output duration the request does
- *   not carry, so it produces no estimate.
+ *   not carry, so it produces no estimate; HappyWan bills an input
+ *   `reference_video` the same way, and defaults to smart duration (-1).
  * - Auth is `Authorization: Bearer <DASHSCOPE_API_KEY>` — unmodel never
  *   touches keys; add the header yourself when fetching.
  */
@@ -89,6 +91,8 @@ const HH_R2V_DOCS =
   "https://www.alibabacloud.com/help/en/model-studio/happyhorse-reference-to-video-api-reference";
 const HH_EDIT_DOCS =
   "https://www.alibabacloud.com/help/en/model-studio/happyhorse-video-edit-api-reference";
+const HAPPY_WAN_DOCS =
+  "https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference";
 const PRICING_DOCS = "https://www.alibabacloud.com/help/en/model-studio/model-pricing";
 
 // ---------------------------------------------------------------------------
@@ -152,6 +156,24 @@ export const WAN27_R2V_VIDEO_DURATIONS = range(2, 10);
 /** wan2.7-r2v: "Reference images + Reference videos ≤ 5." */
 export const WAN27_R2V_MAX_REFERENCES = 5;
 export const HAPPYHORSE_DURATIONS = range(3, 15);
+/**
+ * HappyWan's `duration`: "When you specify a duration, use an integer within
+ * [2, 45]", plus `-1` (the default, "intelligent duration mode").
+ */
+export const HAPPY_WAN_DURATIONS = range(2, 45);
+
+/**
+ * HappyWan `parameters.reference_task_type` (default "auto"). Each value's
+ * documented constraints live in REFERENCE_TASK_TYPE_RULES.
+ */
+export const VIDEO_REFERENCE_TASK_TYPES = ["auto", "reference", "edit", "extend"] as const;
+export type AlibabaVideoReferenceTaskType = (typeof VIDEO_REFERENCE_TASK_TYPES)[number];
+
+/**
+ * HappyWan's reference media: mutually exclusive with `first_frame` /
+ * `last_frame`, and what any non-"auto" `reference_task_type` needs.
+ */
+const REFERENCE_MEDIA_TYPES = ["reference_image", "reference_video", "reference_audio"] as const;
 
 // ---------------------------------------------------------------------------
 // Per-model rules — transcribed from each model's own doc page.
@@ -162,6 +184,8 @@ export interface AlibabaVideoModelRule {
   docs: string;
   /** `input.prompt` cap, in characters (Chinese text halves the cap — see checkInput). */
   promptMaxCharacters: number;
+  /** Over-cap prompts are truncated server-side rather than refused (a warning). */
+  promptTruncated?: boolean;
   /** The route has no visual input, so a prompt is the whole request. */
   promptRequired: boolean;
   /** Accepts `input.negative_prompt` (≤500 chars). */
@@ -172,6 +196,10 @@ export interface AlibabaVideoModelRule {
   media?: Readonly<Partial<Record<AlibabaVideoMediaType, number>>>;
   /** `input.media` must be present (i2v / r2v / edit routes). */
   mediaRequired?: boolean;
+  /** `first_frame`/`last_frame` and the `reference_*` types never share a request. */
+  exclusiveFrameAndReference?: boolean;
+  /** An input `reference_video` is billed by its duration, which the request does not carry. */
+  billsInputVideo?: boolean;
   /** `parameters.resolution` enum + default (tier protocols). */
   resolutions?: readonly AlibabaVideoResolution[];
   defaultResolution?: AlibabaVideoResolution;
@@ -184,16 +212,22 @@ export interface AlibabaVideoModelRule {
   /** `parameters.duration` allowed values; absent → the model has no duration param. */
   durations?: readonly number[];
   defaultDuration?: number;
-  /** wan3 only: `duration: -1` selects "Smart duration mode". */
+  /** wan3 / HappyWan: `duration: -1` selects "Smart duration mode". */
   smartDuration?: boolean;
   /** Accepts `parameters.prompt_extend` (wan protocols). */
   promptExtend: boolean;
   /** Accepts `parameters.shot_type` (wan2.6-t2v only). */
   shotType?: boolean;
-  /** Accepts `parameters.audio` (wan3 only: soundtrack on/off, default true). */
+  /** Accepts `parameters.audio` (wan3 / HappyWan: soundtrack on/off, default true). */
   audioFlag?: boolean;
   /** Accepts `parameters.audio_setting` (video-edit only: "auto" | "origin"). */
   audioSetting?: boolean;
+  /** Accepts `parameters.reference_task_type` (HappyWan only). */
+  referenceTaskType?: boolean;
+  /** Accepts `parameters.return_last_frame` (HappyWan only). */
+  returnLastFrame?: boolean;
+  /** Accepts `parameters.output_format` (HappyWan only: "mp4" | "mov"). */
+  outputFormat?: boolean;
 }
 
 /**
@@ -230,6 +264,81 @@ const WAN3_RULE: AlibabaVideoModelRule = {
   promptExtend: false,
   audioFlag: true,
 };
+
+/**
+ * happywan and happywan-prime share one request surface: "`happywan-prime`:
+ * The fast version, which completes tasks faster and has the same
+ * capabilities as the standard version" (HAPPY_WAN_DOCS, checked 2026-12-07).
+ * Transcribed from the same page: prompt "The maximum length is 25,000
+ * characters … Any excess characters are automatically truncated"; "At least
+ * one of `prompt` or `media` is required"; media "`first_frame` … At most one
+ * image", "`last_frame` … At most one image", "`reference_image` … Up to 50
+ * images", "`reference_video` … Up to 10 clips", "`reference_audio` … Up to
+ * 10 clips"; "`first_frame`/`last_frame` are mutually exclusive with
+ * `reference_image`/`reference_video`/`reference_audio`"; resolution
+ * 480P/720P/1080P "Defaults to `1080P`"; ratio adaptive (default) / 21:9 /
+ * 16:9 / 4:3 / 1:1 / 3:4 / 9:16; duration [2, 45] or -1 "Defaults to `-1`";
+ * audio "Defaults to `true`"; watermark "Defaults to `false`". The page
+ * documents no negative_prompt, audio_url or prompt_extend; `seed` is left
+ * ungated as on every other row.
+ */
+const HAPPY_WAN_RULE: AlibabaVideoModelRule = {
+  docs: HAPPY_WAN_DOCS,
+  promptMaxCharacters: 25000,
+  promptTruncated: true,
+  promptRequired: false,
+  negativePrompt: false,
+  audioUrl: false,
+  media: {
+    first_frame: 1,
+    last_frame: 1,
+    reference_image: 50,
+    reference_video: 10,
+    reference_audio: 10,
+  },
+  exclusiveFrameAndReference: true,
+  // "Fee = input video duration × input unit price + output video duration ×
+  // output unit price" (PRICING_DOCS, 2026-12-07).
+  billsInputVideo: true,
+  resolutions: ["480P", "720P", "1080P"],
+  defaultResolution: "1080P",
+  ratios: ["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  defaultRatio: "adaptive",
+  durations: HAPPY_WAN_DURATIONS,
+  defaultDuration: -1,
+  smartDuration: true,
+  promptExtend: false,
+  audioFlag: true,
+  referenceTaskType: true,
+  returnLastFrame: true,
+  outputFormat: true,
+};
+
+/**
+ * What each `reference_task_type` demands, from HAPPY_WAN_DOCS (checked
+ * 2026-12-07): "For text-to-video and image-to-video tasks,
+ * `reference_task_type` must be `auto`" (so every other value needs a
+ * reference); "`edit`: … `ratio` must be `adaptive`, and `duration` must be
+ * `-1`"; "`extend`: … `ratio` must be `adaptive`, and `media.type` must be
+ * `reference_video`". Extend still accepts reference images and audio beside
+ * the clip: the page's own media-combinations table pairs them ("Must include
+ * reference_video; can be combined with reference_image/reference_audio").
+ */
+interface ReferenceTaskTypeRule {
+  /** Media the task needs: any `reference_*` entry, or a `reference_video`. */
+  needs?: "reference" | "reference_video";
+  /** `ratio`, when sent, must be "adaptive". */
+  adaptiveRatio?: boolean;
+  /** `duration`, when sent, must be -1. */
+  smartDurationOnly?: boolean;
+}
+
+const REFERENCE_TASK_TYPE_RULES = {
+  auto: {},
+  reference: { needs: "reference" },
+  edit: { needs: "reference_video", adaptiveRatio: true, smartDurationOnly: true },
+  extend: { needs: "reference_video", adaptiveRatio: true },
+} as const satisfies Record<AlibabaVideoReferenceTaskType, ReferenceTaskTypeRule>;
 
 const WAN27_T2V_RULE: AlibabaVideoModelRule = {
   docs: T2V_DOCS,
@@ -379,6 +488,8 @@ const HH_11_R2V_RULE: AlibabaVideoModelRule = { ...HH_R2V_RULE, resolutions: HH_
 export const VIDEO_MODEL_RULES: Readonly<Record<string, AlibabaVideoModelRule>> = {
   "wan3.0-video": WAN3_RULE,
   "wan3.0-video-prime": WAN3_RULE,
+  "happywan": HAPPY_WAN_RULE,
+  "happywan-prime": HAPPY_WAN_RULE,
   "wan2.7-t2v": WAN27_T2V_RULE,
   "wan2.7-t2v-2026-06-12": WAN27_T2V_RULE,
   "wan2.7-t2v-2026-04-25": WAN27_T2V_RULE,
@@ -450,7 +561,7 @@ export const VIDEO_MODEL_RULES: Readonly<Record<string, AlibabaVideoModelRule>> 
 // ---------------------------------------------------------------------------
 // Pricing — USD per second of output video, Singapore tables of the pricing
 // page (2026-08-24; the wan3.0 pair, wan2.7-r2v and HappyHorse 1.1 480P rows
-// 2026-11-12).
+// 2026-11-12; the HappyWan pair 2026-12-07).
 // ---------------------------------------------------------------------------
 
 const WAN27_PRICE = { "720P": 0.1, "1080P": 0.15 } as const;
@@ -469,6 +580,14 @@ export const VIDEO_PRICE_PER_SECOND_USD: Readonly<
   // "wan3.0-video-prime | International | 480P | $0.068/second | No free quota
   // | 720P | $0.14/second | 1080P | $0.28/second"
   "wan3.0-video-prime": { "480P": 0.068, "720P": 0.14, "1080P": 0.28 },
+  // "happywan | 480P | $0.05/ s | $0.05/ s | None | 720P | $0.1/ s | $0.1/ s
+  // | None | 1080P | $0.2/ s | $0.2/ s | None" (input | output | free quota).
+  "happywan": { "480P": 0.05, "720P": 0.1, "1080P": 0.2 },
+  // "happywan-prime | 480P | $0.0408/ s | $0.068/ s | None | 720P | $0.084/ s
+  // | $0.14/ s | None | 1080P | $0.168/ s | $0.28/ s | None" — output rates
+  // here; the input rates only bill alongside an input video, and a request
+  // with one produces no estimate (billsInputVideo).
+  "happywan-prime": { "480P": 0.068, "720P": 0.14, "1080P": 0.28 },
   "wan2.7-t2v": WAN27_PRICE,
   "wan2.7-t2v-2026-06-12": WAN27_PRICE,
   "wan2.7-t2v-2026-04-25": WAN27_PRICE,
@@ -519,7 +638,7 @@ export interface AlibabaVideoInput {
   negative_prompt?: string;
   /** Custom soundtrack URL, WAV/MP3 (wan2.7/2.6/2.5 t2v only). */
   audio_url?: string;
-  /** Typed media inputs (wan3 / wan2.7 i2v-r2v / happyhorse i2v-r2v-edit). */
+  /** Typed media inputs (wan3 / HappyWan / wan2.7 i2v-r2v / happyhorse i2v-r2v-edit). */
   media?: AlibabaVideoMedia[];
 }
 
@@ -528,18 +647,27 @@ export interface AlibabaVideoParameters {
   resolution?: AlibabaVideoResolution;
   /** Exact frame size like "1920*1080" (legacy wan2.6-and-earlier protocol). */
   size?: string;
-  /** Aspect ratio (wan3 / wan2.7 t2v / happyhorse t2v & r2v). */
+  /** Aspect ratio (wan3 / HappyWan / wan2.7 t2v / happyhorse t2v & r2v). */
   ratio?: string;
-  /** Output length in seconds; wan3 also takes -1 (smart duration). */
+  /** Output length in seconds; wan3 and HappyWan also take -1 (smart duration). */
   duration?: number;
   /** LLM prompt rewriting; default true (wan protocols). */
   prompt_extend?: boolean;
   /** "single" | "multi" storyboard mode (wan2.6-t2v, with prompt_extend). */
   shot_type?: "single" | "multi";
-  /** Soundtrack on/off; default true (wan3.0-video only). */
+  /** Soundtrack on/off; default true (wan3.0 and HappyWan only). */
   audio?: boolean;
   /** "auto" (generate) | "origin" (keep source audio) — video-edit only. */
   audio_setting?: "auto" | "origin";
+  /**
+   * HappyWan only; default "auto". "edit" and "extend" need a
+   * `reference_video` and an "adaptive" ratio; "edit" also needs duration -1.
+   */
+  reference_task_type?: AlibabaVideoReferenceTaskType;
+  /** HappyWan only; default false. True adds `last_frame_url` (JPEG) to the task output. */
+  return_last_frame?: boolean;
+  /** HappyWan only; default "mp4". */
+  output_format?: "mp4" | "mov";
   /** Adds the provider watermark. Default false on wan, TRUE on HappyHorse. */
   watermark?: boolean;
   /** [0, 2147483647]; improves reproducibility. */
@@ -589,6 +717,9 @@ const videoSchema = z.looseObject({
       shot_type: z.enum(["single", "multi"]).optional(),
       audio: z.boolean().optional(),
       audio_setting: z.enum(["auto", "origin"]).optional(),
+      reference_task_type: z.enum(VIDEO_REFERENCE_TASK_TYPES).optional(),
+      return_last_frame: z.boolean().optional(),
+      output_format: z.enum(["mp4", "mov"]).optional(),
       watermark: z.boolean().optional(),
       seed: z.number().int().min(0).max(2147483647).optional(),
     })
@@ -629,14 +760,21 @@ function checkInput(
 
   const prompt = input.prompt ?? "";
   if (prompt.length > rule.promptMaxCharacters) {
+    // A truncated prompt still yields a video, so refusing it would be a
+    // false refusal; the warning says what the model will not read.
+    const truncated = rule.promptTruncated === true;
     ctx.report({
       code: "over_output_limit",
+      ...(truncated && { severity: "warning" as const }),
       path: ["input", "prompt"],
       model,
-      message: `\`input.prompt\` is ${prompt.length} characters, over the ${rule.promptMaxCharacters}-character cap "${model}" documents (Chinese text halves the cap on the HappyHorse routes).`,
+      message: truncated
+        ? `\`input.prompt\` is ${prompt.length} characters; "${model}" reads the first ${rule.promptMaxCharacters} and truncates the rest ("Any excess characters are automatically truncated").`
+        : `\`input.prompt\` is ${prompt.length} characters, over the ${rule.promptMaxCharacters}-character cap "${model}" documents (Chinese text halves the cap on the HappyHorse routes).`,
       meta: {
         limitCharacters: rule.promptMaxCharacters,
         actualCharacters: prompt.length,
+        ...(truncated && { truncated: true }),
         source: rule.docs,
       },
     });
@@ -649,7 +787,7 @@ function checkInput(
         code: "unsupported_param",
         path: ["input", "media"],
         model,
-        message: `"${model}" is a text-to-video model and takes no \`input.media\`; the wan3.0/i2v/r2v/edit routes do.`,
+        message: `"${model}" is a text-to-video model and takes no \`input.media\`; the wan3.0/HappyWan/i2v/r2v/edit routes do.`,
         meta: { source: rule.docs },
       });
     }
@@ -712,6 +850,18 @@ function checkInput(
       });
     }
     // Route-specific pairings.
+    if (rule.exclusiveFrameAndReference === true) {
+      const frames = (counts.get("first_frame") ?? 0) + (counts.get("last_frame") ?? 0);
+      if (frames > 0 && referenceCount(counts) > 0) {
+        ctx.report({
+          code: "invalid_shape",
+          path: ["input", "media"],
+          model,
+          message: `"${model}" takes \`first_frame\`/\`last_frame\` OR \`reference_image\`/\`reference_video\`/\`reference_audio\`, never both: "The two modes are mutually exclusive. Do not pass reference_xx and first_frame/last_frame at the same time."`,
+          meta: { source: rule.docs },
+        });
+      }
+    }
     if (model === "happyhorse-1.0-video-edit" && media !== undefined && media.length > 0) {
       if ((counts.get("video") ?? 0) !== 1) {
         ctx.report({
@@ -919,11 +1069,15 @@ function checkParameters(
     }
   }
 
+  const happyWan = '"happywan" and "happywan-prime"';
   const gates: ReadonlyArray<[keyof AlibabaVideoParameters, boolean, string]> = [
     ["prompt_extend", rule.promptExtend, "the wan2.x t2v/i2v/r2v models"],
     ["shot_type", rule.shotType === true, '"wan2.6-t2v" (with `prompt_extend: true`)'],
-    ["audio", rule.audioFlag === true, '"wan3.0-video" and "wan3.0-video-prime"'],
+    ["audio", rule.audioFlag === true, "the wan3.0 and HappyWan models"],
     ["audio_setting", rule.audioSetting === true, '"happyhorse-1.0-video-edit"'],
+    ["reference_task_type", rule.referenceTaskType === true, happyWan],
+    ["return_last_frame", rule.returnLastFrame === true, happyWan],
+    ["output_format", rule.outputFormat === true, happyWan],
   ];
   for (const [field, allowed, takers] of gates) {
     if (p[field] !== undefined && !allowed) {
@@ -936,12 +1090,73 @@ function checkParameters(
       });
     }
   }
+
+  if (rule.referenceTaskType === true && p.reference_task_type !== undefined) {
+    checkReferenceTaskType(params, p.reference_task_type, rule.docs, ctx);
+  }
+}
+
+/** One `reference_task_type` value against REFERENCE_TASK_TYPE_RULES. */
+function checkReferenceTaskType(
+  params: VideoSynthesisParams,
+  taskType: AlibabaVideoReferenceTaskType,
+  source: string,
+  ctx: PipelineContext,
+): void {
+  const task: ReferenceTaskTypeRule = REFERENCE_TASK_TYPE_RULES[taskType];
+  const model = params.model;
+  const p = params.parameters ?? {};
+  const counts = new Map<string, number>();
+  for (const entry of params.input?.media ?? []) {
+    counts.set(entry?.type, (counts.get(entry?.type) ?? 0) + 1);
+  }
+
+  const missing =
+    task.needs === "reference_video"
+      ? (counts.get("reference_video") ?? 0) === 0
+      : task.needs === "reference" && referenceCount(counts) === 0;
+  if (missing) {
+    ctx.report({
+      code: "invalid_shape",
+      path: ["parameters", "reference_task_type"],
+      model,
+      message:
+        task.needs === "reference_video"
+          ? `\`reference_task_type: "${taskType}"\` needs a \`reference_video\` entry in \`input.media\` (the clip to ${taskType}).`
+          : `\`reference_task_type: "${taskType}"\` needs a \`reference_image\`, \`reference_video\` or \`reference_audio\` entry; text-to-video and image-to-video requests must use "auto".`,
+      meta: { value: taskType, source },
+    });
+  }
+  if (task.adaptiveRatio === true && p.ratio !== undefined && p.ratio !== "adaptive") {
+    ctx.report({
+      code: "invalid_enum_value",
+      path: ["parameters", "ratio"],
+      model,
+      message: `\`parameters.ratio\` must be "adaptive" with \`reference_task_type: "${taskType}"\` ("For video editing and extension tasks, \`ratio\` must be \`adaptive\`"); got ${JSON.stringify(p.ratio)}.`,
+      meta: { allowed: ["adaptive"], value: p.ratio, source },
+    });
+  }
+  if (task.smartDurationOnly === true && p.duration !== undefined && p.duration !== -1) {
+    ctx.report({
+      code: "invalid_enum_value",
+      path: ["parameters", "duration"],
+      model,
+      message: `\`parameters.duration\` must be -1 with \`reference_task_type: "${taskType}"\` ("For video editing tasks, \`duration\` must be \`-1\`"); got ${p.duration}.`,
+      meta: { allowed: [-1], value: p.duration, source },
+    });
+  }
+}
+
+/** `reference_image` + `reference_video` + `reference_audio` entries in a media tally. */
+function referenceCount(counts: ReadonlyMap<string, number>): number {
+  return REFERENCE_MEDIA_TYPES.reduce((sum, type) => sum + (counts.get(type) ?? 0), 0);
 }
 
 // ---------------------------------------------------------------------------
 // Estimation — USD/second × requested (or default) duration, at the requested
 // (or default) resolution tier. Exact for every priced model; absent for
-// video-edit (input duration unknown) and wan3 smart duration (-1).
+// video-edit and HappyWan with an input video (input duration unknown) and for
+// smart duration (-1, HappyWan's default).
 // ---------------------------------------------------------------------------
 
 /** The billing tier a request resolves to, or undefined off-protocol. */
@@ -958,16 +1173,28 @@ export function videoBillingTier(
   return parameters?.resolution ?? rule.defaultResolution;
 }
 
-/** USD estimate for one request, or undefined when Alibaba publishes no rate. */
+/**
+ * USD estimate for one request, or undefined when Alibaba publishes no rate
+ * or the bill depends on something the request does not carry. Pass `input`
+ * for HappyWan: an input `reference_video` is billed by its own duration, so
+ * the estimate is withheld rather than undercounted.
+ */
 export function videoPriceUSD(
   model: string,
   parameters?: Pick<AlibabaVideoParameters, "resolution" | "size" | "duration">,
+  input?: Pick<AlibabaVideoInput, "media">,
 ): number | undefined {
   const rule = VIDEO_MODEL_RULES[model];
   if (rule === undefined) return undefined;
   // The edit route bills input+output duration and the request carries
   // neither; a number here would be a guess.
   if (rule.durations === undefined) return undefined;
+  if (
+    rule.billsInputVideo === true &&
+    input?.media?.some((entry) => entry?.type === "reference_video") === true
+  ) {
+    return undefined;
+  }
   const tier = videoBillingTier(model, parameters);
   if (tier === undefined) return undefined;
   const rate = VIDEO_PRICE_PER_SECOND_USD[model]?.[tier];
@@ -982,7 +1209,7 @@ function estimate(
   _info: ModelInfo | undefined,
   _ctx: PipelineContext,
 ): ValidateEstimate {
-  const costUSD = videoPriceUSD(params.model, params.parameters);
+  const costUSD = videoPriceUSD(params.model, params.parameters, params.input);
   return costUSD === undefined ? {} : { costUSD };
 }
 
@@ -1020,8 +1247,8 @@ const validator = createValidator<VideoSynthesisParams, unknown>({
 /**
  * Validates raw wire params for DashScope
  * `POST /api/v1/services/aigc/video-generation/video-synthesis` — the Wan
- * (3.0 / 3.0-prime / 2.7 / 2.6 / 2.5 / 2.2 / 2.1) and HappyHorse video models
- * on the international platform.
+ * (3.0 / 3.0-prime / 2.7 / 2.6 / 2.5 / 2.2 / 2.1), HappyWan and HappyHorse
+ * video models on the international platform.
  *
  * The returned object's enumerable props are the exact fetch JSON body;
  * Alibaba ships no official JS SDK for DashScope, so `.toSdk("alibaba")`
@@ -1034,8 +1261,10 @@ const validator = createValidator<VideoSynthesisParams, unknown>({
  * for a workspace-scoped host.
  *
  * Cost is USD/second × duration at the requested resolution tier (e.g.
- * happyhorse-1.1-t2v at 1080P/5s = $0.90); the video-edit route bills an
- * input duration the request does not carry, so it produces no estimate.
+ * happyhorse-1.1-t2v at 1080P/5s = $0.90); the video-edit route, and HappyWan
+ * with a `reference_video`, bill an input duration the request does not
+ * carry, and smart duration (-1) is decided at run time, so those produce no
+ * estimate.
  *
  * ```ts
  * const params = alibaba.video({

@@ -693,7 +693,7 @@ export const models = {
     structuredOutput: false,
     temperature: true,
     openWeights: false,
-    knowledge: "2024-04",
+    knowledge: "2024-06",
     releaseDate: "2025-04-14",
     lastUpdated: "2025-04-14",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
@@ -710,7 +710,7 @@ export const models = {
     structuredOutput: false,
     temperature: true,
     openWeights: false,
-    knowledge: "2024-04",
+    knowledge: "2024-06",
     releaseDate: "2025-04-14",
     lastUpdated: "2025-04-14",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
@@ -727,7 +727,7 @@ export const models = {
     structuredOutput: false,
     temperature: true,
     openWeights: false,
-    knowledge: "2024-04",
+    knowledge: "2024-06",
     releaseDate: "2025-04-14",
     lastUpdated: "2025-04-14",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
@@ -744,7 +744,7 @@ export const models = {
     structuredOutput: false,
     temperature: true,
     openWeights: false,
-    knowledge: "2023-09",
+    knowledge: "2023-10",
     releaseDate: "2024-05-13",
     lastUpdated: "2024-08-06",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
@@ -761,7 +761,7 @@ export const models = {
     structuredOutput: false,
     temperature: true,
     openWeights: false,
-    knowledge: "2023-09",
+    knowledge: "2023-10",
     releaseDate: "2024-07-18",
     lastUpdated: "2024-07-18",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
@@ -795,7 +795,7 @@ export const models = {
     structuredOutput: false,
     temperature: false,
     openWeights: false,
-    knowledge: "2024-05-30",
+    knowledge: "2024-05-31",
     releaseDate: "2025-08-07",
     lastUpdated: "2025-08-07",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -812,7 +812,7 @@ export const models = {
     structuredOutput: false,
     temperature: false,
     openWeights: false,
-    knowledge: "2024-05-30",
+    knowledge: "2024-05-31",
     releaseDate: "2025-08-07",
     lastUpdated: "2025-08-07",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -1866,6 +1866,22 @@ export const models = {
     limit: { context: 32000, output: 32000 },
     cost: { input: 0, output: 0 },
   },
+  "qwen4-35b-a3b": {
+    id: "qwen4-35b-a3b",
+    name: "Qwen4 35B-A3B",
+    family: "qwen",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-12-04",
+    lastUpdated: "2026-12-04",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 65536 },
+    cost: { input: 0.061, output: 0.368, cacheRead: 0.003 },
+  },
   "voxtral-small-2507": {
     id: "voxtral-small-2507",
     name: "voxtral-small-2507",
@@ -1885,7 +1901,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type CortecsModelId = keyof typeof models;
-export type CortecsTextModelId = "claude-4-5-sonnet" | "claude-4-6-sonnet" | "claude-haiku-4-5" | "claude-haiku-5.5" | "claude-opus-5" | "claude-opus-5.5" | "claude-opus4-5" | "claude-opus4-6" | "claude-opus4-7" | "claude-opus4-8" | "claude-sonnet-5" | "claude-sonnet-5.5" | "codestral-2508" | "deepseek-v3.2" | "deepseek-v4-flash-0731" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "devstral-2512" | "gemini-2.5-flash" | "gemini-2.5-pro" | "gemini-3.1-flash-lite" | "gemini-3.5-flash" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.7-flash" | "gemini-3.8-flash" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-hydrogen" | "gemini-4-neon" | "gemma-3-27b-it" | "gemma-4-26b-a4b-it" | "gemma-4-31b-it" | "glm-4.7-flash" | "glm-5.2" | "glm-5.3" | "glm-5.3-flash" | "glm-5.4" | "gpt-4.1" | "gpt-4.1-mini" | "gpt-4.1-nano" | "gpt-4o" | "gpt-4o-mini" | "gpt-5" | "gpt-5-mini" | "gpt-5-nano" | "gpt-5.1" | "gpt-5.4" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-sol" | "gpt-oss-120b" | "gpt-oss-20b" | "gpt-oss-safeguard-120b" | "hermes-4-405b" | "inkling-2-small" | "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k3" | "kimi-k3.1-pro" | "kolibri-1" | "llama-3.3-70b-instruct" | "minimax-m2" | "minimax-m2.1" | "minimax-m2.5" | "minimax-m3" | "minimax-m3.1-flash" | "ministral-14b-2512" | "ministral-3b-2512" | "ministral-8b-2512" | "mistral-7b-instruct-v0.2" | "mistral-large-2402" | "mistral-large-4-0" | "mistral-medium-3.5" | "mistral-small-2503" | "mistral-small-2603" | "mistral-small-3.2-24b-instruct-2506" | "mixtral-8x7B-instruct-v0.1" | "nemotron-3.5-super-vl" | "nemotron-nano-v2-12b" | "nova-2-lite" | "nova-lite-v1" | "nova-micro-v1" | "nova-pro-v1" | "nvidia-nemotron-3-nano-30b-a3b" | "orion-plus" | "orion-pro" | "pixtral-large-2502" | "qwen2.5-vl-72b-instruct" | "qwen3-235b-a22b-instruct-2507" | "qwen3-30b-a3b-instruct-2507" | "qwen3-32b" | "qwen3-coder-30b-a3b-instruct" | "qwen3-coder-next" | "qwen3-vl-235b-a22b" | "qwen3.5-397b-a17b" | "qwen3.5-9b" | "qwen3.6-27b" | "qwen3.6-35b-a3b" | "qwen3.8-2.4t-a95b" | "qwen3.8-27b" | "qwen3guard-gen-0.6b" | "qwen3guard-gen-8b" | "voxtral-small-2507";
+export type CortecsTextModelId = "claude-4-5-sonnet" | "claude-4-6-sonnet" | "claude-haiku-4-5" | "claude-haiku-5.5" | "claude-opus-5" | "claude-opus-5.5" | "claude-opus4-5" | "claude-opus4-6" | "claude-opus4-7" | "claude-opus4-8" | "claude-sonnet-5" | "claude-sonnet-5.5" | "codestral-2508" | "deepseek-v3.2" | "deepseek-v4-flash-0731" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "devstral-2512" | "gemini-2.5-flash" | "gemini-2.5-pro" | "gemini-3.1-flash-lite" | "gemini-3.5-flash" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.7-flash" | "gemini-3.8-flash" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-hydrogen" | "gemini-4-neon" | "gemma-3-27b-it" | "gemma-4-26b-a4b-it" | "gemma-4-31b-it" | "glm-4.7-flash" | "glm-5.2" | "glm-5.3" | "glm-5.3-flash" | "glm-5.4" | "gpt-4.1" | "gpt-4.1-mini" | "gpt-4.1-nano" | "gpt-4o" | "gpt-4o-mini" | "gpt-5" | "gpt-5-mini" | "gpt-5-nano" | "gpt-5.1" | "gpt-5.4" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-sol" | "gpt-oss-120b" | "gpt-oss-20b" | "gpt-oss-safeguard-120b" | "hermes-4-405b" | "inkling-2-small" | "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k3" | "kimi-k3.1-pro" | "kolibri-1" | "llama-3.3-70b-instruct" | "minimax-m2" | "minimax-m2.1" | "minimax-m2.5" | "minimax-m3" | "minimax-m3.1-flash" | "ministral-14b-2512" | "ministral-3b-2512" | "ministral-8b-2512" | "mistral-7b-instruct-v0.2" | "mistral-large-2402" | "mistral-large-4-0" | "mistral-medium-3.5" | "mistral-small-2503" | "mistral-small-2603" | "mistral-small-3.2-24b-instruct-2506" | "mixtral-8x7B-instruct-v0.1" | "nemotron-3.5-super-vl" | "nemotron-nano-v2-12b" | "nova-2-lite" | "nova-lite-v1" | "nova-micro-v1" | "nova-pro-v1" | "nvidia-nemotron-3-nano-30b-a3b" | "orion-plus" | "orion-pro" | "pixtral-large-2502" | "qwen2.5-vl-72b-instruct" | "qwen3-235b-a22b-instruct-2507" | "qwen3-30b-a3b-instruct-2507" | "qwen3-32b" | "qwen3-coder-30b-a3b-instruct" | "qwen3-coder-next" | "qwen3-vl-235b-a22b" | "qwen3.5-397b-a17b" | "qwen3.5-9b" | "qwen3.6-27b" | "qwen3.6-35b-a3b" | "qwen3.8-2.4t-a95b" | "qwen3.8-27b" | "qwen3guard-gen-0.6b" | "qwen3guard-gen-8b" | "qwen4-35b-a3b" | "voxtral-small-2507";
 export type CortecsImageModelId = never;
 export type CortecsAudioModelId = never;
 export type CortecsVideoModelId = never;

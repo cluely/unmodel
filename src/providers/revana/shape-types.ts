@@ -141,6 +141,8 @@ export interface RevanaListedPrice {
   readonly usd: RevanaRate;
   /** A flat fee added once per job, keyed like `usd`. */
   readonly feeUsd?: RevanaRate;
+  /** The rate in place of `usd`, keyed like it, when the request sends a first frame (`image_url`). */
+  readonly firstFrameUsd?: RevanaRate;
   /** Nemesis: "billed per second of clip in plus video out". */
   readonly billed?: "input_and_output_seconds";
 }

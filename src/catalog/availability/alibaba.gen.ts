@@ -83,6 +83,16 @@ export const availability = {
     "alibaba": "glm-5.3-prime",
     "openrouter": "z-ai/glm-5.3-prime",
   },
+  "glm-5.4": {
+    "alibaba": "glm-5.4",
+    "amazon-bedrock": { id: "us.zai.glm-5.4", narrows: { context: 1000000 } },
+    "baseten": "zai-org/GLM-5.4",
+    "friendli": "zai-org/GLM-5.4",
+    "nebius": { id: "zai-org/GLM-5.4", narrows: { drops: ["image"] } },
+    "openrouter": "z-ai/glm-5.4",
+    "vercel": "zai/glm-5.4",
+    "zhipuai": { id: "glm-5.4", narrows: { context: 1000000 } },
+  },
   "kimi-k3": {
     "alibaba": "kimi-k3",
     "baseten": "moonshotai/Kimi-K3",
@@ -304,6 +314,7 @@ export const availability = {
   "qwen4-35b-a3b": {
     "alibaba": "qwen4-35b-a3b",
     "huggingface": { id: "Qwen/Qwen4-35B-A3B", narrows: { drops: ["video"] } },
+    "novita-ai": "qwen/qwen4-35b-a3b",
     "openrouter": "qwen/qwen4-35b-a3b",
     "vercel": { id: "alibaba/qwen4-35b-a3b", narrows: { drops: ["video"] } },
   },

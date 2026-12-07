@@ -889,6 +889,22 @@ export const models = {
     limit: { context: 1000000, output: 131072 },
     cost: { input: 2, output: 6, cacheRead: 0.25, cacheWrite: 2.5 },
   },
+  "qwen/qwen4-35b-a3b": {
+    id: "qwen/qwen4-35b-a3b",
+    name: "Qwen4 35B-A3B",
+    family: "qwen",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-12-04",
+    lastUpdated: "2026-12-04",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1000000, output: 128000 },
+    cost: { input: 0.057, output: 0.339, cacheRead: 0.02, cacheWrite: 0.071 },
+  },
   "qwen/qwen4-max": {
     id: "qwen/qwen4-max",
     name: "Qwen4 Max",
@@ -921,6 +937,22 @@ export const models = {
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 262144, output: 256000, input: 256000 },
     cost: { input: 0.2, output: 1.15, cacheRead: 0.04 },
+  },
+  "stepfun/step-5": {
+    id: "stepfun/step-5",
+    name: "Step 5",
+    family: "step",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1000000, output: 64000, input: 1000000 },
+    cost: { input: 1, output: 2.7, cacheRead: 0.1 },
   },
   "stepfun/step-5-preview": {
     id: "stepfun/step-5-preview",
@@ -1183,7 +1215,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type NovitaAiModelId = keyof typeof models;
-export type NovitaAiTextModelId = "baai/bge-m3" | "baichuan/baichuan-m2-32b" | "baidu/cobuddy" | "deepseek/deepseek-r1-0528" | "deepseek/deepseek-r1-0528-qwen3-8b" | "deepseek/deepseek-r1-turbo" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-1017" | "google/gemma-3-12b-it" | "gryphe/mythomax-l2-13b" | "inclusionai/ling-3.0-flash" | "inclusionai/ling-3.0-flash-fin" | "inclusionai/ling-3.0-flash-sante" | "inclusionai/ling-3.0-flash-vl" | "inclusionai/ling-3.1-flash" | "meta-llama/llama-3.1-8b-instruct" | "meta-llama/llama-4-scout-17b-16e-instruct" | "microsoft/wizardlm-2-8x22b" | "mindai/macaron-v1-tall" | "mindai/macaron-v1-venti" | "minimax/minimax-m2.5" | "minimax/minimax-m2.7" | "minimax/minimax-m2.7-highspeed" | "minimax/minimax-m3" | "minimax/minimax-m3.1-flash" | "moonshotai/kimi-k2-0905" | "moonshotai/kimi-k2-instruct" | "moonshotai/kimi-k2-thinking" | "moonshotai/kimi-k2.6" | "moonshotai/kimi-k2.7-code" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "moonshotai/kimi-k3.1-pro-highspeed" | "nousresearch/hermes-2-pro-llama-3-8b" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "paddlepaddle/paddleocr-vl" | "qwen/qwen-mt-plus" | "qwen/qwen3-embedding-8b" | "qwen/qwen3-vl-30b-a3b-instruct" | "qwen/qwen3-vl-plus" | "qwen/qwen3.5-122b-a10b" | "qwen/qwen3.5-27b" | "qwen/qwen3.5-35b-a3b" | "qwen/qwen3.5-397b-a17b" | "qwen/qwen3.6-35b-a3b" | "qwen/qwen3.7-max" | "qwen/qwen3.8-2.4t-a95b" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-flash" | "qwen/qwen3.8-max" | "qwen/qwen4-max" | "stepfun/step-3.7-flash" | "stepfun/step-5-preview" | "tencent/hy3" | "tencent/hy4" | "tencent/hy4-flash" | "tencent/hy4-preview" | "xiaomimimo/mimo-v2.6-flash" | "xiaomimimo/mimo-v2.6-pro" | "zai-org/glm-4.5-air" | "zai-org/glm-4.6" | "zai-org/glm-4.7" | "zai-org/glm-5" | "zai-org/glm-5.1" | "zai-org/glm-5.2" | "zai-org/glm-5.3" | "zai-org/glm-5.3-flash" | "zai-org/glm-5.3-flashX";
+export type NovitaAiTextModelId = "baai/bge-m3" | "baichuan/baichuan-m2-32b" | "baidu/cobuddy" | "deepseek/deepseek-r1-0528" | "deepseek/deepseek-r1-0528-qwen3-8b" | "deepseek/deepseek-r1-turbo" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-1017" | "google/gemma-3-12b-it" | "gryphe/mythomax-l2-13b" | "inclusionai/ling-3.0-flash" | "inclusionai/ling-3.0-flash-fin" | "inclusionai/ling-3.0-flash-sante" | "inclusionai/ling-3.0-flash-vl" | "inclusionai/ling-3.1-flash" | "meta-llama/llama-3.1-8b-instruct" | "meta-llama/llama-4-scout-17b-16e-instruct" | "microsoft/wizardlm-2-8x22b" | "mindai/macaron-v1-tall" | "mindai/macaron-v1-venti" | "minimax/minimax-m2.5" | "minimax/minimax-m2.7" | "minimax/minimax-m2.7-highspeed" | "minimax/minimax-m3" | "minimax/minimax-m3.1-flash" | "moonshotai/kimi-k2-0905" | "moonshotai/kimi-k2-instruct" | "moonshotai/kimi-k2-thinking" | "moonshotai/kimi-k2.6" | "moonshotai/kimi-k2.7-code" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "moonshotai/kimi-k3.1-pro-highspeed" | "nousresearch/hermes-2-pro-llama-3-8b" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "paddlepaddle/paddleocr-vl" | "qwen/qwen-mt-plus" | "qwen/qwen3-embedding-8b" | "qwen/qwen3-vl-30b-a3b-instruct" | "qwen/qwen3-vl-plus" | "qwen/qwen3.5-122b-a10b" | "qwen/qwen3.5-27b" | "qwen/qwen3.5-35b-a3b" | "qwen/qwen3.5-397b-a17b" | "qwen/qwen3.6-35b-a3b" | "qwen/qwen3.7-max" | "qwen/qwen3.8-2.4t-a95b" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-flash" | "qwen/qwen3.8-max" | "qwen/qwen4-35b-a3b" | "qwen/qwen4-max" | "stepfun/step-3.7-flash" | "stepfun/step-5" | "stepfun/step-5-preview" | "tencent/hy3" | "tencent/hy4" | "tencent/hy4-flash" | "tencent/hy4-preview" | "xiaomimimo/mimo-v2.6-flash" | "xiaomimimo/mimo-v2.6-pro" | "zai-org/glm-4.5-air" | "zai-org/glm-4.6" | "zai-org/glm-4.7" | "zai-org/glm-5" | "zai-org/glm-5.1" | "zai-org/glm-5.2" | "zai-org/glm-5.3" | "zai-org/glm-5.3-flash" | "zai-org/glm-5.3-flashX";
 export type NovitaAiImageModelId = never;
 export type NovitaAiAudioModelId = never;
 export type NovitaAiVideoModelId = never;

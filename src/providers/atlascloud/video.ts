@@ -59,6 +59,8 @@ import {
   AUTO_DURATION,
   BITRATE_MODES,
   DRAFT_COMPLETE_RESOLUTIONS,
+  HAPPYWAN_ASPECT_RATIOS,
+  HAPPYWAN_RESOLUTIONS,
   OMNI_REFERENCE_TASK_TYPES,
   REFER_TYPES,
   SEEDANCE_20_FAST_I2V_RESOLUTIONS,
@@ -130,7 +132,11 @@ export type AtlasVideoRatio = (typeof VIDEO_RATIOS)[number];
 export type AtlasWanRatio = (typeof WAN_RATIOS)[number];
 /** `aspect_ratio` on Veo 3.1. */
 export type AtlasVeoAspectRatio = (typeof VEO_ASPECT_RATIOS)[number];
-/** `output_format` — Seedance 2.5 only. */
+/** `aspect_ratio` on HappyWan — `auto` plus six shapes; edit and extend take `auto` only. */
+export type AtlasHappyWanAspectRatio = (typeof HAPPYWAN_ASPECT_RATIOS)[number];
+/** `resolution` on every HappyWan route — native tiers only. */
+export type AtlasHappyWanResolution = (typeof HAPPYWAN_RESOLUTIONS)[number];
+/** `output_format` — Seedance 2.5 and HappyWan. */
 export type AtlasOutputFormat = (typeof VIDEO_OUTPUT_FORMATS)[number];
 /** `bitrate_mode` — the Seedance 2.0 series only. */
 export type AtlasBitrateMode = (typeof BITRATE_MODES)[number];
@@ -756,6 +762,108 @@ export interface Seedance25DraftCompleteBody
   omni_reference_task_type?: never;
 }
 
+// --- Alibaba HappyWan --------------------------------------------------------
+
+/**
+ * One HappyWan model behind five routes, sharing one delivery surface: Veo's
+ * `aspect_ratio` spelling with an `auto` member, Seedance's `generate_audio`,
+ * `output_format`, `watermark` and `return_last_frame` — and no `seed`.
+ */
+interface HappyWanShared
+  extends NotVeo,
+    NotWan,
+    NotSeedance20,
+    NotWanReference,
+    NotDraftComplete,
+    NoRatio {
+  /** "Chinese or English, up to 20000 characters (longer input is truncated)." */
+  prompt?: string;
+  /** 2–45 seconds, or `-1` (the default) for "smart duration: the model picks the length". */
+  duration?: number;
+  /** Default `"1080p"`. */
+  resolution?: AtlasHappyWanResolution;
+  /** Default `"auto"`. */
+  aspect_ratio?: AtlasHappyWanAspectRatio;
+  /** An audio track (dialogue, music, effects). Default true. "Same price either way." */
+  generate_audio?: boolean;
+  /** Default `"mp4"`. */
+  output_format?: AtlasOutputFormat;
+  /** Also return the last frame as a JPEG (same size as the video, no watermark). Default false. */
+  return_last_frame?: boolean;
+  /** Default false. */
+  watermark?: boolean;
+  /** "Seed Not available" — HappyWan's model page. */
+  seed?: never;
+  /** Seedance 2.5 only. */
+  draft?: never;
+  /** Seedance 2.5 reference-to-video only. */
+  omni_reference_task_type?: never;
+}
+
+export interface HappyWanTextToVideoBody extends HappyWanShared, NoFrames, NoReferenceArrays {
+  model: "alibaba/happywan/text-to-video";
+  prompt: string;
+}
+
+/**
+ * "Provide image, last_image, or both" — the schema's `anyOf`, checked at
+ * run time. `prompt` is optional here: "the model can animate the frame(s)
+ * on its own."
+ */
+export interface HappyWanImageToVideoBody extends HappyWanShared, NoReferenceArrays {
+  model: "alibaba/happywan/image-to-video";
+  /** First frame — "used strictly as the first frame". URL or Base64 data URI, ≤ 30MB. */
+  image?: AtlasMediaRef;
+  /** Last frame. "Alone it generates the video leading up to this frame." */
+  last_image?: AtlasMediaRef;
+}
+
+/**
+ * "Any mix of up to 50 images, 10 videos and 10 audio clips" — at least one,
+ * the schema's `anyOf`. Cite them in `prompt` as "图1", "视频1", "音频1".
+ */
+export interface HappyWanReferenceToVideoBody extends HappyWanShared, NoFrames {
+  model: "alibaba/happywan/reference-to-video";
+  prompt: string;
+  /** Up to 50. URL or Base64 data URI. */
+  reference_images?: AtlasMediaRef[];
+  /** Up to 10, combined ≤ 45s. "Public URL only (Base64 is not supported)." Billed at the output rate. */
+  reference_videos?: AtlasMediaRef[];
+  /** Up to 10, combined ≤ 45s. wav / mp3. */
+  reference_audios?: AtlasMediaRef[];
+}
+
+/** Edit and extend: a source clip, optional image and audio references. */
+interface HappyWanSourceVideoShared extends HappyWanShared, NoFrames {
+  prompt: string;
+  /** The source clip: 2–45s, mp4 / mov. "Public URL only (Base64 is not supported)." */
+  video: AtlasMediaRef;
+  /** Up to 50. */
+  reference_images?: AtlasMediaRef[];
+  /** Up to 10, combined ≤ 45s. */
+  reference_audios?: AtlasMediaRef[];
+  /** The clip is `video`; reference clips are `alibaba/happywan/reference-to-video`'s. */
+  reference_videos?: never;
+  /** "Fixed to 'auto': the output keeps the input video's aspect ratio." */
+  aspect_ratio?: "auto";
+}
+
+export interface HappyWanVideoEditBody extends HappyWanSourceVideoShared {
+  model: "alibaba/happywan/video-edit";
+  /** "Fixed to -1 for video editing: the output length follows the input video." */
+  duration?: -1;
+}
+
+export interface HappyWanVideoExtendBody extends HappyWanSourceVideoShared {
+  model: "alibaba/happywan/video-extend";
+  /**
+   * 2–45 seconds, or `-1`. "One-way extension (forward or backward): the
+   * length of the new segment only … Two-way extension: the total length of
+   * the output including the input clip". The prompt names the direction.
+   */
+  duration?: number;
+}
+
 // --- The union -------------------------------------------------------------
 
 /** Escape hatch for ids unmodel has no arm for (new Atlas models). */
@@ -805,6 +913,11 @@ export type GenerateVideoBody<FutureModel extends string = never> =
   | Seedance25DraftCompleteBody
   | Wan30ReferenceToVideoBody
   | Wan30PrimeReferenceToVideoBody
+  | HappyWanTextToVideoBody
+  | HappyWanImageToVideoBody
+  | HappyWanReferenceToVideoBody
+  | HappyWanVideoEditBody
+  | HappyWanVideoExtendBody
   | UnknownVideoModelBody<FutureModel>;
 
 interface VideoBodyByModel {
@@ -844,6 +957,11 @@ interface VideoBodyByModel {
   "bytedance/seedance-2.5/draft-complete": Seedance25DraftCompleteBody;
   "alibaba/wan-3.0/reference-to-video": Wan30ReferenceToVideoBody;
   "alibaba/wan-3.0-prime/reference-to-video": Wan30PrimeReferenceToVideoBody;
+  "alibaba/happywan/text-to-video": HappyWanTextToVideoBody;
+  "alibaba/happywan/image-to-video": HappyWanImageToVideoBody;
+  "alibaba/happywan/reference-to-video": HappyWanReferenceToVideoBody;
+  "alibaba/happywan/video-edit": HappyWanVideoEditBody;
+  "alibaba/happywan/video-extend": HappyWanVideoExtendBody;
 }
 
 /** Resolves a model id literal to its exact Tier-A arm. */
@@ -872,6 +990,7 @@ const videoSchema = z.looseObject({
   prompt: z.string().optional(),
   image: z.string().min(1).optional(),
   last_image: z.string().min(1).optional(),
+  video: z.string().min(1).optional(),
   images: mediaArraySchema.optional(),
   reference_images: mediaArraySchema.optional(),
   reference_videos: mediaArraySchema.optional(),
@@ -915,6 +1034,9 @@ type AnyRecord = Record<string, unknown>;
  * from the required list on the Seedance reference routes — where the
  * *references* are the input — and absent altogether from Seedance 2.5
  * draft-complete, which requires `draft_id` instead.
+ *
+ * HappyWan's image and reference routes add an `anyOf` over their media
+ * fields (`requiredAnyOf`): none of them is required, one of them is.
  */
 function checkRequired(
   params: AnyGenerateVideoBody,
@@ -925,9 +1047,12 @@ function checkRequired(
   const rule = videoShapeRules[params.model];
   if (rule === undefined) return;
   const record = params as AnyRecord;
-  for (const field of rule.required) {
+  const present = (field: string): boolean => {
     const value = record[field];
-    if (value !== undefined && !(Array.isArray(value) && value.length === 0)) continue;
+    return value !== undefined && !(Array.isArray(value) && value.length === 0);
+  };
+  for (const field of rule.required) {
+    if (present(field)) continue;
     ctx.report({
       code: "invalid_shape",
       path: [field],
@@ -936,6 +1061,15 @@ function checkRequired(
       meta: { source: VIDEO_API_SOURCE },
     });
   }
+  const anyOf = rule.requiredAnyOf;
+  if (anyOf === undefined || anyOf.some(present)) return;
+  ctx.report({
+    code: "invalid_shape",
+    path: [anyOf[0]!],
+    model: params.model,
+    message: `"${params.model}" requires at least one of ${anyOf.map((field) => `\`${field}\``).join(", ")} (its Input schema's \`anyOf\`).`,
+    meta: { fields: [...anyOf], source: VIDEO_API_SOURCE },
+  });
 }
 
 /**
@@ -952,7 +1086,7 @@ function checkDuration(
   const rule = videoShapeRules[params.model];
   if (rule === undefined) return;
   // A route with no `duration` field at all: its deny rule already said so.
-  if (rule.durations.length === 0) return;
+  if (rule.durations.length === 0 && !rule.allowsAutoDuration) return;
 
   if (duration === AUTO_DURATION) {
     if (rule.allowsAutoDuration) return;
@@ -960,13 +1094,23 @@ function checkDuration(
       code: "invalid_enum_value",
       path: ["duration"],
       model: params.model,
-      message: `\`duration: -1\` (model-selected length) is an enum member on the Seedance 2.x and Wan 3.0 models; "${params.model}" takes ${rule.minDuration}–${rule.maxDuration} seconds.`,
+      message: `\`duration: -1\` (model-selected length) is an enum member on the Seedance 2.x, Wan 3.0 and HappyWan models; "${params.model}" takes ${rule.minDuration}–${rule.maxDuration} seconds.`,
       meta: { min: rule.minDuration, max: rule.maxDuration, source: VIDEO_API_SOURCE },
     });
     return;
   }
 
   const allowed = rule.durations;
+  if (allowed.length === 0) {
+    ctx.report({
+      code: "invalid_enum_value",
+      path: ["duration"],
+      model: params.model,
+      message: `\`duration\` is fixed to -1 on "${params.model}" (its schema's enum has that one member: the output length follows the input video); got ${duration}.`,
+      meta: { allowed: [AUTO_DURATION], value: duration, source: VIDEO_API_SOURCE },
+    });
+    return;
+  }
   if (!allowed.includes(duration)) {
     ctx.report({
       code: "invalid_enum_value",

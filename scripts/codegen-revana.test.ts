@@ -188,6 +188,26 @@ describe("codegen-revana on a mini fixture", () => {
     expect(filed.get("ids.gen.ts")).toContain('REVANA_AVATAR_MODELS = ["talking-head"]');
   });
 
+  test("a first-frame rate keeps a flat rate out of ModelInfo.cost", () => {
+    const framed = media("clip", { price: { unit: "per_second", usd: 0.1, first_frame_usd: 0.2 } });
+    const out = generate(input([framed, SPEAKER]));
+    expect(out.get("models-video.gen.ts")).not.toContain("cost:");
+    expect(out.get("prices-video.gen.ts")).toContain("firstFrameUsd: 0.2");
+  });
+
+  test("takes `durations_by_task` only while it narrows `durations`", () => {
+    const clip = (byTask: Json): Json =>
+      media("clip", {
+        tasks: ["text_to_video", "reference_to_video"],
+        options: { durations: [4, 6, 8], durations_by_task: byTask },
+      });
+    expect(() => generate(input([clip({ reference_to_video: [8] }), SPEAKER]))).not.toThrow();
+    expect(() => generate(input([clip({ reference_to_video: [8, 10] }), SPEAKER]))).toThrow(
+      /reaches outside durations/,
+    );
+    expect(() => generate(input([clip({ video_to_video: [8] }), SPEAKER]))).toThrow(/not one of its tasks/);
+  });
+
   test("refuses curation that names a model the catalog no longer lists", () => {
     expect(() => generate(input([media("clip"), SPEAKER], { lipsync: { gone: PROVENANCE } }))).toThrow(
       /no longer lists/,
@@ -473,10 +493,14 @@ describe("codegen-revana on the committed snapshot", () => {
     expect(row("prices-video.gen.ts", "gemini-omni-1.1-flash")).toContain("feeUsd: {");
   });
 
+  test("seedance-2.5 carries its first-frame rate", () => {
+    expect(row("prices-video.gen.ts", "seedance-2.5")).toContain("firstFrameUsd: {");
+  });
+
   test("the lipsync and avatar views are the curated ids", () => {
     expect(file("ids.gen.ts")).toContain('REVANA_LIPSYNC_MODELS = ["bytedance-lipsync"]');
     expect(file("ids.gen.ts")).toContain(
-      'REVANA_AVATAR_MODELS = ["kling-avatar-pro", "kling-avatar-std", "omnihuman-1.5", "omnihuman-2.0"]',
+      'REVANA_AVATAR_MODELS = ["kling-avatar-pro", "kling-avatar-std", "longcat-avatar-1.6", "omnihuman-1.5", "omnihuman-2.0"]',
     );
   });
 
@@ -495,7 +519,7 @@ describe("codegen-revana on the committed snapshot", () => {
     constant(name, new RegExp(`${key}: ([A-Z]_[0-9a-f]{6})`).exec(row(name, id))?.[1] ?? "");
 
   test("the eight rosters match the current snapshot", () => {
-    expect(roster("video-params.gen.ts")).toHaveLength(74);
+    expect(roster("video-params.gen.ts")).toHaveLength(75);
     expect(roster("image-params.gen.ts")).toHaveLength(53);
     expect(roster("image-edit-params.gen.ts")).toHaveLength(49);
     expect(roster("upscale-params.gen.ts")).toEqual(["recraft-crisp-upscale"]);
@@ -503,6 +527,7 @@ describe("codegen-revana on the committed snapshot", () => {
     expect(roster("avatar-params.gen.ts")).toEqual([
       "kling-avatar-pro",
       "kling-avatar-std",
+      "longcat-avatar-1.6",
       "omnihuman-1.5",
       "omnihuman-2.0",
     ]);

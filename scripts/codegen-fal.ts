@@ -2061,8 +2061,27 @@ const VIDEO_ROLE_WIRE: ReadonlyArray<readonly [role: string, names: readonly str
 
 const VIDEO_ROLE_WIRE_NAMES: readonly string[] = VIDEO_ROLE_WIRE.flatMap(([, names]) => names);
 
-/** The wire names a source CLIP lands on — `video` in the canonical vocabulary. */
-const VIDEO_SOURCE_WIRE_NAMES: readonly string[] = ["video_url", "video_urls"];
+/**
+ * The wire names a source CLIP lands on — `video` in the canonical vocabulary —
+ * in preference order.
+ *
+ * `reference_video_urls` is HappyWan reference-to-video's spelling of the clip
+ * list Seedance calls `video_urls`. HappyWan's edit and extend routes declare it
+ * BESIDE `video_url`, and there `video_url` wins: the clip to edit is the
+ * subject, the list is more reference. See {@link videoSourceWire}.
+ */
+const VIDEO_SOURCE_WIRE_NAMES: readonly string[] = ["video_url", "video_urls", "reference_video_urls"];
+
+/**
+ * The ONE source-clip parameter `video` binds on this endpoint.
+ *
+ * Only the bound name is canonical. Any other clip list the endpoint declares
+ * stays a per-model extra, because no canonical word writes it and so nothing
+ * races the caller for it.
+ */
+function videoSourceWire(props: Readonly<Record<string, Prop>>): string | undefined {
+  return VIDEO_SOURCE_WIRE_NAMES.find((name) => props[name] !== undefined);
+}
 
 const CANONICAL_WIRE_PARAMS: Readonly<Partial<Record<Verb, readonly string[]>>> = {
   // `ImageParams` has words for shape, tier, count, seed, a negative prompt,
@@ -2552,7 +2571,7 @@ function applyVideoRow(model: EndpointModel, row: UnifiedRow): void {
     (row as { roleWire?: Readonly<Record<string, string>> }).roleWire = roleWire;
   }
 
-  const videoWire = VIDEO_SOURCE_WIRE_NAMES.find((name) => props[name] !== undefined);
+  const videoWire = videoSourceWire(props);
   if (videoWire !== undefined) (row as { videoWire?: string }).videoWire = videoWire;
 }
 
@@ -3187,6 +3206,10 @@ function unifiedRow(verb: Verb, model: EndpointModel): UnifiedRow {
   // of the nine verbs look it up.
   const textWire = TEXT_PARAM_IS_CANONICAL.has(verb) ? model.curation.textParam : undefined;
   if (textWire !== undefined) canonical.add(textWire);
+  if (verb === "video") {
+    const bound = videoSourceWire(props);
+    for (const name of VIDEO_SOURCE_WIRE_NAMES) if (name !== bound) canonical.delete(name);
+  }
   const row: UnifiedRow = {
     classes: model.shapes,
     keys: model.input.order,

@@ -16,6 +16,8 @@ import type { VideoModelParamTable } from "../../core/unified/vocabulary/video";
 export const MODELS = [
   "wan3.0-video",
   "wan3.0-video-prime",
+  "happywan",
+  "happywan-prime",
   "wan2.7-t2v",
   "wan2.7-t2v-2026-06-12",
   "wan2.7-t2v-2026-04-25",
@@ -42,7 +44,7 @@ const seconds = (from: number, to: number): readonly number[] =>
   Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 /**
- * Ratio vocabularies. wan3's wire also takes `"adaptive"` (its default) —
+ * Ratio vocabularies. wan3's and HappyWan's wires also take `"adaptive"` (their default) —
  * excluded here for MiniMax's reason: "adaptive" is not a shape, so it is not
  * a candidate for a caller who named one; it is what an image-driven request
  * gets by omitting `aspectRatio`.
@@ -53,7 +55,7 @@ const seconds = (from: number, to: number): readonly number[] =>
  * when it picks one of those.
  */
 export const WAN_RATIOS = ["16:9", "9:16", "1:1", "4:3", "3:4"] as const;
-/** wan3.0 adds 21:9 to the wan ladder. */
+/** wan3.0 and HappyWan add 21:9 to the wan ladder. */
 export const WAN3_RATIOS = ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"] as const;
 export const HAPPYHORSE_RATIOS = [
   "16:9",
@@ -70,6 +72,14 @@ export const HAPPYHORSE_RATIOS = [
 const WAN3_EXTRAS = {
   watermark: EXTRA as boolean,
   audio: EXTRA as boolean,
+} as const;
+
+const HAPPY_WAN_EXTRAS = {
+  watermark: EXTRA as boolean,
+  audio: EXTRA as boolean,
+  reference_task_type: EXTRA as "auto" | "reference" | "edit" | "extend",
+  return_last_frame: EXTRA as boolean,
+  output_format: EXTRA as "mp4" | "mov",
 } as const;
 
 const WAN27_T2V_EXTRAS = {
@@ -122,6 +132,18 @@ const WAN3_ROW = {
   extras: WAN3_EXTRAS,
 } as const;
 
+/**
+ * happywan and happywan-prime share one request surface. Durations are the
+ * explicit 2–45 range; omitting `duration` keeps the wire default, -1 (smart
+ * duration).
+ */
+const HAPPY_WAN_ROW = {
+  durations: seconds(2, 45),
+  resolutions: ["480p", "720p", "1080p"],
+  ratios: WAN3_RATIOS,
+  extras: HAPPY_WAN_EXTRAS,
+} as const;
+
 const WAN27_T2V_ROW = {
   durations: seconds(2, 15),
   resolutions: ["720p", "1080p"],
@@ -169,6 +191,8 @@ const HH_11_I2V_ROW = { ...HH_I2V_ROW, resolutions: ["480p", "720p", "1080p"] } 
 export const ALIBABA_VIDEO_MODEL_PARAMS = {
   "wan3.0-video": WAN3_ROW,
   "wan3.0-video-prime": WAN3_ROW,
+  "happywan": HAPPY_WAN_ROW,
+  "happywan-prime": HAPPY_WAN_ROW,
   "wan2.7-t2v": WAN27_T2V_ROW,
   "wan2.7-t2v-2026-06-12": WAN27_T2V_ROW,
   "wan2.7-t2v-2026-04-25": WAN27_T2V_ROW,

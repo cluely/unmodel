@@ -408,13 +408,13 @@ bytedance (`video`, Seedance and Dreamina Seedance, including 2.5 `4k` + draft `
 MiniMax-H3 / -Highspeed / -Lite / -Max), pixverse (`video` + `videoFromImage`), runway (`video` +
 `videoFromImage` + `videoFromVideo`), luma (Ray, `video`, plus post-production
 `videoModify` / `videoReframe` / `videoUpscale` / `videoAddAudio`), vidu
-(`video` / `videoFromImage` / `videoFromReference`), alibaba (Wan 3.0/2.x + HappyHorse 1.x
+(`video` / `videoFromImage` / `videoFromReference`), alibaba (HappyWan / HappyWan Prime + Wan 3.0/2.x + HappyHorse 1.x
 on DashScope video-synthesis, async create-then-poll), xai (Grok Imagine `video` +
-`videoEdit` + `videoExtend` at /v1/videos/*), fal (`video`, 52 hosted endpoints — Seedance
+`videoEdit` + `videoExtend` at /v1/videos/*), fal (`video`, 62 hosted endpoints — HappyWan + HappyWan Prime (text / image / reference / edit / extend), Seedance
 2.0/2.0-fast/2.0-mini/2.0-us/2.5/2.5-flash/2.5-us plus wire-only `draft/complete`, Kling v2.5-turbo/v2.6/v3, v3 motion-control and the o1/o3 video edits, MiniMax H3 +
 Hailuo-02 + Hailuo-2.3, Veo 3.1 and its fast / i2v / first-last / extend / reference arms, Wan
 v2.2/v2.7, LTX-2.5, PixVerse v6, Grok Imagine, Gemini Omni Flash, Light-X relight),
-atlascloud (`video`, 36 curated models on ONE url — Seedance 2.5 (incl. the wire-only
+atlascloud (`video`, 41 curated models on ONE url — HappyWan (text / image / reference / video-edit / video-extend), Seedance 2.5 (incl. the wire-only
 `draft-complete`, `2.5-flash`, and `2.5-us`) / 2.0 / 2.0-us / 2.0-mini / 2.0-fast (incl.
 `1080p-esr`), Wan 3.0 + 3.0-prime (incl. their
 `refers` reference routes), Veo 3.1 / 3.1 Fast / 3.1 Lite; async create-then-poll,

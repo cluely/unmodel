@@ -78,6 +78,56 @@
     "the PUBLISHED one — what fal documents, what the catalog is keyed on, and what unmodel submits to."
   ],
   "endpoints": {
+    "alibaba/happy-wan/edit-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "HappyWan video edit (480p/720p/1080p). `video_url` is the source clip (Video 1) and the output follows its length, so the route declares no `duration` and no `aspect_ratio`. Up to 9 further clips ride in `reference_video_urls`, a per-model extra here. Source and reference video seconds are billed beside the output."
+    },
+    "alibaba/happy-wan/extend-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "HappyWan video extend (480p/720p/1080p). `video_url` is the clip to continue and the output is ONLY the new segment, `duration` 2..45 s or null (the model chooses); no `aspect_ratio`. Up to 9 further clips ride in `reference_video_urls`, a per-model extra here. The source clip's seconds are billed beside the new segment."
+    },
+    "alibaba/happy-wan/image-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "HappyWan image-to-video (480p/720p/1080p, `duration` 2..45 s or null). Both `start_image_url` and `end_image_url` are optional, so first frame, last frame, both, or neither are all valid requests."
+    },
+    "alibaba/happy-wan/prime/edit-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "HappyWan Prime video edit — the same request shape as alibaba/happy-wan/edit-video (no `duration`, no `aspect_ratio`) at the Prime tier, where input video is billed at a lower per-second rate than the output."
+    },
+    "alibaba/happy-wan/prime/extend-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "HappyWan Prime video extend — the same request shape as alibaba/happy-wan/extend-video (`duration` 2..45 s or null, no `aspect_ratio`) at the Prime tier, where input video is billed at a lower per-second rate than the output."
+    },
+    "alibaba/happy-wan/prime/image-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "HappyWan Prime image-to-video — the same request shape as alibaba/happy-wan/image-to-video (optional first and last frames) at the Prime tier."
+    },
+    "alibaba/happy-wan/prime/reference-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "HappyWan Prime reference-to-video — the same request shape as alibaba/happy-wan/reference-to-video at the Prime tier, where reference video is billed at a lower per-second rate than the output."
+    },
+    "alibaba/happy-wan/prime/text-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "HappyWan Prime text-to-video — the same request shape as alibaba/happy-wan/text-to-video at the Prime tier."
+    },
+    "alibaba/happy-wan/reference-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "HappyWan reference-to-video: up to 50 reference images, 10 reference clips and 10 reference audio files, addressed in the prompt as Image 1 / Video 1 / Audio 1. The canonical `video` lands as a one-element `reference_video_urls`, as it does in Seedance's `video_urls`; reference video seconds are billed beside the output."
+    },
+    "alibaba/happy-wan/text-to-video": {
+      "verb": "video",
+      "textParam": "prompt",
+      "note": "HappyWan text-to-video (480p/720p/1080p, `duration` 2..45 s or null to let the model choose, `aspect_ratio` incl. `adaptive`)."
+    },
     "alibaba/qwen-image-3/edit": {
       "verb": "imageEdit",
       "textParam": "prompt",

@@ -74,6 +74,252 @@
     "that is wrong is worse than no number: a caller who sees `costUSD` treats it as a budget."
   ],
   "endpoints": {
+    "alibaba/happy-wan/edit-video": {
+      "unit": "conditional",
+      "tierKey": "resolution — input video seconds are billed too, at the same rate",
+      "tiers": [
+        {
+          "when": "per second at 480p",
+          "usd": 0.05
+        },
+        {
+          "when": "per second at 720p",
+          "usd": 0.1
+        },
+        {
+          "when": "per second at 1080p",
+          "usd": 0.2
+        }
+      ],
+      "source": "https://fal.ai/models/alibaba/happy-wan/edit-video",
+      "verified": "2026-12-07",
+      "quote": "Billing includes the edited output, source video, and any additional reference video, all charged at the output resolution: **$0.05/sec** at **480p**, **$0.10/sec** at **720p**, and **$0.20/sec** at **1080p**. Reference images and audio incur no additional charge. A **10-second** source producing a **10-second** edit costs **$4.00** at **1080p**, without additional reference videos."
+    },
+    "alibaba/happy-wan/extend-video": {
+      "unit": "conditional",
+      "tierKey": "resolution — input video seconds are billed too, at the same rate",
+      "tiers": [
+        {
+          "when": "per second at 480p",
+          "usd": 0.05
+        },
+        {
+          "when": "per second at 720p",
+          "usd": 0.1
+        },
+        {
+          "when": "per second at 1080p",
+          "usd": 0.2
+        }
+      ],
+      "source": "https://fal.ai/models/alibaba/happy-wan/extend-video",
+      "verified": "2026-12-07",
+      "quote": "Billing includes the new segment, source video, and any additional reference video, all charged at the output resolution: **$0.05/sec** at **480p**, **$0.10/sec** at **720p**, and **$0.20/sec** at **1080p**. Reference images and audio incur no additional charge. Extending a **10-second** source by **5 seconds** costs **$3.00** at **1080p**, without additional reference videos."
+    },
+    "alibaba/happy-wan/image-to-video": {
+      "unit": "conditional",
+      "tierKey": "resolution",
+      "tiers": [
+        {
+          "when": "per second at 480p",
+          "usd": 0.05
+        },
+        {
+          "when": "per second at 720p",
+          "usd": 0.1
+        },
+        {
+          "when": "per second at 1080p",
+          "usd": 0.2
+        }
+      ],
+      "source": "https://fal.ai/models/alibaba/happy-wan/image-to-video",
+      "verified": "2026-12-07",
+      "quote": "Billing is calculated per second of video generated: **$0.05** at **480p**, **$0.10** at **720p**, and **$0.20** at **1080p**. Audio and input frames incur no additional charge. A **5-second** video costs **$0.25**, **$0.50**, or **$1.00**, respectively."
+    },
+    "alibaba/happy-wan/prime/edit-video": {
+      "unit": "conditional",
+      "tierKey": "resolution — input video seconds are billed at a separate rate",
+      "tiers": [
+        {
+          "when": "per output second at 480p",
+          "usd": 0.068
+        },
+        {
+          "when": "per output second at 720p",
+          "usd": 0.14
+        },
+        {
+          "when": "per output second at 1080p",
+          "usd": 0.28
+        },
+        {
+          "when": "per input video second at 480p output",
+          "usd": 0.0408
+        },
+        {
+          "when": "per input video second at 720p output",
+          "usd": 0.084
+        },
+        {
+          "when": "per input video second at 1080p output",
+          "usd": 0.168
+        }
+      ],
+      "source": "https://fal.ai/models/alibaba/happy-wan/prime/edit-video",
+      "verified": "2026-12-07",
+      "quote": "Generated video costs **$0.068/sec** at **480p**, **$0.14/sec** at **720p**, and **$0.28/sec** at **1080p**. Input video is billed at the output resolution at **$0.0408/sec** for **480p**, **$0.084/sec** for **720p**, and **$0.168/sec** for **1080p**. Editing a **10-second** source into a **10-second** output costs **$4.48** at **1080p**, without additional reference video."
+    },
+    "alibaba/happy-wan/prime/extend-video": {
+      "unit": "conditional",
+      "tierKey": "resolution — input video seconds are billed at a separate rate",
+      "tiers": [
+        {
+          "when": "per output second at 480p",
+          "usd": 0.068
+        },
+        {
+          "when": "per output second at 720p",
+          "usd": 0.14
+        },
+        {
+          "when": "per output second at 1080p",
+          "usd": 0.28
+        },
+        {
+          "when": "per input video second at 480p output",
+          "usd": 0.0408
+        },
+        {
+          "when": "per input video second at 720p output",
+          "usd": 0.084
+        },
+        {
+          "when": "per input video second at 1080p output",
+          "usd": 0.168
+        }
+      ],
+      "source": "https://fal.ai/models/alibaba/happy-wan/prime/extend-video",
+      "verified": "2026-12-07",
+      "quote": "Generated video costs **$0.068/sec** at **480p**, **$0.14/sec** at **720p**, and **$0.28/sec** at **1080p**. Input video is billed at the output resolution at **$0.0408/sec** for **480p**, **$0.084/sec** for **720p**, and **$0.168/sec** for **1080p**. Extending a **10-second** source by **5 seconds** costs **$3.08** at **1080p**, without additional reference video."
+    },
+    "alibaba/happy-wan/prime/image-to-video": {
+      "unit": "conditional",
+      "tierKey": "resolution",
+      "tiers": [
+        {
+          "when": "per second at 480p",
+          "usd": 0.068
+        },
+        {
+          "when": "per second at 720p",
+          "usd": 0.14
+        },
+        {
+          "when": "per second at 1080p",
+          "usd": 0.28
+        }
+      ],
+      "source": "https://fal.ai/models/alibaba/happy-wan/prime/image-to-video",
+      "verified": "2026-12-07",
+      "quote": "Generated video costs **$0.068/sec** at **480p**, **$0.14/sec** at **720p**, and **$0.28/sec** at **1080p**. Still images incur no input charge. A **5-second** video costs **$0.34**, **$0.70**, or **$1.40**, respectively."
+    },
+    "alibaba/happy-wan/prime/reference-to-video": {
+      "unit": "conditional",
+      "tierKey": "resolution — input video seconds are billed at a separate rate",
+      "tiers": [
+        {
+          "when": "per output second at 480p",
+          "usd": 0.068
+        },
+        {
+          "when": "per output second at 720p",
+          "usd": 0.14
+        },
+        {
+          "when": "per output second at 1080p",
+          "usd": 0.28
+        },
+        {
+          "when": "per input video second at 480p output",
+          "usd": 0.0408
+        },
+        {
+          "when": "per input video second at 720p output",
+          "usd": 0.084
+        },
+        {
+          "when": "per input video second at 1080p output",
+          "usd": 0.168
+        }
+      ],
+      "source": "https://fal.ai/models/alibaba/happy-wan/prime/reference-to-video",
+      "verified": "2026-12-07",
+      "quote": "Generated video costs **$0.068/sec** at **480p**, **$0.14/sec** at **720p**, and **$0.28/sec** at **1080p**. Input video is billed at the output resolution at **$0.0408/sec** for **480p**, **$0.084/sec** for **720p**, and **$0.168/sec** for **1080p**. A **5-second** output with **5 seconds** of reference video costs **$1.12** at **720p**."
+    },
+    "alibaba/happy-wan/prime/text-to-video": {
+      "unit": "conditional",
+      "tierKey": "resolution",
+      "tiers": [
+        {
+          "when": "per second at 480p",
+          "usd": 0.068
+        },
+        {
+          "when": "per second at 720p",
+          "usd": 0.14
+        },
+        {
+          "when": "per second at 1080p",
+          "usd": 0.28
+        }
+      ],
+      "source": "https://fal.ai/models/alibaba/happy-wan/prime/text-to-video",
+      "verified": "2026-12-07",
+      "quote": "Generated video costs **$0.068/sec** at **480p**, **$0.14/sec** at **720p**, and **$0.28/sec** at **1080p**. A **5-second** video costs **$0.34**, **$0.70**, or **$1.40**, respectively."
+    },
+    "alibaba/happy-wan/reference-to-video": {
+      "unit": "conditional",
+      "tierKey": "resolution — input video seconds are billed too, at the same rate",
+      "tiers": [
+        {
+          "when": "per second at 480p",
+          "usd": 0.05
+        },
+        {
+          "when": "per second at 720p",
+          "usd": 0.1
+        },
+        {
+          "when": "per second at 1080p",
+          "usd": 0.2
+        }
+      ],
+      "source": "https://fal.ai/models/alibaba/happy-wan/reference-to-video",
+      "verified": "2026-12-07",
+      "quote": "Billing includes generated video and input reference-video duration, both charged at the output resolution: **$0.05/sec** at **480p**, **$0.10/sec** at **720p**, and **$0.20/sec** at **1080p**. Reference images and audio incur no additional charge. A **5-second** output with **5 seconds** of reference video costs **$1.00** at **720p**."
+    },
+    "alibaba/happy-wan/text-to-video": {
+      "unit": "conditional",
+      "tierKey": "resolution",
+      "tiers": [
+        {
+          "when": "per second at 480p",
+          "usd": 0.05
+        },
+        {
+          "when": "per second at 720p",
+          "usd": 0.1
+        },
+        {
+          "when": "per second at 1080p",
+          "usd": 0.2
+        }
+      ],
+      "source": "https://fal.ai/models/alibaba/happy-wan/text-to-video",
+      "verified": "2026-12-07",
+      "quote": "Billing is calculated per second of video generated: **$0.05** at **480p**, **$0.10** at **720p**, and **$0.20** at **1080p**. A **5-second** video costs **$0.25**, **$0.50**, or **$1.00**, respectively."
+    },
     "alibaba/qwen-image-3/edit": {
       "unit": "conditional",
       "tierKey": "resolution of the generated image (1K vs 2K)",

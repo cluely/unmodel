@@ -1043,7 +1043,9 @@ describe("codegen-fal: the committed fal snapshots", () => {
    */
   test("duration diverges across the video roster and is therefore `unknown` in the union", () => {
     const schema = file("video-schema.gen.ts");
-    expect(schema).toContain("duration: z.unknown().optional(),");
+    // `.nullable()` because HappyWan's `duration` is `anyOf[integer 2..45, null]`,
+    // where `null` asks the model to choose the length.
+    expect(schema).toContain("duration: z.unknown().nullable().optional(),");
     expect(schema).toContain("`duration` means different things at different endpoints");
     expect(schema).toContain("FAL_VIDEO_SHAPES carries the real type per");
     const narrow = file("video-narrow.gen.ts");
@@ -1056,6 +1058,31 @@ describe("codegen-fal: the committed fal snapshots", () => {
     // `unmodel/video`'s `duration: 5` compiles through.
     expect(params).toContain('durationWire: { "10": "10", "5": "5" }');
     expect(params).toContain('durationWire: { "4": "4s", "6": "6s", "8": "8s" }');
+  });
+
+  /**
+   * HappyWan — `video` binds ONE clip parameter per endpoint, and only that one
+   * leaves the extras.
+   *
+   * reference-to-video's only clip list is `reference_video_urls`, so `video`
+   * lands there. edit/extend declare it BESIDE `video_url`; the subject clip
+   * wins and the list stays an extra the caller can still set.
+   */
+  test("happy-wan: the bound clip parameter is canonical and a second clip list stays an extra", () => {
+    const params = file("video-params.gen.ts");
+    const rowOf = (id: string): string => {
+      const name = new RegExp(`"${id}": (ROW_\\w+),`).exec(params)?.[1] as string;
+      return params.slice(params.indexOf(`const ${name} = {`), params.indexOf("} as const;", params.indexOf(`const ${name} = {`)));
+    };
+    const reference = rowOf("alibaba/happy-wan/reference-to-video");
+    expect(reference).toContain('videoWire: "reference_video_urls",');
+    expect(reference).not.toContain("reference_video_urls: EXTRA");
+    for (const id of ["alibaba/happy-wan/edit-video", "alibaba/happy-wan/extend-video"]) {
+      expect(rowOf(id), id).toContain('videoWire: "video_url",');
+      expect(rowOf(id), id).toContain("reference_video_urls: EXTRA");
+    }
+    // The nullable integer keeps its bounds on the canonical row.
+    expect(rowOf("alibaba/happy-wan/text-to-video")).toContain("bounds: { duration: { min: 2, max: 45 } },");
   });
 
   /** wizper — `const` properties, and a metadata block that is NOT complete. */

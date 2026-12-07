@@ -9,6 +9,86 @@
     "re-downloading every document."
   ],
   "endpoints": {
+    "alibaba/happy-wan/edit-video": {
+      "category": "video-to-video",
+      "display_name": "Happy Wan",
+      "file": "openapi/alibaba__happy-wan__edit-video.json",
+      "sha256": "e22ea150557daacac0ffee163650f6d05facf3092801488c1c3ae7b414d50801",
+      "status": "active",
+      "updated_at": "2026-12-07T17:50:18.595Z"
+    },
+    "alibaba/happy-wan/extend-video": {
+      "category": "video-to-video",
+      "display_name": "Happy Wan",
+      "file": "openapi/alibaba__happy-wan__extend-video.json",
+      "sha256": "440e18e105d023069a35ebc1762e3b8fbb842f994fcbde0a008e740506cb629a",
+      "status": "active",
+      "updated_at": "2026-12-07T17:50:00.511Z"
+    },
+    "alibaba/happy-wan/image-to-video": {
+      "category": "image-to-video",
+      "display_name": "Happy Wan",
+      "file": "openapi/alibaba__happy-wan__image-to-video.json",
+      "sha256": "2ceb993d0219c0bc7a7d6ab4b8725bb4e8a4a03c61c49a23761b45f58a830fc8",
+      "status": "active",
+      "updated_at": "2026-12-07T17:36:58.679Z"
+    },
+    "alibaba/happy-wan/prime/edit-video": {
+      "category": "video-to-video",
+      "display_name": "HappyWan Prime",
+      "file": "openapi/alibaba__happy-wan__prime__edit-video.json",
+      "sha256": "03321f43bf536bab3ec66220b570c53b809f125b453676ec1f15dab3bcdc4001",
+      "status": "active",
+      "updated_at": "2026-12-07T17:33:56.474Z"
+    },
+    "alibaba/happy-wan/prime/extend-video": {
+      "category": "video-to-video",
+      "display_name": "HappyWan Prime",
+      "file": "openapi/alibaba__happy-wan__prime__extend-video.json",
+      "sha256": "6b97b421e579be2b7468852b0dddef89d230587b0e7675bcba97f378a2bcb5c6",
+      "status": "active",
+      "updated_at": "2026-12-07T17:34:42.546Z"
+    },
+    "alibaba/happy-wan/prime/image-to-video": {
+      "category": "image-to-video",
+      "display_name": "HappyWan Prime",
+      "file": "openapi/alibaba__happy-wan__prime__image-to-video.json",
+      "sha256": "1d95f850bf6f409f7e9d56c0ffa655808dd53e83150109a29e6883a0c0df89c9",
+      "status": "active",
+      "updated_at": "2026-12-07T17:34:48.628Z"
+    },
+    "alibaba/happy-wan/prime/reference-to-video": {
+      "category": "image-to-video",
+      "display_name": "HappyWan Prime",
+      "file": "openapi/alibaba__happy-wan__prime__reference-to-video.json",
+      "sha256": "48f20208657bd909a296357d6b105d8fdb73fb8c1a3ee61ccf74726bbc4eb8ed",
+      "status": "active",
+      "updated_at": "2026-12-07T17:32:41.214Z"
+    },
+    "alibaba/happy-wan/prime/text-to-video": {
+      "category": "text-to-video",
+      "display_name": "HappyWan Prime",
+      "file": "openapi/alibaba__happy-wan__prime__text-to-video.json",
+      "sha256": "5edc95c4b96ae013d6f14c2acebd4730ac92a976bb9737bd4aa669e4e6f8b566",
+      "status": "active",
+      "updated_at": "2026-12-07T17:32:23.157Z"
+    },
+    "alibaba/happy-wan/reference-to-video": {
+      "category": "image-to-video",
+      "display_name": "Happy Wan",
+      "file": "openapi/alibaba__happy-wan__reference-to-video.json",
+      "sha256": "40bdbe31639a0f9cd374e989f89bae4bf7cad0ef4a5ff8b481adc989929bb881",
+      "status": "active",
+      "updated_at": "2026-12-07T17:37:12.014Z"
+    },
+    "alibaba/happy-wan/text-to-video": {
+      "category": "text-to-video",
+      "display_name": "Happy Wan",
+      "file": "openapi/alibaba__happy-wan__text-to-video.json",
+      "sha256": "6f2283e78fbf50dc6a3260f206ee6fdde635441435adb15f0813dc21b3556337",
+      "status": "active",
+      "updated_at": "2026-12-07T17:36:44.644Z"
+    },
     "alibaba/qwen-image-3/edit": {
       "category": "image-to-image",
       "display_name": "Qwen Image 3 Image Editing",

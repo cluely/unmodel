@@ -30,6 +30,13 @@
     "all. And 223 of 608 rows carry a promotional `discount` between 30 and 95, so `price.actual` is",
     "not the list price either — it is today's offer.",
     "",
+    "THE EXCEPTION, read 2026-12-07: the five `alibaba/happywan/*` rows DO carry `\"unit\":\"second\"`",
+    "(`actual` 0.045 / `origin` 0.05, discount 90), and their model pages publish the full ladder —",
+    "$0.05 / $0.10 / $0.20 per second at 480p / 720p / 1080p, hold-then-settle. They stay `unpriced`",
+    "for the reasons each row states: the ladder is the list price and the catalog figure a launch",
+    "discount off it with no page saying which settles, the reference and edit routes bill input-clip",
+    "seconds Atlas measures server-side, and smart duration settles on a length the model picks.",
+    "",
     "SO EVERY ROW IS `unpriced`, under the same rule that governs data/fal/pricing.json: a rate needs a",
     "source, a date and the quote it was read from, or the row ships no rate. What is carried instead is",
     "what Atlas actually published — `listed.actual`, `listed.origin` and `listed.discount`, transcribed",
@@ -46,6 +53,8 @@
     "per-resolution ladder its billing page describes, with a `price.actual.unit` on the curated rows.",
     "The transcription is already here; only the `unpriced` reason would come out and a `unit` + `usd`",
     "pair go in.",
+    "HappyWan is the nearest case: the unit and the ladder are published. What it still lacks is which",
+    "of list and discounted settles, and a request-time view of input-clip lengths on two of its routes.",
     "",
     "Row shape:",
     "  unpriced  the REASON no rate can be stated, in prose. Present on every row today.",
@@ -55,6 +64,56 @@
     "`bun run audit:atlascloud` re-reads the catalog weekly and reports when a listed figure moves."
   ],
   "endpoints": {
+    "alibaba/happywan/image-to-video": {
+      "unpriced": "Atlas publishes a unit for this model (`\"unit\":\"second\"` on its catalog row) and its model page publishes a per-resolution ladder — \"sku_480p 480P per second $0.05 per second\", \"sku_720p 720P per second $0.10 per second\", \"sku_1080p 1080P per second $0.20 per second\", \"Billing mode Hold-then-settle, per second by resolution\" (read 2026-12-07). It still ships no `cost`: that ladder is the LIST price while the catalog's `actual` (0.045) is a launch discount off its 480p rung (\"10% off at launch from $0.045/s\", the site banner) and no page says which of the two settles; and smart duration (`-1`, the default) is \"held at 45 seconds\" and settles on the length the model picks. This route takes no input video, and \"Providing a first frame, a last frame or both does not change the price.\" See the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
+      "listed": {
+        "actual": 0.045,
+        "origin": 0.05,
+        "discount": 90
+      },
+      "source": "https://www.atlascloud.ai/models/alibaba/happywan/image-to-video",
+      "verified": "2026-12-07"
+    },
+    "alibaba/happywan/reference-to-video": {
+      "unpriced": "Atlas publishes a unit for this model (`\"unit\":\"second\"` on its catalog row) and its model page publishes a per-resolution ladder — \"sku_480p 480P per second $0.05 per second\", \"sku_720p 720P per second $0.10 per second\", \"sku_1080p 1080P per second $0.20 per second\", \"Billing mode Hold-then-settle, per second by resolution\" (read 2026-12-07). It still ships no `cost`: that ladder is the LIST price while the catalog's `actual` (0.045) is a launch discount off its 480p rung (\"10% off at launch from $0.045/s\", the site banner) and no page says which of the two settles; and smart duration (`-1`, the default) is \"held at 45 seconds\" and settles on the length the model picks. Reference clips are billed too — \"estimate = (billable_seconds + reference_video_seconds) × rate(resolution)\", \"reference_video_seconds = min(total length of reference_videos, 45)\" — measured by Atlas when the request is submitted, which no request-time estimate can see. \"Reference images and audio are not billed\". See the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
+      "listed": {
+        "actual": 0.045,
+        "origin": 0.05,
+        "discount": 90
+      },
+      "source": "https://www.atlascloud.ai/models/alibaba/happywan/reference-to-video",
+      "verified": "2026-12-07"
+    },
+    "alibaba/happywan/text-to-video": {
+      "unpriced": "Atlas publishes a unit for this model (`\"unit\":\"second\"` on its catalog row) and its model page publishes a per-resolution ladder — \"sku_480p 480P per second $0.05 per second\", \"sku_720p 720P per second $0.10 per second\", \"sku_1080p 1080P per second $0.20 per second\", \"Billing mode Hold-then-settle, per second by resolution\" (read 2026-12-07). It still ships no `cost`: that ladder is the LIST price while the catalog's `actual` (0.045) is a launch discount off its 480p rung (\"10% off at launch from $0.045/s\", the site banner) and no page says which of the two settles; and smart duration (`-1`, the default) is \"held at 45 seconds\" and settles on the length the model picks. This route takes no input video: \"settled = rate(resolution) × (input_duration + output_duration)\" with input_duration 0. See the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
+      "listed": {
+        "actual": 0.045,
+        "origin": 0.05,
+        "discount": 90
+      },
+      "source": "https://www.atlascloud.ai/models/alibaba/happywan/text-to-video",
+      "verified": "2026-12-07"
+    },
+    "alibaba/happywan/video-edit": {
+      "unpriced": "Atlas publishes a unit for this model (`\"unit\":\"second\"` on its catalog row) and its model page publishes a per-resolution ladder — \"sku_480p 480P per second $0.05 per second\", \"sku_720p 720P per second $0.10 per second\", \"sku_1080p 1080P per second $0.20 per second\", \"Billing mode Hold-then-settle, per second by resolution\" (read 2026-12-07). It still ships no `cost`: that ladder is the LIST price while the catalog's `actual` (0.045) is a launch discount off its 480p rung (\"10% off at launch from $0.045/s\", the site banner) and no page says which of the two settles; and smart duration (`-1`, the default) is \"held at 45 seconds\" and settles on the length the model picks. The input clip is billed with the output — \"estimate = billable_seconds × 2 × rate(resolution)\", where billable_seconds is \"the length of the input video, measured by parseVideoDuration(video) when the request is submitted\" — a length no request-time estimate can see. See the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
+      "listed": {
+        "actual": 0.045,
+        "origin": 0.05,
+        "discount": 90
+      },
+      "source": "https://www.atlascloud.ai/models/alibaba/happywan/video-edit",
+      "verified": "2026-12-07"
+    },
+    "alibaba/happywan/video-extend": {
+      "unpriced": "Atlas publishes a unit for this model (`\"unit\":\"second\"` on its catalog row) and its model page publishes a per-resolution ladder — \"sku_480p 480P per second $0.05 per second\", \"sku_720p 720P per second $0.10 per second\", \"sku_1080p 1080P per second $0.20 per second\", \"Billing mode Hold-then-settle, per second by resolution\" (read 2026-12-07). It still ships no `cost`: that ladder is the LIST price while the catalog's `actual` (0.045) is a launch discount off its 480p rung (\"10% off at launch from $0.045/s\", the site banner) and no page says which of the two settles; and smart duration (`-1`, the default) is \"held at 45 seconds\" and settles on the length the model picks. \"A one-way extension pays only for the new segment; a two-way extension pays for the whole output, so the input clip is billed only in that case.\" — and the direction is named in the prompt, not in a field. See the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
+      "listed": {
+        "actual": 0.045,
+        "origin": 0.05,
+        "discount": 90
+      },
+      "source": "https://www.atlascloud.ai/models/alibaba/happywan/video-extend",
+      "verified": "2026-12-07"
+    },
     "alibaba/wan-3.0-prime/image-to-video": {
       "unpriced": "Atlas publishes no unit-bearing rate for this model. Its catalog row carries a bare `base_price` with no `price.actual.unit`, and Atlas's billing page (https://www.atlascloud.ai/docs/models/price, read 2026-11-12) says video pricing \"Varies by model, duration, and resolution; some models are billed by output video tokens\" — so the model page's single per-second figure is not a rate that holds across the resolutions this id renders. unmodel ships no `cost` for this model rather than a guess; see the $comment above and ATLASCLOUD_PRICING_CAVEAT.",
       "listed": {

@@ -64,11 +64,18 @@ export const MODELS = [
   "google/veo3.1-lite/start-end-frame-to-video",
   "alibaba/wan-3.0/reference-to-video",
   "alibaba/wan-3.0-prime/reference-to-video",
+  "alibaba/happywan/text-to-video",
+  "alibaba/happywan/image-to-video",
+  "alibaba/happywan/reference-to-video",
+  "alibaba/happywan/video-edit",
+  "alibaba/happywan/video-extend",
 ] as const;
 
 /**
  * The six shapes on the Seedance 2.x models — {@link VIDEO_RATIOS} minus
- * `adaptive`, which is not a shape but the default "follow the input".
+ * `adaptive`, which is not a shape but the default "follow the input". They
+ * are also HappyWan's `aspect_ratio` enum minus `auto`, its spelling of the
+ * same default.
  */
 export const RATIOS = ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"] as const;
 
@@ -169,6 +176,14 @@ const VEO_EXTRAS = {
   generate_audio: EXTRA as boolean,
 } as const;
 
+/** HappyWan: the same four delivery fields on all five routes. */
+const HAPPYWAN_EXTRAS = {
+  generate_audio: EXTRA as boolean,
+  watermark: EXTRA as boolean,
+  return_last_frame: EXTRA as boolean,
+  output_format: EXTRA as (typeof VIDEO_OUTPUT_FORMATS)[number],
+} as const;
+
 const SEEDANCE_25_TIERS = ["480p", "720p", "1080p", "1440p", "4k"] as const;
 const SEEDANCE_25_FLASH_TIERS = ["480p", "720p", "1080p"] as const;
 const SEEDANCE_25_US_TIERS = ["480p", "720p", "1080p"] as const;
@@ -178,6 +193,7 @@ const SEEDANCE_20_US_TIERS = ["480p", "720p", "1080p", "4k"] as const;
 const WAN_TIERS = ["480p", "720p", "1080p", "1440p", "4k"] as const;
 const VEO_TIERS = ["720p", "1080p", "4k"] as const;
 const VEO_LITE_TIERS = ["720p", "1080p"] as const;
+const HAPPYWAN_TIERS = ["480p", "720p", "1080p"] as const;
 
 /** Veo 3.1's `duration` enum, in the schema's own order. */
 const VEO_DURATIONS = [8, 4, 6] as const;
@@ -389,5 +405,35 @@ export const ATLASCLOUD_VIDEO_MODEL_PARAMS = {
     durations: VEO_LITE_DURATIONS,
     resolutions: VEO_LITE_TIERS,
     ratios: VEO_RATIOS_SHAPES,
+  },
+  // HappyWan's `duration` is 2–45 (or -1): open, so no `durations` on the
+  // three generation routes and on extend.
+  "alibaba/happywan/text-to-video": {
+    resolutions: HAPPYWAN_TIERS,
+    ratios: RATIOS,
+    extras: HAPPYWAN_EXTRAS,
+  },
+  "alibaba/happywan/image-to-video": {
+    resolutions: HAPPYWAN_TIERS,
+    ratios: RATIOS,
+    extras: HAPPYWAN_EXTRAS,
+  },
+  "alibaba/happywan/reference-to-video": {
+    resolutions: HAPPYWAN_TIERS,
+    ratios: RATIOS,
+    extras: HAPPYWAN_EXTRAS,
+  },
+  // `duration` is `"enum": [-1]` ("the output length follows the input
+  // video") and `aspect_ratio` is `["auto"]`: neither has a value to name.
+  "alibaba/happywan/video-edit": {
+    durations: [],
+    resolutions: HAPPYWAN_TIERS,
+    ratios: NO_RATIOS,
+    extras: HAPPYWAN_EXTRAS,
+  },
+  "alibaba/happywan/video-extend": {
+    resolutions: HAPPYWAN_TIERS,
+    ratios: NO_RATIOS,
+    extras: HAPPYWAN_EXTRAS,
   },
 } as const satisfies VideoModelParamTable;

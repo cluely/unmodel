@@ -17,7 +17,10 @@
 // `data/atlascloud/curation.json`, which also records what is deliberately OUT and why.
 //
 // PRICING IS DELIBERATELY ABSENT FROM EVERY ROW. See ./pricing.ts: no curated catalog row
-// carries a price `unit` (389 of Atlas's 470 media rows are a bare `base_price` string), 223 of
+// but HappyWan's five carries a price `unit` (389 of Atlas's 470 media rows are a bare
+// `base_price` string; HappyWan's say `"unit":"second"` and stay unpriced for the reasons in
+// data/atlascloud/pricing.json — a launch discount off the published ladder and server-measured
+// input-clip seconds), 223 of
 // 608 rows carry a promotional `discount` (30–95%) so `price.actual` is not the list price, and
 // the model page's single "per second" figure is contradicted by Atlas's own billing page
 // ("Varies by model, duration, and resolution") and its own cost test (one model at $0.134/s for
@@ -118,6 +121,10 @@ const DRAFT_TO_VIDEO = {
  * (2) and Lite (3), Seedance 2.5's `draft-complete` (the second step of its
  * draft mode, and the one wire-only id here) and the two Wan 3.0 reference
  * routes.
+ *
+ * HappyWan (5, added 2026-12-07) is one Alibaba model behind five routes —
+ * text, image, reference, video-edit and video-extend — the only rows here
+ * whose input is a source clip to rewrite rather than a reference.
  */
 export const videoModels = {
   "bytedance/seedance-2.5/text-to-video": {
@@ -351,6 +358,43 @@ export const videoModels = {
     name: "Veo 3.1 Lite Start-End Frame to Video",
     family: "veo-3.1-lite",
     ...IMAGE_TO_VIDEO,
+  },
+  // Catalog rows (read 2026-12-07): `"displayName":"HappyWan Text-to-video"`,
+  // `"HappyWan Image-to-video"`, `"HappyWan Reference-to-video"`,
+  // `"HappyWan Video-edit"` and `"HappyWan Video-extend"`, every one
+  // `"familyName":null` — so `family` is the id's own `happywan` segment.
+  // "All five run the same model and share most parameters." (model page).
+  // The edit and extend routes rewrite a source clip and take image and audio
+  // references beside it, which is the omni input set.
+  "alibaba/happywan/text-to-video": {
+    id: "alibaba/happywan/text-to-video",
+    name: "HappyWan Text-to-video",
+    family: "happywan",
+    ...TEXT_TO_VIDEO,
+  },
+  "alibaba/happywan/image-to-video": {
+    id: "alibaba/happywan/image-to-video",
+    name: "HappyWan Image-to-video",
+    family: "happywan",
+    ...IMAGE_TO_VIDEO,
+  },
+  "alibaba/happywan/reference-to-video": {
+    id: "alibaba/happywan/reference-to-video",
+    name: "HappyWan Reference-to-video",
+    family: "happywan",
+    ...OMNI_TO_VIDEO,
+  },
+  "alibaba/happywan/video-edit": {
+    id: "alibaba/happywan/video-edit",
+    name: "HappyWan Video-edit",
+    family: "happywan",
+    ...OMNI_TO_VIDEO,
+  },
+  "alibaba/happywan/video-extend": {
+    id: "alibaba/happywan/video-extend",
+    name: "HappyWan Video-extend",
+    family: "happywan",
+    ...OMNI_TO_VIDEO,
   },
 } as const satisfies Record<string, ModelInfo>;
 

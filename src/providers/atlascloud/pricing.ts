@@ -60,14 +60,31 @@
  * is a small diff — {@link ATLASCLOUD_LISTED_BASE_PRICE_USD} is already the
  * transcription — and until then the number stays out of the catalog.
  *
+ * # HappyWan comes closest, and still ships no `cost`
+ *
+ * The five `alibaba/happywan/*` rows (read 2026-12-07) are the first curated
+ * rows that carry `"unit":"second"`, and their model pages publish the ladder
+ * — "sku_480p 480P per second $0.05 per second", "sku_720p … $0.10",
+ * "sku_1080p … $0.20", "Billing mode Hold-then-settle, per second by
+ * resolution". Three things keep them out of `cost`, each recorded per row in
+ * `data/atlascloud/pricing.json`: the ladder is the LIST price while the
+ * catalog's `actual` is a launch discount off it ("10% off at launch from
+ * $0.045/s") and no page says which one settles; the reference and edit
+ * routes bill INPUT clip seconds Atlas measures server-side
+ * ("billVideoDurationTotal(45, reference_videos)", and "× 2 covers the input
+ * seconds plus the output seconds" on video-edit), which no request-time
+ * estimate can see; and smart duration (`-1`, the default) settles on a
+ * length the model picks.
+ *
  * @see https://www.atlascloud.ai/models — the model pages
  * @see https://api.atlascloud.ai/api/v1/models — the keyless catalog
  */
 
 /** The sentence to show a caller who asks why an Atlas request has no estimate. */
 export const ATLASCLOUD_PRICING_CAVEAT =
-  "Atlas Cloud publishes no unit-bearing rate for these video models: none of their catalog rows " +
-  "carries a `unit`, 223 of its 608 rows carry a 30–95% promotional discount so the listed figure " +
+  "Atlas Cloud publishes no unit-bearing rate for these video models: their catalog rows carry no " +
+  "`unit` (HappyWan's say `second`, at a launch-discounted 480p floor, and its edit and reference " +
+  "routes also bill input-clip seconds), 223 of its 608 rows carry a 30–95% promotional discount so the listed figure " +
   "is not the list price, and its billing page says video pricing \"Varies by model, duration, and " +
   "resolution; some models are billed by output video tokens\" — Atlas's own cost test prices " +
   "Seedance 2.5 at $0.134/s for a 480p draft and $0.596/s at 1080p. A model page's single " +
@@ -115,7 +132,10 @@ export interface AtlascloudListedPrice {
  * "0.134"},"origin":{"base_price":"0.167"}}` on each Seedance 2.5 generation
  * route, and `"price":{"discount":"80","actual":{"base_price":"0.263"},
  * "origin":{"base_price":"0.329"}}` on bytedance/seedance-2.5/draft-complete.
- * No curated row carries a `unit`.
+ * No curated row carries a `unit` except HappyWan's five, read 2026-12-07:
+ * `"price":{"discount":"90","actual":{"base_price":"0.045","unit":"second"},
+ * "origin":{"base_price":"0.05","unit":"second"}}` — the 480p rung of a
+ * ladder, not a flat rate.
  *
  * Transcribed rather than derived, and carried as data rather than as `cost`,
  * for the reason in this module's docstring: these are numbers without units.
@@ -161,6 +181,11 @@ export const ATLASCLOUD_LISTED_BASE_PRICE_USD: Readonly<
   "bytedance/seedance-2.0-us/reference-to-video": { actual: 0.094, origin: 0.135, discount: 70 },
   "alibaba/wan-3.0/reference-to-video": { actual: 0.04, origin: 0.05, discount: 80 },
   "alibaba/wan-3.0-prime/reference-to-video": { actual: 0.061, origin: 0.068, discount: 90 },
+  "alibaba/happywan/text-to-video": { actual: 0.045, origin: 0.05, discount: 90 },
+  "alibaba/happywan/image-to-video": { actual: 0.045, origin: 0.05, discount: 90 },
+  "alibaba/happywan/reference-to-video": { actual: 0.045, origin: 0.05, discount: 90 },
+  "alibaba/happywan/video-edit": { actual: 0.045, origin: 0.05, discount: 90 },
+  "alibaba/happywan/video-extend": { actual: 0.045, origin: 0.05, discount: 90 },
 };
 
 /**

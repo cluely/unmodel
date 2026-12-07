@@ -31,9 +31,10 @@
     "URL path: Atlas routes every video model through one url and `model` selects both the model and",
     "the task, which is why there is no `endpoint` pseudo-param anywhere in this provider.",
     "  verb    REQUIRED. `video` on every row today — this provider serves one category.",
-    "  route   text | image | reference | draft. The id names it, and each route is its OWN OpenAPI",
+    "  route   text | image | reference | draft | edit | extend. The id names it, and each route is its OWN OpenAPI",
     "          document; `draft` is Seedance 2.5's draft completion (a `draft_id`, no prompt or media).",
-    "  family  Atlas's own `familyName` from the catalog, verbatim.",
+    "          `edit` / `extend` are HappyWan's routes that rewrite a source `video`.",
+    "  family  Atlas's own `familyName` from the catalog, verbatim; where it is null (HappyWan), the id's model segment.",
     "  note    what is unusual about this row.",
     "",
     "Every id here resolves against the keyless catalog (GET https://api.atlascloud.ai/api/v1/models)",
@@ -52,6 +53,9 @@
     "Added 2026-11-12, all in-family: Veo 3.1 Fast (2) and Lite (3), Seedance 2.5 draft-complete (1,",
     "wire-only) and the Wan 3.0 / 3.0-prime reference routes (2). Three of them are filed",
     "VIDEO-TO-VIDEO, outside the categories the audit lists, which is why each row's note says so.",
+    "Added 2026-12-07: HappyWan's five routes (text, image, reference, video-edit, video-extend; 5 ids),",
+    "verified live against the catalog and their schemas the same day. Three of them sit outside the",
+    "audit's categories (reference is `categories: null`, edit and extend are VIDEO-TO-VIDEO).",
     "",
     "NO GENERATOR IN THIS WAVE, and the promotion bar is recorded: `scripts/codegen-atlascloud.ts`",
     "becomes worth ~1,500 LoC only past roughly 40 curated ids. It would also need two lowering rules",
@@ -66,6 +70,36 @@
     "live catalog — so the gate is as mandatory here as at fal."
   ],
   "endpoints": {
+    "alibaba/happywan/image-to-video": {
+      "verb": "video",
+      "route": "image",
+      "family": "happywan",
+      "note": "`required: [\"model\"]` alone — `prompt` is optional (\"the model can animate the frame(s) on its own\") — plus `allOf: [{ anyOf: [image | last_image] }]`: \"Provide image, last_image, or both\". A last frame alone is legal, unlike on every other image route in this roster. Keeps the full `aspect_ratio` enum (\"'auto' (recommended) matches the input frame's aspect ratio\")."
+    },
+    "alibaba/happywan/reference-to-video": {
+      "verb": "video",
+      "route": "reference",
+      "family": "happywan",
+      "note": "Seedance's three flat arrays at HappyWan's caps: reference_images (<=50), reference_videos (<=10, combined <=45s, \"Public URL only\"), reference_audios (<=10, combined <=45s), no `minItems`, and an `anyOf` requiring at least one of the three — so audio-only referencing is legal. Atlas files it with `categories: null`, so the audit never lists it."
+    },
+    "alibaba/happywan/text-to-video": {
+      "verb": "video",
+      "route": "text",
+      "family": "happywan",
+      "note": "HappyWan on Atlas: one Alibaba model behind five routes (\"All five run the same model and share most parameters\", model page). `aspect_ratio` (Veo's spelling) over Seedance's six shapes plus an `auto` default, `generate_audio` (default true), `output_format`, `watermark`, `return_last_frame`; native 480p / 720p / 1080p only; no `seed`. `duration` is an integer 2-45 with `\"default\": -1` — the schema's `minimum: 2` sits beside \"Pass -1 for smart duration\", and -1 is accepted because it is the schema's own default. Catalog `familyName` is null (2026-12-07), so `family` is the id's `happywan` segment."
+    },
+    "alibaba/happywan/video-edit": {
+      "verb": "video",
+      "route": "edit",
+      "family": "happywan",
+      "note": "A source clip as `video` (required, \"Public URL only (Base64 is not supported)\") with optional reference_images (<=50) and reference_audios (<=10) and no reference_videos. `duration` is `\"enum\": [-1]` (\"Fixed to -1 for video editing: the output length follows the input video.\") and `aspect_ratio` is `[\"auto\"]`. Filed VIDEO-TO-VIDEO, so the audit never lists it."
+    },
+    "alibaba/happywan/video-extend": {
+      "verb": "video",
+      "route": "extend",
+      "family": "happywan",
+      "note": "video-edit's surface with a free `duration` (2-45 or -1): \"One-way extension (forward or backward): the length of the new segment only … Two-way extension: the total length of the output including the input clip\" — the direction is named in the prompt. `aspect_ratio` is `[\"auto\"]`. Filed VIDEO-TO-VIDEO (tags add VIDEO-EXTEND), so the audit never lists it."
+    },
     "alibaba/wan-3.0-prime/image-to-video": {
       "verb": "video",
       "route": "image",
@@ -302,7 +336,7 @@
       "TEXT-TO-3D": "3D is a later wave library-wide (`unmodel/3d` has two providers today). Atlas files `tripo-h3.1/text-to-3d` under `type: \"Image\"`, which is the taxonomy problem in one row.",
       "TEXT-TO-IMAGE": "`/model/generateImage` is a second route with its own per-model schemas. Real work, not blocked — deliberately out of a video-only wave.",
       "TEXT-TO-SPEECH": "Blocked on curation, not on effort: `elevenlabs/v3/text-to-speech` exposes `voice` as an enum of 21 raw opaque ids (`hpp4J3VqNfWAUOO0d1Us`, ...) with no names, and shipping that enum verbatim violates \"autocomplete is the product\". The slice also mis-files three `suno/chirp-*` MUSIC models under this key, so it cannot even be read as a TTS list. Hand-curated voice rows first, then a wave.",
-      "VIDEO-TO-VIDEO": "27 rows Atlas files here (restyle, upscale, extend; 2026-11-12). Three of them are curated in-family routes — bytedance/seedance-2.5/draft-complete and the two Wan 3.0 reference routes — because the taxonomy files a reference or completion route here; the rest stay out. unmodel reaches the Seedance video-editing path through the `/reference-to-video` ids and their `omni_reference_task_type`, which is where Atlas actually implements it; the rest are upscale/restyle verbs that would need their own curation."
+      "VIDEO-TO-VIDEO": "27 rows Atlas files here (restyle, upscale, extend; 2026-11-12). Three of them are curated in-family routes — bytedance/seedance-2.5/draft-complete and the two Wan 3.0 reference routes — because the taxonomy files a reference or completion route here; the rest stay out. Two more joined 2026-12-07: alibaba/happywan/video-edit and alibaba/happywan/video-extend, curated with their family's three generation routes. unmodel reaches the Seedance video-editing path through the `/reference-to-video` ids and their `omni_reference_task_type`, which is where Atlas actually implements it; the rest are upscale/restyle verbs that would need their own curation."
     },
     "endpoints": {
       "atlascloud/chat (the 136 rows at api.atlascloud.ai/v1/models)": "NOT a media route at all: Atlas serves chat from `https://api.atlascloud.ai/v1` in the OpenAI dialect, with an OpenRouter-shaped keyless catalog (`context_length`, `max_output_length`, `input_modalities`, `supported_features`, per-token `pricing`). That is an `openai-compatible` overlay plus a generated catalog — a cheaper and completely separate effort. `data/models-dev.json` has no Atlas entry (184 providers, zero matches), so `/v1/models` would have to be the catalog source. Recorded as the obvious next Atlas wave, not as a gap in this one.",

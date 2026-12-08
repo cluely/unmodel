@@ -404,10 +404,10 @@ npx unmodel validate unified.stt transcription.json --json
 
 | Subpath | Surfaces & coverage |
 | --- | --- |
-| `unmodel/fal` | 217 curated endpoints across 11 media verbs (`image`, `imageEdit`, `video`, `lipsync`, `avatar`, `upscale`, `threeD`, `tts`, `stt`, `music`, `sfx`) |
-| `unmodel/revana` | 253 models across 13 addresses (`chat`, `image`, `imageEdit`, `video`, `lipsync`, `avatar`, `upscale`, `tts`, `music`, `*Queue` webhooks, `verifyWebhook`) |
+| `unmodel/fal` | 229 curated endpoints across 11 media verbs (`image`, `imageEdit`, `video`, `lipsync`, `avatar`, `upscale`, `threeD`, `tts`, `stt`, `music`, `sfx`) |
+| `unmodel/revana` | 254 models across 13 addresses (`chat`, `image`, `imageEdit`, `video`, `lipsync`, `avatar`, `upscale`, `tts`, `music`, `*Queue` webhooks, `verifyWebhook`) |
 | `unmodel/higgsfield` | 24 image + 87 video routes (`image`, `imageEdit`, `video`, Soul / Cinema Studio / Genjutsu + hosted Seedance, Kling, Wan, Recraft, Ideogram, Soul ID training) |
-| `unmodel/atlascloud` | 41 video models on one route (Seedance, Wan, HappyWan, Veo) |
+| `unmodel/atlascloud` | 46 video models on one route (Seedance, Wan, HappyWan, HappyWan Prime, Veo) |
 | `unmodel/openrouter` | chat (400+ models) |
 | `unmodel/vercel` | chat (Vercel AI Gateway) |
 | `unmodel/huggingface` | chat (HF Inference Router) |

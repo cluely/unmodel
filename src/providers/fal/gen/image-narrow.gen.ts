@@ -28,6 +28,8 @@
 //   data/fal/openapi/fal-ai__stable-diffusion-v35-large.json
 //   data/fal/openapi/fal-ai__z-image__turbo.json
 //   data/fal/openapi/google__nano-banana-2-lite.json
+//   data/fal/openapi/google__nano-banana-2.1.json
+//   data/fal/openapi/google__nano-banana-3.json
 //   data/fal/openapi/ideogram__v4.json
 //   data/fal/openapi/krea__v2__large__text-to-image.json
 //   data/fal/openapi/krea__v2__medium__text-to-image.json
@@ -66,6 +68,7 @@ const E_2e1f78 = ["auto", "21:9", "2:1", "16:9", "3:2", "7:5", "4:3", "5:4", "1:
 const E_375a80 = ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16"] as const;
 const E_38d343 = ["21:9", "16:9", "4:3", "3:2", "1:1", "2:3", "3:4", "9:16", "9:21"] as const;
 const E_3cdbc9 = ["1K", "2K", "4K"] as const;
+const E_3d388b = ["minimal", "medium", "high"] as const;
 const E_5464cc = ["raw", "low", "medium", "high"] as const;
 const E_563f77 = ["1024x1024", "1536x1024", "1024x1536"] as const;
 const E_57e177 = ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9", "auto_1K", "auto_2K"] as const;
@@ -87,6 +90,7 @@ const E_9f102a = ["low", "medium", "high"] as const;
 const E_a008c0 = ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"] as const;
 const E_a09649 = ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16"] as const;
 const E_a13c1b = ["none", "regular", "high"] as const;
+const E_b2a838 = ["1K", "2K", "4K", "8K"] as const;
 const E_b4beec = ["opaque", "transparent"] as const;
 const E_b4f39b = ["euler", "dpmpp_2m"] as const;
 const E_b80dce = ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9", "auto_2K", "auto_4K"] as const;
@@ -511,6 +515,42 @@ export const FAL_IMAGE_SHAPES = {
       thinking_level: { t: "string", nul: true, enum: E_652908 },
     },
   },
+  "google/nano-banana-2.1": {
+    order: ["prompt", "num_images", "seed", "aspect_ratio", "output_format", "safety_tolerance", "sync_mode", "system_prompt", "resolution", "limit_generations", "enable_web_search", "thinking_level"],
+    props: {
+      prompt: { t: "string", req: true, minLen: 3, maxLen: 50000 },
+      num_images: { t: "integer", def: true, min: 1, max: 4 },
+      seed: { t: "integer", nul: true },
+      aspect_ratio: { t: "string", nul: true, def: true, enum: E_a008c0 },
+      output_format: { t: "string", def: true, enum: E_205460 },
+      safety_tolerance: { t: "string", def: true, enum: E_f908b4 },
+      sync_mode: { t: "boolean", def: true },
+      system_prompt: { t: "string", def: true, maxLen: 50000 },
+      resolution: { t: "string", def: true, enum: E_3cdbc9 },
+      limit_generations: { t: "boolean", def: true },
+      enable_web_search: { t: "boolean", def: true },
+      thinking_level: { t: "string", nul: true, def: true, enum: E_3d388b },
+    },
+  },
+  "google/nano-banana-3": {
+    order: ["prompt", "num_images", "seed", "aspect_ratio", "output_format", "safety_tolerance", "sync_mode", "system_prompt", "resolution", "background", "limit_generations", "enable_web_search", "enable_image_search", "thinking_level"],
+    props: {
+      prompt: { t: "string", req: true, minLen: 3, maxLen: 50000 },
+      num_images: { t: "integer", def: true, min: 1, max: 4 },
+      seed: { t: "integer", nul: true },
+      aspect_ratio: { t: "string", nul: true, def: true, enum: E_a008c0 },
+      output_format: { t: "string", def: true, enum: E_205460 },
+      safety_tolerance: { t: "string", def: true, enum: E_f908b4 },
+      sync_mode: { t: "boolean", def: true },
+      system_prompt: { t: "string", def: true, maxLen: 50000 },
+      resolution: { t: "string", def: true, enum: E_b2a838 },
+      background: { t: "string", def: true, enum: E_9373e9 },
+      limit_generations: { t: "boolean", def: true },
+      enable_web_search: { t: "boolean", def: true },
+      enable_image_search: { t: "boolean", def: true },
+      thinking_level: { t: "string", nul: true, def: true, enum: E_3d388b },
+    },
+  },
   "ideogram/v4": {
     order: ["prompt", "expansion_model", "image_size", "rendering_speed", "acceleration", "num_images", "seed", "sync_mode", "enable_safety_checker", "output_format"],
     props: {
@@ -739,6 +779,21 @@ export const FAL_IMAGE_CONSTRAINTS = {
     output_format: E_205460,
     safety_tolerance: E_f908b4,
     thinking_level: E_652908,
+  },
+  "google/nano-banana-2.1": {
+    aspect_ratio: E_a008c0,
+    output_format: E_205460,
+    safety_tolerance: E_f908b4,
+    resolution: E_3cdbc9,
+    thinking_level: E_3d388b,
+  },
+  "google/nano-banana-3": {
+    aspect_ratio: E_a008c0,
+    output_format: E_205460,
+    safety_tolerance: E_f908b4,
+    resolution: E_b2a838,
+    background: E_9373e9,
+    thinking_level: E_3d388b,
   },
   "ideogram/v4": {
     expansion_model: E_74d97f,

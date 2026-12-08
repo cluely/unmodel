@@ -500,6 +500,23 @@ export const models = {
     limit: { context: 1000000, output: 384000 },
     cost: { input: 1.32, output: 3.96, cacheRead: 0.05 },
   },
+  "ergo-1.0": {
+    id: "ergo-1.0",
+    name: "Ergo 1.0",
+    family: "ergo",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: true,
+    knowledge: "2026-05",
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1048568, output: 131072 },
+    cost: { input: 1, output: 3, cacheRead: 0.03, cacheWrite: 1.25 },
+  },
   "gemini-3-flash-preview": {
     id: "gemini-3-flash-preview",
     name: "Gemini 3 Flash Preview",
@@ -896,7 +913,7 @@ export const models = {
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
-    cost: { input: 0.45, output: 1.5, cacheRead: 0.09 },
+    cost: { input: 0.188, output: 0.625, cacheRead: 0.038 },
   },
   "glm-5.3-flashx-legal": {
     id: "glm-5.3-flashx-legal",
@@ -1448,22 +1465,6 @@ export const models = {
     limit: { context: 131000, output: 32750 },
     cost: { input: 0.017, output: 0.112 },
   },
-  "inkling": {
-    id: "inkling",
-    name: "Inkling",
-    family: "inkling",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-07-15",
-    lastUpdated: "2026-07-15",
-    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
-    limit: { context: 1048576, output: 262144 },
-    cost: { input: 1.2, output: 5, cacheRead: 0.27 },
-  },
   "kimi-k2-5": {
     id: "kimi-k2-5",
     name: "Kimi K2.5",
@@ -1575,6 +1576,22 @@ export const models = {
     releaseDate: "2026-09-29",
     lastUpdated: "2026-09-29",
     modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 262144, output: 32768 },
+    cost: { input: 0.3, output: 0.9, cacheRead: 0.06 },
+  },
+  "ling-3.2-flash": {
+    id: "ling-3.2-flash",
+    name: "Ling 3.2 Flash",
+    family: "ling-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-11-05",
+    lastUpdated: "2026-11-05",
+    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 262144, output: 32768 },
     cost: { input: 0.3, output: 0.9, cacheRead: 0.06 },
   },
@@ -2581,6 +2598,22 @@ export const models = {
     limit: { context: 1000000, output: 131072 },
     cost: { input: 0.113, output: 0.382, cacheRead: 0.014 },
   },
+  "qwen4-35b-a3b": {
+    id: "qwen4-35b-a3b",
+    name: "Qwen4 35B-A3B",
+    family: "qwen",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-12-04",
+    lastUpdated: "2026-12-04",
+    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.06, output: 0.36, cacheRead: 0.003 },
+  },
   "qwen4-max": {
     id: "qwen4-max",
     name: "Qwen4 Max",
@@ -2633,7 +2666,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type ConcentrateModelId = keyof typeof models;
-export type ConcentrateTextModelId = "beam-1.0-501b-a23b" | "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-4-5" | "claude-sonnet-4-6" | "claude-sonnet-5" | "claude-sonnet-5-5" | "codestral" | "deepseek-r1" | "deepseek-r1-0528" | "deepseek-v3-1" | "deepseek-v4-1-fast" | "deepseek-v4-1-flash" | "deepseek-v4-1-flash-1017" | "deepseek-v4-1-flash-fast" | "deepseek-v4-flash-0423" | "deepseek-v4-flash-0731" | "deepseek-v4-flash-vision-exp" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "gemini-3-flash-preview" | "gemini-3.1-flash-lite-preview" | "gemini-3.1-pro-preview" | "gemini-3.5-flash" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.7-flash" | "gemini-3.8-flash" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-hydrogen" | "gemini-4-neon" | "gemma-3-12b" | "gemma-4-26b" | "gemma-4-31b" | "glm-4.5" | "glm-4.5v" | "glm-4.6" | "glm-4.6v" | "glm-4.7" | "glm-5" | "glm-5.1" | "glm-5.3" | "glm-5.3-flash" | "glm-5.3-flashx-legal" | "glm-5.4" | "gpt-4.1" | "gpt-4.1-mini" | "gpt-4o-mini" | "gpt-5" | "gpt-5-mini" | "gpt-5-nano" | "gpt-5.1" | "gpt-5.4" | "gpt-5.4-pro" | "gpt-5.5" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-sol" | "gpt-oss-safeguard-20b" | "grok-4.20-0309-reasoning" | "grok-4.20-multi-agent-0309" | "grok-4.20-non-reasoning" | "grok-4.3" | "grok-4.5" | "grok-4.6" | "grok-4.7" | "hy3" | "hy4" | "ibm-granite-micro" | "inkling" | "kimi-k2-5" | "kimi-k2-6" | "kimi-k2-7-code" | "kimi-k3" | "kimi-k3-1-pro" | "kimi-k3-1-pro-highspeed" | "ling-3.1-flash" | "mercury-3" | "mimo-v2.6-flash" | "mimo-v2.6-pro" | "minimax-m2" | "minimax-m2-1" | "minimax-m2-7-highspeed" | "minimax-m3" | "minimax-m3-1-flash" | "minimax-m4" | "ministral-3-3b" | "ministral-3-8b" | "mistral-large-4" | "mistral-small-3.1" | "mistral-small-3.2" | "muse-ember" | "muse-spark-1.1" | "muse-spark-1.2" | "muse-spark-1.2-contributor" | "muse-spark-open" | "muse-wonder" | "nemotron-3-120b" | "nemotron-3-nano-30b" | "nemotron-3-ultra-nvfp4" | "nemotron-3.5-super-vl" | "nemotron-lightning-3.5-30b" | "nova-2-lite" | "nova-lite" | "nova-micro" | "nova-pro" | "o3" | "qwen-flash" | "qwen-plus" | "qwen3-14b" | "qwen3-235b-a22b-instruct" | "qwen3-30b" | "qwen3-30b-a3b-instruct" | "qwen3-coder-480b-a35b" | "qwen3-coder-flash" | "qwen3-coder-next" | "qwen3-max" | "qwen3-next-80b-a3b" | "qwen3-vl-235b-a22b" | "qwen3-vl-30b-a3b" | "qwen3-vl-plus" | "qwen3.5-122b-a10b" | "qwen3.5-27b" | "qwen3.5-35b-a3b" | "qwen3.5-397b-a17b" | "qwen3.5-9b" | "qwen3.5-flash" | "qwen3.5-plus" | "qwen3.6-27b" | "qwen3.6-35b" | "qwen3.6-flash" | "qwen3.6-plus" | "qwen3.7-flash" | "qwen3.7-max" | "qwen3.7-plus" | "qwen3.8-2.4t-a95b" | "qwen3.8-27b" | "qwen3.8-flash" | "qwen3.8-max" | "qwen3.8-omni-flash" | "qwen4-max" | "step-3-7-flash" | "ultramarine-1-flash";
+export type ConcentrateTextModelId = "beam-1.0-501b-a23b" | "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-4-5" | "claude-sonnet-4-6" | "claude-sonnet-5" | "claude-sonnet-5-5" | "codestral" | "deepseek-r1" | "deepseek-r1-0528" | "deepseek-v3-1" | "deepseek-v4-1-fast" | "deepseek-v4-1-flash" | "deepseek-v4-1-flash-1017" | "deepseek-v4-1-flash-fast" | "deepseek-v4-flash-0423" | "deepseek-v4-flash-0731" | "deepseek-v4-flash-vision-exp" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "ergo-1.0" | "gemini-3-flash-preview" | "gemini-3.1-flash-lite-preview" | "gemini-3.1-pro-preview" | "gemini-3.5-flash" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.7-flash" | "gemini-3.8-flash" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-hydrogen" | "gemini-4-neon" | "gemma-3-12b" | "gemma-4-26b" | "gemma-4-31b" | "glm-4.5" | "glm-4.5v" | "glm-4.6" | "glm-4.6v" | "glm-4.7" | "glm-5" | "glm-5.1" | "glm-5.3" | "glm-5.3-flash" | "glm-5.3-flashx-legal" | "glm-5.4" | "gpt-4.1" | "gpt-4.1-mini" | "gpt-4o-mini" | "gpt-5" | "gpt-5-mini" | "gpt-5-nano" | "gpt-5.1" | "gpt-5.4" | "gpt-5.4-pro" | "gpt-5.5" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-sol" | "gpt-oss-safeguard-20b" | "grok-4.20-0309-reasoning" | "grok-4.20-multi-agent-0309" | "grok-4.20-non-reasoning" | "grok-4.3" | "grok-4.5" | "grok-4.6" | "grok-4.7" | "hy3" | "hy4" | "ibm-granite-micro" | "kimi-k2-5" | "kimi-k2-6" | "kimi-k2-7-code" | "kimi-k3" | "kimi-k3-1-pro" | "kimi-k3-1-pro-highspeed" | "ling-3.1-flash" | "ling-3.2-flash" | "mercury-3" | "mimo-v2.6-flash" | "mimo-v2.6-pro" | "minimax-m2" | "minimax-m2-1" | "minimax-m2-7-highspeed" | "minimax-m3" | "minimax-m3-1-flash" | "minimax-m4" | "ministral-3-3b" | "ministral-3-8b" | "mistral-large-4" | "mistral-small-3.1" | "mistral-small-3.2" | "muse-ember" | "muse-spark-1.1" | "muse-spark-1.2" | "muse-spark-1.2-contributor" | "muse-spark-open" | "muse-wonder" | "nemotron-3-120b" | "nemotron-3-nano-30b" | "nemotron-3-ultra-nvfp4" | "nemotron-3.5-super-vl" | "nemotron-lightning-3.5-30b" | "nova-2-lite" | "nova-lite" | "nova-micro" | "nova-pro" | "o3" | "qwen-flash" | "qwen-plus" | "qwen3-14b" | "qwen3-235b-a22b-instruct" | "qwen3-30b" | "qwen3-30b-a3b-instruct" | "qwen3-coder-480b-a35b" | "qwen3-coder-flash" | "qwen3-coder-next" | "qwen3-max" | "qwen3-next-80b-a3b" | "qwen3-vl-235b-a22b" | "qwen3-vl-30b-a3b" | "qwen3-vl-plus" | "qwen3.5-122b-a10b" | "qwen3.5-27b" | "qwen3.5-35b-a3b" | "qwen3.5-397b-a17b" | "qwen3.5-9b" | "qwen3.5-flash" | "qwen3.5-plus" | "qwen3.6-27b" | "qwen3.6-35b" | "qwen3.6-flash" | "qwen3.6-plus" | "qwen3.7-flash" | "qwen3.7-max" | "qwen3.7-plus" | "qwen3.8-2.4t-a95b" | "qwen3.8-27b" | "qwen3.8-flash" | "qwen3.8-max" | "qwen3.8-omni-flash" | "qwen4-35b-a3b" | "qwen4-max" | "step-3-7-flash" | "ultramarine-1-flash";
 export type ConcentrateImageModelId = never;
 export type ConcentrateAudioModelId = never;
 export type ConcentrateVideoModelId = never;

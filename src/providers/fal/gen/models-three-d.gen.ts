@@ -17,6 +17,8 @@
 //   data/fal/openapi/meshy__v7__text-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__image-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__text-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__image-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__text-to-3d.json
 //   data/fal/openapi/tripo3d__p1__image-to-3d.json
 //   data/fal/openapi/tripo3d__p1__text-to-3d.json
 //   data/fal/openapi/tripo3d__tripo__v2.5__image-to-3d.json
@@ -420,6 +422,58 @@ export const threeDModels = {
     toolCall: false,
     openWeights: false,
     lastUpdated: "2026-05-07",
+    modalities: { input: ["text"], output: ["3d"] },
+    limit: { context: 0 },
+  },
+  /**
+   * Conditional pricing on `texture` and `texture_quality`, plus stacking add-on for
+   * `geometry_quality`:
+   *   $0.3 — per generation without textures (`texture: false`)
+   *   $0.4 — per generation with standard textures (`texture_quality: "standard"`)
+   *   $0.5 — per generation with detailed textures (`texture_quality: "detailed"`)
+   *   $0.6 — per generation with extreme textures (`texture_quality: "extreme"`)
+   *   $0.15 — added when `geometry_quality: "detailed"`
+   * Not on `cost`: a rate that depends on the request cannot be a scalar. It belongs in the
+   * hand pricing table, where the estimate can read the body or honestly return undefined.
+   *
+   * Source: https://fal.ai/models/tripo3d/h3.5/image-to-3d — verified 2026-12-08. Quote:
+   * “Your request will cost $0.30 without textures, $0.40 with standard textures, $0.50 with
+   * detailed textures, or $0.60 with extreme textures. Detailed geometry adds $0.15.”
+   */
+  "tripo3d/h3.5/image-to-3d": {
+    id: "tripo3d/h3.5/image-to-3d",
+    name: "Tripo H3.5 Image to 3D",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-12-04",
+    modalities: { input: ["image"], output: ["3d"] },
+    limit: { context: 0 },
+  },
+  /**
+   * Conditional pricing on `texture` and `texture_quality`, plus stacking add-on for
+   * `geometry_quality`:
+   *   $0.3 — per generation without textures (`texture: false`)
+   *   $0.4 — per generation with standard textures (`texture_quality: "standard"`)
+   *   $0.5 — per generation with detailed textures (`texture_quality: "detailed"`)
+   *   $0.6 — per generation with extreme textures (`texture_quality: "extreme"`)
+   *   $0.15 — added when `geometry_quality: "detailed"`
+   * Not on `cost`: a rate that depends on the request cannot be a scalar. It belongs in the
+   * hand pricing table, where the estimate can read the body or honestly return undefined.
+   *
+   * Source: https://fal.ai/models/tripo3d/h3.5/text-to-3d — verified 2026-12-08. Quote:
+   * “Your request will cost $0.30 without textures, $0.40 with standard textures, $0.50 with
+   * detailed textures, or $0.60 with extreme textures. Detailed geometry adds $0.15.”
+   */
+  "tripo3d/h3.5/text-to-3d": {
+    id: "tripo3d/h3.5/text-to-3d",
+    name: "Tripo H3.5 Text to 3D",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-12-04",
     modalities: { input: ["text"], output: ["3d"] },
     limit: { context: 0 },
   },

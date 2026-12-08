@@ -19,6 +19,8 @@
 //   data/fal/openapi/fal-ai__nano-banana-pro__edit.json
 //   data/fal/openapi/fal-ai__nano-banana__edit.json
 //   data/fal/openapi/fal-ai__qwen-image-edit-2511.json
+//   data/fal/openapi/google__nano-banana-2.1__edit.json
+//   data/fal/openapi/google__nano-banana-3__edit.json
 //   data/fal/openapi/microsoft__mai-image-2.7__edit.json
 //   data/fal/openapi/microsoft__mai-image-2.7__flash__edit.json
 //   data/fal/openapi/openai__gpt-image-2__edit.json
@@ -59,6 +61,8 @@ import type {
   FalAiNanoBananaEditInput,
   FalAiNanoBananaProEditInput,
   FalAiQwenImageEdit2511Input,
+  GoogleNanoBanana21EditInput,
+  GoogleNanoBanana3EditInput,
   MicrosoftMaiImage27EditInput,
   OpenaiGptImage2EditInput,
 } from "./image-edit-wire.gen";
@@ -193,6 +197,33 @@ const ROW_5553cd = {
 } as const;
 
 /**
+ * google/nano-banana-3/edit.
+ *
+ * The extras are typed from `GoogleNanoBanana3EditInput`, so the value an editor offers
+ * here and the value `fal.imageEdit` validates are one declaration.
+ */
+const ROW_5737ab = {
+  classes: ["aspectRatioEnum", "resolutionEnum"],
+  keys: ["prompt", "num_images", "seed", "aspect_ratio", "output_format", "safety_tolerance", "sync_mode", "image_urls", "system_prompt", "resolution", "mask_image_url", "video_url", "pdf_url", "limit_generations", "enable_web_search", "enable_image_search", "background", "thinking_level"],
+  ratios: ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"],
+  bounds: { num_images: { min: 1, max: 4 } },
+  extras: {
+    safety_tolerance: EXTRA as GoogleNanoBanana3EditInput["safety_tolerance"],
+    sync_mode: EXTRA as GoogleNanoBanana3EditInput["sync_mode"],
+    system_prompt: EXTRA as GoogleNanoBanana3EditInput["system_prompt"],
+    resolution: EXTRA as GoogleNanoBanana3EditInput["resolution"],
+    mask_image_url: EXTRA as GoogleNanoBanana3EditInput["mask_image_url"],
+    video_url: EXTRA as GoogleNanoBanana3EditInput["video_url"],
+    pdf_url: EXTRA as GoogleNanoBanana3EditInput["pdf_url"],
+    limit_generations: EXTRA as GoogleNanoBanana3EditInput["limit_generations"],
+    enable_web_search: EXTRA as GoogleNanoBanana3EditInput["enable_web_search"],
+    enable_image_search: EXTRA as GoogleNanoBanana3EditInput["enable_image_search"],
+    background: EXTRA as GoogleNanoBanana3EditInput["background"],
+    thinking_level: EXTRA as GoogleNanoBanana3EditInput["thinking_level"],
+  },
+} as const;
+
+/**
  * fal-ai/flux-pro/v1/fill.
  *
  * The extras are typed from `FalAiFluxProV1FillInput`, so the value an editor offers here
@@ -207,6 +238,30 @@ const ROW_719249 = {
     safety_tolerance: EXTRA as FalAiFluxProV1FillInput["safety_tolerance"],
     enhance_prompt: EXTRA as FalAiFluxProV1FillInput["enhance_prompt"],
     mask_url: EXTRA as FalAiFluxProV1FillInput["mask_url"],
+  },
+} as const;
+
+/**
+ * google/nano-banana-2.1/edit.
+ *
+ * The extras are typed from `GoogleNanoBanana21EditInput`, so the value an editor offers
+ * here and the value `fal.imageEdit` validates are one declaration.
+ */
+const ROW_74f223 = {
+  classes: ["aspectRatioEnum", "resolutionEnum"],
+  keys: ["prompt", "num_images", "seed", "aspect_ratio", "output_format", "safety_tolerance", "sync_mode", "image_urls", "system_prompt", "resolution", "video_url", "pdf_url", "limit_generations", "enable_web_search", "thinking_level"],
+  ratios: ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"],
+  bounds: { num_images: { min: 1, max: 4 } },
+  extras: {
+    safety_tolerance: EXTRA as GoogleNanoBanana21EditInput["safety_tolerance"],
+    sync_mode: EXTRA as GoogleNanoBanana21EditInput["sync_mode"],
+    system_prompt: EXTRA as GoogleNanoBanana21EditInput["system_prompt"],
+    resolution: EXTRA as GoogleNanoBanana21EditInput["resolution"],
+    video_url: EXTRA as GoogleNanoBanana21EditInput["video_url"],
+    pdf_url: EXTRA as GoogleNanoBanana21EditInput["pdf_url"],
+    limit_generations: EXTRA as GoogleNanoBanana21EditInput["limit_generations"],
+    enable_web_search: EXTRA as GoogleNanoBanana21EditInput["enable_web_search"],
+    thinking_level: EXTRA as GoogleNanoBanana21EditInput["thinking_level"],
   },
 } as const;
 
@@ -453,6 +508,8 @@ export const FAL_IMAGE_EDIT_PARAM_SHAPES = {
   "fal-ai/nano-banana-pro/edit": ROW_3512f3,
   "fal-ai/nano-banana/edit": ROW_459272,
   "fal-ai/qwen-image-edit-2511": ROW_5553cd,
+  "google/nano-banana-2.1/edit": ROW_74f223,
+  "google/nano-banana-3/edit": ROW_5737ab,
   "microsoft/mai-image-2.7/edit": ROW_f81fc4,
   "microsoft/mai-image-2.7/flash/edit": ROW_f81fc4,
   "openai/gpt-image-2/edit": ROW_9718c7,
@@ -468,4 +525,4 @@ export const FAL_IMAGE_EDIT_PARAM_SHAPES = {
  * ids remain in the provider-native artifacts.
  */
 
-export const FAL_IMAGE_EDIT_MODELS = ["alibaba/qwen-image-3/edit", "blackforestlabs/flux-3.1/edit-image", "blackforestlabs/flux-3.1/fast/edit-image", "bytedance/seedream/v5/pro/edit", "fal-ai/bytedance/seedream/v4.5/edit", "fal-ai/flux-2-pro/edit", "fal-ai/flux-2/edit", "fal-ai/flux-kontext/dev", "fal-ai/flux-pro/kontext", "fal-ai/flux-pro/kontext/max", "fal-ai/flux-pro/kontext/max/multi", "fal-ai/flux-pro/v1/fill", "fal-ai/flux/dev/image-to-image", "fal-ai/gpt-image-1.5/edit", "fal-ai/nano-banana-2/edit", "fal-ai/nano-banana-pro/edit", "fal-ai/nano-banana/edit", "fal-ai/qwen-image-edit-2511", "microsoft/mai-image-2.7/edit", "microsoft/mai-image-2.7/flash/edit", "openai/gpt-image-2/edit"] as const;
+export const FAL_IMAGE_EDIT_MODELS = ["alibaba/qwen-image-3/edit", "blackforestlabs/flux-3.1/edit-image", "blackforestlabs/flux-3.1/fast/edit-image", "bytedance/seedream/v5/pro/edit", "fal-ai/bytedance/seedream/v4.5/edit", "fal-ai/flux-2-pro/edit", "fal-ai/flux-2/edit", "fal-ai/flux-kontext/dev", "fal-ai/flux-pro/kontext", "fal-ai/flux-pro/kontext/max", "fal-ai/flux-pro/kontext/max/multi", "fal-ai/flux-pro/v1/fill", "fal-ai/flux/dev/image-to-image", "fal-ai/gpt-image-1.5/edit", "fal-ai/nano-banana-2/edit", "fal-ai/nano-banana-pro/edit", "fal-ai/nano-banana/edit", "fal-ai/qwen-image-edit-2511", "google/nano-banana-2.1/edit", "google/nano-banana-3/edit", "microsoft/mai-image-2.7/edit", "microsoft/mai-image-2.7/flash/edit", "openai/gpt-image-2/edit"] as const;

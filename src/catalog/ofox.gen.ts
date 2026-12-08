@@ -703,7 +703,7 @@ export const models = {
     lastUpdated: "2026-06-01",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1048576, output: 524288 },
-    cost: { input: 0.6, output: 2.4, cacheRead: 0.12 },
+    cost: { input: 0.3, output: 1.2, cacheRead: 0.06 },
   },
   "minimax/minimax-m4": {
     id: "minimax/minimax-m4",
@@ -786,7 +786,7 @@ export const models = {
     lastUpdated: "2026-07-16",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1048576, output: 1048576 },
-    cost: { input: 3, output: 15, cacheRead: 0.3 },
+    cost: { input: 3, output: 15, cacheRead: 0.3, cacheWrite: 3 },
   },
   "moonshotai/kimi-k3.1-pro": {
     id: "moonshotai/kimi-k3.1-pro",
@@ -1384,7 +1384,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 256000, output: 128000, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.67, output: 3.36, cacheRead: 0.14, cacheWrite: 0.0024 },
   },
   "volcengine/doubao-seed-2.1-pro": {
@@ -1400,7 +1400,7 @@ export const models = {
     releaseDate: "2026-06-23",
     lastUpdated: "2026-06-23",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1024000, output: 256000 },
+    limit: { context: 1048576, output: 262144 },
     cost: { input: 0.7072, output: 3.536, cacheRead: 0.1416, cacheWrite: 0.002 },
   },
   "volcengine/doubao-seed-2.1-turbo": {
@@ -1416,7 +1416,7 @@ export const models = {
     releaseDate: "2026-06-23",
     lastUpdated: "2026-06-23",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 256000, output: 256000 },
+    limit: { context: 262144, output: 262144 },
     cost: { input: 0.3536, output: 1.7696, cacheRead: 0.068, cacheWrite: 0.0019 },
   },
   "volcengine/doubao-seed-character": {
@@ -1432,7 +1432,7 @@ export const models = {
     releaseDate: "2026-06-23",
     lastUpdated: "2026-06-23",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 128000, output: 32000, input: 128000 },
+    limit: { context: 131072, output: 32768, input: 131072 },
     cost: { input: 0.177, output: 0.884, cacheRead: 0.024, cacheWrite: 0.0025 },
   },
   "volcengine/doubao-seed-evolving": {
@@ -1448,7 +1448,7 @@ export const models = {
     releaseDate: "2026-06-23",
     lastUpdated: "2026-06-23",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1024000, output: 256000 },
+    limit: { context: 1048576, output: 262144 },
     cost: { input: 0.884, output: 4.42, cacheRead: 0.177, cacheWrite: 0.0025 },
   },
   "x-ai/grok-4.1-fast": {
@@ -1547,7 +1547,7 @@ export const models = {
     lastUpdated: "2025-12-22",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 202752, output: 131072 },
-    cost: { input: 0.4, output: 2.2, cacheRead: 0.11 },
+    cost: { input: 0.6, output: 2.2, cacheRead: 0.11 },
   },
   "z-ai/glm-4.7-flashx": {
     id: "z-ai/glm-4.7-flashx",
@@ -1563,7 +1563,7 @@ export const models = {
     lastUpdated: "2026-01-19",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 202752, output: 128000 },
-    cost: { input: 0.072, output: 0.4, cacheRead: 0.01 },
+    cost: { input: 0.07, output: 0.4, cacheRead: 0.01 },
   },
   "z-ai/glm-5": {
     id: "z-ai/glm-5",

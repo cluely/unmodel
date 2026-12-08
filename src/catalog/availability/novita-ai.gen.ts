@@ -130,8 +130,6 @@ export const availability = {
   },
   "inclusionai/ling-3.1-flash": {
     "novita-ai": "inclusionai/ling-3.1-flash",
-    "openrouter": "inclusionai/ling-3.1-flash",
-    "vercel": { id: "inclusionai/ling-3.1-flash", narrows: { context: 262144 } },
   },
   "meta-llama/llama-3.1-8b-instruct": {
     "huggingface": "meta-llama/Llama-3.1-8B-Instruct",

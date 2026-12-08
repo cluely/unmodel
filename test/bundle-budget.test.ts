@@ -1693,8 +1693,11 @@ const UPSCALE_PACK_PROVIDERS: string[] = ["black-forest-labs", "fal", "revana", 
  * pack pays.
  *
  * 388.0 measured, 2026-11-12: Tripo P2, the texture-version check and its params.
+ * 440.2 measured, 2026-12-08 (macOS; confirm on Linux CI): Tripo H3.5
+ * (`v3.5-20261108`, `upscale`, updated texture default) plus fal's two
+ * `tripo3d/h3.5/{text-to-3d,image-to-3d}` routes. 485 is 440.2 × 1.1.
  */
-const THREE_D_PACK_BUDGET_KIB = 425;
+const THREE_D_PACK_BUDGET_KIB = 485;
 
 /** The two providers `unmodel/3d`'s ready-made pack is allowed to reach. */
 const THREE_D_PACK_PROVIDERS: string[] = ["fal", "tripo3d"];

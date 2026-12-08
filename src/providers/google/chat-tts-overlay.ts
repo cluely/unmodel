@@ -136,6 +136,42 @@ export const chatSupplementModels = {
     cost: { input: 1.5, output: 30 },
   },
   /**
+   * https://aistudio.google.com/docs/models/gemini-nano-banana-3 (2026-12-08):
+   * "Input token limit 131,072 / Output token limit 65,536"; supports `1K`
+   * (default), `2K`, `4K`, and `8K` output on Interactions API and
+   * `generateContent`, native alpha transparency (`imageConfig.background`),
+   * direct upsampling (`imageConfig.task: "UPSCALE"`), layered SVG generation
+   * (`imageConfig.task: "SVG_LAYERING"`), hard mask-based editing
+   * (`Part.imageMetadata.referenceType`), Google Web and Image Search grounding,
+   * and configurable thinking levels (`minimal`, `medium` default, `high`).
+   * Function calling, structured outputs, code execution, and context caching
+   * carry not-supported badges.
+   *
+   * Pricing (https://aistudio.google.com/docs/pricing#gemini-nano-banana-3,
+   * 2026-12-08): $1.50 per 1M input (text/image/video), "$7.50 (text and
+   * thinking) / $30.00 (images)" per 1M output (1K = 1,120 tok / $0.0336,
+   * 2K = 1,680 tok / $0.0504, 4K = 3,780 tok / $0.113, 8K = 11,340 tok /
+   * $0.3402). `output` carries the $30/1M image rate, matching
+   * `gemini-nano-banana-2.1`. `pdf` is included in input modalities per the
+   * Vertex technical spec ("Supported MIME types: application/pdf, text/plain")
+   * so valid PDF inputs are never over-refused.
+   */
+  "gemini-nano-banana-3": {
+    id: "gemini-nano-banana-3",
+    name: "Nano Banana 3",
+    family: "gemini-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: false,
+    structuredOutput: false,
+    openWeights: false,
+    releaseDate: "2026-12-08",
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["text", "image", "video", "pdf"], output: ["text", "image"] },
+    limit: { context: 131072, output: 65536 },
+    cost: { input: 1.5, output: 30 },
+  },
+  /**
    * https://ai.google.dev/gemini-api/docs/models/gemini-robotics-er-2-preview (2026-11-12):
    * "Input token limit 131,072 / Output token limit 65,536"; inputs text,
    * images, video, audio → text; structured outputs supported; the thinking

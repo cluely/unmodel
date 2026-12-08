@@ -43,7 +43,7 @@ export const models = {
     releaseDate: "2026-08-13",
     lastUpdated: "2026-08-22",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1048576, output: 384000 },
+    limit: { context: 1048576, output: 393216 },
     cost: { input: 1, output: 2.5, cacheRead: 0.25 },
   },
   "deepseek-ai/deepseek-v4.1-flash-1017": {
@@ -60,7 +60,7 @@ export const models = {
     releaseDate: "2026-10-17",
     lastUpdated: "2026-10-17",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
-    limit: { context: 1048576, output: 384000 },
+    limit: { context: 1048576, output: 393216 },
     cost: { input: 0.3, output: 0.6, cacheRead: 0.02 },
   },
   "google/gemma-4-31b-it": {
@@ -77,7 +77,7 @@ export const models = {
     releaseDate: "2026-04-02",
     lastUpdated: "2026-04-02",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 262144, output: 32768 },
+    limit: { context: 262144, output: 262144 },
     cost: { input: 0.2, output: 0.5, cacheRead: 0.05 },
   },
   "meta/muse-spark-open": {
@@ -110,7 +110,7 @@ export const models = {
     releaseDate: "2026-07-16",
     lastUpdated: "2026-07-16",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
-    limit: { context: 1048576, output: 131072 },
+    limit: { context: 1048576, output: 1048576 },
     cost: { input: 3, output: 12.5, cacheRead: 0.5 },
   },
   "moonshotai/kimi-k3.1-pro": {
@@ -126,7 +126,7 @@ export const models = {
     releaseDate: "2026-10-23",
     lastUpdated: "2026-10-23",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
-    limit: { context: 1048576, output: 131072 },
+    limit: { context: 1048576, output: 1048576 },
     cost: { input: 2, output: 10, cacheRead: 0.2 },
   },
   "motif-technologies/motif-3": {
@@ -159,7 +159,7 @@ export const models = {
     releaseDate: "2025-08-05",
     lastUpdated: "2025-08-05",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 131072, output: 32768 },
+    limit: { context: 131072, output: 131072 },
     cost: { input: 0.15, output: 0.6, cacheRead: 0.08 },
   },
   "qwen/qwen3.8-27b": {
@@ -175,7 +175,7 @@ export const models = {
     releaseDate: "2026-08-14",
     lastUpdated: "2026-08-14",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 262144, output: 32768 },
+    limit: { context: 262144, output: 131072 },
     cost: { input: 0.4, output: 3, cacheRead: 0.2 },
   },
   "zai-org/glm-5.3": {

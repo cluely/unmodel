@@ -951,6 +951,58 @@
       "textParam": "prompt",
       "note": "Token-priced rather than per-image — carries an `unpriced` reason, not a rate."
     },
+    "google/nano-banana-2.1": {
+      "verb": "image",
+      "textParam": "prompt",
+      "note": "Nano Banana 2.1 text-to-image (1K/2K/4K, configurable thinking_level, web search). Token-priced, so carries an `unpriced` reason."
+    },
+    "google/nano-banana-2.1/edit": {
+      "verb": "imageEdit",
+      "textParam": "prompt",
+      "note": "Nano Banana 2.1 image editing (`image_urls`, optional `video_url`/`pdf_url`, 1K/2K/4K). Token-priced."
+    },
+    "google/nano-banana-3": {
+      "verb": "image",
+      "textParam": "prompt",
+      "note": "Nano Banana 3 text-to-image (1K/2K/4K/8K, `background`: auto/transparent/opaque, web + image search, configurable `thinking_level`). Token-priced."
+    },
+    "google/nano-banana-3/dense-perception": {
+      "verb": "imageEdit",
+      "unified": false,
+      "note": "Nano Banana 3 dense visual perception (`image_url` + required `task`: instance_segmentation | metric_depth | surface_normals). Provider-native only: specialized map output with optional prompt."
+    },
+    "google/nano-banana-3/edit": {
+      "verb": "imageEdit",
+      "textParam": "prompt",
+      "note": "Nano Banana 3 image editing (`image_urls`, `mask_image_url`, optional `video_url`/`pdf_url`, `background`, 1K/2K/4K/8K). Token-priced."
+    },
+    "google/nano-banana-3/layer-decomposition": {
+      "verb": "imageEdit",
+      "unified": false,
+      "note": "Nano Banana 3 raster layer decomposition (`image_url`, `num_layers` 3..6, optional `layers` and `prompt`). Provider-native only: prompt is optional."
+    },
+    "google/nano-banana-3/segment": {
+      "verb": "imageEdit",
+      "unified": false,
+      "note": "Nano Banana 3 object segmentation cutouts onto transparent backgrounds (`image_url`, `objects`, `marked_image_url`, `placement`, optional `prompt`). Provider-native only."
+    },
+    "google/nano-banana-3/svg-layering": {
+      "verb": "imageEdit",
+      "unified": false,
+      "textParam": "prompt",
+      "note": "Nano Banana 3 layered SVG generation (`prompt` required, optional `image_urls`, returns editable SVG layers). Provider-native only: image input is optional and output is SVG."
+    },
+    "google/nano-banana-3/upsample": {
+      "verb": "upscale",
+      "unified": false,
+      "note": "Nano Banana 3 direct upsampling (`image_urls` array + `resolution` 2K/4K/8K). Provider-native only: accepts an `image_urls` batch with resolution tiers rather than a single `image_url` and scale factor."
+    },
+    "google/nano-banana-3/video-to-image": {
+      "verb": "imageEdit",
+      "unified": false,
+      "textParam": "prompt",
+      "note": "Nano Banana 3 video-to-image generation (`prompt` + required `video_url`, optional `image_urls`). Provider-native only: primary media input is a video."
+    },
     "hitem3d/hi3d/v3.0/image-to-3d": {
       "verb": "threeD",
       "allowsModelProperty": true,
@@ -1082,6 +1134,14 @@
       "verb": "threeD",
       "note": "The text-driven half of the same model. Publishes THREE seeds — `model_seed`, `image_seed`, `texture_seed` — and the canonical `seed` maps to the geometry one; the other two are extras."
     },
+    "tripo3d/h3.5/image-to-3d": {
+      "verb": "threeD",
+      "note": "Tripo H3.5 image-to-3D through fal — the fal resale of native `v3.5-20261108`, adding `upscale` and higher face limits. Conditional pricing by texture tier and geometry_quality."
+    },
+    "tripo3d/h3.5/text-to-3d": {
+      "verb": "threeD",
+      "note": "Tripo H3.5 text-to-3D through fal — the text-driven half of `v3.5-20261108`, with `upscale`, three seeds (`model_seed` mapped to canonical `seed`), and conditional texture/geometry pricing."
+    },
     "tripo3d/p1/image-to-3d": {
       "verb": "threeD",
       "note": "Tripo P1, the low-poly series: four parameters, and a `face_limit` in the thousands where the H series takes millions. The narrowest surface in the category."
@@ -1203,6 +1263,7 @@
       "topaz/upscale/image/transparent": "An alpha-preserving variant of the precision route with NO `model` field at all — three properties (`image_url`, `output_format`, `upscale_factor`), so as a catalog row it would be its precision sibling minus the network choice. Held back on the same missing price transcription as the two `creative` routes, and recorded rather than left to the audit to re-propose every week. Verified live 2026-08-26.",
       "topaz/upscale/video/creative": "The clip half of the same Bloom/creative family (`prompt`, `creativity`, `realism`, `sharp`), listed and active, held back for the same reason as topaz/upscale/image/creative: its price sentence has not been transcribed, and pricing.json may not be silent about a curated row. Verified live 2026-08-26.",
       "tripo3d/h3.1/multiview-to-3d": "Requires `image_urls` with minItems 2, and `unmodel/3d`'s `image` is ONE reference. A route that cannot be called with a single view cannot be half-served through this vocabulary; its v2.5 sibling is curated in because there the extra angles are optional.",
+      "tripo3d/h3.5/multiview-to-3d": "Requires `image_urls` with multiple views, and `unmodel/3d`'s `image` is ONE reference — same reason as `tripo3d/h3.1/multiview-to-3d` (verified 2026-12-08).",
       "tripo3d/triposplat": "Gaussian splats rather than a mesh. The output is a point cloud with per-point spherical harmonics — a different artifact with different tooling, and `Modality`'s new `\"3d\"` member would be claiming more than it means.",
       "veed/video-background-removal": "Video background removal — same family and same reason as `bria/video/background-removal`.",
       "veed/video-background-removal/fast": "Video background removal — same family and same reason as `bria/video/background-removal`.",

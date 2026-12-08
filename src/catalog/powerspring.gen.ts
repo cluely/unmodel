@@ -110,7 +110,7 @@ export const models = {
     releaseDate: "2025-08-05",
     lastUpdated: "2025-08-05",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 131000, output: 131000 },
+    limit: { context: 131000, output: 65536 },
     cost: { input: 0.044208, output: 0.16578 },
   },
   "qwen3.8-27b": {

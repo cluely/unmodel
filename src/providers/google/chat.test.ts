@@ -1099,6 +1099,100 @@ describe("the 2026-11 hand rows on google.chat", () => {
     expect(fn.message).toContain("does not support function calling");
   });
 
+  test("gemini-nano-banana-3 validates, prices, takes 1K/2K/4K/8K, background/task/imageMetadata, and rejects 512 and JPEG+TRANSPARENT", () => {
+    const result = expectOk(
+      chat.safe({
+        model: "gemini-nano-banana-3",
+        contents: [
+          {
+            role: "user",
+            parts: [
+              {
+                inlineData: { mimeType: "image/png", data: "iVBORw0KGgo=" },
+                imageMetadata: { referenceType: "BASE_IMAGE" },
+              },
+              {
+                inlineData: { mimeType: "image/png", data: "iVBORw0KGgo=" },
+                imageMetadata: { referenceType: "MASK" },
+              },
+              { text: "Replace the mug inside the mask." },
+            ],
+          },
+        ],
+        generationConfig: {
+          responseModalities: ["TEXT", "IMAGE"],
+          imageConfig: {
+            aspectRatio: "1:8",
+            imageSize: "8K",
+            background: "TRANSPARENT",
+            task: "UPSCALE",
+          },
+        },
+        tools: [{ googleSearch: {} }],
+      }),
+    );
+    expect(result.warnings.some((w) => w.code === "unknown_model")).toBe(false);
+    expect(result.estimate.costUSD).toBeGreaterThan(0);
+
+    // 8K is exclusive to gemini-nano-banana-3; 2.1 and 3.1-flash-image still reject it.
+    const eightKOn21 = expectError(
+      chat.safe({
+        model: "gemini-nano-banana-2.1",
+        contents: HELLO,
+        generationConfig: {
+          responseModalities: ["TEXT", "IMAGE"],
+          // @ts-expect-error — 8K is supported only on gemini-nano-banana-3.
+          imageConfig: { imageSize: "8K" },
+        },
+      }),
+      "invalid_enum_value",
+    );
+    expect(eightKOn21.path).toEqual(["generationConfig", "imageConfig", "imageSize"]);
+
+    // 512 is not supported on gemini-nano-banana-3.
+    const fiveTwelve = expectError(
+      chat.safe({
+        model: "gemini-nano-banana-3",
+        contents: HELLO,
+        generationConfig: {
+          responseModalities: ["TEXT", "IMAGE"],
+          // @ts-expect-error — 512 is not supported on gemini-nano-banana-3.
+          imageConfig: { imageSize: "512" },
+        },
+      }),
+      "invalid_enum_value",
+    );
+    expect(fiveTwelve.path).toEqual(["generationConfig", "imageConfig", "imageSize"]);
+
+    // TRANSPARENT + JPEG conflicts (400 INVALID_ARGUMENT per REST reference).
+    const conflict = expectError(
+      chat.safe({
+        model: "gemini-nano-banana-3",
+        contents: HELLO,
+        generationConfig: {
+          responseModalities: ["IMAGE"],
+          responseFormat: {
+            image: { background: "TRANSPARENT", mimeType: "IMAGE_JPEG" },
+          },
+        },
+      }),
+      "invalid_shape",
+    );
+    expect(conflict.path).toEqual(["generationConfig", "responseFormat", "image", "background"]);
+
+    // Function calling is refused; googleSearch passed above.
+    const fn = expectError(
+      chat.safe({
+        model: "gemini-nano-banana-3",
+        contents: HELLO,
+        // @ts-expect-error — the `tools` arm admits only `googleSearch` here.
+        tools: [{ functionDeclarations: [{ name: "f" }] }],
+      }),
+      "unsupported_capability",
+    );
+    expect(fn.path).toEqual(["tools", 0, "functionDeclarations"]);
+  });
+
   test("a toolCall: false row with no SUPPORTED_BUILTIN_TOOLS entry keeps its built-in tools", () => {
     // No page-backed row for gemini-2.5-flash-image, so only function calling
     // (what models.dev's tool_call flag means) is refused.
@@ -1287,9 +1381,9 @@ describe("image generation config", () => {
         ).toEqual([]);
       }
     }
-    for (const size of GEMINI_IMAGE_SIZES) {
-      const enumName = GEMINI_IMAGE_SIZE_ENUM_NAMES[size] as GoogleImageSizeEnumName;
-      for (const imageSize of [size, enumName]) {
+    for (const size of ["512", "1K", "2K", "4K"] as const) {
+      const enumName = GEMINI_IMAGE_SIZE_ENUM_NAMES[size];
+      for (const imageSize of [size, enumName] as const) {
         const result = expectOk(
           chat.safe({
             model,
@@ -1302,6 +1396,16 @@ describe("image generation config", () => {
           `imageSize ${imageSize} should be warning-free`,
         ).toEqual([]);
       }
+    }
+    for (const imageSize of ["8K", "IMAGE_SIZE_EIGHT_K"] as const) {
+      const result = expectOk(
+        chat.safe({
+          model: "gemini-nano-banana-3",
+          contents: HELLO,
+          generationConfig: { responseModalities: TEXT_IMAGE, imageConfig: { imageSize } },
+        }),
+      );
+      expect(result.warnings, `imageSize ${imageSize} should be warning-free on NB3`).toEqual([]);
     }
 
     // Both directions of the drift the hand-written unions in wire.ts risk: the
@@ -1330,6 +1434,7 @@ describe("image generation config", () => {
       "IMAGE_SIZE_ONE_K",
       "IMAGE_SIZE_TWO_K",
       "IMAGE_SIZE_FOUR_K",
+      "IMAGE_SIZE_EIGHT_K",
     ];
     expect(Object.values(GEMINI_IMAGE_SIZE_ENUM_NAMES).sort()).toEqual(sizeNames.sort());
   });

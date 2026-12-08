@@ -13,6 +13,40 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "amazon-ergo-1.0-value": {
+    id: "amazon-ergo-1.0-value",
+    name: "Ergo 1.0",
+    family: "ergo",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: true,
+    knowledge: "2026-05",
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.6, output: 1.8, cacheRead: 0.018, cacheWrite: 0.6 },
+  },
+  "deepseek-v4.1-flash": {
+    id: "deepseek-v4.1-flash",
+    name: "DeepSeek V4.1 Flash",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-09-10",
+    lastUpdated: "2026-09-10",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 393216 },
+    cost: { input: 0.19, output: 0.6, cacheRead: 0.008, cacheWrite: 0.19 },
+  },
   "deepseek-v4.1-flash-fast": {
     id: "deepseek-v4.1-flash-fast",
     name: "DeepSeek V4.1 Flash",
@@ -28,12 +62,29 @@ export const models = {
     lastUpdated: "2026-09-10",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 393216 },
-    cost: { input: 0.25, output: 1.2, cacheRead: 0.005, cacheWrite: 0 },
+    cost: { input: 0.45, output: 1.8, cacheRead: 0.009, cacheWrite: 0.45 },
+  },
+  "deepseek-v4.1-flash-value": {
+    id: "deepseek-v4.1-flash-value",
+    name: "DeepSeek V4.1 Flash",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-09-10",
+    lastUpdated: "2026-09-10",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 393216 },
+    cost: { input: 0.005, output: 0.57, cacheRead: 0.003, cacheWrite: 0.005 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type CoralbricksModelId = keyof typeof models;
-export type CoralbricksTextModelId = "deepseek-v4.1-flash-fast";
+export type CoralbricksTextModelId = "amazon-ergo-1.0-value" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-fast" | "deepseek-v4.1-flash-value";
 export type CoralbricksImageModelId = never;
 export type CoralbricksAudioModelId = never;
 export type CoralbricksVideoModelId = never;

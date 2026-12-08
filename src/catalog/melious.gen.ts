@@ -130,26 +130,10 @@ export const models = {
     limit: { context: 262144, output: 262144 },
     cost: { input: 0.61325, output: 3.28925, cacheRead: 0.16725 },
   },
-  "kimi-k3": {
-    id: "kimi-k3",
-    name: "Kimi K3",
-    family: "kimi",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: false,
-    openWeights: true,
-    releaseDate: "2026-07-16",
-    lastUpdated: "2026-07-16",
-    modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1000000, output: 1000000 },
-    cost: { input: 3.17775, output: 15.88875, cacheRead: 0.79165 },
-  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type MeliousModelId = keyof typeof models;
-export type MeliousTextModelId = "deepseek-v4-flash-0731" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "glm-5.3" | "glm-5.3-flash" | "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k3";
+export type MeliousTextModelId = "deepseek-v4-flash-0731" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "glm-5.3" | "glm-5.3-flash" | "kimi-k2.6" | "kimi-k2.7-code";
 export type MeliousImageModelId = never;
 export type MeliousAudioModelId = never;
 export type MeliousVideoModelId = never;

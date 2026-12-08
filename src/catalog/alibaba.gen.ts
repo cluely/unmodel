@@ -139,7 +139,7 @@ export const models = {
     lastUpdated: "2026-10-23",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 1048576 },
-    cost: { input: 2, output: 10, cacheRead: 0.2 },
+    cost: { input: 1.837, output: 9.611, cacheRead: 0.184 },
   },
   "kimi-k3.1-pro-prime": {
     id: "kimi-k3.1-pro-prime",
@@ -724,7 +724,7 @@ export const models = {
     lastUpdated: "2026-06-04",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
-    cost: { input: 0.4, output: 1.6, cacheRead: 0.08, cacheWrite: 0.5 },
+    cost: { input: 0.276, output: 1.101, cacheRead: 0.056, cacheWrite: 0.344 },
   },
   "qwen3.8-flash": {
     id: "qwen3.8-flash",
@@ -740,7 +740,7 @@ export const models = {
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
-    cost: { input: 0.15, output: 0.47, cacheRead: 0.016, cacheWrite: 0.2 },
+    cost: { input: 0.113, output: 0.382, cacheRead: 0.014, cacheWrite: 0.177 },
   },
   "qwen3.8-max": {
     id: "qwen3.8-max",

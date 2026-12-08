@@ -28,6 +28,8 @@
 //   data/fal/openapi/fal-ai__stable-diffusion-v35-large.json
 //   data/fal/openapi/fal-ai__z-image__turbo.json
 //   data/fal/openapi/google__nano-banana-2-lite.json
+//   data/fal/openapi/google__nano-banana-2.1.json
+//   data/fal/openapi/google__nano-banana-3.json
 //   data/fal/openapi/ideogram__v4.json
 //   data/fal/openapi/krea__v2__large__text-to-image.json
 //   data/fal/openapi/krea__v2__medium__text-to-image.json
@@ -83,6 +85,7 @@ import type {
   FalAiStableDiffusionV35LargeInput,
   FalAiZImageTurboInput,
   GoogleNanoBanana2LiteInput,
+  GoogleNanoBanana3Input,
   IdeogramV4Input,
   KreaV2LargeTextToImageInput,
   MicrosoftMaiImage27FlashTextToImageInput,
@@ -302,6 +305,30 @@ const ROW_4a991d = {
 } as const;
 
 /**
+ * google/nano-banana-3.
+ *
+ * The extras are typed from `GoogleNanoBanana3Input`, so the value an editor offers here
+ * and the value `fal.image` validates are one declaration.
+ */
+const ROW_4ac984 = {
+  classes: ["aspectRatioEnum", "resolutionEnum"],
+  keys: ["prompt", "num_images", "seed", "aspect_ratio", "output_format", "safety_tolerance", "sync_mode", "system_prompt", "resolution", "background", "limit_generations", "enable_web_search", "enable_image_search", "thinking_level"],
+  ratios: ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"],
+  tiers: ["1k", "2k", "4k"],
+  tierWire: { "1k": "1K", "2k": "2K", "4k": "4K" },
+  bounds: { num_images: { min: 1, max: 4 } },
+  extras: {
+    safety_tolerance: EXTRA as GoogleNanoBanana3Input["safety_tolerance"],
+    system_prompt: EXTRA as GoogleNanoBanana3Input["system_prompt"],
+    background: EXTRA as GoogleNanoBanana3Input["background"],
+    limit_generations: EXTRA as GoogleNanoBanana3Input["limit_generations"],
+    enable_web_search: EXTRA as GoogleNanoBanana3Input["enable_web_search"],
+    enable_image_search: EXTRA as GoogleNanoBanana3Input["enable_image_search"],
+    thinking_level: EXTRA as GoogleNanoBanana3Input["thinking_level"],
+  },
+} as const;
+
+/**
  * Shared by 2 endpoints with an identical surface: fal-ai/flux-2-max, fal-ai/flux-2-pro.
  *
  * The extras are typed from `FalAiFlux2MaxInput`, so the value an editor offers here and
@@ -441,7 +468,8 @@ const ROW_7fb5c0 = {
 } as const;
 
 /**
- * fal-ai/nano-banana-2.
+ * Shared by 2 endpoints with an identical surface: fal-ai/nano-banana-2,
+ * google/nano-banana-2.1.
  *
  * The extras are typed from `FalAiNanoBanana2Input`, so the value an editor offers here
  * and the value `fal.image` validates are one declaration.
@@ -747,6 +775,8 @@ export const FAL_IMAGE_PARAM_SHAPES = {
   "fal-ai/stable-diffusion-v35-large": ROW_9b9b0a,
   "fal-ai/z-image/turbo": ROW_928ac6,
   "google/nano-banana-2-lite": ROW_5a37f1,
+  "google/nano-banana-2.1": ROW_842b22,
+  "google/nano-banana-3": ROW_4ac984,
   "ideogram/v4": ROW_b8e212,
   "krea/v2/large/text-to-image": ROW_cf6b44,
   "krea/v2/medium/text-to-image": ROW_cf6b44,
@@ -767,4 +797,4 @@ export const FAL_IMAGE_PARAM_SHAPES = {
  * ids remain in the provider-native artifacts.
  */
 
-export const FAL_IMAGE_MODELS = ["blackforestlabs/flux-3.1/fast/text-to-image", "blackforestlabs/flux-3.1/text-to-image", "bytedance/seedream/v5/pro/text-to-image", "fal-ai/bytedance/seedream/v4.5/text-to-image", "fal-ai/flux-2", "fal-ai/flux-2-max", "fal-ai/flux-2-pro", "fal-ai/flux-2/flash", "fal-ai/flux-general", "fal-ai/flux-lora", "fal-ai/flux-pro/v1.1", "fal-ai/flux-pro/v1.1-ultra", "fal-ai/flux/dev", "fal-ai/flux/schnell", "fal-ai/gpt-image-1.5", "fal-ai/hunyuan-image/v3/text-to-image", "fal-ai/ideogram/v3", "fal-ai/kling-image/v3/text-to-image", "fal-ai/nano-banana", "fal-ai/nano-banana-2", "fal-ai/nano-banana-pro", "fal-ai/qwen-image", "fal-ai/recraft/v3/text-to-image", "fal-ai/recraft/v4/text-to-image", "fal-ai/stable-diffusion-v35-large", "fal-ai/z-image/turbo", "google/nano-banana-2-lite", "ideogram/v4", "krea/v2/large/text-to-image", "krea/v2/medium/text-to-image", "microsoft/mai-image-2.5", "microsoft/mai-image-2.7/flash/text-to-image", "microsoft/mai-image-2.7/text-to-image", "openai/gpt-image-2", "reve/2.1/text-to-image", "xai/grok-imagine-image"] as const;
+export const FAL_IMAGE_MODELS = ["blackforestlabs/flux-3.1/fast/text-to-image", "blackforestlabs/flux-3.1/text-to-image", "bytedance/seedream/v5/pro/text-to-image", "fal-ai/bytedance/seedream/v4.5/text-to-image", "fal-ai/flux-2", "fal-ai/flux-2-max", "fal-ai/flux-2-pro", "fal-ai/flux-2/flash", "fal-ai/flux-general", "fal-ai/flux-lora", "fal-ai/flux-pro/v1.1", "fal-ai/flux-pro/v1.1-ultra", "fal-ai/flux/dev", "fal-ai/flux/schnell", "fal-ai/gpt-image-1.5", "fal-ai/hunyuan-image/v3/text-to-image", "fal-ai/ideogram/v3", "fal-ai/kling-image/v3/text-to-image", "fal-ai/nano-banana", "fal-ai/nano-banana-2", "fal-ai/nano-banana-pro", "fal-ai/qwen-image", "fal-ai/recraft/v3/text-to-image", "fal-ai/recraft/v4/text-to-image", "fal-ai/stable-diffusion-v35-large", "fal-ai/z-image/turbo", "google/nano-banana-2-lite", "google/nano-banana-2.1", "google/nano-banana-3", "ideogram/v4", "krea/v2/large/text-to-image", "krea/v2/medium/text-to-image", "microsoft/mai-image-2.5", "microsoft/mai-image-2.7/flash/text-to-image", "microsoft/mai-image-2.7/text-to-image", "openai/gpt-image-2", "reve/2.1/text-to-image", "xai/grok-imagine-image"] as const;

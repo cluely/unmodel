@@ -94,6 +94,11 @@ export type Tripo3dTaskStatus = (typeof TRIPO3D_TASK_STATUSES)[number];
  * `tripo-v3.1`, so none is typed.
  */
 export const TRIPO3D_MODELS = [
+  // https://developers.tripo3d.ai/en/docs/h35-model.md, read 2026-12-08:
+  // "H3.5 (version identifier v3.5-20261108) is the next-generation H-series
+  // 3D generation model, offering higher triangle face limits and a new input
+  // upscaling toggle (upscale)."
+  "v3.5-20261108",
   "v3.1-20260211",
   "v3.0-20250812",
   "v2.5-20250123",
@@ -205,6 +210,9 @@ export const VERSION_GATED_PARAMS = [
 
 /** Which of {@link VERSION_GATED_PARAMS} each model accepts. */
 export const GATED_PARAMS_BY_MODEL: Readonly<Record<string, readonly string[]>> = {
+  // https://developers.tripo3d.ai/en/docs/h35-model.md, read 2026-12-08:
+  // "Note: quad and smart_low_poly are not available in H3.5 Preview right now."
+  "v3.5-20261108": ["texture_quality", "geometry_quality", "auto_size", "generate_parts", "compress"],
   "v3.1-20260211": VERSION_GATED_PARAMS,
   "v3.0-20250812": VERSION_GATED_PARAMS,
   "v2.5-20250123": [],
@@ -218,7 +226,8 @@ export const QUAD_FACE_LIMIT = 150_000;
  * The polycount ceiling per model, triangles unless `quad` is set.
  *
  * Ultra mode (`geometry_quality: "detailed"`) raises the H-series ceilings to
- * 2,000,000; the numbers here are the standard-mode ones, and a request above
+ * 2,000,000 on v3.0/v3.1 and 5,000,000 on H3.5 (`v3.5-20261108`, standard
+ * 2,000,000); the numbers here are the standard-mode ones, and a request above
  * them is refused naming the model. `quad` is the cap a quad mesh gets on the
  * models that take `quad` — 150,000 whichever H model asked, 25,000 on P2 —
  * and `smart_low_poly` overrides everything with a fixed 500–20,000
@@ -227,6 +236,9 @@ export const QUAD_FACE_LIMIT = 150_000;
 export const FACE_LIMITS: Readonly<
   Record<string, { min: number; max: number; ultra?: number; quad?: number }>
 > = {
+  // https://developers.tripo3d.ai/en/docs/h35-model.md, read 2026-12-08:
+  // "Triangle (standard) > 2,000,000 ... Triangle (detailed) > 5,000,000".
+  "v3.5-20261108": { min: 1, max: 2_000_000, ultra: 5_000_000 },
   "v3.1-20260211": { min: 1, max: 1_500_000, ultra: 2_000_000, quad: QUAD_FACE_LIMIT },
   "v3.0-20250812": { min: 1, max: 1_000_000, ultra: 2_000_000, quad: QUAD_FACE_LIMIT },
   "v2.5-20250123": { min: 1, max: 500_000 },
@@ -263,6 +275,7 @@ export const generationCommonSchema = {
   texture_version: z.string().optional(),
   delight: z.boolean().optional(),
   export_orientation: z.enum(EXPORT_ORIENTATIONS).optional(),
+  upscale: z.boolean().optional(),
 };
 
 /**
@@ -291,6 +304,7 @@ interface GenerationParams {
   compress?: string;
   texture_version?: string;
   delight?: boolean;
+  upscale?: boolean;
 }
 
 /**
@@ -440,9 +454,39 @@ export function checkTextureVersion(source: string) {
 }
 
 /**
+ * `upscale: true` is H3.5-only (`v3.5-20261108`).
+ *
+ * https://developers.tripo3d.ai/en/docs/h35-model.md, read 2026-12-08:
+ * "Only `model=v3.5-20261108` accepts `true`; any other model returns
+ * `400 / 1004`." "Omitting it or passing `false` disables upscaling; `false`
+ * on older models is ignored." Unknown future models stand down rather than
+ * over-refuse.
+ */
+export function checkUpscale(source: string) {
+  return (params: GenerationParams, _info: unknown, ctx: PipelineContext): void => {
+    if (params.upscale !== true) return;
+    if (params.model === "v3.5-20261108") return;
+    if (!(TRIPO3D_MODELS as readonly string[]).includes(params.model)) return;
+    ctx.report({
+      code: "unsupported_param",
+      path: ["upscale"],
+      model: params.model,
+      message:
+        `\`upscale: true\` is only supported by model "v3.5-20261108", not "${params.model}" ` +
+        "(Tripo returns 400 / 1004). Remove `upscale` or pass `false`.",
+      meta: { source, allowed: ["v3.5-20261108"] },
+    });
+  };
+}
+
+/**
  * The texture version a request will run, or `undefined` when it cannot be
  * named: an explicit value outside {@link TEXTURE_VERSIONS}, or an omitted one
  * on a model outside {@link TRIPO3D_MODELS}.
+ *
+ * https://developers.tripo3d.ai/en/docs/changelog.md ("Texture default is
+ * v3.5-20260815", 2026-11): omitting `texture_version` on any geometry other
+ * than `v2.5-20250123` now runs `v3.5-20260815` (with `delight=false`).
  */
 function effectiveTextureVersion(params: GenerationParams): string | undefined {
   const explicit = params.texture_version;
@@ -450,7 +494,7 @@ function effectiveTextureVersion(params: GenerationParams): string | undefined {
     return (TEXTURE_VERSIONS as readonly string[]).includes(explicit) ? explicit : undefined;
   }
   if (!(TRIPO3D_MODELS as readonly string[]).includes(params.model)) return undefined;
-  return params.model === "v2.5-20250123" ? "v2.5-20250123" : "v3.0-20250812";
+  return params.model === "v2.5-20250123" ? "v2.5-20250123" : TEXTURE_V3_5;
 }
 
 /**

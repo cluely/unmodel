@@ -181,6 +181,16 @@
 //   data/fal/openapi/fal-ai__z-image__turbo.json
 //   data/fal/openapi/google__gemini-omni-flash.json
 //   data/fal/openapi/google__nano-banana-2-lite.json
+//   data/fal/openapi/google__nano-banana-2.1.json
+//   data/fal/openapi/google__nano-banana-2.1__edit.json
+//   data/fal/openapi/google__nano-banana-3.json
+//   data/fal/openapi/google__nano-banana-3__dense-perception.json
+//   data/fal/openapi/google__nano-banana-3__edit.json
+//   data/fal/openapi/google__nano-banana-3__layer-decomposition.json
+//   data/fal/openapi/google__nano-banana-3__segment.json
+//   data/fal/openapi/google__nano-banana-3__svg-layering.json
+//   data/fal/openapi/google__nano-banana-3__upsample.json
+//   data/fal/openapi/google__nano-banana-3__video-to-image.json
 //   data/fal/openapi/hitem3d__hi3d__v3.0__image-to-3d.json
 //   data/fal/openapi/hunyuan-3d__v3.6__image-to-3d.json
 //   data/fal/openapi/ideogram__v4.json
@@ -208,6 +218,8 @@
 //   data/fal/openapi/topaz__upscale__video__precision.json
 //   data/fal/openapi/tripo3d__h3.1__image-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__text-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__image-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__text-to-3d.json
 //   data/fal/openapi/tripo3d__p1__image-to-3d.json
 //   data/fal/openapi/tripo3d__p1__text-to-3d.json
 //   data/fal/openapi/tripo3d__tripo__v2.5__image-to-3d.json

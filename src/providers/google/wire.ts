@@ -94,6 +94,17 @@ export interface GoogleToolResponse {
   response?: Record<string, unknown>;
 }
 
+/** `Part.imageMetadata.referenceType` — hard mask-based editing role on Nano Banana 3. */
+export type GoogleImageReferenceType =
+  | "REFERENCE_TYPE_UNSPECIFIED"
+  | "BASE_IMAGE"
+  | "MASK";
+
+/** `Part.imageMetadata` — describes how the model uses an input image part. */
+export interface GoogleImageMetadata {
+  referenceType?: GoogleImageReferenceType;
+}
+
 /** Exactly one of the part-kind keys (text/inlineData/fileData/functionCall/functionResponse/executableCode/codeExecutionResult/toolCall/toolResponse) must be set. */
 export interface GooglePart {
   text?: string;
@@ -108,6 +119,8 @@ export interface GooglePart {
   thought?: boolean;
   thoughtSignature?: string;
   videoMetadata?: GoogleVideoMetadata;
+  /** Metadata describing how the model uses an input image (e.g. `BASE_IMAGE` / `MASK`). */
+  imageMetadata?: GoogleImageMetadata;
   /** Per-part media tokenization resolution, e.g. { level: "MEDIA_RESOLUTION_LOW" }. */
   mediaResolution?: { level?: string };
   /** How video parts are processed for understanding ("STATIC" | "AGENTIC"); ignored for non-video parts. */
@@ -378,8 +391,18 @@ export type GoogleImageAspectRatio =
   | "16:9"
   | "21:9";
 
-/** `ImageConfig.imageSize` — "Supported values are 512, 1K, 2K, 4K". The SDK omits "512". */
-export type GoogleImageSize = "512" | "1K" | "2K" | "4K";
+/** `ImageConfig.imageSize` — "512", "1K", "2K", "4K", plus "8K" on Nano Banana 3. */
+export type GoogleImageSize = "512" | "1K" | "2K" | "4K" | "8K";
+
+/** `ImageConfig.background` — background transparency mode (Nano Banana 3). */
+export type GoogleImageBackground =
+  | "BACKGROUND_UNSPECIFIED"
+  | "AUTO"
+  | "TRANSPARENT"
+  | "OPAQUE";
+
+/** `ImageConfig.task` — explicit image task (Nano Banana 3). */
+export type GoogleImageTask = "TASK_UNSPECIFIED" | "UPSCALE" | "SVG_LAYERING";
 
 /**
  * The proto-JSON enum-name spelling of a `GoogleImageAspectRatio`. The REST
@@ -423,7 +446,8 @@ export type GoogleImageSizeEnumName =
   | "IMAGE_SIZE_FIVE_TWELVE"
   | "IMAGE_SIZE_ONE_K"
   | "IMAGE_SIZE_TWO_K"
-  | "IMAGE_SIZE_FOUR_K";
+  | "IMAGE_SIZE_FOUR_K"
+  | "IMAGE_SIZE_EIGHT_K";
 
 /**
  * `ImageConfig` — config for native (Nano Banana) image generation.
@@ -435,6 +459,10 @@ export interface GoogleImageConfig {
   aspectRatio?: GoogleImageAspectRatio | GoogleImageAspectRatioEnumName;
   /** Either documented spelling: "2K" or IMAGE_SIZE_TWO_K. */
   imageSize?: GoogleImageSize | GoogleImageSizeEnumName;
+  /** Background transparency mode (`AUTO` / `TRANSPARENT` / `OPAQUE`; Nano Banana 3). */
+  background?: GoogleImageBackground;
+  /** Explicit image task (`UPSCALE` / `SVG_LAYERING`; Nano Banana 3). */
+  task?: GoogleImageTask;
   /**
    * Present on @google/genai's ImageConfig ("ALLOW_ALL, ALLOW_ADULT,
    * ALLOW_NONE") but absent from the REST reference's ImageConfig message —
@@ -488,12 +516,16 @@ export interface GoogleAudioResponseFormat {
  * spellings — both are accepted, and the runtime check allows either.
  */
 export interface GoogleImageResponseFormat {
-  mimeType?: "MIME_TYPE_UNSPECIFIED" | "IMAGE_JPEG" | (string & {});
+  mimeType?: "MIME_TYPE_UNSPECIFIED" | "IMAGE_JPEG" | "IMAGE_PNG" | (string & {});
   delivery?: "DELIVERY_UNSPECIFIED" | "INLINE" | "URI" | (string & {});
   /** Either documented spelling: "16:9" or ASPECT_RATIO_SIXTEEN_BY_NINE. */
   aspectRatio?: GoogleImageAspectRatio | GoogleImageAspectRatioEnumName;
   /** Either documented spelling: "2K" or IMAGE_SIZE_TWO_K. */
   imageSize?: GoogleImageSize | GoogleImageSizeEnumName;
+  /** Background transparency mode (Nano Banana 3). */
+  background?: GoogleImageBackground;
+  /** Explicit image task (Nano Banana 3). */
+  task?: GoogleImageTask;
 }
 
 /**
@@ -643,6 +675,7 @@ const partSchema = z.looseObject({
     .optional(),
   thought: z.boolean().optional(),
   thoughtSignature: z.string().optional(),
+  imageMetadata: z.looseObject({ referenceType: z.string().optional() }).optional(),
 });
 
 const contentSchema = z.looseObject({
@@ -663,6 +696,8 @@ const voiceConfigSchema = z.looseObject({
 const imageConfigSchema = z.looseObject({
   aspectRatio: z.string().optional(),
   imageSize: z.string().optional(),
+  background: z.string().optional(),
+  task: z.string().optional(),
 });
 
 const generationConfigSchema = z.looseObject({

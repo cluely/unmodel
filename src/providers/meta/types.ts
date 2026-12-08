@@ -90,4 +90,7 @@ export type {
 // Pure type aliases: no rename, no runtime, no cost.
 // ---------------------------------------------------------------------------
 
-export type ChatBody<ModelId extends string = MetaTextModelId> = ChatCompletionsBodyBase<ModelId>;
+export type MetaChatSupplementModelId = "muse-ember-1.1";
+
+export type ChatBody<ModelId extends string = MetaTextModelId | MetaChatSupplementModelId> =
+  ChatCompletionsBodyBase<ModelId>;

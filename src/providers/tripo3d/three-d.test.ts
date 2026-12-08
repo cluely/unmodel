@@ -225,14 +225,12 @@ describe("texture_version, and the two parameters only v3.5 reads", () => {
     ).toBe(110);
   });
 
-  test("`fast` with `texture_version` omitted is refused, naming the derived default", () => {
-    const bad = threeDFromImage.safe({ model: "P1-20260311", input: PHOTO, texture_quality: "fast" });
-    expect(bad.ok).toBe(false);
-    if (bad.ok) return;
-    const issue = bad.errors.find((i) => i.path?.[0] === "texture_quality");
-    expect(issue?.code).toBe("unsupported_capability");
-    expect(issue?.message).toContain("v3.0-20250812");
-    expect(issue?.message).toContain(V3_5);
+  test("`fast` with `texture_version` omitted passes on v3.0+/P1/P2/H3.5 (default texture is now v3.5-20260815)", () => {
+    // Changelog (2026-11): omitting texture_version on any geometry other than
+    // v2.5-20250123 now runs texture v3.5-20260815.
+    const ok = threeDFromImage.safe({ model: "P1-20260311", input: PHOTO, texture_quality: "fast" });
+    expect(ok.ok).toBe(true);
+    if (ok.ok) expect(ok.warnings).toEqual([]);
   });
 
   test("`fast` with another documented texture version is refused", () => {
@@ -547,6 +545,69 @@ describe("catalog and pricing", () => {
     // `quad` on P1 is a 400 and has no P-Series rate; the estimate does not
     // borrow the H series' +5.
     expect(tripo3dCostUSD({ task: "text_to_model", model: "P1-20260311", quad: true })).toBeUndefined();
+  });
+
+  test("H3.5 (v3.5-20261108) validates face limits, upscale gate, preview restrictions, and Preview pricing", () => {
+    const h35 = { model: "v3.5-20261108" } as const;
+    // Preview pricing: 30 bare / 40 standard or fast / 50 detailed / 60 extreme;
+    // +15 detailed geometry; +30 generate_parts; +0 upscale.
+    expect(tripo3dCredits({ ...h35, task: "text_to_model", texture: false, pbr: false })).toBe(30);
+    expect(tripo3dCredits({ ...h35, task: "text_to_model" })).toBe(40);
+    expect(tripo3dCredits({ ...h35, task: "image_to_model", textureQuality: "fast" })).toBe(40);
+    expect(tripo3dCredits({ ...h35, task: "image_to_model", textureQuality: "detailed" })).toBe(50);
+    expect(tripo3dCredits({ ...h35, task: "text_to_model", textureQuality: "extreme" })).toBe(60);
+    expect(
+      tripo3dCredits({
+        ...h35,
+        task: "text_to_model",
+        textureQuality: "extreme",
+        geometryQuality: "detailed",
+      }),
+    ).toBe(75);
+    expect(
+      tripo3dCredits({
+        ...h35,
+        task: "image_to_model",
+        texture: false,
+        pbr: false,
+        generateParts: true,
+      }),
+    ).toBe(60);
+
+    // upscale: true + face_limit 5M in detailed geometry mode pass clean.
+    const ok = threeDFromImage.safe({
+      ...h35,
+      input: PHOTO,
+      upscale: true,
+      geometry_quality: "detailed",
+      face_limit: 5_000_000,
+    });
+    expect(ok.ok).toBe(true);
+    if (ok.ok) {
+      expect(ok.warnings).toEqual([]);
+      expect(ok.estimate?.costUSD).toBeCloseTo(0.55, 8);
+    }
+
+    // Standard face_limit ceiling is 2,000,000; detailed is 5,000,000.
+    expect(threeD.safe({ ...h35, prompt: PROMPT, face_limit: 2_000_000 }).ok).toBe(true);
+    expect(threeD.safe({ ...h35, prompt: PROMPT, face_limit: 2_000_001 }).ok).toBe(false);
+    expect(
+      threeD.safe({ ...h35, prompt: PROMPT, geometry_quality: "detailed", face_limit: 5_000_001 })
+        .ok,
+    ).toBe(false);
+
+    // quad and smart_low_poly are unavailable in H3.5 Preview.
+    expect(threeD.safe({ ...h35, prompt: PROMPT, quad: true }).ok).toBe(false);
+    expect(threeD.safe({ ...h35, prompt: PROMPT, smart_low_poly: true }).ok).toBe(false);
+
+    // upscale: true is H3.5-only (400/1004 on older models); upscale: false is ignored.
+    const badUpscale = threeD.safe({ model: "v3.1-20260211", prompt: PROMPT, upscale: true });
+    expect(badUpscale.ok).toBe(false);
+    if (!badUpscale.ok) {
+      expect(badUpscale.errors[0]?.code).toBe("unsupported_param");
+      expect(badUpscale.errors[0]?.path).toEqual(["upscale"]);
+    }
+    expect(threeD.safe({ model: "v3.1-20260211", prompt: PROMPT, upscale: false }).ok).toBe(true);
   });
 });
 

@@ -88,7 +88,7 @@ export const models = {
     lastUpdated: "2026-03-02",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 65536, output: 65536 },
-    cost: { input: 0.33, output: 1.005, cacheRead: 0.066 },
+    cost: { input: 0.1, output: 0.5, cacheRead: 0.02 },
   },
   "Qwen/Qwen3.5-4B:peft:262144": {
     id: "Qwen/Qwen3.5-4B:peft:262144",
@@ -103,7 +103,7 @@ export const models = {
     lastUpdated: "2026-03-02",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
-    cost: { input: 0.33, output: 1.005, cacheRead: 0.066 },
+    cost: { input: 0.1, output: 0.5, cacheRead: 0.02 },
   },
   "Qwen/Qwen3.5-9B": {
     id: "Qwen/Qwen3.5-9B",
@@ -179,7 +179,7 @@ export const models = {
     lastUpdated: "2026-08-14",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 65536, output: 65536 },
-    cost: { input: 0.6975, output: 5.595, cacheRead: 0.1395 },
+    cost: { input: 0.5, output: 3.5, cacheRead: 0.1 },
   },
   "Qwen/Qwen3.8-27B:peft:262144": {
     id: "Qwen/Qwen3.8-27B:peft:262144",
@@ -194,7 +194,7 @@ export const models = {
     lastUpdated: "2026-08-14",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
-    cost: { input: 0.6975, output: 5.595, cacheRead: 0.1395 },
+    cost: { input: 0.5, output: 3.5, cacheRead: 0.1 },
   },
   "deepseek-ai/DeepSeek-V4.1-Flash-1017:peft:262144": {
     id: "deepseek-ai/DeepSeek-V4.1-Flash-1017:peft:262144",
@@ -210,7 +210,7 @@ export const models = {
     lastUpdated: "2026-10-17",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
-    cost: { input: 0.6, output: 3.6, cacheRead: 0.12 },
+    cost: { input: 0.35, output: 1.4, cacheRead: 0.035 },
   },
   "deepseek-ai/DeepSeek-V4.1-Flash:peft:262144": {
     id: "deepseek-ai/DeepSeek-V4.1-Flash:peft:262144",
@@ -273,7 +273,7 @@ export const models = {
     lastUpdated: "2026-10-23",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
-    cost: { input: 6, output: 25, cacheRead: 1.2 },
+    cost: { input: 4, output: 15, cacheRead: 0.8 },
   },
   "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16": {
     id: "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
@@ -617,7 +617,7 @@ export const models = {
     lastUpdated: "2026-08-26",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
-    cost: { input: 0.84, output: 2.11, cacheRead: 0.168 },
+    cost: { input: 0.6, output: 1.4, cacheRead: 0.12 },
   },
   "zai-org/GLM-5.3:peft:262144": {
     id: "zai-org/GLM-5.3:peft:262144",

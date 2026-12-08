@@ -53,7 +53,7 @@ export {
   WAN_PRIME_RESOLUTIONS,
   WAN_RATIOS,
   WAN_RESOLUTIONS,
-} from "./constraints";
+} from "./video-enums";
 
 export {
   ATLASCLOUD_LISTED_BASE_PRICE_USD,

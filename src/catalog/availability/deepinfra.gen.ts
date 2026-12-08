@@ -363,6 +363,10 @@ export const availability = {
     "openrouter": "inclusionai/ling-3.0-flash-vl",
     "vercel": { id: "inclusionai/ling-3.0-flash-vl", narrows: { drops: ["video"] } },
   },
+  "inclusionAI/Ling-3.2-flash": {
+    "deepinfra": "inclusionAI/Ling-3.2-flash",
+    "openrouter": { id: "inclusionai/ling-3.2-flash", narrows: { drops: ["video"] } },
+  },
   "inclusionAI/LingSante-3.1-air-VL": {
     "deepinfra": "inclusionAI/LingSante-3.1-air-VL",
     "huggingface": { id: "inclusionAI/LingSante-3.1-air-VL", narrows: { drops: ["video"] } },

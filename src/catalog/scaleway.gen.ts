@@ -272,7 +272,7 @@ export const models = {
     lastUpdated: "2026-08-14",
     status: "beta",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 262144, output: 131072 },
+    limit: { context: 262144, output: 32768 },
     cost: { input: 0.684, output: 3.762, cacheRead: 0.137, reasoning: 3.762 },
   },
   "whisper-large-v3": {

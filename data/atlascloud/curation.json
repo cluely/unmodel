@@ -70,6 +70,36 @@
     "live catalog — so the gate is as mandatory here as at fal."
   ],
   "endpoints": {
+    "alibaba/happywan-prime/image-to-video": {
+      "verb": "video",
+      "route": "image",
+      "family": "happywan",
+      "note": "HappyWan Prime image-to-video — identical request schema to `alibaba/happywan/image-to-video` at the Prime speed tier (schemas verified 2026-12-08)."
+    },
+    "alibaba/happywan-prime/reference-to-video": {
+      "verb": "video",
+      "route": "reference",
+      "family": "happywan",
+      "note": "HappyWan Prime reference-to-video — identical request schema to `alibaba/happywan/reference-to-video` at the Prime speed tier (schemas verified 2026-12-08)."
+    },
+    "alibaba/happywan-prime/text-to-video": {
+      "verb": "video",
+      "route": "text",
+      "family": "happywan",
+      "note": "HappyWan Prime text-to-video — identical request schema to `alibaba/happywan/text-to-video` at the Prime speed tier (schemas verified 2026-12-08)."
+    },
+    "alibaba/happywan-prime/video-edit": {
+      "verb": "video",
+      "route": "edit",
+      "family": "happywan",
+      "note": "HappyWan Prime video-edit — identical request schema to `alibaba/happywan/video-edit` at the Prime speed tier (schemas verified 2026-12-08)."
+    },
+    "alibaba/happywan-prime/video-extend": {
+      "verb": "video",
+      "route": "extend",
+      "family": "happywan",
+      "note": "HappyWan Prime video-extend — identical request schema to `alibaba/happywan/video-extend` at the Prime speed tier (schemas verified 2026-12-08)."
+    },
     "alibaba/happywan/image-to-video": {
       "verb": "video",
       "route": "image",

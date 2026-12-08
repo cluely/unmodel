@@ -34,7 +34,7 @@ import type { GoogleVertexTextModelId } from "../../catalog/google-vertex.gen";
  */
 export interface VertexGenerateContentBody
   extends Omit<GenerateContentBody, "model" | "store" | "serviceTier"> {
-  model: GoogleVertexTextModelId | (string & {});
+  model: GoogleVertexTextModelId | "gemini-nano-banana-3" | (string & {});
   /** User-defined metadata labels to break down billed charges (Vertex-only). */
   labels?: Record<string, string>;
 }
@@ -87,6 +87,7 @@ const partSchema = z.looseObject({
     .optional(),
   thought: z.boolean().optional(),
   thoughtSignature: z.string().optional(),
+  imageMetadata: z.looseObject({ referenceType: z.string().optional() }).optional(),
 });
 
 const contentSchema = z.looseObject({
@@ -118,6 +119,19 @@ const generationConfigSchema = z.looseObject({
     })
     .optional(),
   mediaResolution: z.string().optional(),
+  imageConfig: z
+    .looseObject({
+      aspectRatio: z.string().optional(),
+      imageSize: z.string().optional(),
+      background: z.string().optional(),
+      task: z.string().optional(),
+      personGeneration: z.string().optional(),
+      outputMimeType: z.string().optional(),
+      outputCompressionQuality: z.number().optional(),
+      imageOutputOptions: z.looseObject({}).optional(),
+      prominentPeople: z.string().optional(),
+    })
+    .optional(),
 });
 
 /** Loose top-level schema for the Vertex generateContent wire body. */

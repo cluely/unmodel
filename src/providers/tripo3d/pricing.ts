@@ -102,6 +102,8 @@ export interface Tripo3dCreditTable {
    * estimate is `undefined`.
    */
   readonly addOns: readonly Tripo3dAddOn[];
+  /** Per-model add-on credit overrides (e.g. H3.5 Preview: +15 hdGeometry, +30 generateParts). */
+  readonly addOnOverrides?: Readonly<Partial<Record<Tripo3dAddOn, number>>>;
 }
 
 const H_SERIES: Tripo3dCreditTable = {
@@ -114,6 +116,19 @@ const H_SERIES: Tripo3dCreditTable = {
 
 /** The models whose credit table is published, keyed by model id. */
 export const CREDIT_TABLES: Readonly<Record<string, Tripo3dCreditTable>> = {
+  // https://developers.tripo3d.ai/en/docs/h35-model.md, read 2026-12-08:
+  // "Text to 3D, Image to 3D, and Multiview to 3D share the same Preview
+  // pricing": 30 bare / 40 standard or fast / 50 detailed / 60 extreme;
+  // geometry_quality=detailed adds +15 credits; generate_parts adds +30
+  // credits; upscale=true carries no extra surcharge during Preview.
+  "v3.5-20261108": {
+    base: {
+      text_to_model: { bare: 30, textured: 40 },
+      image_to_model: { bare: 30, textured: 40 },
+    },
+    addOns: ["hdTexture", "ultraTexture", "hdGeometry", "generateParts"],
+    addOnOverrides: { hdGeometry: 15, generateParts: 30 },
+  },
   "v3.1-20260211": H_SERIES,
   "v3.0-20250812": H_SERIES,
   "v2.5-20250123": H_SERIES,
@@ -175,7 +190,7 @@ export function tripo3dCredits(inputs: Tripo3dCostInputs): number | undefined {
 
   for (const addOn of addOnsSwitchedOn(inputs, textured)) {
     if (!table.addOns.includes(addOn)) return undefined;
-    credits += ADD_ON_CREDITS[addOn];
+    credits += table.addOnOverrides?.[addOn] ?? ADD_ON_CREDITS[addOn];
   }
   return credits;
 }

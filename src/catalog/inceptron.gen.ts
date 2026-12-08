@@ -62,7 +62,7 @@ export const models = {
     lastUpdated: "2026-04-20",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
-    cost: { input: 1.083, output: 4.8, cacheRead: 0.16, cacheWrite: 0 },
+    cost: { input: 1.026, output: 4.56, cacheRead: 0.16, cacheWrite: 0 },
   },
   "moonshotai/Kimi-K2.7-Code": {
     id: "moonshotai/Kimi-K2.7-Code",

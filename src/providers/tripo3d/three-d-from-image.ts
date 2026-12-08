@@ -44,6 +44,7 @@ import {
   checkTextureVersion,
   checkImageInput,
   checkPbrForcesTexture,
+  checkUpscale,
   checkVersionGatedParams,
   generationCommonSchema,
   type Tripo3dCompression,
@@ -119,6 +120,8 @@ export interface ImageToModelParams {
    * `status: success`.
    */
   export_orientation?: Tripo3dExportOrientation;
+  /** Upscales a low-resolution input before generation. H3.5 (`v3.5-20261108`) only. */
+  upscale?: boolean;
 }
 
 const imageToModelSchema = z.looseObject({
@@ -165,6 +168,7 @@ const validator = createValidator<ImageToModelParams, unknown>({
   checks: [
     checkImageInput(SOURCE),
     checkVersionGatedParams(SOURCE),
+    checkUpscale(SOURCE),
     checkGenerateParts(SOURCE),
     checkTextureVersion(SOURCE),
     checkPbrForcesTexture(SOURCE),

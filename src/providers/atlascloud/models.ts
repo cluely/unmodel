@@ -396,6 +396,37 @@ export const videoModels = {
     family: "happywan",
     ...OMNI_TO_VIDEO,
   },
+  // HappyWan Prime (read 2026-12-08): same five routes and schemas at the Prime speed tier.
+  "alibaba/happywan-prime/text-to-video": {
+    id: "alibaba/happywan-prime/text-to-video",
+    name: "HappyWan Prime Text-to-video",
+    family: "happywan",
+    ...TEXT_TO_VIDEO,
+  },
+  "alibaba/happywan-prime/image-to-video": {
+    id: "alibaba/happywan-prime/image-to-video",
+    name: "HappyWan Prime Image-to-video",
+    family: "happywan",
+    ...IMAGE_TO_VIDEO,
+  },
+  "alibaba/happywan-prime/reference-to-video": {
+    id: "alibaba/happywan-prime/reference-to-video",
+    name: "HappyWan Prime Reference-to-video",
+    family: "happywan",
+    ...OMNI_TO_VIDEO,
+  },
+  "alibaba/happywan-prime/video-edit": {
+    id: "alibaba/happywan-prime/video-edit",
+    name: "HappyWan Prime Video-edit",
+    family: "happywan",
+    ...OMNI_TO_VIDEO,
+  },
+  "alibaba/happywan-prime/video-extend": {
+    id: "alibaba/happywan-prime/video-extend",
+    name: "HappyWan Prime Video-extend",
+    family: "happywan",
+    ...OMNI_TO_VIDEO,
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 /** Every cataloged Atlas Cloud model. Video is the only route unmodel serves. */

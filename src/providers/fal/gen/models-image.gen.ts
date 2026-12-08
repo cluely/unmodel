@@ -28,6 +28,8 @@
 //   data/fal/openapi/fal-ai__stable-diffusion-v35-large.json
 //   data/fal/openapi/fal-ai__z-image__turbo.json
 //   data/fal/openapi/google__nano-banana-2-lite.json
+//   data/fal/openapi/google__nano-banana-2.1.json
+//   data/fal/openapi/google__nano-banana-3.json
 //   data/fal/openapi/ideogram__v4.json
 //   data/fal/openapi/krea__v2__large__text-to-image.json
 //   data/fal/openapi/krea__v2__medium__text-to-image.json
@@ -631,6 +633,49 @@ export const imageModels = {
     toolCall: false,
     openWeights: false,
     lastUpdated: "2026-08-19",
+    modalities: { input: ["image", "text"], output: ["image"] },
+    limit: { context: 0 },
+  },
+  /**
+   * UNPRICED. Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M
+   * output text/thinking, $35.294/1M output image), so total request cost depends on token
+   * counts no request body bounds. Estimates return {}.
+   *
+   * Source: https://fal.ai/models/google/nano-banana-2.1 — verified 2026-12-08. Quote:
+   * “Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M):
+   * $1.764 input, $35.294 output. Changing the resolution parameter significantly affects
+   * cost.”
+   */
+  "google/nano-banana-2.1": {
+    id: "google/nano-banana-2.1",
+    name: "Nano Banana 2.1",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-11-11",
+    modalities: { input: ["image", "text"], output: ["image"] },
+    limit: { context: 0 },
+  },
+  /**
+   * UNPRICED. Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M
+   * output text/reasoning, $35.294/1M output image), so total request cost depends on token
+   * counts no request body bounds. Estimates return {}.
+   *
+   * Source: https://fal.ai/models/google/nano-banana-3 — verified 2026-12-08. Quote:
+   * “Billing is based on token usage at $1 per unit. Input text and image tokens cost $1.764
+   * per million tokens; output text and reasoning tokens cost $8.823 per million tokens;
+   * output image tokens cost $35.294 per million tokens. Total cost varies with the input,
+   * resolution, reasoning, and generated cutouts.”
+   */
+  "google/nano-banana-3": {
+    id: "google/nano-banana-3",
+    name: "Nano Banana 3",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-12-08",
     modalities: { input: ["image", "text"], output: ["image"] },
     limit: { context: 0 },
   },

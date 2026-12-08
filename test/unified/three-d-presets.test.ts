@@ -53,9 +53,9 @@ const ROWS = { ...fal.modelParams, ...tripo3d.modelParams } as Readonly<
 >;
 
 test("the sweep covers the whole roster, both providers", () => {
-  expect(falRefs).toHaveLength(20);
-  expect(tripoRefs).toHaveLength(5);
-  expect(refs).toHaveLength(25);
+  expect(falRefs).toHaveLength(22);
+  expect(tripoRefs).toHaveLength(6);
+  expect(refs).toHaveLength(28);
 });
 
 /**

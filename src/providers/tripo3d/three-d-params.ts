@@ -43,6 +43,7 @@ import type {
 
 /** Every id both generation routes accept — the `tripo3d/…` ref union. */
 export const MODELS = [
+  "v3.5-20261108",
   "v3.1-20260211",
   "v3.0-20250812",
   "v2.5-20250123",
@@ -100,6 +101,20 @@ const H_ADVANCED_ROW = {
 } as const;
 
 export const TRIPO3D_THREE_D_MODEL_PARAMS = {
+  // H3.5 Preview: adds `upscale`, omits `quad` and `smart_low_poly` ("not
+  // available in H3.5 Preview right now", /en/docs/h35-model.md, 2026-12-08).
+  "v3.5-20261108": {
+    inputs: INPUTS,
+    extras: {
+      ...COMMON_EXTRAS,
+      texture_quality: EXTRA as Tripo3dTextureQuality,
+      geometry_quality: EXTRA as Tripo3dGeometryQuality,
+      auto_size: EXTRA as boolean,
+      generate_parts: EXTRA as boolean,
+      compress: EXTRA as Tripo3dCompression,
+      upscale: EXTRA as boolean,
+    },
+  },
   "v3.1-20260211": H_ADVANCED_ROW,
   "v3.0-20250812": H_ADVANCED_ROW,
   // The legacy generation takes NONE of the seven — `geometry_quality` in

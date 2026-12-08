@@ -52,8 +52,8 @@ describe("the pack", () => {
   });
 
   test("the two adapters are the pack, and each can be built alone", () => {
-    expect(falAdapter.models).toHaveLength(20);
-    expect(tripoAdapter.models).toHaveLength(5);
+    expect(falAdapter.models).toHaveLength(22);
+    expect(tripoAdapter.models).toHaveLength(6);
     expect([...createThreeD([falAdapter]).providers]).toEqual(["fal"]);
     expect([...createThreeD([tripoAdapter]).providers]).toEqual(["tripo3d"]);
   });

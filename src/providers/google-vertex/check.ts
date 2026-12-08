@@ -7,7 +7,7 @@ import {
   type ChatResponseLike,
   type GoogleFinishReason,
 } from "../google";
-import { models } from "../../catalog/google-vertex.gen";
+import { chatModels } from "./chat";
 
 // Vertex serves the Gemini wire dialect verbatim, so the finish-reason
 // vocabulary is unmodel/google's own alias — re-exported rather than
@@ -27,7 +27,7 @@ export function checkChat(response: ChatResponseLike): ResponseReport<GoogleFini
   const { costUSD: _googlePriced, ...report } = checkGoogleChat(response);
 
   const info =
-    response.modelVersion === undefined ? undefined : resolveModelInfo(models, response.modelVersion);
+    response.modelVersion === undefined ? undefined : resolveModelInfo(chatModels, response.modelVersion);
   const meta = response.usageMetadata;
   if (info === undefined || meta === undefined) return report;
 

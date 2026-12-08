@@ -647,7 +647,7 @@ describe("degradation", () => {
 
 describe("the roster and its tables agree", () => {
   test("every curated id has a catalog row, a shape rule, a constraint row and a listed price", () => {
-    expect(Object.keys(models)).toHaveLength(41);
+    expect(Object.keys(models)).toHaveLength(46);
     for (const id of Object.keys(models)) {
       expect(videoShapeRules[id], `${id} shape rule`).toBeDefined();
       expect(videoConstraints[id], `${id} constraints`).toBeDefined();
@@ -656,7 +656,7 @@ describe("the roster and its tables agree", () => {
   });
 
   test("`unmodel/video` reaches every catalogued id but the wire-only draft completion", () => {
-    expect(MODELS).toHaveLength(40);
+    expect(MODELS).toHaveLength(45);
     for (const id of MODELS) {
       expect(videoModels[id as keyof typeof videoModels], `${id} catalog`).toBeDefined();
     }
@@ -678,14 +678,14 @@ describe("the roster and its tables agree", () => {
     }
     expect(ATLASCLOUD_PRICING_CAVEAT).toContain("Varies by model, duration, and resolution");
     expect(listedPrice("bytedance/seedance-2.5/text-to-video")).toEqual({
-      actual: 0.134,
+      actual: 0.112,
       origin: 0.167,
-      discount: 80,
+      discount: 67,
     });
     expect(listedPrice("bytedance/seedance-2.0/text-to-video")).toEqual({
-      actual: 0.09,
+      actual: 0.076,
       origin: 0.112,
-      discount: 80,
+      discount: 68,
     });
     expect(listedPrice("bytedance/seedance-2.0-mini/text-to-video")).toEqual({
       actual: 0.045,
@@ -834,7 +834,7 @@ describe("Seedance 2.5 draft-complete: a draft_id and delivery options, nothing 
   });
 
   test("its listed figure is transcribed, unit-less", () => {
-    expect(listedPrice(model)).toEqual({ actual: 0.263, origin: 0.329, discount: 80 });
+    expect(listedPrice(model)).toEqual({ actual: 0.22, origin: 0.329, discount: 67 });
   });
 });
 
@@ -1262,6 +1262,22 @@ describe("HappyWan: one model behind five routes", () => {
     for (const id of [t2v, i2v, r2v, edit, extend]) {
       expect(listedPrice(id), id).toEqual({ actual: 0.045, origin: 0.05, discount: 90 });
       expect((videoModels[id as keyof typeof videoModels] as { cost?: unknown }).cost, id).toBeUndefined();
+    }
+  });
+
+  test("HappyWan Prime validates all five routes with Prime listed pricing", () => {
+    const primeRoutes = [
+      ["alibaba/happywan-prime/text-to-video", { prompt: "a storm" }],
+      ["alibaba/happywan-prime/image-to-video", { image: IMAGE_URL }],
+      ["alibaba/happywan-prime/reference-to-video", { prompt: "a storm", reference_images: [IMAGE_URL] }],
+      ["alibaba/happywan-prime/video-edit", { prompt: "relight", video: CLIP_URL }],
+      ["alibaba/happywan-prime/video-extend", { prompt: "continue", video: CLIP_URL, duration: 6 }],
+    ] as const;
+    for (const [id, extra] of primeRoutes) {
+      const r = video.safe({ model: id, ...extra } as never);
+      expect(r.ok, id).toBe(true);
+      if (r.ok) expect(r.warnings, id).toEqual([]);
+      expect(listedPrice(id), id).toEqual({ actual: 0.065, origin: 0.068, discount: 95 });
     }
   });
 });

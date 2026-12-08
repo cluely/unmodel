@@ -8,6 +8,7 @@
 //   data/fal/openapi/fal-ai__recraft__upscale__crisp.json
 //   data/fal/openapi/fal-ai__seedvr__upscale__image.json
 //   data/fal/openapi/fal-ai__seedvr__upscale__video.json
+//   data/fal/openapi/google__nano-banana-3__upsample.json
 //   data/fal/openapi/topaz__upscale__image__generative.json
 //   data/fal/openapi/topaz__upscale__image__precision.json
 //   data/fal/openapi/topaz__upscale__video__generative.json
@@ -17,7 +18,7 @@
 /**
  * The ONE request schema for every `fal.upscale` endpoint.
  *
- * One `z.looseObject` for the whole category, not 11 per-endpoint schemas: zod objects are
+ * One `z.looseObject` for the whole category, not 12 per-endpoint schemas: zod objects are
  * built eagerly, and a hundred of them would be constructed on import for the one the
  * caller actually used.
  *
@@ -76,6 +77,7 @@ export const falUpscaleInputSchema = z.looseObject({
    * bare type and the exact vocabulary is enforced per endpoint from FAL_UPSCALE_SHAPES.
    */
   image_url: z.string().optional(),
+  image_urls: z.array(z.string()).optional(),
   /**
    * Every `fal.upscale` endpoint types `model` as string, but they disagree on the details
    * (fal-ai/esrgan, topaz/upscale/image/generative, topaz/upscale/image/precision,
@@ -90,8 +92,9 @@ export const falUpscaleInputSchema = z.looseObject({
   /**
    * Every `fal.upscale` endpoint types `output_format` as string, but they disagree on the
    * details (fal-ai/esrgan, fal-ai/seedvr/upscale/image, fal-ai/seedvr/upscale/video,
-   * topaz/upscale/image/generative, topaz/upscale/image/precision), so the union takes the
-   * bare type and the exact vocabulary is enforced per endpoint from FAL_UPSCALE_SHAPES.
+   * google/nano-banana-3/upsample, topaz/upscale/image/generative,
+   * topaz/upscale/image/precision), so the union takes the bare type and the exact
+   * vocabulary is enforced per endpoint from FAL_UPSCALE_SHAPES.
    */
   output_format: z.string().optional(),
   output_quality: z.enum(["low", "medium", "high", "maximum"]).optional(),
@@ -106,7 +109,17 @@ export const falUpscaleInputSchema = z.looseObject({
   prompt: z.string().nullable().optional(),
   recover_detail: z.number().nullable().optional(),
   resemblance: z.number().optional(),
-  safety_tolerance: z.number().optional(),
+  resolution: z.enum(["2K", "4K", "8K"]).optional(),
+  /**
+   * `safety_tolerance` means different things at different endpoints — number at
+   * blackforestlabs/flux-video-upscale, string at google/nano-banana-3/upsample.
+   *
+   * Typed `unknown` here deliberately: a union that accepted both would let an endpoint's
+   * wrong-typed value through the shape gate. FAL_UPSCALE_SHAPES carries the real type per
+   * endpoint and the hand check battery enforces it. This is also why no “common fal params”
+   * fragment is ever hoisted.
+   */
+  safety_tolerance: z.unknown().optional(),
   scale: z.number().optional(),
   /**
    * Every `fal.upscale` endpoint types `seed` as number, but they disagree on the details

@@ -13,23 +13,6 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
-  "Inferact/Qwen3.8-2.4T-A95B-NVFP4": {
-    id: "Inferact/Qwen3.8-2.4T-A95B-NVFP4",
-    name: "Qwen3.8 2.4T A95B (NVFP4)",
-    family: "qwen",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-08-12",
-    lastUpdated: "2026-08-12",
-    status: "deprecated",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 262144, output: 32768 },
-    cost: { input: 2, output: 6, cacheRead: 0.2 },
-  },
   "Qwen/Qwen3.8-27B": {
     id: "Qwen/Qwen3.8-27B",
     name: "Qwen3.8 27B",
@@ -45,41 +28,6 @@ export const models = {
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 131072 },
     cost: { input: 0.1, output: 0.4, cacheRead: 0.01 },
-  },
-  "deepseek-ai/DeepSeek-V4-Flash-0731": {
-    id: "deepseek-ai/DeepSeek-V4-Flash-0731",
-    name: "DeepSeek V4 Flash 0731",
-    family: "deepseek-flash",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2025-05",
-    releaseDate: "2026-07-31",
-    lastUpdated: "2026-07-31",
-    status: "deprecated",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1048576, output: 32768 },
-    cost: { input: 0.13, output: 0.27, cacheRead: 0.01 },
-  },
-  "deepseek-ai/DeepSeek-V4-Pro-0813": {
-    id: "deepseek-ai/DeepSeek-V4-Pro-0813",
-    name: "DeepSeek V4 Pro 0813",
-    family: "deepseek-pro",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-08-13",
-    lastUpdated: "2026-08-22",
-    status: "deprecated",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1048576, output: 32768 },
-    cost: { input: 0.6, output: 1.9, cacheRead: 0.03 },
   },
   "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16": {
     id: "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
@@ -113,22 +61,6 @@ export const models = {
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 32768 },
     cost: { input: 0.1, output: 0.4, cacheRead: 0.01 },
-  },
-  "stepfun-ai/Step-5-Preview": {
-    id: "stepfun-ai/Step-5-Preview",
-    name: "Step 5 Preview",
-    family: "step",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-09-16",
-    lastUpdated: "2026-09-20",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 1048576, output: 32768 },
-    cost: { input: 0.9, output: 2.43, cacheRead: 0.09 },
   },
   "zai-org/GLM-5.3": {
     id: "zai-org/GLM-5.3",
@@ -165,7 +97,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type RuninfraModelId = keyof typeof models;
-export type RuninfraTextModelId = "Inferact/Qwen3.8-2.4T-A95B-NVFP4" | "Qwen/Qwen3.8-27B" | "deepseek-ai/DeepSeek-V4-Flash-0731" | "deepseek-ai/DeepSeek-V4-Pro-0813" | "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16" | "ornith-ai/Ornith-1.5-35B-A3B" | "stepfun-ai/Step-5-Preview" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash";
+export type RuninfraTextModelId = "Qwen/Qwen3.8-27B" | "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16" | "ornith-ai/Ornith-1.5-35B-A3B" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash";
 export type RuninfraImageModelId = never;
 export type RuninfraAudioModelId = never;
 export type RuninfraVideoModelId = never;

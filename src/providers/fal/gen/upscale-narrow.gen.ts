@@ -8,6 +8,7 @@
 //   data/fal/openapi/fal-ai__recraft__upscale__crisp.json
 //   data/fal/openapi/fal-ai__seedvr__upscale__image.json
 //   data/fal/openapi/fal-ai__seedvr__upscale__video.json
+//   data/fal/openapi/google__nano-banana-3__upsample.json
 //   data/fal/openapi/topaz__upscale__image__generative.json
 //   data/fal/openapi/topaz__upscale__image__precision.json
 //   data/fal/openapi/topaz__upscale__video__generative.json
@@ -31,8 +32,10 @@ import type { FalEndpointShape } from "../shape-types";
 
 // Enum vocabularies, hoisted and deduplicated by content: the same list is
 // named by both tables below, and often by several endpoints.
+const E_02b5ec = ["2K", "4K", "8K"] as const;
 const E_06c7bf = ["png", "jpg", "webp"] as const;
 const E_1f1675 = [4] as const;
+const E_205460 = ["jpeg", "png", "webp"] as const;
 const E_2b2d04 = ["RealESRGAN_x4plus", "RealESRGAN_x2plus", "RealESRGAN_x4plus_anime_6B", "RealESRGAN_x4_v3", "RealESRGAN_x4_wdn_v3", "RealESRGAN_x4_anime_v3"] as const;
 const E_3d4094 = ["low", "medium", "high", "maximum"] as const;
 const E_3f5672 = ["Standard V2", "High Fidelity V3", "High Fidelity V2", "Low Resolution V2", "CGI", "Text Refine"] as const;
@@ -49,6 +52,7 @@ const E_9f102a = ["low", "medium", "high"] as const;
 const E_be1dd4 = ["fast", "balanced", "small"] as const;
 const E_cce0e8 = [0, 1] as const;
 const E_e742f6 = ["Starlight Precise 2.6", "Starlight HQ", "Starlight Mini", "Starlight Sharp", "Starlight Fast 2"] as const;
+const E_f908b4 = ["1", "2", "3", "4", "5", "6"] as const;
 
 export const FAL_UPSCALE_SHAPES = {
   "blackforestlabs/flux-video-upscale": {
@@ -130,6 +134,16 @@ export const FAL_UPSCALE_SHAPES = {
       output_quality: { t: "string", def: true, enum: E_3d4094 },
       output_write_mode: { t: "string", def: true, enum: E_be1dd4 },
       sync_mode: { t: "boolean", def: true },
+    },
+  },
+  "google/nano-banana-3/upsample": {
+    order: ["image_urls", "resolution", "output_format", "sync_mode", "safety_tolerance"],
+    props: {
+      image_urls: { t: "array", req: true, minItems: 1, maxItems: 14, items: { t: "string", media: "image" }, media: "image" },
+      resolution: { t: "string", def: true, enum: E_02b5ec },
+      output_format: { t: "string", def: true, enum: E_205460 },
+      sync_mode: { t: "boolean", def: true },
+      safety_tolerance: { t: "string", def: true, enum: E_f908b4 },
     },
   },
   "topaz/upscale/image/generative": {
@@ -232,6 +246,11 @@ export const FAL_UPSCALE_CONSTRAINTS = {
     output_format: E_564443,
     output_quality: E_3d4094,
     output_write_mode: E_be1dd4,
+  },
+  "google/nano-banana-3/upsample": {
+    resolution: E_02b5ec,
+    output_format: E_205460,
+    safety_tolerance: E_f908b4,
   },
   "topaz/upscale/image/generative": {
     model: E_57686e,

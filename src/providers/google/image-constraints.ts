@@ -35,11 +35,33 @@ export const GEMINI_IMAGE_ASPECT_RATIOS = [
 ] as const;
 
 /**
- * Every size the REST reference's `ImageConfig.imageSize` documents
- * ("Supported values are 512, 1K, 2K, 4K"). WIDENED vs the SDK, whose
- * docstring omits "512". Source: GENERATE_CONTENT_API_DOCS_URL (ImageConfig).
+ * Every size `ImageConfig.imageSize` documents across the Gemini image family:
+ * `512`, `1K`, `2K`, `4K` (REST reference, 2026-11-12) plus `8K` (added with
+ * `gemini-nano-banana-3`, https://aistudio.google.com/docs/models/gemini-nano-banana-3,
+ * 2026-12-08). Per-model support is narrowed by `GEMINI_IMAGE_MODEL_RULES`.
  */
-export const GEMINI_IMAGE_SIZES = ["512", "1K", "2K", "4K"] as const;
+export const GEMINI_IMAGE_SIZES = ["512", "1K", "2K", "4K", "8K"] as const;
+
+/**
+ * `ImageConfig.background` enum values (REST reference, 2026-12-08):
+ * native alpha transparency mode for `gemini-nano-banana-3`.
+ */
+export const GEMINI_IMAGE_BACKGROUNDS = [
+  "BACKGROUND_UNSPECIFIED",
+  "AUTO",
+  "TRANSPARENT",
+  "OPAQUE",
+] as const;
+
+/**
+ * `ImageConfig.task` enum values (REST reference, 2026-12-08):
+ * direct upsampling and layered SVG generation on `gemini-nano-banana-3`.
+ */
+export const GEMINI_IMAGE_TASKS = [
+  "TASK_UNSPECIFIED",
+  "UPSCALE",
+  "SVG_LAYERING",
+] as const;
 
 // ---------------------------------------------------------------------------
 // Imagen (image / models.{model}:predict) constraints.

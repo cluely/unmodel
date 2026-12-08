@@ -8,6 +8,7 @@
 //   data/fal/openapi/fal-ai__recraft__upscale__crisp.json
 //   data/fal/openapi/fal-ai__seedvr__upscale__image.json
 //   data/fal/openapi/fal-ai__seedvr__upscale__video.json
+//   data/fal/openapi/google__nano-banana-3__upsample.json
 //   data/fal/openapi/topaz__upscale__image__generative.json
 //   data/fal/openapi/topaz__upscale__image__precision.json
 //   data/fal/openapi/topaz__upscale__video__generative.json
@@ -178,6 +179,27 @@ export const upscaleModels = {
     openWeights: false,
     lastUpdated: "2026-05-26",
     modalities: { input: ["video"], output: ["video"] },
+    limit: { context: 0 },
+  },
+  /**
+   * UNPRICED. Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M
+   * output text/thinking, $35.294/1M output image), so total request cost depends on token
+   * counts no request body bounds. Estimates return {}.
+   *
+   * Source: https://fal.ai/models/google/nano-banana-3/upsample — verified 2026-12-08.
+   * Quote: “Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per
+   * 1M): $1.764 input, $35.294 output. Changing the resolution parameter significantly
+   * affects cost; by default we use 1K.”
+   */
+  "google/nano-banana-3/upsample": {
+    id: "google/nano-banana-3/upsample",
+    name: "Nano Banana 3 Upsample",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["image"], output: ["image"] },
     limit: { context: 0 },
   },
   /**

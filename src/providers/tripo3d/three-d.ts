@@ -35,6 +35,7 @@ import {
   checkGenerateParts,
   checkTextureVersion,
   checkPbrForcesTexture,
+  checkUpscale,
   checkVersionGatedParams,
   generationCommonSchema,
   negativePromptSchema,
@@ -104,6 +105,8 @@ export interface TextToModelParams {
    * `status: success`.
    */
   export_orientation?: Tripo3dExportOrientation;
+  /** Upscales a low-resolution input before generation. H3.5 (`v3.5-20261108`) only. */
+  upscale?: boolean;
 }
 
 const textToModelSchema = z.looseObject({
@@ -122,6 +125,7 @@ const textToModelSchema = z.looseObject({
  * that names which models DO take the parameter.
  */
 export const threeDConstraints = {
+  "v3.5-20261108": {},
   "v3.1-20260211": {},
   "v3.0-20250812": {},
   "v2.5-20250123": {},
@@ -170,6 +174,7 @@ const validator = createValidator<TextToModelParams, unknown>({
   constraints: threeDConstraints,
   checks: [
     checkVersionGatedParams(SOURCE),
+    checkUpscale(SOURCE),
     checkGenerateParts(SOURCE),
     checkTextureVersion(SOURCE),
     checkPbrForcesTexture(SOURCE),

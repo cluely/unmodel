@@ -519,7 +519,7 @@ describe("codegen-revana on the committed snapshot", () => {
     constant(name, new RegExp(`${key}: ([A-Z]_[0-9a-f]{6})`).exec(row(name, id))?.[1] ?? "");
 
   test("the eight rosters match the current snapshot", () => {
-    expect(roster("video-params.gen.ts")).toHaveLength(75);
+    expect(roster("video-params.gen.ts")).toHaveLength(76);
     expect(roster("image-params.gen.ts")).toHaveLength(53);
     expect(roster("image-edit-params.gen.ts")).toHaveLength(49);
     expect(roster("upscale-params.gen.ts")).toEqual(["recraft-crisp-upscale"]);

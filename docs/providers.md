@@ -414,7 +414,7 @@ on DashScope video-synthesis, async create-then-poll), xai (Grok Imagine `video`
 2.0/2.0-fast/2.0-mini/2.0-us/2.5/2.5-flash/2.5-us plus wire-only `draft/complete`, Kling v2.5-turbo/v2.6/v3, v3 motion-control and the o1/o3 video edits, MiniMax H3 +
 Hailuo-02 + Hailuo-2.3, Veo 3.1 and its fast / i2v / first-last / extend / reference arms, Wan
 v2.2/v2.7, LTX-2.5, PixVerse v6, Grok Imagine, Gemini Omni Flash, Light-X relight),
-atlascloud (`video`, 41 curated models on ONE url — HappyWan (text / image / reference / video-edit / video-extend), Seedance 2.5 (incl. the wire-only
+atlascloud (`video`, 46 curated models on ONE url — HappyWan and HappyWan Prime (text / image / reference / video-edit / video-extend), Seedance 2.5 (incl. the wire-only
 `draft-complete`, `2.5-flash`, and `2.5-us`) / 2.0 / 2.0-us / 2.0-mini / 2.0-fast (incl.
 `1080p-esr`), Wan 3.0 + 3.0-prime (incl. their
 `refers` reference routes), Veo 3.1 / 3.1 Fast / 3.1 Lite; async create-then-poll,
@@ -799,7 +799,7 @@ schemas in, `texture` already had five spellings and the output container four m
 
 **Tripo — `tripo3d.threeD` and `tripo3d.threeDFromImage`, 5 models.** Tier: **native**.
 `https://openapi.tripo3d.ai/v3`, flat JSON, `Authorization: Bearer <TRIPO_API_KEY>`, one endpoint
-per operation. Models `v3.1-20260211`, `v3.0-20250812`, `v2.5-20250123`, the low-poly
+per operation. Models `v3.5-20261108` (H3.5 Preview), `v3.1-20260211`, `v3.0-20250812`, `v2.5-20250123`, the low-poly
 `P1-20260311` and its quad-capable successor `P2-20260801` — the DATED ids every endpoint
 reference page, every `curl` example and the `models-and-versions` roster publish. Two
 routes, both qualified the way `vidu.videoFromImage` is, because they are two URLs with

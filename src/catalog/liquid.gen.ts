@@ -6,13 +6,28 @@ import type { ModelInfo, ProviderInfo } from "../core/catalog-types";
 
 export const provider = {
   id: "liquid",
-  name: "Liquid Inference",
+  name: "Architect Inference",
   env: ["LIQUID_API_KEY"],
   doc: "https://liquidinference.ai/docs",
   api: "https://router.inference.ai.exchange/v1",
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "architect.auto": {
+    id: "architect.auto",
+    name: "Architect Auto",
+    family: "auto",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-10-20",
+    lastUpdated: "2026-10-20",
+    modalities: { input: ["text", "image", "audio", "pdf"], output: ["text"] },
+    limit: { context: 1048576, output: 1048576 },
+  },
   "deepseek-v4.1-flash": {
     id: "deepseek-v4.1-flash",
     name: "DeepSeek V4.1 Flash",
@@ -111,21 +126,6 @@ export const models = {
     limit: { context: 1048576, output: 1048576 },
     cost: { input: 2.18, output: 5.46, cacheRead: 1.23 },
   },
-  "liquid.auto": {
-    id: "liquid.auto",
-    name: "Liquid Auto",
-    family: "auto",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: false,
-    releaseDate: "2026-10-20",
-    lastUpdated: "2026-10-20",
-    modalities: { input: ["text", "image", "audio", "pdf"], output: ["text"] },
-    limit: { context: 10000000, output: 1048576 },
-  },
   "qwen3.8-27b": {
     id: "qwen3.8-27b",
     name: "Qwen3.8 27B",
@@ -145,7 +145,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type LiquidModelId = keyof typeof models;
-export type LiquidTextModelId = "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "glm-5.3" | "glm-5.3-flash" | "kimi-k3" | "kimi-k3.1-pro" | "liquid.auto" | "qwen3.8-27b";
+export type LiquidTextModelId = "architect.auto" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "glm-5.3" | "glm-5.3-flash" | "kimi-k3" | "kimi-k3.1-pro" | "qwen3.8-27b";
 export type LiquidImageModelId = never;
 export type LiquidAudioModelId = never;
 export type LiquidVideoModelId = never;

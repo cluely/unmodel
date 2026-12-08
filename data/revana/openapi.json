@@ -245,7 +245,7 @@
             "type": "string"
           },
           "message": {
-            "description": "Only while a result is being confirmed with a provider.",
+            "description": "Only while a result is being confirmed.",
             "type": "string"
           },
           "model": {
@@ -293,11 +293,11 @@
             ]
           },
           "quoted_usd": {
-            "description": "The price on the route tried first. If a dearer backup route makes it instead, the charge is that route's price, up to reserved_usd.",
+            "description": "The price of a successful generation. Nearly every job costs this; a retry can cost more, up to reserved_usd.",
             "type": "number"
           },
           "reserved_usd": {
-            "description": "Held from the balance while it runs: the dearest route that may run, so the most it can cost. Set max_cost_usd to quoted_usd to skip dearer backups.",
+            "description": "Held from the balance while it runs: the most it can cost if it has to be retried. Set max_cost_usd to quoted_usd and it never costs more than the quote.",
             "type": [
               "number",
               "null"
@@ -346,13 +346,13 @@
           },
           "max_cost_usd": {
             "default": 100,
-            "description": "The most this generation may cost. Routes above it are skipped.",
+            "description": "The most this generation may cost. A job that would cost more is not run.",
             "exclusiveMinimum": 0,
             "maximum": 100,
             "type": "number"
           },
           "max_wait_s": {
-            "description": "Routes expected to take longer than this many seconds are skipped, and once it has passed no new route is tried. A route already running may finish (up to 40 minutes) and is charged if it delivers.",
+            "description": "Attempts expected to take longer than this many seconds are not started, and once it has passed no new attempt is started. An attempt already running may finish (up to 40 minutes) and is charged if it delivers.",
             "maximum": 86400,
             "minimum": 1,
             "type": "integer"
@@ -365,7 +365,7 @@
             "type": "string"
           },
           "task": {
-            "description": "What to do with input.video_url, on video models. video_edit changes the clip and keeps its length (seedance-2.5, wan-2.7-videoedit, wan-2.7, happyhorse-1.0, kling-3.0-omni, kling-4.0, wan-3.0); video_extend continues it (pixverse-v6). Only the routes that do that task are used; a model without one answers 422 invalid_input naming the models that do. Leave it out to keep each model's own behaviour. Also accepted as input.task.",
+            "description": "What to do with input.video_url, on video models. video_edit changes the clip and keeps its length (seedance-2.5, wan-2.7-videoedit, wan-2.7, happyhorse-1.0, kling-3.0-omni, kling-4.0, wan-3.0); video_extend continues it (pixverse-v6). A model that does not do the task answers 422 invalid_input naming the models that do. Leave it out to keep each model's own behaviour. Also accepted as input.task.",
             "enum": [
               "video_edit",
               "video_extend"
@@ -592,7 +592,7 @@
             "type": "boolean"
           },
           "estimated_seconds": {
-            "description": "How long the first route usually takes.",
+            "description": "How long it usually takes.",
             "type": [
               "number",
               "null"
@@ -605,11 +605,11 @@
             "const": "quote"
           },
           "quoted_usd": {
-            "description": "The price of the route tried first: what a successful generation normally costs.",
+            "description": "What a successful generation normally costs.",
             "type": "number"
           },
           "reserved_usd": {
-            "description": "The hold a create would take: the most it can be charged if a dearer backup route delivers. Never above max_cost_usd.",
+            "description": "The hold a create would take: the most it can be charged if it has to be retried. Never above max_cost_usd.",
             "type": [
               "number",
               "null"
@@ -743,7 +743,7 @@
     }
   },
   "info": {
-    "description": "One API key for image and video models. Prepaid credits, 100 credits = $1; only the route that succeeds is charged. Every model in /data/models.json takes the same request shape: `input` is SeedanceInput for seedance-2.5 and ModelInput for the others, whose allowed values, defaults and prices are listed per model in /data/models.json. An unknown model id answers 422 model_not_available; a model whose routes are all down at the moment, 503 model_unavailable. Every response carries an X-Request-Id header (req_ followed by 20 hex digits); every error body repeats it as error.request_id, so quote it when asking for help. Every error has a stable machine-readable error.code; every 429 and 503 carries Retry-After in seconds. Price a request first with POST /v1/generations/quote (free; nothing is created or held). Retrying: after a timeout or a 5xx on a create, resend the same body with the same Idempotency-Key, which returns the generation already made instead of starting (and charging) another. After a generation has failed, start again with a new key: the old key keeps answering the failed generation.",
+    "description": "One API key for image and video models. Prepaid credits, 100 credits = $1; you are charged only for a result. Every model in /data/models.json takes the same request shape: `input` is SeedanceInput for seedance-2.5 and ModelInput for the others, whose allowed values, defaults and prices are listed per model in /data/models.json. An unknown model id answers 422 model_not_available; a model that is down at the moment, 503 model_unavailable. Every response carries an X-Request-Id header (req_ followed by 20 hex digits); every error body repeats it as error.request_id, so quote it when asking for help. Every error has a stable machine-readable error.code; every 429 and 503 carries Retry-After in seconds. Price a request first with POST /v1/generations/quote (free; nothing is created or held). Retrying: after a timeout or a 5xx on a create, resend the same body with the same Idempotency-Key, which returns the generation already made instead of starting (and charging) another. After a generation has failed, start again with a new key: the old key keeps answering the failed generation.",
     "title": "Revana API",
     "version": "2026-10-31"
   },
@@ -1077,7 +1077,7 @@
             }
           },
           "503": {
-            "description": "No route can serve the model right now. Codes: model_unavailable, busy.",
+            "description": "The model cannot take the job right now. Codes: model_unavailable, busy.",
             "headers": {
               "Retry-After": {
                 "$ref": "#/components/headers/Retry-After"
@@ -1093,7 +1093,7 @@
     },
     "/v1/generations": {
       "get": {
-        "description": "Every generation on the key's account, newest first, a page at a time: the account's other keys' and the dashboard's too, not only this key's. Pass the previous page's next_before as before to get the next one; has_more is true only when an older generation exists. A generation still being confirmed with a provider shows, and filters, as running.",
+        "description": "Every generation on the key's account, newest first, a page at a time: the account's other keys' and the dashboard's too, not only this key's. Pass the previous page's next_before as before to get the next one; has_more is true only when an older generation exists. A generation still being confirmed shows, and filters, as running.",
         "operationId": "listGenerations",
         "parameters": [
           {
@@ -1479,7 +1479,7 @@
                 }
               }
             },
-            "description": "Busy, or no route up. Retry after Retry-After with the same Idempotency-Key. Codes: busy, model_unavailable.",
+            "description": "Busy, or the model is down. Retry after Retry-After with the same Idempotency-Key. Codes: busy, model_unavailable.",
             "headers": {
               "Retry-After": {
                 "$ref": "#/components/headers/Retry-After"
@@ -1619,7 +1619,7 @@
     },
     "/v1/generations/quote": {
       "post": {
-        "description": "Takes the same body as POST /v1/generations and answers what it would cost, worked out exactly as the create will (input admitted, media measured, routes priced). Nothing is created, held or charged, and it answers even before an account may generate. quoted_usd is the first route's price; reserved_usd is the most that can be held, should a backup route (billed at its provider's cost plus one cent) deliver instead.",
+        "description": "Takes the same body as POST /v1/generations and answers what it would cost, worked out exactly as the create will (input admitted, media measured, priced). Nothing is created, held or charged, and it answers even before an account may generate. quoted_usd is the price of a successful generation; reserved_usd is the most that can be held, should the job have to be retried.",
         "operationId": "quoteGeneration",
         "parameters": [
           {
@@ -1720,7 +1720,7 @@
                 }
               }
             },
-            "description": "The input cannot run as asked, or every route is priced above max_cost_usd. Codes: invalid_input, model_not_available, max_cost_exceeded.",
+            "description": "The input cannot run as asked, or it would cost more than max_cost_usd. Codes: invalid_input, model_not_available, max_cost_exceeded.",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
@@ -1768,7 +1768,7 @@
                 }
               }
             },
-            "description": "Busy measuring references, or no route up. Codes: busy, model_unavailable.",
+            "description": "Busy measuring references, or the model is down. Codes: busy, model_unavailable.",
             "headers": {
               "Retry-After": {
                 "$ref": "#/components/headers/Retry-After"
@@ -2363,7 +2363,7 @@
                 }
               },
               "schema": {
-                "description": "Raw model input fields, plus optional max_wait_s and max_cost_usd. max_cost_usd is the most you will pay: routes priced above it are skipped (none left: max_cost_exceeded). If the first route cannot make a job, a backup route within the hold is used; a request is never charged more than its hold. See the model catalog.",
+                "description": "Raw model input fields, plus optional max_wait_s and max_cost_usd. max_cost_usd is the most you will pay: a job that would cost more is not run (max_cost_exceeded). A failed job is retried automatically within the hold; a request is never charged more than its hold. See the model catalog.",
                 "type": "object"
               }
             }
@@ -3016,7 +3016,7 @@
     },
     "/v1/status": {
       "get": {
-        "description": "Each model's status (operational, degraded, outage), its numbered routes, uptime, median latency, 30 days of daily uptime and the last week's incidents. Cached for 30 seconds. The same data as https://revana.si/status.",
+        "description": "Each model's status (operational, degraded, outage), uptime, median latency, 30 days of daily uptime and the last week's incidents. Cached for 30 seconds. The same data as https://revana.si/status.",
         "operationId": "getStatus",
         "responses": {
           "200": {

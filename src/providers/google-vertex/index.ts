@@ -58,6 +58,8 @@ export function createGoogleVertex(config: GoogleVertexConfig): GoogleVertexProv
 
 export { checkChat } from "./check";
 export {
+  chatModels,
+  chatSupplementModels,
   createChat,
   generateContentUrl,
   type GoogleVertexConfig,

@@ -27,7 +27,7 @@ export const models = {
     releaseDate: "2026-09-10",
     lastUpdated: "2026-09-10",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
     cost: { input: 0.14972, output: 0.59886, cacheRead: 0.00299 },
   },
   "deepseek-v4-1-flash-261017": {
@@ -44,7 +44,7 @@ export const models = {
     releaseDate: "2026-10-17",
     lastUpdated: "2026-10-17",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
     cost: { input: 0.14972, output: 0.59886, cacheRead: 0.00299 },
   },
   "deepseek-v4-1-flash-economy-261017": {
@@ -61,7 +61,7 @@ export const models = {
     releaseDate: "2026-10-17",
     lastUpdated: "2026-10-17",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
     cost: { input: 0.11977, output: 0.47909, cacheRead: 0.0024 },
   },
   "deepseek-v4-flash-ga-260731": {
@@ -78,7 +78,7 @@ export const models = {
     releaseDate: "2026-07-31",
     lastUpdated: "2026-07-31",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
     cost: { input: 0.4453, output: 1.3359, cacheRead: 0.01484 },
   },
   "deepseek-v4-pro-ga-260813": {
@@ -94,7 +94,7 @@ export const models = {
     releaseDate: "2026-08-13",
     lastUpdated: "2026-08-22",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
     cost: { input: 1.3359, output: 4.00771, cacheRead: 0.04453 },
   },
   "doubao-seed-2-0-lite-260428": {
@@ -110,7 +110,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "audio", "video", "pdf"], output: ["text"] },
-    limit: { context: 256000, output: 131072, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.08906, output: 0.53436, cacheRead: 0.01781, inputAudio: 1.3359 },
   },
   "doubao-seed-2-0-mini-260428": {
@@ -126,7 +126,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "audio", "video", "pdf"], output: ["text"] },
-    limit: { context: 256000, output: 131072, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.02969, output: 0.29687, cacheRead: 0.00594, inputAudio: 0.4453 },
   },
   "doubao-seed-2-0-pro-260215": {
@@ -143,7 +143,7 @@ export const models = {
     lastUpdated: "2026-02-14",
     status: "deprecated",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 256000, output: 128000, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.47499, output: 2.37494, cacheRead: 0.095 },
   },
   "doubao-seed-2-1-lite-260915": {
@@ -159,7 +159,7 @@ export const models = {
     releaseDate: "2026-09-15",
     lastUpdated: "2026-09-15",
     modalities: { input: ["text", "image", "audio", "video", "pdf"], output: ["text"] },
-    limit: { context: 1024000, output: 256000 },
+    limit: { context: 1048576, output: 262144, input: 1048576 },
     cost: { input: 0.11977, output: 0.40423, cacheRead: 0.02395, inputAudio: 1.7966 },
   },
   "doubao-seed-2-1-pro-260628": {
@@ -175,7 +175,7 @@ export const models = {
     releaseDate: "2026-06-23",
     lastUpdated: "2026-06-23",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 256000, output: 256000, input: 256000 },
+    limit: { context: 262144, output: 262144, input: 262144 },
     cost: { input: 0.8906, output: 4.45301, cacheRead: 0.17812 },
   },
   "doubao-seed-2-1-pro-260915": {
@@ -191,7 +191,7 @@ export const models = {
     releaseDate: "2026-06-23",
     lastUpdated: "2026-06-23",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 1024000, output: 256000 },
+    limit: { context: 1048576, output: 262144, input: 1048576 },
     cost: { input: 0.8983, output: 4.49149, cacheRead: 0.17966 },
   },
   "doubao-seed-2-1-turbo-260628": {
@@ -207,7 +207,7 @@ export const models = {
     releaseDate: "2026-06-23",
     lastUpdated: "2026-06-23",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 256000, output: 256000 },
+    limit: { context: 262144, output: 262144 },
     cost: { input: 0.4453, output: 2.22651, cacheRead: 0.08906 },
   },
   "doubao-seed-character-260628": {
@@ -223,7 +223,7 @@ export const models = {
     releaseDate: "2026-06-23",
     lastUpdated: "2026-06-23",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 128000, output: 32000, input: 128000 },
+    limit: { context: 131072, output: 32768, input: 131072 },
     cost: { input: 0.11875, output: 0.29687, cacheRead: 0.02375 },
   },
   "doubao-seed-evolving": {
@@ -239,7 +239,7 @@ export const models = {
     releaseDate: "2026-06-23",
     lastUpdated: "2026-06-23",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 1024000, output: 256000 },
+    limit: { context: 1048576, output: 262144, input: 1048576 },
     cost: { input: 0.8906, output: 4.45301, cacheRead: 0.17812 },
   },
   "doubao-seed-translation-250915": {
@@ -270,7 +270,7 @@ export const models = {
     releaseDate: "2026-06-13",
     lastUpdated: "2026-06-13",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1000000, output: 131072 },
+    limit: { context: 1048576, output: 131072, input: 1048576 },
     cost: { input: 1.18747, output: 4.15615, cacheRead: 0.29687 },
   },
   "glm-5-3-flash-260828": {
@@ -286,7 +286,7 @@ export const models = {
     releaseDate: "2026-08-26",
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 1000000, output: 131072 },
+    limit: { context: 1048576, output: 131072, input: 1048576 },
     cost: { input: 0.11875, output: 0.41563, cacheRead: 0.03414 },
   },
   "glm-5-4-261123": {
@@ -302,7 +302,7 @@ export const models = {
     releaseDate: "2026-11-23",
     lastUpdated: "2026-11-23",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 1000000, output: 131072 },
+    limit: { context: 1048576, output: 131072, input: 1048576 },
     cost: { input: 1.19808, output: 4.19328, cacheRead: 0.29952 },
   },
   "kimi-k3-1-pro-261024": {
@@ -318,7 +318,7 @@ export const models = {
     releaseDate: "2026-10-23",
     lastUpdated: "2026-10-23",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 1048576, output: 1048576 },
+    limit: { context: 1048576, output: 1048576, input: 1048576 },
     cost: { input: 1.94631, output: 10.18071, cacheRead: 0.19463 },
   },
 } as const satisfies Record<string, ModelInfo>;

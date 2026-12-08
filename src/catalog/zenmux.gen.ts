@@ -231,7 +231,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
-    limit: { context: 256000, output: 131072, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.09, output: 0.51, cacheRead: 0.02 },
   },
   "bytedance/doubao-seed-2.0-mini": {
@@ -246,7 +246,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
-    limit: { context: 256000, output: 131072, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.03, output: 0.28, cacheRead: 0.01 },
   },
   "bytedance/doubao-seed-2.0-pro": {
@@ -261,7 +261,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 256000, output: 32000, input: 224000 },
+    limit: { context: 262144, output: 32000, input: 229376 },
     cost: { input: 0.45, output: 2.24, cacheRead: 0.09 },
   },
   "bytedance/doubao-seed-code": {
@@ -1135,7 +1135,7 @@ export const models = {
     lastUpdated: "2026-02-14",
     status: "deprecated",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
-    limit: { context: 256000, output: 64000, input: 224000 },
+    limit: { context: 262144, output: 64000, input: 229376 },
     cost: { input: 0.09, output: 0.51, cacheRead: 0.02, cacheWrite: 0.0024 },
   },
   "volcengine/doubao-seed-2.0-mini": {
@@ -1152,7 +1152,7 @@ export const models = {
     lastUpdated: "2026-02-14",
     status: "deprecated",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
-    limit: { context: 256000, output: 64000, input: 224000 },
+    limit: { context: 262144, output: 64000, input: 229376 },
     cost: { input: 0.03, output: 0.28, cacheRead: 0.01, cacheWrite: 0.0024 },
   },
   "volcengine/doubao-seed-2.0-pro": {
@@ -1169,7 +1169,7 @@ export const models = {
     lastUpdated: "2026-02-14",
     status: "deprecated",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 256000, output: 64000, input: 224000 },
+    limit: { context: 262144, output: 64000, input: 229376 },
     cost: { input: 0.45, output: 2.24, cacheRead: 0.09, cacheWrite: 0.0024 },
   },
   "volcengine/doubao-seed-code": {

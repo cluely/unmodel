@@ -28,6 +28,8 @@
 //   data/fal/openapi/fal-ai__stable-diffusion-v35-large.json
 //   data/fal/openapi/fal-ai__z-image__turbo.json
 //   data/fal/openapi/google__nano-banana-2-lite.json
+//   data/fal/openapi/google__nano-banana-2.1.json
+//   data/fal/openapi/google__nano-banana-3.json
 //   data/fal/openapi/ideogram__v4.json
 //   data/fal/openapi/krea__v2__large__text-to-image.json
 //   data/fal/openapi/krea__v2__medium__text-to-image.json
@@ -42,7 +44,7 @@
 /**
  * The ONE request schema for every `fal.image` endpoint.
  *
- * One `z.looseObject` for the whole category, not 36 per-endpoint schemas: zod objects are
+ * One `z.looseObject` for the whole category, not 38 per-endpoint schemas: zod objects are
  * built eagerly, and a hundred of them would be constructed on import for the one the
  * caller actually used.
  *
@@ -102,17 +104,19 @@ export const falImageInputSchema = z.looseObject({
    * details (blackforestlabs/flux-3.1/fast/text-to-image,
    * blackforestlabs/flux-3.1/text-to-image, fal-ai/flux-pro/v1.1-ultra,
    * fal-ai/kling-image/v3/text-to-image, fal-ai/nano-banana, fal-ai/nano-banana-2,
-   * fal-ai/nano-banana-pro, google/nano-banana-2-lite, krea/v2/large/text-to-image,
-   * krea/v2/medium/text-to-image, microsoft/mai-image-2.5, reve/2.1/text-to-image,
-   * xai/grok-imagine-image), so the union takes the bare type and the exact vocabulary is
-   * enforced per endpoint from FAL_IMAGE_SHAPES.
+   * fal-ai/nano-banana-pro, google/nano-banana-2-lite, google/nano-banana-2.1,
+   * google/nano-banana-3, krea/v2/large/text-to-image, krea/v2/medium/text-to-image,
+   * microsoft/mai-image-2.5, reve/2.1/text-to-image, xai/grok-imagine-image), so the union
+   * takes the bare type and the exact vocabulary is enforced per endpoint from
+   * FAL_IMAGE_SHAPES.
    */
   aspect_ratio: z.string().nullable().optional(),
   /**
    * Every `fal.image` endpoint types `background` as string, but they disagree on the
-   * details (fal-ai/gpt-image-1.5, microsoft/mai-image-2.7/flash/text-to-image,
-   * microsoft/mai-image-2.7/text-to-image, openai/gpt-image-2), so the union takes the bare
-   * type and the exact vocabulary is enforced per endpoint from FAL_IMAGE_SHAPES.
+   * details (fal-ai/gpt-image-1.5, google/nano-banana-3,
+   * microsoft/mai-image-2.7/flash/text-to-image, microsoft/mai-image-2.7/text-to-image,
+   * openai/gpt-image-2), so the union takes the bare type and the exact vocabulary is
+   * enforced per endpoint from FAL_IMAGE_SHAPES.
    */
   background: z.string().optional(),
   background_color: falRGBColorSchema.nullable().optional(),
@@ -127,6 +131,7 @@ export const falImageInputSchema = z.looseObject({
   creativity: z.enum(["raw", "low", "medium", "high"]).optional(),
   easycontrols: z.array(falEasyControlWeightSchema).optional(),
   elements: z.array(falElementInputSchema).nullable().optional(),
+  enable_image_search: z.boolean().optional(),
   enable_prompt_expansion: z.boolean().optional(),
   enable_safety_checker: z.boolean().optional(),
   enable_web_search: z.boolean().optional(),
@@ -200,9 +205,10 @@ export const falImageInputSchema = z.looseObject({
    * fal-ai/hunyuan-image/v3/text-to-image, fal-ai/ideogram/v3,
    * fal-ai/kling-image/v3/text-to-image, fal-ai/nano-banana, fal-ai/nano-banana-2,
    * fal-ai/nano-banana-pro, fal-ai/qwen-image, fal-ai/stable-diffusion-v35-large,
-   * fal-ai/z-image/turbo, google/nano-banana-2-lite, ideogram/v4, microsoft/mai-image-2.5,
-   * openai/gpt-image-2, reve/2.1/text-to-image, xai/grok-imagine-image), so the union takes
-   * the bare type and the exact vocabulary is enforced per endpoint from FAL_IMAGE_SHAPES.
+   * fal-ai/z-image/turbo, google/nano-banana-2-lite, google/nano-banana-2.1,
+   * google/nano-banana-3, ideogram/v4, microsoft/mai-image-2.5, openai/gpt-image-2,
+   * reve/2.1/text-to-image, xai/grok-imagine-image), so the union takes the bare type and
+   * the exact vocabulary is enforced per endpoint from FAL_IMAGE_SHAPES.
    */
   num_images: z.number().optional(),
   /**
@@ -223,10 +229,10 @@ export const falImageInputSchema = z.looseObject({
    * fal-ai/hunyuan-image/v3/text-to-image, fal-ai/kling-image/v3/text-to-image,
    * fal-ai/nano-banana, fal-ai/nano-banana-2, fal-ai/nano-banana-pro, fal-ai/qwen-image,
    * fal-ai/stable-diffusion-v35-large, fal-ai/z-image/turbo, google/nano-banana-2-lite,
-   * ideogram/v4, microsoft/mai-image-2.5, microsoft/mai-image-2.7/flash/text-to-image,
-   * microsoft/mai-image-2.7/text-to-image, openai/gpt-image-2, reve/2.1/text-to-image,
-   * xai/grok-imagine-image), so the union takes the bare type and the exact vocabulary is
-   * enforced per endpoint from FAL_IMAGE_SHAPES.
+   * google/nano-banana-2.1, google/nano-banana-3, ideogram/v4, microsoft/mai-image-2.5,
+   * microsoft/mai-image-2.7/flash/text-to-image, microsoft/mai-image-2.7/text-to-image,
+   * openai/gpt-image-2, reve/2.1/text-to-image, xai/grok-imagine-image), so the union takes
+   * the bare type and the exact vocabulary is enforced per endpoint from FAL_IMAGE_SHAPES.
    */
   output_format: z.string().optional(),
   /**
@@ -240,8 +246,9 @@ export const falImageInputSchema = z.looseObject({
    * fal-ai/kling-image/v3/text-to-image, fal-ai/nano-banana, fal-ai/nano-banana-2,
    * fal-ai/nano-banana-pro, fal-ai/qwen-image, fal-ai/recraft/v3/text-to-image,
    * fal-ai/recraft/v4/text-to-image, fal-ai/stable-diffusion-v35-large,
-   * fal-ai/z-image/turbo, google/nano-banana-2-lite, ideogram/v4,
-   * krea/v2/large/text-to-image, krea/v2/medium/text-to-image, microsoft/mai-image-2.5,
+   * fal-ai/z-image/turbo, google/nano-banana-2-lite, google/nano-banana-2.1,
+   * google/nano-banana-3, ideogram/v4, krea/v2/large/text-to-image,
+   * krea/v2/medium/text-to-image, microsoft/mai-image-2.5,
    * microsoft/mai-image-2.7/flash/text-to-image, microsoft/mai-image-2.7/text-to-image,
    * openai/gpt-image-2, reve/2.1/text-to-image, xai/grok-imagine-image), so the union takes
    * the bare type and the exact vocabulary is enforced per endpoint from FAL_IMAGE_SHAPES.
@@ -264,10 +271,10 @@ export const falImageInputSchema = z.looseObject({
    * Every `fal.image` endpoint types `resolution` as string, but they disagree on the
    * details (blackforestlabs/flux-3.1/fast/text-to-image,
    * blackforestlabs/flux-3.1/text-to-image, fal-ai/kling-image/v3/text-to-image,
-   * fal-ai/nano-banana-2, fal-ai/nano-banana-pro,
-   * microsoft/mai-image-2.7/flash/text-to-image, microsoft/mai-image-2.7/text-to-image,
-   * xai/grok-imagine-image), so the union takes the bare type and the exact vocabulary is
-   * enforced per endpoint from FAL_IMAGE_SHAPES.
+   * fal-ai/nano-banana-2, fal-ai/nano-banana-pro, google/nano-banana-2.1,
+   * google/nano-banana-3, microsoft/mai-image-2.7/flash/text-to-image,
+   * microsoft/mai-image-2.7/text-to-image, xai/grok-imagine-image), so the union takes the
+   * bare type and the exact vocabulary is enforced per endpoint from FAL_IMAGE_SHAPES.
    */
   resolution: z.string().optional(),
   /**
@@ -276,7 +283,8 @@ export const falImageInputSchema = z.looseObject({
    * blackforestlabs/flux-3.1/text-to-image, string at fal-ai/flux-2-max, string at
    * fal-ai/flux-2-pro, string at fal-ai/flux-pro/v1.1, string at fal-ai/flux-pro/v1.1-ultra,
    * string at fal-ai/nano-banana, string at fal-ai/nano-banana-2, string at
-   * fal-ai/nano-banana-pro, string at google/nano-banana-2-lite.
+   * fal-ai/nano-banana-pro, string at google/nano-banana-2-lite, string at
+   * google/nano-banana-2.1, string at google/nano-banana-3.
    *
    * Typed `unknown` here deliberately: a union that accepted both would let an endpoint's
    * wrong-typed value through the shape gate. FAL_IMAGE_SHAPES carries the real type per
@@ -299,7 +307,13 @@ export const falImageInputSchema = z.looseObject({
   styles: z.array(falStyleSchema).optional(),
   sync_mode: z.boolean().optional(),
   system_prompt: z.string().optional(),
-  thinking_level: z.enum(["minimal", "high"]).nullable().optional(),
+  /**
+   * Every `fal.image` endpoint types `thinking_level` as string, but they disagree on the
+   * details (fal-ai/nano-banana-2, google/nano-banana-2-lite, google/nano-banana-2.1,
+   * google/nano-banana-3), so the union takes the bare type and the exact vocabulary is
+   * enforced per endpoint from FAL_IMAGE_SHAPES.
+   */
+  thinking_level: z.string().nullable().optional(),
   use_beta_schedule: z.boolean().optional(),
   use_cfg_zero: z.boolean().optional(),
   use_real_cfg: z.boolean().optional(),

@@ -63,26 +63,10 @@ export const models = {
     limit: { context: 1048576, output: 8192 },
     cost: { input: 0, output: 0 },
   },
-  "z-ai/glm-5.3-flash": {
-    id: "z-ai/glm-5.3-flash",
-    name: "GLM-5.3-Flash",
-    family: "glm-flash",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-08-26",
-    lastUpdated: "2026-08-26",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 1000000, output: 131072 },
-    cost: { input: 0, output: 0 },
-  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type InferallModelId = keyof typeof models;
-export type InferallTextModelId = "nvidia/nemotron-3-ultra-550b-a55b" | "nvidia/nemotron-3.5-lightning-30b-a3b" | "nvidia/nemotron-3.5-super-vl-120b-a12b" | "z-ai/glm-5.3-flash";
+export type InferallTextModelId = "nvidia/nemotron-3-ultra-550b-a55b" | "nvidia/nemotron-3.5-lightning-30b-a3b" | "nvidia/nemotron-3.5-super-vl-120b-a12b";
 export type InferallImageModelId = never;
 export type InferallAudioModelId = never;
 export type InferallVideoModelId = never;

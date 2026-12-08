@@ -211,7 +211,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
-    limit: { context: 256000, output: 131072, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.08695652, output: 0.52173913, cacheRead: 0.0173913 },
   },
   "doubao-seed-2.0-mini": {
@@ -227,7 +227,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
-    limit: { context: 256000, output: 131072, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.02898551, output: 0.28985507, cacheRead: 0.0057971 },
   },
   "doubao-seed-2.0-pro": {
@@ -244,7 +244,7 @@ export const models = {
     lastUpdated: "2026-02-14",
     status: "deprecated",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 256000, output: 128000, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.46376812, output: 2.31884058, cacheRead: 0.09275362 },
   },
   "glm-4.5": {

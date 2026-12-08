@@ -28,7 +28,9 @@ function minimal(endpoint: string): Record<string, unknown> {
   const shape = (FAL_UPSCALE_SHAPES as Readonly<Record<string, { props: Record<string, unknown> }>>)[
     endpoint
   ];
-  return shape?.props["video_url"] !== undefined ? { video_url: CLIP } : { image_url: STILL };
+  if (shape?.props["video_url"] !== undefined) return { video_url: CLIP };
+  if (shape?.props["image_urls"] !== undefined) return { image_urls: [STILL] };
+  return { image_url: STILL };
 }
 
 describe("routing", () => {

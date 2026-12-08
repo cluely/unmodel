@@ -1,0 +1,649 @@
+{
+  "metadata": {
+    "category": "image-to-image",
+    "date": "2026-12-08T17:49:43.529Z",
+    "description": "Nano Banana 3 SVG Layering by Google generates layered SVG graphics with editable text and independently editable visual elements.",
+    "display_name": "Nano Banana 3 SVG Layering",
+    "group": {
+      "key": "nano-banana-3",
+      "label": "SVG Layering"
+    },
+    "highlighted": false,
+    "is_favorited": null,
+    "kind": "inference",
+    "license_type": "commercial",
+    "model_url": "https://fal.run/google/nano-banana-3/svg-layering",
+    "pinned": false,
+    "status": "active",
+    "tags": [
+      "svg",
+      "vector-graphics",
+      "graphic-design",
+      "image-generation",
+      "editable-layers",
+      "typography"
+    ],
+    "thumbnail_url": "https://v3b.fal.media/files/b/0ab5a2e2/wCzHF8VlFvJyNWl3L_J78.jpg",
+    "updated_at": "2026-12-08T19:40:41.534Z"
+  },
+  "openapi": {
+    "components": {
+      "schemas": {
+        "File": {
+          "properties": {
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ],
+              "title": "Content Type"
+            },
+            "file_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "title": "File Name"
+            },
+            "file_size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ],
+              "title": "File Size"
+            },
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "File",
+          "type": "object",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ]
+        },
+        "ImageFile": {
+          "properties": {
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ],
+              "title": "Content Type"
+            },
+            "file_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "title": "File Name"
+            },
+            "file_size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ],
+              "title": "File Size"
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The height of the image",
+              "title": "Height"
+            },
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url",
+              "type": "string"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The width of the image",
+              "title": "Width"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "ImageFile",
+          "type": "object",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ]
+        },
+        "NanoBanana3SvgLayeringInput": {
+          "properties": {
+            "aspect_ratio": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "auto",
+                    "21:9",
+                    "16:9",
+                    "3:2",
+                    "4:3",
+                    "5:4",
+                    "1:1",
+                    "4:5",
+                    "3:4",
+                    "2:3",
+                    "9:16",
+                    "4:1",
+                    "1:4",
+                    "8:1",
+                    "1:8"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": "auto",
+              "description": "The aspect ratio of the generated layered SVG and preview.",
+              "title": "Aspect Ratio"
+            },
+            "image_urls": {
+              "description": "Optional reference image URLs (up to 14) to guide SVG generation.",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 14,
+              "title": "Image URLs",
+              "type": "array"
+            },
+            "prompt": {
+              "description": "The text prompt describing the layered SVG graphic to generate.",
+              "examples": [
+                "A minimalist mid-century modern poster for a jazz festival in Paris, bold geometric saxophone silhouette, warm terracotta, navy, and cream palette, clean title 'PARIS JAZZ 2026'."
+              ],
+              "maxLength": 50000,
+              "minLength": 3,
+              "title": "Prompt",
+              "type": "string"
+            },
+            "resolution": {
+              "default": "1K",
+              "description": "The resolution of the image to generate. Tiers are by pixel area, so 8K at 16:9 is 10880x6120. 4K and 8K at the `high` thinking level can take several minutes.",
+              "enum": [
+                "1K",
+                "2K",
+                "4K",
+                "8K"
+              ],
+              "title": "Resolution",
+              "type": "string"
+            },
+            "safety_tolerance": {
+              "default": "4",
+              "description": "The safety tolerance level for the generation.",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "title": "Safety Tolerance",
+              "type": "string"
+            },
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional random seed for reproducibility.",
+              "title": "Seed"
+            },
+            "sync_mode": {
+              "default": false,
+              "description": "If `True`, return data URIs directly instead of uploading to CDN.",
+              "title": "Sync Mode",
+              "type": "boolean"
+            },
+            "system_prompt": {
+              "default": "",
+              "description": "Optional system instruction that steers the model's persona and output style.",
+              "maxLength": 50000,
+              "title": "System Prompt",
+              "type": "string"
+            },
+            "thinking_level": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "minimal",
+                    "medium",
+                    "high"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": "medium",
+              "description": "How much the model reasons before generating the layered SVG.",
+              "title": "Thinking Level"
+            }
+          },
+          "required": [
+            "prompt"
+          ],
+          "title": "NanoBanana3SvgLayeringInput",
+          "type": "object",
+          "x-fal-order-properties": [
+            "prompt",
+            "system_prompt",
+            "image_urls",
+            "aspect_ratio",
+            "resolution",
+            "thinking_level",
+            "seed",
+            "sync_mode",
+            "safety_tolerance"
+          ]
+        },
+        "NanoBanana3SvgLayeringOutput": {
+          "properties": {
+            "description": {
+              "default": "",
+              "description": "Optional text description returned by the model.",
+              "title": "Description",
+              "type": "string"
+            },
+            "preview_image": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ImageFile"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Flattened raster PNG preview returned alongside the layered SVG."
+            },
+            "svg": {
+              "$ref": "#/components/schemas/File",
+              "description": "Self-contained, editable layered SVG (`image/svg+xml`)."
+            }
+          },
+          "required": [
+            "svg"
+          ],
+          "title": "NanoBanana3SvgLayeringOutput",
+          "type": "object",
+          "x-fal-order-properties": [
+            "svg",
+            "preview_image",
+            "description"
+          ]
+        },
+        "QueueStatus": {
+          "properties": {
+            "cancel_url": {
+              "description": "The cancel url.",
+              "type": "string"
+            },
+            "logs": {
+              "additionalProperties": true,
+              "description": "The logs.",
+              "type": "object"
+            },
+            "metrics": {
+              "additionalProperties": true,
+              "description": "The metrics.",
+              "type": "object"
+            },
+            "queue_position": {
+              "description": "The queue position.",
+              "type": "integer"
+            },
+            "request_id": {
+              "description": "The request id.",
+              "type": "string"
+            },
+            "response_url": {
+              "description": "The response url.",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ],
+              "type": "string"
+            },
+            "status_url": {
+              "description": "The status url.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ],
+          "type": "object"
+        }
+      },
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "description": "Fal Key",
+          "in": "header",
+          "name": "Authorization",
+          "type": "apiKey"
+        }
+      }
+    },
+    "info": {
+      "description": "The OpenAPI schema for the fal-ai/nano-banana-3/svg-layering queue.",
+      "title": "Queue OpenAPI for fal-ai/nano-banana-3/svg-layering",
+      "version": "1.0.0",
+      "x-fal-metadata": {
+        "about": "Generate a self-contained, editable layered SVG alongside a flattened PNG preview.",
+        "documentationUrl": "https://fal.ai/models/fal-ai/nano-banana-3/svg-layering/api",
+        "endpointId": "fal-ai/nano-banana-3/svg-layering",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/nano-banana-3/svg-layering"
+      }
+    },
+    "openapi": "3.1.0",
+    "paths": {
+      "/fal-ai/nano-banana-3/svg-layering": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NanoBanana3SvgLayeringInput"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              },
+              "description": "The request status."
+            }
+          }
+        }
+      },
+      "/fal-ai/nano-banana-3/svg-layering/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/NanoBanana3SvgLayeringOutput"
+                  }
+                }
+              },
+              "description": "Result of the request."
+            }
+          }
+        }
+      },
+      "/fal-ai/nano-banana-3/svg-layering/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "OK"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "OK"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request was in the queue. fal removed it from the queue."
+            },
+            "202": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "CANCELLATION_REQUESTED"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "CANCELLATION_REQUESTED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request is in progress. fal sent a cancellation signal to the runner."
+            },
+            "400": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "ALREADY_COMPLETED"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "ALREADY_COMPLETED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request is already complete."
+            },
+            "404": {
+              "content": {
+                "application/json": {
+                  "example": {
+                    "status": "NOT_FOUND"
+                  },
+                  "schema": {
+                    "properties": {
+                      "status": {
+                        "description": "The result of the cancel request.",
+                        "enum": [
+                          "NOT_FOUND"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "The request was not found, or you do not have access to it."
+            }
+          }
+        }
+      },
+      "/fal-ai/nano-banana-3/svg-layering/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "in": "path",
+              "name": "request_id",
+              "required": true,
+              "schema": {
+                "description": "Request ID",
+                "type": "string"
+              }
+            },
+            {
+              "in": "query",
+              "name": "logs",
+              "required": false,
+              "schema": {
+                "description": "Whether to include logs (`1`) in the response or not (`0`).",
+                "type": "number"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              },
+              "description": "The request status."
+            }
+          }
+        }
+      }
+    },
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ],
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ]
+  }
+}

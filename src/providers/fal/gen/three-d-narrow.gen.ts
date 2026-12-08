@@ -17,6 +17,8 @@
 //   data/fal/openapi/meshy__v7__text-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__image-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__text-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__image-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__text-to-3d.json
 //   data/fal/openapi/tripo3d__p1__image-to-3d.json
 //   data/fal/openapi/tripo3d__p1__text-to-3d.json
 //   data/fal/openapi/tripo3d__tripo__v2.5__image-to-3d.json
@@ -50,6 +52,7 @@ const E_2de964 = ["hi3dv3.0"] as const;
 const E_38f5c8 = ["Gen-2.5-Minimum", "Gen-2.5-Extreme-Low", "Gen-2.5-Low", "Gen-2.5-Medium", "Gen-2.5-High", "Gen-2.5-Extreme-High"] as const;
 const E_3964b7 = [512, 1024, 1536] as const;
 const E_510dcc = ["2k", "4k", "8k"] as const;
+const E_517d6e = ["standard", "detailed", "extreme"] as const;
 const E_521767 = ["default", "align_image"] as const;
 const E_67911a = ["original_image", "geometry"] as const;
 const E_7a56de = ["glb", "usdz", "fbx", "obj", "stl"] as const;
@@ -333,6 +336,42 @@ export const FAL_THREE_D_SHAPES = {
       quad: { t: "boolean", def: true },
     },
   },
+  "tripo3d/h3.5/image-to-3d": {
+    order: ["image_url", "face_limit", "texture", "pbr", "model_seed", "texture_seed", "texture_quality", "geometry_quality", "texture_alignment", "auto_size", "orientation", "upscale", "enable_safety_checker"],
+    props: {
+      image_url: { t: "string", req: true, media: "image" },
+      face_limit: { t: "integer", nul: true, min: 1000, max: 5000000 },
+      texture: { t: "boolean", def: true },
+      pbr: { t: "boolean", def: true },
+      model_seed: { t: "integer", nul: true },
+      texture_seed: { t: "integer", nul: true },
+      texture_quality: { t: "string", def: true, enum: E_517d6e },
+      geometry_quality: { t: "string", def: true, enum: E_98acaa },
+      texture_alignment: { t: "string", def: true, enum: E_67911a },
+      auto_size: { t: "boolean", def: true },
+      orientation: { t: "string", def: true, enum: E_521767 },
+      upscale: { t: "boolean", def: true },
+      enable_safety_checker: { t: "boolean", def: true },
+    },
+  },
+  "tripo3d/h3.5/text-to-3d": {
+    order: ["prompt", "negative_prompt", "face_limit", "texture", "pbr", "model_seed", "image_seed", "texture_seed", "texture_quality", "geometry_quality", "auto_size", "upscale", "enable_safety_checker"],
+    props: {
+      prompt: { t: "string", req: true, maxLen: 1024 },
+      negative_prompt: { t: "string", nul: true, maxLen: 255 },
+      face_limit: { t: "integer", nul: true, min: 1000, max: 5000000 },
+      texture: { t: "boolean", def: true },
+      pbr: { t: "boolean", def: true },
+      model_seed: { t: "integer", nul: true },
+      image_seed: { t: "integer", nul: true },
+      texture_seed: { t: "integer", nul: true },
+      texture_quality: { t: "string", def: true, enum: E_517d6e },
+      geometry_quality: { t: "string", def: true, enum: E_98acaa },
+      auto_size: { t: "boolean", def: true },
+      upscale: { t: "boolean", def: true },
+      enable_safety_checker: { t: "boolean", def: true },
+    },
+  },
   "tripo3d/p1/image-to-3d": {
     order: ["image_url", "face_limit", "texture", "model_seed"],
     props: {
@@ -460,6 +499,16 @@ export const FAL_THREE_D_CONSTRAINTS = {
   },
   "tripo3d/h3.1/text-to-3d": {
     texture_quality: E_98acaa,
+    geometry_quality: E_98acaa,
+  },
+  "tripo3d/h3.5/image-to-3d": {
+    texture_quality: E_517d6e,
+    geometry_quality: E_98acaa,
+    texture_alignment: E_67911a,
+    orientation: E_521767,
+  },
+  "tripo3d/h3.5/text-to-3d": {
+    texture_quality: E_517d6e,
     geometry_quality: E_98acaa,
   },
   "tripo3d/p1/image-to-3d": {},

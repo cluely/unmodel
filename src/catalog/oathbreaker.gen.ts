@@ -27,7 +27,7 @@ export const models = {
     releaseDate: "2026-11-16",
     lastUpdated: "2026-11-16",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 32768, output: 32768 },
+    limit: { context: 65536, output: 32768 },
     cost: { input: 0.4, output: 1.2, cacheRead: 0.05 },
   },
   "oathbreaker-deepseek-v4.1-flash-fast": {
@@ -44,7 +44,7 @@ export const models = {
     releaseDate: "2026-11-16",
     lastUpdated: "2026-11-16",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 32768, output: 32768 },
+    limit: { context: 65536, output: 32768 },
     cost: { input: 0.5, output: 1.5, cacheRead: 0.05 },
   },
   "oathbreaker-glm-5.3": {
@@ -92,7 +92,7 @@ export const models = {
     releaseDate: "2026-11-17",
     lastUpdated: "2026-11-17",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 32768, output: 24576 },
+    limit: { context: 524288, output: 24576 },
     cost: { input: 4.5, output: 9, cacheRead: 0.45 },
   },
 } as const satisfies Record<string, ModelInfo>;

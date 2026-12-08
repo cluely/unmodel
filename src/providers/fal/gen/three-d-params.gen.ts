@@ -17,6 +17,8 @@
 //   data/fal/openapi/meshy__v7__text-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__image-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__text-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__image-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__text-to-3d.json
 //   data/fal/openapi/tripo3d__p1__image-to-3d.json
 //   data/fal/openapi/tripo3d__p1__text-to-3d.json
 //   data/fal/openapi/tripo3d__tripo__v2.5__image-to-3d.json
@@ -57,6 +59,8 @@ import type {
   MeshyV7TextTo3dInput,
   Tripo3dH31ImageTo3dInput,
   Tripo3dH31TextTo3dInput,
+  Tripo3dH35ImageTo3dInput,
+  Tripo3dH35TextTo3dInput,
   Tripo3dP1ImageTo3dInput,
   Tripo3dP1TextTo3dInput,
   Tripo3dTripoV25ImageTo3dInput,
@@ -193,6 +197,59 @@ const ROW_451592 = {
     guidance_scale: EXTRA as FalAiHunyuan3dV2Input["guidance_scale"],
     octree_resolution: EXTRA as FalAiHunyuan3dV2Input["octree_resolution"],
     textured_mesh: EXTRA as FalAiHunyuan3dV2Input["textured_mesh"],
+  },
+} as const;
+
+/**
+ * tripo3d/h3.5/image-to-3d.
+ *
+ * The extras are typed from `Tripo3dH35ImageTo3dInput`, so the value an editor offers here
+ * and the value `fal.threeD` validates are one declaration.
+ */
+const ROW_4c486a = {
+  classes: ["fixedGeometry"],
+  keys: ["image_url", "face_limit", "texture", "pbr", "model_seed", "texture_seed", "texture_quality", "geometry_quality", "texture_alignment", "auto_size", "orientation", "upscale", "enable_safety_checker"],
+  inputs: ["image"],
+  imageWire: "image_url",
+  seedWire: "model_seed",
+  extras: {
+    face_limit: EXTRA as Tripo3dH35ImageTo3dInput["face_limit"],
+    texture: EXTRA as Tripo3dH35ImageTo3dInput["texture"],
+    pbr: EXTRA as Tripo3dH35ImageTo3dInput["pbr"],
+    texture_seed: EXTRA as Tripo3dH35ImageTo3dInput["texture_seed"],
+    texture_quality: EXTRA as Tripo3dH35ImageTo3dInput["texture_quality"],
+    geometry_quality: EXTRA as Tripo3dH35ImageTo3dInput["geometry_quality"],
+    texture_alignment: EXTRA as Tripo3dH35ImageTo3dInput["texture_alignment"],
+    auto_size: EXTRA as Tripo3dH35ImageTo3dInput["auto_size"],
+    orientation: EXTRA as Tripo3dH35ImageTo3dInput["orientation"],
+    upscale: EXTRA as Tripo3dH35ImageTo3dInput["upscale"],
+    enable_safety_checker: EXTRA as Tripo3dH35ImageTo3dInput["enable_safety_checker"],
+  },
+} as const;
+
+/**
+ * tripo3d/h3.5/text-to-3d.
+ *
+ * The extras are typed from `Tripo3dH35TextTo3dInput`, so the value an editor offers here
+ * and the value `fal.threeD` validates are one declaration.
+ */
+const ROW_79a9c4 = {
+  classes: ["fixedGeometry"],
+  keys: ["prompt", "negative_prompt", "face_limit", "texture", "pbr", "model_seed", "image_seed", "texture_seed", "texture_quality", "geometry_quality", "auto_size", "upscale", "enable_safety_checker"],
+  inputs: ["text"],
+  seedWire: "model_seed",
+  extras: {
+    negative_prompt: EXTRA as Tripo3dH35TextTo3dInput["negative_prompt"],
+    face_limit: EXTRA as Tripo3dH35TextTo3dInput["face_limit"],
+    texture: EXTRA as Tripo3dH35TextTo3dInput["texture"],
+    pbr: EXTRA as Tripo3dH35TextTo3dInput["pbr"],
+    image_seed: EXTRA as Tripo3dH35TextTo3dInput["image_seed"],
+    texture_seed: EXTRA as Tripo3dH35TextTo3dInput["texture_seed"],
+    texture_quality: EXTRA as Tripo3dH35TextTo3dInput["texture_quality"],
+    geometry_quality: EXTRA as Tripo3dH35TextTo3dInput["geometry_quality"],
+    auto_size: EXTRA as Tripo3dH35TextTo3dInput["auto_size"],
+    upscale: EXTRA as Tripo3dH35TextTo3dInput["upscale"],
+    enable_safety_checker: EXTRA as Tripo3dH35TextTo3dInput["enable_safety_checker"],
   },
 } as const;
 
@@ -568,6 +625,8 @@ export const FAL_THREE_D_PARAM_SHAPES = {
   "meshy/v7/text-to-3d": ROW_ef0112,
   "tripo3d/h3.1/image-to-3d": ROW_a41072,
   "tripo3d/h3.1/text-to-3d": ROW_d30124,
+  "tripo3d/h3.5/image-to-3d": ROW_4c486a,
+  "tripo3d/h3.5/text-to-3d": ROW_79a9c4,
   "tripo3d/p1/image-to-3d": ROW_c32e56,
   "tripo3d/p1/text-to-3d": ROW_00b04c,
   "tripo3d/tripo/v2.5/image-to-3d": ROW_fe7738,
@@ -583,4 +642,4 @@ export const FAL_THREE_D_PARAM_SHAPES = {
  * ids remain in the provider-native artifacts.
  */
 
-export const FAL_THREE_D_MODELS = ["fal-ai/hunyuan-3d/v3.1/pro/image-to-3d", "fal-ai/hunyuan-3d/v3.1/pro/text-to-3d", "fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d", "fal-ai/hunyuan3d/v2", "fal-ai/hunyuan3d/v2/turbo", "fal-ai/hyper3d/rodin/v2.5", "fal-ai/hyper3d/rodin/v2.5/text-to-3d", "fal-ai/trellis", "fal-ai/trellis-2", "fal-ai/triposr", "hitem3d/hi3d/v3.0/image-to-3d", "hunyuan-3d/v3.6/image-to-3d", "meshy/v7/image-to-3d", "meshy/v7/text-to-3d", "tripo3d/h3.1/image-to-3d", "tripo3d/h3.1/text-to-3d", "tripo3d/p1/image-to-3d", "tripo3d/p1/text-to-3d", "tripo3d/tripo/v2.5/image-to-3d", "tripo3d/tripo/v2.5/multiview-to-3d"] as const;
+export const FAL_THREE_D_MODELS = ["fal-ai/hunyuan-3d/v3.1/pro/image-to-3d", "fal-ai/hunyuan-3d/v3.1/pro/text-to-3d", "fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d", "fal-ai/hunyuan3d/v2", "fal-ai/hunyuan3d/v2/turbo", "fal-ai/hyper3d/rodin/v2.5", "fal-ai/hyper3d/rodin/v2.5/text-to-3d", "fal-ai/trellis", "fal-ai/trellis-2", "fal-ai/triposr", "hitem3d/hi3d/v3.0/image-to-3d", "hunyuan-3d/v3.6/image-to-3d", "meshy/v7/image-to-3d", "meshy/v7/text-to-3d", "tripo3d/h3.1/image-to-3d", "tripo3d/h3.1/text-to-3d", "tripo3d/h3.5/image-to-3d", "tripo3d/h3.5/text-to-3d", "tripo3d/p1/image-to-3d", "tripo3d/p1/text-to-3d", "tripo3d/tripo/v2.5/image-to-3d", "tripo3d/tripo/v2.5/multiview-to-3d"] as const;

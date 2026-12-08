@@ -59,6 +59,26 @@ export const CREDIT_USD = 0.01;
 const threeDModality = { input: ["text", "image"], output: ["3d"] } as const;
 
 export const models = {
+  "v3.5-20261108": {
+    // https://developers.tripo3d.ai/en/docs/h35-model.md, read 2026-12-08:
+    // "H3.5 (version identifier v3.5-20261108) is the next-generation H-series
+    // 3D generation model, offering higher triangle face limits (2M standard,
+    // 5M detailed) and a new input upscaling toggle (upscale). ... quad and
+    // smart_low_poly are not available in H3.5 Preview right now."
+    // Preview pricing: 30 bare / 40 standard / 50 detailed / 60 extreme
+    // credits on all generation routes, +15 detailed geometry, +30 parts,
+    // +0 upscale (see ./pricing.ts).
+    id: "v3.5-20261108",
+    name: "Tripo H3.5 (Preview)",
+    family: "tripo-v3",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    releaseDate: "2026-11-08",
+    modalities: threeDModality,
+    limit: { context: 0 },
+  },
   "v3.1-20260211": {
     id: "v3.1-20260211",
     name: "Tripo v3.1",

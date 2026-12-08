@@ -20,6 +20,13 @@
 //   data/fal/openapi/fal-ai__nano-banana-pro__edit.json
 //   data/fal/openapi/fal-ai__nano-banana__edit.json
 //   data/fal/openapi/fal-ai__qwen-image-edit-2511.json
+//   data/fal/openapi/google__nano-banana-2.1__edit.json
+//   data/fal/openapi/google__nano-banana-3__dense-perception.json
+//   data/fal/openapi/google__nano-banana-3__edit.json
+//   data/fal/openapi/google__nano-banana-3__layer-decomposition.json
+//   data/fal/openapi/google__nano-banana-3__segment.json
+//   data/fal/openapi/google__nano-banana-3__svg-layering.json
+//   data/fal/openapi/google__nano-banana-3__video-to-image.json
 //   data/fal/openapi/microsoft__mai-image-2.7__edit.json
 //   data/fal/openapi/microsoft__mai-image-2.7__flash__edit.json
 //   data/fal/openapi/openai__gpt-image-2__edit.json
@@ -457,6 +464,153 @@ export const imageEditModels = {
     openWeights: false,
     lastUpdated: "2026-04-21",
     modalities: { input: ["image", "text"], output: ["image"] },
+    limit: { context: 0 },
+  },
+  /**
+   * UNPRICED. Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M
+   * output text/thinking, $35.294/1M output image), so total request cost depends on token
+   * counts no request body bounds. Estimates return {}.
+   *
+   * Source: https://fal.ai/models/google/nano-banana-2.1/edit — verified 2026-12-08. Quote:
+   * “Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M):
+   * $1.764 input, $35.294 output. Changing the resolution parameter significantly affects
+   * cost; by default we use 1K.”
+   */
+  "google/nano-banana-2.1/edit": {
+    id: "google/nano-banana-2.1/edit",
+    name: "Nano Banana 2.1 Edit",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-10-20",
+    modalities: { input: ["image", "pdf", "text", "video"], output: ["image"] },
+    limit: { context: 0 },
+  },
+  /**
+   * UNPRICED. Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M
+   * output text/thinking, $35.294/1M output image), so total request cost depends on token
+   * counts no request body bounds. Estimates return {}.
+   *
+   * Source: https://fal.ai/models/google/nano-banana-3/dense-perception — verified
+   * 2026-12-08. Quote: “Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image
+   * tokens (per 1M): $1.764 input, $35.294 output. Changing the resolution parameter
+   * significantly affects cost; by default we use 1K.”
+   */
+  "google/nano-banana-3/dense-perception": {
+    id: "google/nano-banana-3/dense-perception",
+    name: "Nano Banana 3",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["image", "text"], output: ["image"] },
+    limit: { context: 0 },
+  },
+  /**
+   * UNPRICED. Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M
+   * output text/thinking, $35.294/1M output image), so total request cost depends on token
+   * counts no request body bounds. Estimates return {}.
+   *
+   * Source: https://fal.ai/models/google/nano-banana-3/edit — verified 2026-12-08. Quote:
+   * “Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M):
+   * $1.764 input, $35.294 output. Changing the resolution parameter significantly affects
+   * cost; by default we use 1K.”
+   */
+  "google/nano-banana-3/edit": {
+    id: "google/nano-banana-3/edit",
+    name: "Nano Banana 3 Edit",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["image", "pdf", "text", "video"], output: ["image"] },
+    limit: { context: 0 },
+  },
+  /**
+   * UNPRICED. Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M
+   * output text/thinking, $35.294/1M output image), so total request cost depends on token
+   * counts no request body bounds. Estimates return {}.
+   *
+   * Source: https://fal.ai/models/google/nano-banana-3/layer-decomposition — verified
+   * 2026-12-08. Quote: “Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image
+   * tokens (per 1M): $1.764 input, $35.294 output. Changing the resolution parameter
+   * significantly affects cost; by default we use 1K.”
+   */
+  "google/nano-banana-3/layer-decomposition": {
+    id: "google/nano-banana-3/layer-decomposition",
+    name: "Nano Banana 3",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["image", "text"], output: ["image"] },
+    limit: { context: 0 },
+  },
+  /**
+   * UNPRICED. Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M
+   * output text/thinking, $35.294/1M output image), so total request cost depends on token
+   * counts no request body bounds. Estimates return {}.
+   *
+   * Source: https://fal.ai/models/google/nano-banana-3/segment — verified 2026-12-08. Quote:
+   * “Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M):
+   * $1.764 input, $35.294 output. Changing the resolution parameter significantly affects
+   * cost; by default we use 1K.”
+   */
+  "google/nano-banana-3/segment": {
+    id: "google/nano-banana-3/segment",
+    name: "Nano Banana 3",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["image", "text"], output: ["image"] },
+    limit: { context: 0 },
+  },
+  /**
+   * UNPRICED. Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M
+   * output text/thinking, $35.294/1M output image), so total request cost depends on token
+   * counts no request body bounds. Estimates return {}.
+   *
+   * Source: https://fal.ai/models/google/nano-banana-3/svg-layering — verified 2026-12-08.
+   * Quote: “Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per
+   * 1M): $1.764 input, $35.294 output. Changing the resolution parameter significantly
+   * affects cost; by default we use 1K.”
+   */
+  "google/nano-banana-3/svg-layering": {
+    id: "google/nano-banana-3/svg-layering",
+    name: "Nano Banana 3 SVG Layering",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["image", "text"], output: ["image"] },
+    limit: { context: 0 },
+  },
+  /**
+   * UNPRICED. Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M
+   * output text/thinking, $35.294/1M output image), so total request cost depends on token
+   * counts no request body bounds. Estimates return {}.
+   *
+   * Source: https://fal.ai/models/google/nano-banana-3/video-to-image — verified 2026-12-08.
+   * Quote: “Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per
+   * 1M): $1.764 input, $35.294 output. Changing the resolution parameter significantly
+   * affects cost; by default we use 1K.”
+   */
+  "google/nano-banana-3/video-to-image": {
+    id: "google/nano-banana-3/video-to-image",
+    name: "Nano Banana 3 Video to Image",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["image", "text", "video"], output: ["image"] },
     limit: { context: 0 },
   },
   /**

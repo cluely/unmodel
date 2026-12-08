@@ -388,6 +388,11 @@ const ROWS: Readonly<Partial<Record<string, AtlasWireRow>>> = {
   "alibaba/happywan/reference-to-video": happywan(REFERENCE_AND_VIDEO),
   "alibaba/happywan/video-edit": happywan(SOURCE_VIDEO, HAPPYWAN_SOURCE),
   "alibaba/happywan/video-extend": happywan(SOURCE_VIDEO, HAPPYWAN_SOURCE),
+  "alibaba/happywan-prime/text-to-video": happywan(TEXT),
+  "alibaba/happywan-prime/image-to-video": happywan(IMAGE),
+  "alibaba/happywan-prime/reference-to-video": happywan(REFERENCE_AND_VIDEO),
+  "alibaba/happywan-prime/video-edit": happywan(SOURCE_VIDEO, HAPPYWAN_SOURCE),
+  "alibaba/happywan-prime/video-extend": happywan(SOURCE_VIDEO, HAPPYWAN_SOURCE),
 };
 
 /**

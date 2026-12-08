@@ -39,11 +39,13 @@ import { GOOGLE_MODELS_BASE_URL, googleModelUrl, stripModelsPrefix } from "./mod
 import {
   GEMINI_IMAGE_ASPECT_RATIOS,
   GEMINI_IMAGE_ASPECT_RATIO_ENUM_NAMES,
+  GEMINI_IMAGE_BACKGROUNDS,
   GEMINI_IMAGE_CONFIG_VERTEX_ONLY_KEYS,
   GEMINI_IMAGE_GENERATION_DOCS_URL,
   GEMINI_IMAGE_MODEL_RULES,
   GEMINI_IMAGE_SIZES,
   GEMINI_IMAGE_SIZE_ENUM_NAMES,
+  GEMINI_IMAGE_TASKS,
   GEMINI_IMAGE_TOKENS,
   GEMINI_LOGPROBS_RANGE,
   GEMINI_MAX_STOP_SEQUENCES,
@@ -103,6 +105,8 @@ export type {
   GoogleExecutableCode,
   GoogleCodeExecutionResult,
   GoogleVideoMetadata,
+  GoogleImageMetadata,
+  GoogleImageReferenceType,
   GoogleToolCall,
   GoogleToolResponse,
   GooglePart,
@@ -124,8 +128,10 @@ export type {
   GoogleSpeechConfig,
   GoogleImageAspectRatio,
   GoogleImageAspectRatioEnumName,
+  GoogleImageBackground,
   GoogleImageSize,
   GoogleImageSizeEnumName,
+  GoogleImageTask,
   GoogleImageConfig,
   GoogleTextResponseFormat,
   GoogleAudioResponseFormat,
@@ -257,6 +263,10 @@ const SUPPORTED_BUILTIN_TOOLS = {
   "gemini-nano-banana-2.1": {
     tools: ["googleSearch"],
     source: "https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-2.1",
+  },
+  "gemini-nano-banana-3": {
+    tools: ["googleSearch"],
+    source: "https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3",
   },
   "gemini-3-pro-image": {
     tools: ["googleSearch"],
@@ -664,29 +674,77 @@ function checkImageGeneration(
     }
 
     const imageSize = entry.value["imageSize"];
-    if (imageSize == null) continue;
-    if (rule.imageSizes === undefined) {
-      ctx.report({
-        code: "unsupported_param",
-        path: [...entry.path, "imageSize"],
-        model,
-        message: `\`imageSize\` is not supported by "${model}": it generates a single fixed resolution per aspect ratio.`,
-        meta: { source: GEMINI_IMAGE_GENERATION_DOCS_URL },
-      });
-      continue;
+    if (imageSize != null) {
+      if (rule.imageSizes === undefined) {
+        ctx.report({
+          code: "unsupported_param",
+          path: [...entry.path, "imageSize"],
+          model,
+          message: `\`imageSize\` is not supported by "${model}": it generates a single fixed resolution per aspect ratio.`,
+          meta: { source: GEMINI_IMAGE_GENERATION_DOCS_URL },
+        });
+      } else {
+        const allowedSizes = allowedSpellings(rule.imageSizes, GEMINI_IMAGE_SIZE_ENUM_NAMES);
+        if (!allowedSizes.includes(String(imageSize))) {
+          ctx.report({
+            code: "invalid_enum_value",
+            path: [...entry.path, "imageSize"],
+            model,
+            message: `\`imageSize\` must be one of ${rule.imageSizes.join(", ")} for "${model}"; got ${JSON.stringify(imageSize)}.`,
+            meta: {
+              value: imageSize,
+              allowed: [...rule.imageSizes],
+              documented: [...GEMINI_IMAGE_SIZES],
+              source: GEMINI_IMAGE_GENERATION_DOCS_URL,
+            },
+          });
+        }
+      }
     }
-    const allowedSizes = allowedSpellings(rule.imageSizes, GEMINI_IMAGE_SIZE_ENUM_NAMES);
-    if (!allowedSizes.includes(String(imageSize))) {
+
+    const background = entry.value["background"];
+    if (background != null) {
+      if (!(GEMINI_IMAGE_BACKGROUNDS as readonly string[]).includes(String(background))) {
+        ctx.report({
+          code: "invalid_enum_value",
+          path: [...entry.path, "background"],
+          model,
+          message: `\`background\` must be one of ${GEMINI_IMAGE_BACKGROUNDS.join(", ")}; got ${JSON.stringify(background)}.`,
+          meta: {
+            value: background,
+            allowed: [...GEMINI_IMAGE_BACKGROUNDS],
+            source: GENERATE_CONTENT_API_DOCS_URL,
+          },
+        });
+      } else if (background === "TRANSPARENT") {
+        const mimeType = entry.value["mimeType"];
+        if (mimeType === "image/jpeg" || mimeType === "IMAGE_JPEG") {
+          ctx.report({
+            code: "invalid_shape",
+            path: [...entry.path, "background"],
+            model,
+            message: `\`background: "TRANSPARENT"\` cannot be combined with JPEG output (${JSON.stringify(mimeType)}); omit \`mimeType\` or request PNG.`,
+            meta: {
+              background,
+              mimeType,
+              source: GENERATE_CONTENT_API_DOCS_URL,
+            },
+          });
+        }
+      }
+    }
+
+    const task = entry.value["task"];
+    if (task != null && !(GEMINI_IMAGE_TASKS as readonly string[]).includes(String(task))) {
       ctx.report({
         code: "invalid_enum_value",
-        path: [...entry.path, "imageSize"],
+        path: [...entry.path, "task"],
         model,
-        message: `\`imageSize\` must be one of ${rule.imageSizes.join(", ")} for "${model}"; got ${JSON.stringify(imageSize)}.`,
+        message: `\`task\` must be one of ${GEMINI_IMAGE_TASKS.join(", ")}; got ${JSON.stringify(task)}.`,
         meta: {
-          value: imageSize,
-          allowed: [...rule.imageSizes],
-          documented: [...GEMINI_IMAGE_SIZES],
-          source: GEMINI_IMAGE_GENERATION_DOCS_URL,
+          value: task,
+          allowed: [...GEMINI_IMAGE_TASKS],
+          source: GENERATE_CONTENT_API_DOCS_URL,
         },
       });
     }

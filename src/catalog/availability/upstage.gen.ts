@@ -19,6 +19,10 @@ import type { AvailabilityMap } from "../../core/translate/availability-types";
  * warn without loading the target provider's catalog.
  */
 export const availability = {
+  "solar-mini-4-5": {
+    "openrouter": "upstage/solar-mini-4-5",
+    "upstage": "solar-mini-4-5",
+  },
   "solar-mini4": {
     "upstage": "solar-mini4",
   },

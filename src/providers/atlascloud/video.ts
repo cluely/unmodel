@@ -864,6 +864,23 @@ export interface HappyWanVideoExtendBody extends HappyWanSourceVideoShared {
   duration?: number;
 }
 
+export interface HappyWanPrimeTextToVideoBody extends Omit<HappyWanTextToVideoBody, "model"> {
+  model: "alibaba/happywan-prime/text-to-video";
+}
+export interface HappyWanPrimeImageToVideoBody extends Omit<HappyWanImageToVideoBody, "model"> {
+  model: "alibaba/happywan-prime/image-to-video";
+}
+export interface HappyWanPrimeReferenceToVideoBody
+  extends Omit<HappyWanReferenceToVideoBody, "model"> {
+  model: "alibaba/happywan-prime/reference-to-video";
+}
+export interface HappyWanPrimeVideoEditBody extends Omit<HappyWanVideoEditBody, "model"> {
+  model: "alibaba/happywan-prime/video-edit";
+}
+export interface HappyWanPrimeVideoExtendBody extends Omit<HappyWanVideoExtendBody, "model"> {
+  model: "alibaba/happywan-prime/video-extend";
+}
+
 // --- The union -------------------------------------------------------------
 
 /** Escape hatch for ids unmodel has no arm for (new Atlas models). */
@@ -962,6 +979,11 @@ interface VideoBodyByModel {
   "alibaba/happywan/reference-to-video": HappyWanReferenceToVideoBody;
   "alibaba/happywan/video-edit": HappyWanVideoEditBody;
   "alibaba/happywan/video-extend": HappyWanVideoExtendBody;
+  "alibaba/happywan-prime/text-to-video": HappyWanPrimeTextToVideoBody;
+  "alibaba/happywan-prime/image-to-video": HappyWanPrimeImageToVideoBody;
+  "alibaba/happywan-prime/reference-to-video": HappyWanPrimeReferenceToVideoBody;
+  "alibaba/happywan-prime/video-edit": HappyWanPrimeVideoEditBody;
+  "alibaba/happywan-prime/video-extend": HappyWanPrimeVideoExtendBody;
 }
 
 /** Resolves a model id literal to its exact Tier-A arm. */

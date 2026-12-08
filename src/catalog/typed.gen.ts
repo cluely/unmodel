@@ -247,6 +247,7 @@ import * as sambanovaGen from "./sambanova.gen";
 import * as sandbaseGen from "./sandbase.gen";
 import * as sapAiCoreGen from "./sap-ai-core.gen";
 import * as sarvamGen from "./sarvam.gen";
+import * as saygmGen from "./saygm.gen";
 import * as scalewayGen from "./scaleway.gen";
 import * as scnetTokenPlanGen from "./scnet-token-plan.gen";
 import * as scxAiGen from "./scx-ai.gen";
@@ -582,6 +583,7 @@ export type ProviderId =
   | "sandbase"
   | "sap-ai-core"
   | "sarvam"
+  | "saygm"
   | "scaleway"
   | "scnet-token-plan"
   | "scx-ai"
@@ -925,6 +927,7 @@ export const catalogTyped = {
   "sandbase": sandbaseGen,
   "sap-ai-core": sapAiCoreGen,
   "sarvam": sarvamGen,
+  "saygm": saygmGen,
   "scaleway": scalewayGen,
   "scnet-token-plan": scnetTokenPlanGen,
   "scx-ai": scxAiGen,

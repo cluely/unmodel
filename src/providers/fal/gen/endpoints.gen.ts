@@ -181,6 +181,16 @@
 //   data/fal/openapi/fal-ai__z-image__turbo.json
 //   data/fal/openapi/google__gemini-omni-flash.json
 //   data/fal/openapi/google__nano-banana-2-lite.json
+//   data/fal/openapi/google__nano-banana-2.1.json
+//   data/fal/openapi/google__nano-banana-2.1__edit.json
+//   data/fal/openapi/google__nano-banana-3.json
+//   data/fal/openapi/google__nano-banana-3__dense-perception.json
+//   data/fal/openapi/google__nano-banana-3__edit.json
+//   data/fal/openapi/google__nano-banana-3__layer-decomposition.json
+//   data/fal/openapi/google__nano-banana-3__segment.json
+//   data/fal/openapi/google__nano-banana-3__svg-layering.json
+//   data/fal/openapi/google__nano-banana-3__upsample.json
+//   data/fal/openapi/google__nano-banana-3__video-to-image.json
 //   data/fal/openapi/hitem3d__hi3d__v3.0__image-to-3d.json
 //   data/fal/openapi/hunyuan-3d__v3.6__image-to-3d.json
 //   data/fal/openapi/ideogram__v4.json
@@ -208,6 +218,8 @@
 //   data/fal/openapi/topaz__upscale__video__precision.json
 //   data/fal/openapi/tripo3d__h3.1__image-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__text-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__image-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__text-to-3d.json
 //   data/fal/openapi/tripo3d__p1__image-to-3d.json
 //   data/fal/openapi/tripo3d__p1__text-to-3d.json
 //   data/fal/openapi/tripo3d__tripo__v2.5__image-to-3d.json
@@ -244,7 +256,7 @@ export const FAL_AVATAR_ENDPOINTS = [
 
 export type FalAvatarEndpointId = (typeof FAL_AVATAR_ENDPOINTS)[number];
 
-/** Every fal endpoint unmodel serves as `fal.image` — 36 of them. */
+/** Every fal endpoint unmodel serves as `fal.image` — 38 of them. */
 export const FAL_IMAGE_ENDPOINTS = [
   "blackforestlabs/flux-3.1/fast/text-to-image",
   "blackforestlabs/flux-3.1/text-to-image",
@@ -273,6 +285,8 @@ export const FAL_IMAGE_ENDPOINTS = [
   "fal-ai/stable-diffusion-v35-large",
   "fal-ai/z-image/turbo",
   "google/nano-banana-2-lite",
+  "google/nano-banana-2.1",
+  "google/nano-banana-3",
   "ideogram/v4",
   "krea/v2/large/text-to-image",
   "krea/v2/medium/text-to-image",
@@ -286,7 +300,7 @@ export const FAL_IMAGE_ENDPOINTS = [
 
 export type FalImageEndpointId = (typeof FAL_IMAGE_ENDPOINTS)[number];
 
-/** Every fal endpoint unmodel serves as `fal.imageEdit` — 22 of them. */
+/** Every fal endpoint unmodel serves as `fal.imageEdit` — 29 of them. */
 export const FAL_IMAGE_EDIT_ENDPOINTS = [
   "alibaba/qwen-image-3/edit",
   "blackforestlabs/flux-3.1/edit-image",
@@ -307,6 +321,13 @@ export const FAL_IMAGE_EDIT_ENDPOINTS = [
   "fal-ai/nano-banana-pro/edit",
   "fal-ai/nano-banana/edit",
   "fal-ai/qwen-image-edit-2511",
+  "google/nano-banana-2.1/edit",
+  "google/nano-banana-3/dense-perception",
+  "google/nano-banana-3/edit",
+  "google/nano-banana-3/layer-decomposition",
+  "google/nano-banana-3/segment",
+  "google/nano-banana-3/svg-layering",
+  "google/nano-banana-3/video-to-image",
   "microsoft/mai-image-2.7/edit",
   "microsoft/mai-image-2.7/flash/edit",
   "openai/gpt-image-2/edit",
@@ -371,7 +392,7 @@ export const FAL_STT_ENDPOINTS = [
 
 export type FalSttEndpointId = (typeof FAL_STT_ENDPOINTS)[number];
 
-/** Every fal endpoint unmodel serves as `fal.threeD` — 20 of them. */
+/** Every fal endpoint unmodel serves as `fal.threeD` — 22 of them. */
 export const FAL_THREE_D_ENDPOINTS = [
   "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
   "fal-ai/hunyuan-3d/v3.1/pro/text-to-3d",
@@ -389,6 +410,8 @@ export const FAL_THREE_D_ENDPOINTS = [
   "meshy/v7/text-to-3d",
   "tripo3d/h3.1/image-to-3d",
   "tripo3d/h3.1/text-to-3d",
+  "tripo3d/h3.5/image-to-3d",
+  "tripo3d/h3.5/text-to-3d",
   "tripo3d/p1/image-to-3d",
   "tripo3d/p1/text-to-3d",
   "tripo3d/tripo/v2.5/image-to-3d",
@@ -428,7 +451,7 @@ export const FAL_TTS_ENDPOINTS = [
 
 export type FalTtsEndpointId = (typeof FAL_TTS_ENDPOINTS)[number];
 
-/** Every fal endpoint unmodel serves as `fal.upscale` — 11 of them. */
+/** Every fal endpoint unmodel serves as `fal.upscale` — 12 of them. */
 export const FAL_UPSCALE_ENDPOINTS = [
   "blackforestlabs/flux-video-upscale",
   "fal-ai/aura-sr",
@@ -437,6 +460,7 @@ export const FAL_UPSCALE_ENDPOINTS = [
   "fal-ai/recraft/upscale/crisp",
   "fal-ai/seedvr/upscale/image",
   "fal-ai/seedvr/upscale/video",
+  "google/nano-banana-3/upsample",
   "topaz/upscale/image/generative",
   "topaz/upscale/image/precision",
   "topaz/upscale/video/generative",
@@ -695,6 +719,16 @@ export const FAL_ENDPOINTS = [
   "fal-ai/z-image/turbo",
   "google/gemini-omni-flash",
   "google/nano-banana-2-lite",
+  "google/nano-banana-2.1",
+  "google/nano-banana-2.1/edit",
+  "google/nano-banana-3",
+  "google/nano-banana-3/dense-perception",
+  "google/nano-banana-3/edit",
+  "google/nano-banana-3/layer-decomposition",
+  "google/nano-banana-3/segment",
+  "google/nano-banana-3/svg-layering",
+  "google/nano-banana-3/upsample",
+  "google/nano-banana-3/video-to-image",
   "hitem3d/hi3d/v3.0/image-to-3d",
   "hunyuan-3d/v3.6/image-to-3d",
   "ideogram/v4",
@@ -722,6 +756,8 @@ export const FAL_ENDPOINTS = [
   "topaz/upscale/video/precision",
   "tripo3d/h3.1/image-to-3d",
   "tripo3d/h3.1/text-to-3d",
+  "tripo3d/h3.5/image-to-3d",
+  "tripo3d/h3.5/text-to-3d",
   "tripo3d/p1/image-to-3d",
   "tripo3d/p1/text-to-3d",
   "tripo3d/tripo/v2.5/image-to-3d",
@@ -918,6 +954,16 @@ export const FAL_ENDPOINT_VERBS = {
   "fal-ai/z-image/turbo": "image",
   "google/gemini-omni-flash": "video",
   "google/nano-banana-2-lite": "image",
+  "google/nano-banana-2.1": "image",
+  "google/nano-banana-2.1/edit": "imageEdit",
+  "google/nano-banana-3": "image",
+  "google/nano-banana-3/dense-perception": "imageEdit",
+  "google/nano-banana-3/edit": "imageEdit",
+  "google/nano-banana-3/layer-decomposition": "imageEdit",
+  "google/nano-banana-3/segment": "imageEdit",
+  "google/nano-banana-3/svg-layering": "imageEdit",
+  "google/nano-banana-3/upsample": "upscale",
+  "google/nano-banana-3/video-to-image": "imageEdit",
   "hitem3d/hi3d/v3.0/image-to-3d": "threeD",
   "hunyuan-3d/v3.6/image-to-3d": "threeD",
   "ideogram/v4": "image",
@@ -945,6 +991,8 @@ export const FAL_ENDPOINT_VERBS = {
   "topaz/upscale/video/precision": "upscale",
   "tripo3d/h3.1/image-to-3d": "threeD",
   "tripo3d/h3.1/text-to-3d": "threeD",
+  "tripo3d/h3.5/image-to-3d": "threeD",
+  "tripo3d/h3.5/text-to-3d": "threeD",
   "tripo3d/p1/image-to-3d": "threeD",
   "tripo3d/p1/text-to-3d": "threeD",
   "tripo3d/tripo/v2.5/image-to-3d": "threeD",
@@ -1146,6 +1194,16 @@ export const FAL_DOC_URLS = {
   "fal-ai/z-image/turbo": "https://fal.ai/models/fal-ai/z-image/turbo/api",
   "google/gemini-omni-flash": "https://fal.ai/models/fal-ai/gemini-omni-flash/api",
   "google/nano-banana-2-lite": "https://fal.ai/models/fal-ai/nano-banana-lite/api",
+  "google/nano-banana-2.1": "https://fal.ai/models/fal-ai/nano-banana-2.1/api",
+  "google/nano-banana-2.1/edit": "https://fal.ai/models/fal-ai/nano-banana-2.1/edit/api",
+  "google/nano-banana-3": "https://fal.ai/models/fal-ai/nano-banana-3/api",
+  "google/nano-banana-3/dense-perception": "https://fal.ai/models/fal-ai/nano-banana-3/dense-perception/api",
+  "google/nano-banana-3/edit": "https://fal.ai/models/fal-ai/nano-banana-3/edit/api",
+  "google/nano-banana-3/layer-decomposition": "https://fal.ai/models/fal-ai/nano-banana-3/layer-decomposition/api",
+  "google/nano-banana-3/segment": "https://fal.ai/models/fal-ai/nano-banana-3/segment/api",
+  "google/nano-banana-3/svg-layering": "https://fal.ai/models/fal-ai/nano-banana-3/svg-layering/api",
+  "google/nano-banana-3/upsample": "https://fal.ai/models/fal-ai/nano-banana-3/upsample/api",
+  "google/nano-banana-3/video-to-image": "https://fal.ai/models/fal-ai/nano-banana-3/video-to-image/api",
   "hitem3d/hi3d/v3.0/image-to-3d": "https://fal.ai/models/fal-ai/hitem3d/v3.0/image-to-3d/api",
   "hunyuan-3d/v3.6/image-to-3d": "https://fal.ai/models/fal-ai/hunyuan-3d-v36/v3.6/image-to-3d/api",
   "ideogram/v4": "https://fal.ai/models/fal-ai/ideogram-v4/api",
@@ -1173,6 +1231,8 @@ export const FAL_DOC_URLS = {
   "topaz/upscale/video/precision": "https://fal.ai/models/fal-ai/topaz/upscale/video/precision/api",
   "tripo3d/h3.1/image-to-3d": "https://fal.ai/models/fal-ai/tripo3d/h3.1/image-to-3d/api",
   "tripo3d/h3.1/text-to-3d": "https://fal.ai/models/fal-ai/tripo3d/h3.1/text-to-3d/api",
+  "tripo3d/h3.5/image-to-3d": "https://fal.ai/models/fal-ai/tripo3d/h3.5/image-to-3d/api",
+  "tripo3d/h3.5/text-to-3d": "https://fal.ai/models/fal-ai/tripo3d/h3.5/text-to-3d/api",
   "tripo3d/p1/image-to-3d": "https://fal.ai/models/fal-ai/tripo3d/p1/image-to-3d/api",
   "tripo3d/p1/text-to-3d": "https://fal.ai/models/fal-ai/tripo3d/p1/text-to-3d/api",
   "tripo3d/tripo/v2.5/image-to-3d": "https://fal.ai/models/Tripo3d/tripo/v2.5/image-to-3d/api",
@@ -1374,6 +1434,16 @@ export const FAL_REQUIRED_PROBES = {
   "fal-ai/z-image/turbo": ["prompt"],
   "google/gemini-omni-flash": ["prompt"],
   "google/nano-banana-2-lite": ["prompt"],
+  "google/nano-banana-2.1": ["prompt"],
+  "google/nano-banana-2.1/edit": ["prompt"],
+  "google/nano-banana-3": ["prompt"],
+  "google/nano-banana-3/dense-perception": ["image_url", "task"],
+  "google/nano-banana-3/edit": ["prompt"],
+  "google/nano-banana-3/layer-decomposition": ["image_url"],
+  "google/nano-banana-3/segment": ["image_url"],
+  "google/nano-banana-3/svg-layering": ["prompt"],
+  "google/nano-banana-3/upsample": ["image_urls"],
+  "google/nano-banana-3/video-to-image": ["prompt", "video_url"],
   "hitem3d/hi3d/v3.0/image-to-3d": ["image_url"],
   "hunyuan-3d/v3.6/image-to-3d": ["image_url"],
   "ideogram/v4": ["prompt"],
@@ -1401,6 +1471,8 @@ export const FAL_REQUIRED_PROBES = {
   "topaz/upscale/video/precision": ["video_url"],
   "tripo3d/h3.1/image-to-3d": ["image_url"],
   "tripo3d/h3.1/text-to-3d": ["prompt"],
+  "tripo3d/h3.5/image-to-3d": ["image_url"],
+  "tripo3d/h3.5/text-to-3d": ["prompt"],
   "tripo3d/p1/image-to-3d": ["image_url"],
   "tripo3d/p1/text-to-3d": ["prompt"],
   "tripo3d/tripo/v2.5/image-to-3d": ["image_url"],
@@ -1493,6 +1565,7 @@ export const FAL_EXCLUDED: Readonly<Record<string, string>> = {
   "topaz/upscale/image/transparent": "An alpha-preserving variant of the precision route with NO `model` field at all — three properties (`image_url`, `output_format`, `upscale_factor`), so as a catalog row it would be its precision sibling minus the network choice. Held back on the same missing price transcription as the two `creative` routes, and recorded rather than left to the audit to re-propose every week. Verified live 2026-08-26.",
   "topaz/upscale/video/creative": "The clip half of the same Bloom/creative family (`prompt`, `creativity`, `realism`, `sharp`), listed and active, held back for the same reason as topaz/upscale/image/creative: its price sentence has not been transcribed, and pricing.json may not be silent about a curated row. Verified live 2026-08-26.",
   "tripo3d/h3.1/multiview-to-3d": "Requires `image_urls` with minItems 2, and `unmodel/3d`'s `image` is ONE reference. A route that cannot be called with a single view cannot be half-served through this vocabulary; its v2.5 sibling is curated in because there the extra angles are optional.",
+  "tripo3d/h3.5/multiview-to-3d": "Requires `image_urls` with multiple views, and `unmodel/3d`'s `image` is ONE reference — same reason as `tripo3d/h3.1/multiview-to-3d` (verified 2026-12-08).",
   "tripo3d/triposplat": "Gaussian splats rather than a mesh. The output is a point cloud with per-point spherical harmonics — a different artifact with different tooling, and `Modality`'s new `\"3d\"` member would be claiming more than it means.",
   "veed/video-background-removal": "Video background removal — same family and same reason as `bria/video/background-removal`.",
   "veed/video-background-removal/fast": "Video background removal — same family and same reason as `bria/video/background-removal`.",

@@ -27,7 +27,7 @@ export const models = {
     releaseDate: "2026-10-17",
     lastUpdated: "2026-10-17",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 1048576, output: 384000 },
+    limit: { context: 1048576, output: 393216 },
     cost: { input: 0.15, output: 1.2, cacheRead: 0.003 },
   },
   "deepseek-ai/DeepSeek-V4.1-Flash-fast": {
@@ -44,7 +44,7 @@ export const models = {
     releaseDate: "2026-10-17",
     lastUpdated: "2026-10-17",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 1048576, output: 384000 },
+    limit: { context: 1048576, output: 393216 },
     cost: { input: 0.25, output: 2, cacheRead: 0.005 },
   },
   "deepseek-ai/DeepSeek-V4.1-Flash-ultra": {
@@ -61,13 +61,61 @@ export const models = {
     releaseDate: "2026-10-17",
     lastUpdated: "2026-10-17",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 1048576, output: 384000 },
+    limit: { context: 1048576, output: 393216 },
     cost: { input: 0.35, output: 2.8, cacheRead: 0.007 },
+  },
+  "zai-org/GLM-5.3": {
+    id: "zai-org/GLM-5.3",
+    name: "GLM-5.3",
+    family: "glm",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-08-14",
+    lastUpdated: "2026-08-14",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 1.05, output: 4.4, cacheRead: 0.195 },
+  },
+  "zai-org/GLM-5.3-Flash": {
+    id: "zai-org/GLM-5.3-Flash",
+    name: "GLM-5.3-Flash",
+    family: "glm-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-08-26",
+    lastUpdated: "2026-08-26",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.15, output: 0.5, cacheRead: 0.03 },
+  },
+  "zai-org/GLM-5.3-Flash-ultra": {
+    id: "zai-org/GLM-5.3-Flash-ultra",
+    name: "GLM-5.3-Flash Ultra",
+    family: "glm-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-08-26",
+    lastUpdated: "2026-08-26",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.3, output: 1, cacheRead: 0.06 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type LithosaiModelId = keyof typeof models;
-export type LithosaiTextModelId = "deepseek-ai/DeepSeek-V4.1-Flash" | "deepseek-ai/DeepSeek-V4.1-Flash-fast" | "deepseek-ai/DeepSeek-V4.1-Flash-ultra";
+export type LithosaiTextModelId = "deepseek-ai/DeepSeek-V4.1-Flash" | "deepseek-ai/DeepSeek-V4.1-Flash-fast" | "deepseek-ai/DeepSeek-V4.1-Flash-ultra" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash" | "zai-org/GLM-5.3-Flash-ultra";
 export type LithosaiImageModelId = never;
 export type LithosaiAudioModelId = never;
 export type LithosaiVideoModelId = never;

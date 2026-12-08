@@ -592,6 +592,22 @@ export const models = {
     limit: { context: 262144, output: 262144 },
     cost: { input: 0.4, output: 2 },
   },
+  "dsv41-flash-1017": {
+    id: "dsv41-flash-1017",
+    name: "DeepSeek V4.1 Flash 1017",
+    family: "deepseek",
+    attachment: false,
+    reasoning: false,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-08",
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1048576, output: 1048576 },
+    cost: { input: 0.1, output: 0.3, cacheRead: 0.005 },
+  },
   "ergo-1.0": {
     id: "ergo-1.0",
     name: "Ergo 1.0",
@@ -1235,6 +1251,22 @@ export const models = {
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
     cost: { input: 0.07, output: 0.245, cacheRead: 0.014 },
+  },
+  "glm-5.3-flash-cybersecurity": {
+    id: "glm-5.3-flash-cybersecurity",
+    name: "GLM 5.3 Flash Cybersecurity (HeimdaLLM)",
+    family: "glm",
+    attachment: false,
+    reasoning: false,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-08",
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1048576, output: 1048576 },
+    cost: { input: 0.1, output: 0.3, cacheRead: 0.01 },
   },
   "glm-5.3-flashx": {
     id: "glm-5.3-flashx",
@@ -2180,7 +2212,7 @@ export const models = {
     releaseDate: "2026-08-28",
     lastUpdated: "2026-08-28",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1048576, output: 65536, input: 983040 },
+    limit: { context: 1000000, output: 65536, input: 983040 },
     cost: { input: 0.834, output: 2.501, cacheRead: 0.042 },
   },
   "inkling-2-mini": {
@@ -2743,8 +2775,8 @@ export const models = {
     releaseDate: "2024-11-01",
     lastUpdated: "2025-12-02",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 128000, output: 128000 },
-    cost: { input: 4, output: 12 },
+    limit: { context: 1000000, output: 128000 },
+    cost: { input: 0.7, output: 2.1 },
   },
   "mistral-medium-3-5": {
     id: "mistral-medium-3-5",
@@ -3038,7 +3070,7 @@ export const models = {
     releaseDate: "2024-01-25",
     lastUpdated: "2025-09-11",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 131072, output: 32768 },
+    limit: { context: 1000000, output: 32768 },
     cost: { input: 0.4, output: 1.2, cacheRead: 0.08, cacheWrite: 0.5, reasoning: 4 },
   },
   "qwen-plus-latest": {
@@ -3631,7 +3663,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type LlmgatewayModelId = keyof typeof models;
-export type LlmgatewayTextModelId = "auto" | "beam-1.0-501b-a23b" | "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-4-5-20251001" | "claude-haiku-5-5" | "claude-opus-4-5-20251101" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-4-5" | "claude-sonnet-4-5-20250929" | "claude-sonnet-4-6" | "claude-sonnet-5" | "claude-sonnet-5-5" | "codestral-2508" | "custom" | "deepseek-v3.2" | "deepseek-v4-flash" | "deepseek-v4-flash-0731" | "deepseek-v4-flash-vision-exp" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "deepseek-v4.1-flash-1017-ultrafast" | "deepseek-v4.1-flash-abliterated" | "deepseek-v4.1-flash-cyber" | "deepseek-v4.1-flash-latest" | "deepseek-v4.1-flash-uncensored" | "devstral-2512" | "ergo-1.0" | "ergo-1.0-abliterated" | "fugu-max" | "fugu-ultra" | "fugu-ultra-v2.0" | "gemini-3-flash-preview" | "gemini-3.1-flash-lite" | "gemini-3.1-pro-preview" | "gemini-3.5-flash" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.7-flash" | "gemini-3.8-flash" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-hydrogen" | "gemini-4-neon" | "gemini-pro-latest" | "gemma-4-26b-a4b-it" | "gemma-4-31b-it" | "glm-4-32b-0414-128k" | "glm-4.5" | "glm-4.5-air" | "glm-4.5-airx" | "glm-4.5-x" | "glm-4.5v" | "glm-4.6" | "glm-4.6v" | "glm-4.6v-flashx" | "glm-4.7" | "glm-4.7-flashx" | "glm-5" | "glm-5-turbo" | "glm-5.1" | "glm-5.2" | "glm-5.2-fast" | "glm-5.3" | "glm-5.3-fast" | "glm-5.3-flash" | "glm-5.3-flashx" | "glm-5.3-prime" | "glm-5.4" | "glm-5v-turbo" | "gpt-4.1" | "gpt-4.1-mini" | "gpt-4.1-nano" | "gpt-4o" | "gpt-4o-mini" | "gpt-4o-mini-transcribe" | "gpt-4o-transcribe" | "gpt-5" | "gpt-5-mini" | "gpt-5-nano" | "gpt-5-pro" | "gpt-5.1" | "gpt-5.1-codex" | "gpt-5.1-codex-mini" | "gpt-5.2" | "gpt-5.2-codex" | "gpt-5.2-pro" | "gpt-5.3-codex" | "gpt-5.4" | "gpt-5.4-mini" | "gpt-5.4-nano" | "gpt-5.4-pro" | "gpt-5.5" | "gpt-5.5-pro" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-sol" | "gpt-live-transcribe" | "gpt-oss-120b" | "gpt-oss-20b" | "gpt-transcribe" | "grok-4" | "grok-4-1-fast-reasoning" | "grok-4-20-beta-0309-non-reasoning" | "grok-4-20-beta-0309-reasoning" | "grok-4-20-non-reasoning" | "grok-4-20-reasoning" | "grok-4-3" | "grok-4-5" | "grok-4-6" | "grok-4-7" | "hy-mt2-plus" | "hy3" | "hy4" | "hy4-flash" | "hy4-preview" | "inkling-2-mini" | "kimi-k2" | "kimi-k2.5" | "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k2.7-code-highspeed" | "kimi-k2.8-preview" | "kimi-k3" | "kimi-k3-fast" | "kimi-k3.1-pro" | "kimi-k3.1-pro-abliterated" | "kimi-k3.1-pro-highspeed" | "kimi-k3.1-pro-prime" | "kolibri-1" | "ling-3.0-flash" | "ling-3.0-flash-vl" | "ling-3.1-flash" | "mimo-v2.6-flash" | "mimo-v2.6-pro" | "mimo-v2.6-pro-ultraspeed" | "minimax-m2" | "minimax-m2.1" | "minimax-m2.1-lightning" | "minimax-m2.5" | "minimax-m2.5-highspeed" | "minimax-m2.7" | "minimax-m2.7-highspeed" | "minimax-m3" | "minimax-m3.1-flash" | "ministral-14b-2512" | "ministral-3b-2512" | "ministral-8b-2512" | "mistral-large-2512" | "mistral-large-4" | "mistral-large-latest" | "mistral-medium-3-5" | "mistral-small-2506" | "mistral-small-2603" | "muse-ember-1.0" | "muse-glimmer-30b" | "muse-spark-1.1" | "muse-spark-1.2" | "muse-spark-1.2-contributor" | "muse-spark-1.3" | "muse-spark-1.3-contributor" | "muse-spark-open" | "muse-wonder-1.0" | "nemotron-3-ultra-550b" | "o3" | "pixtral-large-2502" | "qwen-flash" | "qwen-max" | "qwen-plus" | "qwen-plus-latest" | "qwen3-14b" | "qwen3-30b-a3b" | "qwen3-32b" | "qwen3-coder-flash" | "qwen3-vl-235b-a22b-instruct" | "qwen3-vl-30b-a3b-instruct" | "qwen3-vl-plus" | "qwen3.5-122b-a10b" | "qwen3.5-27b" | "qwen3.5-35b-a3b" | "qwen3.5-9b" | "qwen3.6-27b" | "qwen3.6-35b-a3b" | "qwen3.6-flash" | "qwen3.6-plus" | "qwen3.7-flash" | "qwen3.7-max" | "qwen3.7-plus" | "qwen3.8-2.4t-a95b" | "qwen3.8-27b" | "qwen3.8-flash" | "qwen3.8-max" | "qwen3.8-omni-flash" | "qwen35-397b-a17b" | "qwen4-35b-a3b" | "qwen4-max" | "reka-edge-2603" | "sakana-namazu" | "seed-2-0-code-preview-260328" | "seed-2-0-lite-260428" | "seed-2-0-mini-260428" | "seed-2-0-pro-260328" | "sonar" | "step-3.7-flash" | "step-5" | "step-5-preview";
+export type LlmgatewayTextModelId = "auto" | "beam-1.0-501b-a23b" | "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-4-5-20251001" | "claude-haiku-5-5" | "claude-opus-4-5-20251101" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-4-5" | "claude-sonnet-4-5-20250929" | "claude-sonnet-4-6" | "claude-sonnet-5" | "claude-sonnet-5-5" | "codestral-2508" | "custom" | "deepseek-v3.2" | "deepseek-v4-flash" | "deepseek-v4-flash-0731" | "deepseek-v4-flash-vision-exp" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "deepseek-v4.1-flash-1017-ultrafast" | "deepseek-v4.1-flash-abliterated" | "deepseek-v4.1-flash-cyber" | "deepseek-v4.1-flash-latest" | "deepseek-v4.1-flash-uncensored" | "devstral-2512" | "dsv41-flash-1017" | "ergo-1.0" | "ergo-1.0-abliterated" | "fugu-max" | "fugu-ultra" | "fugu-ultra-v2.0" | "gemini-3-flash-preview" | "gemini-3.1-flash-lite" | "gemini-3.1-pro-preview" | "gemini-3.5-flash" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.7-flash" | "gemini-3.8-flash" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-hydrogen" | "gemini-4-neon" | "gemini-pro-latest" | "gemma-4-26b-a4b-it" | "gemma-4-31b-it" | "glm-4-32b-0414-128k" | "glm-4.5" | "glm-4.5-air" | "glm-4.5-airx" | "glm-4.5-x" | "glm-4.5v" | "glm-4.6" | "glm-4.6v" | "glm-4.6v-flashx" | "glm-4.7" | "glm-4.7-flashx" | "glm-5" | "glm-5-turbo" | "glm-5.1" | "glm-5.2" | "glm-5.2-fast" | "glm-5.3" | "glm-5.3-fast" | "glm-5.3-flash" | "glm-5.3-flash-cybersecurity" | "glm-5.3-flashx" | "glm-5.3-prime" | "glm-5.4" | "glm-5v-turbo" | "gpt-4.1" | "gpt-4.1-mini" | "gpt-4.1-nano" | "gpt-4o" | "gpt-4o-mini" | "gpt-4o-mini-transcribe" | "gpt-4o-transcribe" | "gpt-5" | "gpt-5-mini" | "gpt-5-nano" | "gpt-5-pro" | "gpt-5.1" | "gpt-5.1-codex" | "gpt-5.1-codex-mini" | "gpt-5.2" | "gpt-5.2-codex" | "gpt-5.2-pro" | "gpt-5.3-codex" | "gpt-5.4" | "gpt-5.4-mini" | "gpt-5.4-nano" | "gpt-5.4-pro" | "gpt-5.5" | "gpt-5.5-pro" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-sol" | "gpt-live-transcribe" | "gpt-oss-120b" | "gpt-oss-20b" | "gpt-transcribe" | "grok-4" | "grok-4-1-fast-reasoning" | "grok-4-20-beta-0309-non-reasoning" | "grok-4-20-beta-0309-reasoning" | "grok-4-20-non-reasoning" | "grok-4-20-reasoning" | "grok-4-3" | "grok-4-5" | "grok-4-6" | "grok-4-7" | "hy-mt2-plus" | "hy3" | "hy4" | "hy4-flash" | "hy4-preview" | "inkling-2-mini" | "kimi-k2" | "kimi-k2.5" | "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k2.7-code-highspeed" | "kimi-k2.8-preview" | "kimi-k3" | "kimi-k3-fast" | "kimi-k3.1-pro" | "kimi-k3.1-pro-abliterated" | "kimi-k3.1-pro-highspeed" | "kimi-k3.1-pro-prime" | "kolibri-1" | "ling-3.0-flash" | "ling-3.0-flash-vl" | "ling-3.1-flash" | "mimo-v2.6-flash" | "mimo-v2.6-pro" | "mimo-v2.6-pro-ultraspeed" | "minimax-m2" | "minimax-m2.1" | "minimax-m2.1-lightning" | "minimax-m2.5" | "minimax-m2.5-highspeed" | "minimax-m2.7" | "minimax-m2.7-highspeed" | "minimax-m3" | "minimax-m3.1-flash" | "ministral-14b-2512" | "ministral-3b-2512" | "ministral-8b-2512" | "mistral-large-2512" | "mistral-large-4" | "mistral-large-latest" | "mistral-medium-3-5" | "mistral-small-2506" | "mistral-small-2603" | "muse-ember-1.0" | "muse-glimmer-30b" | "muse-spark-1.1" | "muse-spark-1.2" | "muse-spark-1.2-contributor" | "muse-spark-1.3" | "muse-spark-1.3-contributor" | "muse-spark-open" | "muse-wonder-1.0" | "nemotron-3-ultra-550b" | "o3" | "pixtral-large-2502" | "qwen-flash" | "qwen-max" | "qwen-plus" | "qwen-plus-latest" | "qwen3-14b" | "qwen3-30b-a3b" | "qwen3-32b" | "qwen3-coder-flash" | "qwen3-vl-235b-a22b-instruct" | "qwen3-vl-30b-a3b-instruct" | "qwen3-vl-plus" | "qwen3.5-122b-a10b" | "qwen3.5-27b" | "qwen3.5-35b-a3b" | "qwen3.5-9b" | "qwen3.6-27b" | "qwen3.6-35b-a3b" | "qwen3.6-flash" | "qwen3.6-plus" | "qwen3.7-flash" | "qwen3.7-max" | "qwen3.7-plus" | "qwen3.8-2.4t-a95b" | "qwen3.8-27b" | "qwen3.8-flash" | "qwen3.8-max" | "qwen3.8-omni-flash" | "qwen35-397b-a17b" | "qwen4-35b-a3b" | "qwen4-max" | "reka-edge-2603" | "sakana-namazu" | "seed-2-0-code-preview-260328" | "seed-2-0-lite-260428" | "seed-2-0-mini-260428" | "seed-2-0-pro-260328" | "sonar" | "step-3.7-flash" | "step-5" | "step-5-preview";
 export type LlmgatewayImageModelId = never;
 export type LlmgatewayAudioModelId = never;
 export type LlmgatewayVideoModelId = never;

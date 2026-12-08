@@ -69,6 +69,11 @@ export const MODELS = [
   "alibaba/happywan/reference-to-video",
   "alibaba/happywan/video-edit",
   "alibaba/happywan/video-extend",
+  "alibaba/happywan-prime/text-to-video",
+  "alibaba/happywan-prime/image-to-video",
+  "alibaba/happywan-prime/reference-to-video",
+  "alibaba/happywan-prime/video-edit",
+  "alibaba/happywan-prime/video-extend",
 ] as const;
 
 /**
@@ -432,6 +437,32 @@ export const ATLASCLOUD_VIDEO_MODEL_PARAMS = {
     extras: HAPPYWAN_EXTRAS,
   },
   "alibaba/happywan/video-extend": {
+    resolutions: HAPPYWAN_TIERS,
+    ratios: NO_RATIOS,
+    extras: HAPPYWAN_EXTRAS,
+  },
+  "alibaba/happywan-prime/text-to-video": {
+    resolutions: HAPPYWAN_TIERS,
+    ratios: RATIOS,
+    extras: HAPPYWAN_EXTRAS,
+  },
+  "alibaba/happywan-prime/image-to-video": {
+    resolutions: HAPPYWAN_TIERS,
+    ratios: RATIOS,
+    extras: HAPPYWAN_EXTRAS,
+  },
+  "alibaba/happywan-prime/reference-to-video": {
+    resolutions: HAPPYWAN_TIERS,
+    ratios: RATIOS,
+    extras: HAPPYWAN_EXTRAS,
+  },
+  "alibaba/happywan-prime/video-edit": {
+    durations: [],
+    resolutions: HAPPYWAN_TIERS,
+    ratios: NO_RATIOS,
+    extras: HAPPYWAN_EXTRAS,
+  },
+  "alibaba/happywan-prime/video-extend": {
     resolutions: HAPPYWAN_TIERS,
     ratios: NO_RATIOS,
     extras: HAPPYWAN_EXTRAS,

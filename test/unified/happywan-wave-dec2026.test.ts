@@ -91,7 +91,8 @@ describe("December 7, 2026 HappyWan and catalog wave", () => {
       },
     });
     expect(wire.ok).toBe(true);
-    if (wire.ok) expect(wire.estimate.costUSD).toBeCloseTo(15 * 0.156, 6);
+    // Revana dropped wan-4-preview 720p from $0.156/s to $0.073/s (15 × 0.073 = 1.095 → $1.10 rounded up to the cent).
+    if (wire.ok) expect(wire.estimate.costUSD).toBeCloseTo(1.1, 6);
 
     const unified = video.safe({
       model: "revana/wan-4-preview",
@@ -113,7 +114,7 @@ describe("December 7, 2026 HappyWan and catalog wave", () => {
     for (const model of [
       "alibaba/glm-5.4",
       "novita-ai/qwen/qwen4-35b-a3b",
-      "vercel/stealth/tinsel-alpha",
+      "vercel/meta/muse-ember-1.1",
     ] as const) {
       const outcome = chat.safe({
         model,

@@ -1,5 +1,11 @@
 import { z } from "zod";
-import type { GenerateContentBody } from "../google/wire";
+import type {
+  GenerateContentBody,
+  GoogleGenerationConfig,
+  GoogleImageConfig,
+  GoogleImageSize,
+  GoogleImageSizeEnumName,
+} from "../google/wire";
 import type { GoogleVertexTextModelId } from "../../catalog/google-vertex.gen";
 
 // ---------------------------------------------------------------------------
@@ -22,6 +28,38 @@ import type { GoogleVertexTextModelId } from "../../catalog/google-vertex.gen";
 // toolConfig, safetySettings, generationConfig, cachedContent, labels).
 // ---------------------------------------------------------------------------
 
+/** Vertex AI `ImageConfig.imageOutputOptions` (e.g. `{ mimeType: "image/png" }`). */
+export interface VertexImageOutputOptions {
+  mimeType?: string;
+  compressionQuality?: number;
+}
+
+/**
+ * Vertex AI `ImageConfig` — extends Gemini API's `ImageConfig` with Vertex-only
+ * output options (`outputMimeType`, `outputCompressionQuality`, `imageOutputOptions`,
+ * `prominentPeople`) and custom `WxH` `imageSize` strings (e.g. `"1536x768"`).
+ * Source: https://docs.cloud.google.com/gemini/platform/models/capabilities/image-generation
+ * and https://docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images
+ * (retrieved 2026-12-08).
+ */
+export interface VertexImageConfig
+  extends Omit<
+    GoogleImageConfig,
+    "imageSize" | "outputMimeType" | "outputCompressionQuality" | "imageOutputOptions" | "prominentPeople"
+  > {
+  /** Standard preset (`"1K"`–`"8K"`, `IMAGE_SIZE_*`) or Vertex custom `"WxH"` (e.g. `"1536x768"`). */
+  imageSize?: GoogleImageSize | GoogleImageSizeEnumName | (string & {});
+  outputMimeType?: string;
+  outputCompressionQuality?: number;
+  imageOutputOptions?: VertexImageOutputOptions;
+  prominentPeople?: string;
+}
+
+/** Vertex AI `GenerationConfig` with Vertex-extended `imageConfig`. */
+export interface VertexGenerationConfig extends Omit<GoogleGenerationConfig, "imageConfig"> {
+  imageConfig?: VertexImageConfig;
+}
+
 /**
  * Raw Vertex wire body plus `model`. On the wire the model id lives ONLY in
  * the URL path — the validated output strips `model` from the enumerable
@@ -33,8 +71,9 @@ import type { GoogleVertexTextModelId } from "../../catalog/google-vertex.gen";
  * ("projects/{p}/locations/{l}/cachedContents/{id}").
  */
 export interface VertexGenerateContentBody
-  extends Omit<GenerateContentBody, "model" | "store" | "serviceTier"> {
-  model: GoogleVertexTextModelId | (string & {});
+  extends Omit<GenerateContentBody, "model" | "store" | "serviceTier" | "generationConfig"> {
+  model: GoogleVertexTextModelId | "gemini-nano-banana-3" | (string & {});
+  generationConfig?: VertexGenerationConfig;
   /** User-defined metadata labels to break down billed charges (Vertex-only). */
   labels?: Record<string, string>;
 }
@@ -87,6 +126,7 @@ const partSchema = z.looseObject({
     .optional(),
   thought: z.boolean().optional(),
   thoughtSignature: z.string().optional(),
+  imageMetadata: z.looseObject({ referenceType: z.string().optional() }).optional(),
 });
 
 const contentSchema = z.looseObject({
@@ -118,6 +158,19 @@ const generationConfigSchema = z.looseObject({
     })
     .optional(),
   mediaResolution: z.string().optional(),
+  imageConfig: z
+    .looseObject({
+      aspectRatio: z.string().optional(),
+      imageSize: z.string().optional(),
+      background: z.string().optional(),
+      task: z.string().optional(),
+      personGeneration: z.string().optional(),
+      outputMimeType: z.string().optional(),
+      outputCompressionQuality: z.number().optional(),
+      imageOutputOptions: z.looseObject({}).optional(),
+      prominentPeople: z.string().optional(),
+    })
+    .optional(),
 });
 
 /** Loose top-level schema for the Vertex generateContent wire body. */

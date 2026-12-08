@@ -76,14 +76,6 @@
         "unit": "per_second",
         "usd": 0.05
       },
-      "route_prices": {
-        "*": [
-          [
-            0.05,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "video_to_video"
       ]
@@ -1078,18 +1070,6 @@
         "unit": "per_1k_chars",
         "usd": 0.21
       },
-      "route_prices": {
-        "*": [
-          [
-            0.21,
-            0
-          ],
-          [
-            0.21,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_speech"
       ]
@@ -1485,18 +1465,6 @@
       "price": {
         "unit": "per_1k_chars",
         "usd": 0.21
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.21,
-            0
-          ],
-          [
-            0.21,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_speech"
@@ -2065,18 +2033,6 @@
         "unit": "per_1k_chars",
         "usd": 0.21
       },
-      "route_prices": {
-        "*": [
-          [
-            0.21,
-            0
-          ],
-          [
-            0.21,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_speech"
       ]
@@ -2473,14 +2429,6 @@
       "price": {
         "unit": "per_1k_chars",
         "usd": 0.21
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.21,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_speech"
@@ -2883,14 +2831,6 @@
         "unit": "per_second",
         "usd": 0.003
       },
-      "route_prices": {
-        "*": [
-          [
-            0.004,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "speech_to_speech"
       ]
@@ -2947,20 +2887,13 @@
       "name": "FlowMusic",
       "object": "model",
       "options": {
+        "max_lyrics": 3000,
         "max_prompt": 3000,
         "outputs_per_job": 1
       },
       "price": {
         "unit": "per_job",
         "usd": 0.07
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.07,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_music"
@@ -3084,32 +3017,6 @@
           "3MP": 0.15,
           "4MP": 0.2
         }
-      },
-      "route_prices": {
-        "1MP": [
-          [
-            0.05,
-            0
-          ]
-        ],
-        "2MP": [
-          [
-            0.1,
-            0
-          ]
-        ],
-        "3MP": [
-          [
-            0.15,
-            0
-          ]
-        ],
-        "4MP": [
-          [
-            0.2,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -3235,32 +3142,6 @@
           "4MP": 0.16
         }
       },
-      "route_prices": {
-        "1MP": [
-          [
-            0.07,
-            0
-          ]
-        ],
-        "2MP": [
-          [
-            0.1,
-            0
-          ]
-        ],
-        "3MP": [
-          [
-            0.13,
-            0
-          ]
-        ],
-        "4MP": [
-          [
-            0.16,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -3385,40 +3266,6 @@
           "4MP": 0.08
         }
       },
-      "route_prices": {
-        "1MP": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "2MP": [
-          [
-            0.05,
-            0
-          ],
-          [
-            0.05,
-            0
-          ]
-        ],
-        "3MP": [
-          [
-            0.06,
-            0
-          ]
-        ],
-        "4MP": [
-          [
-            0.08,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -3516,38 +3363,6 @@
           "4K": 0.61,
           "768SQ": 0.05
         }
-      },
-      "route_prices": {
-        "1.5K": [
-          [
-            0.07,
-            0
-          ]
-        ],
-        "1K": [
-          [
-            0.05,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.1,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.61,
-            0
-          ]
-        ],
-        "768SQ": [
-          [
-            0.05,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -3685,50 +3500,6 @@
           "768SQ": 0.01
         }
       },
-      "route_prices": {
-        "1.5K": [
-          [
-            0.02,
-            0
-          ]
-        ],
-        "1K": [
-          [
-            0.01,
-            0
-          ],
-          [
-            0.02,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.03,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "768SQ": [
-          [
-            0.01,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -3742,7 +3513,7 @@
         "first_last_frame": false,
         "image_input": true,
         "reference_images": false,
-        "seed": true,
+        "seed": false,
         "upscale": false,
         "video_input": false
       },
@@ -3752,10 +3523,7 @@
         "max_input_audios": 0,
         "max_input_images": 0,
         "max_input_videos": 0,
-        "seed": {
-          "max": 4294967295,
-          "min": 0
-        }
+        "seed": null
       },
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3791,12 +3559,6 @@
             "maxLength": 20,
             "minLength": 1,
             "type": "string"
-          },
-          "seed": {
-            "description": "Same seed + same input gives a similar result on the same route",
-            "maximum": 4294967295,
-            "minimum": 0,
-            "type": "integer"
           }
         },
         "type": "object"
@@ -3828,30 +3590,6 @@
           "v2v-fhd": 0.53,
           "v2v-hd": 0.41
         }
-      },
-      "route_prices": {
-        "draft": [
-          [
-            0.06,
-            0
-          ],
-          [
-            0.06,
-            0
-          ]
-        ],
-        "fhd": [
-          [
-            0.29,
-            0
-          ]
-        ],
-        "hd": [
-          [
-            0.17,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -3951,18 +3689,6 @@
         "unit": "per_image",
         "usd": 0.07
       },
-      "route_prices": {
-        "*": [
-          [
-            0.07,
-            0
-          ],
-          [
-            0.07,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -4060,18 +3786,6 @@
       "price": {
         "unit": "per_image",
         "usd": 0.04
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -4549,38 +4263,6 @@
           "720p": 0.1
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.1,
-            0
-          ],
-          [
-            0.1,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.23,
-            0
-          ],
-          [
-            0.23,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.1,
-            0
-          ],
-          [
-            0.1,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -4737,48 +4419,6 @@
           "4K": 0.035,
           "720p": 0.035
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.035,
-            0.18
-          ],
-          [
-            0.08,
-            0
-          ]
-        ],
-        "360p": [
-          [
-            0.025,
-            0.1
-          ],
-          [
-            0.075,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.035,
-            0.78
-          ],
-          [
-            0.23,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.035,
-            0.18
-          ],
-          [
-            0.08,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -4955,44 +4595,6 @@
           "720p": 0.072
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.11,
-            0
-          ],
-          [
-            0.11,
-            0
-          ]
-        ],
-        "360p": [
-          [
-            0.024,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.218,
-            0
-          ],
-          [
-            0.218,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.072,
-            0
-          ],
-          [
-            0.072,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -5088,14 +4690,6 @@
       "price": {
         "unit": "per_second",
         "usd": 0.11
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.11,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -5419,14 +5013,6 @@
       "price": {
         "unit": "per_image",
         "usd": 0.04
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.04,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -6140,86 +5726,6 @@
           "3:2-medium": 0.03
         }
       },
-      "route_prices": {
-        "1:1-high": [
-          [
-            0.11,
-            0
-          ],
-          [
-            0.11,
-            0
-          ]
-        ],
-        "1:1-low": [
-          [
-            0.01,
-            0
-          ]
-        ],
-        "1:1-medium": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ]
-        ],
-        "2:3-high": [
-          [
-            0.14,
-            0
-          ],
-          [
-            0.14,
-            0
-          ]
-        ],
-        "2:3-low": [
-          [
-            0.02,
-            0
-          ]
-        ],
-        "2:3-medium": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "3:2-high": [
-          [
-            0.14,
-            0
-          ],
-          [
-            0.14,
-            0
-          ]
-        ],
-        "3:2-low": [
-          [
-            0.02,
-            0
-          ]
-        ],
-        "3:2-medium": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -6338,54 +5844,6 @@
           "2K": 0.03,
           "4K": 0.03
         }
-      },
-      "route_prices": {
-        "1K": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ],
-          [
-            0.06,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ],
-          [
-            0.09,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -6506,50 +5964,6 @@
           "4K": 0.03
         }
       },
-      "route_prices": {
-        "1K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.02,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.04,
-            0
-          ],
-          [
-            0.06,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.05,
-            0
-          ],
-          [
-            0.09,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -6669,50 +6083,6 @@
           "4K": 0.03
         }
       },
-      "route_prices": {
-        "1K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.02,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.04,
-            0
-          ],
-          [
-            0.06,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.05,
-            0
-          ],
-          [
-            0.09,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -6829,28 +6199,6 @@
           "2K": 0.02
         }
       },
-      "route_prices": {
-        "1K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.02,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -6966,28 +6314,6 @@
           "1K": 0.02,
           "2K": 0.02
         }
-      },
-      "route_prices": {
-        "1K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.02,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -7280,24 +6606,6 @@
           "2K": 0.02
         }
       },
-      "route_prices": {
-        "1K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.03,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.02,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -7431,26 +6739,6 @@
           "2K": 0.02
         }
       },
-      "route_prices": {
-        "1.5K": [
-          [
-            0.02,
-            0
-          ]
-        ],
-        "1K": [
-          [
-            0.02,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.02,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -7539,20 +6827,6 @@
           "1K": 0.05,
           "2K": 0.07
         }
-      },
-      "route_prices": {
-        "1K": [
-          [
-            0.05,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.07,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -7668,34 +6942,6 @@
           "480p": 0.02,
           "720p": 0.03
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.05,
-            0
-          ]
-        ],
-        "480p": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.0383,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.0533,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -7826,38 +7072,6 @@
           "720p": 0.07
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.13,
-            0
-          ],
-          [
-            0.182,
-            0
-          ]
-        ],
-        "480p": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.06,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.07,
-            0
-          ],
-          [
-            0.104,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -7969,20 +7183,6 @@
           "720p": 0.03
         }
       },
-      "route_prices": {
-        "480p": [
-          [
-            0.02,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.03,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video"
@@ -8076,34 +7276,6 @@
           "768p": 0.04
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.09,
-            0
-          ]
-        ],
-        "512p": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.02,
-            0
-          ]
-        ],
-        "768p": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -8181,14 +7353,6 @@
       "price": {
         "unit": "per_second",
         "usd": 0.06
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.06,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -8274,20 +7438,6 @@
           "768p": 0.04
         }
       },
-      "route_prices": {
-        "512p": [
-          [
-            0.02,
-            0
-          ]
-        ],
-        "768p": [
-          [
-            0.04,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video"
@@ -8371,20 +7521,6 @@
           "1080p": 0.09,
           "768p": 0.06
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.09,
-            0
-          ]
-        ],
-        "768p": [
-          [
-            0.06,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -8470,20 +7606,6 @@
           "768p": 0.04
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.06,
-            0
-          ]
-        ],
-        "768p": [
-          [
-            0.04,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "image_to_video"
       ]
@@ -8566,20 +7688,6 @@
           "1080p": 0.06,
           "768p": 0.04
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.06,
-            0
-          ]
-        ],
-        "768p": [
-          [
-            0.04,
-            0
-          ]
-        ]
       },
       "tasks": [
         "image_to_video"
@@ -8706,28 +7814,6 @@
           "720p": 0.17
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.29,
-            0
-          ],
-          [
-            0.29,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.17,
-            0
-          ],
-          [
-            0.17,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -8851,32 +7937,177 @@
           "720p": 0.15
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.19,
-            0
-          ],
-          [
-            0.19,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.15,
-            0
-          ],
-          [
-            0.15,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
         "reference_to_video"
+      ]
+    },
+    {
+      "capabilities": {
+        "audio_input": false,
+        "audio_output": true,
+        "edit": true,
+        "first_last_frame": true,
+        "image_input": true,
+        "reference_images": true,
+        "seed": false,
+        "upscale": false,
+        "video_input": true
+      },
+      "id": "happywan-prime",
+      "input_limits": {
+        "audio_field": null,
+        "max_input_audios": 0,
+        "max_input_images": 50,
+        "max_input_videos": 10,
+        "reference_videos": {
+          "field": "video_urls",
+          "max_files": 10,
+          "max_seconds": 45,
+          "min_seconds": 2,
+          "total_seconds": 45
+        },
+        "seed": null,
+        "source_video": {
+          "field": "video_url",
+          "max_files": 1,
+          "max_seconds": 30,
+          "min_seconds": 2,
+          "total_seconds": 30
+        }
+      },
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "aspect_ratio": {
+            "enum": [
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "adaptive"
+            ],
+            "maxLength": 12,
+            "minLength": 1,
+            "type": "string"
+          },
+          "audio": {
+            "description": "Make sound with the video",
+            "type": "boolean"
+          },
+          "duration": {
+            "maximum": 45,
+            "minimum": 2,
+            "type": "integer"
+          },
+          "end_image_url": {
+            "description": "Last frame, with image_url",
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "image_url": {
+            "description": "First frame (or the picture to edit / upscale): a public https URL",
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "image_urls": {
+            "description": "Reference pictures (or pictures to edit)",
+            "items": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "type": "array"
+          },
+          "prompt": {
+            "maxLength": 30000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "resolution": {
+            "default": "720p",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "maxLength": 20,
+            "minLength": 1,
+            "type": "string"
+          },
+          "video_url": {
+            "description": "The clip to edit, reframe, upscale or extend",
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "video_urls": {
+            "description": "Reference clips to follow (look, motion, camera); not edited",
+            "items": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "kind": "video",
+      "maker": "Alibaba",
+      "name": "HappyWan Prime (Wan 4)",
+      "object": "model",
+      "options": {
+        "aspect_ratios": [
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16",
+          "adaptive"
+        ],
+        "audio": true,
+        "default_resolution": "720p",
+        "durations": {
+          "max": 45,
+          "min": 2
+        },
+        "max_input_images": 50,
+        "max_prompt": 20000,
+        "resolutions": [
+          "480p",
+          "720p",
+          "1080p"
+        ]
+      },
+      "price": {
+        "unit": "per_second",
+        "usd": {
+          "1080p": 0.309,
+          "1080p+video_input": 0.248,
+          "480p": 0.078,
+          "480p+video_input": 0.062,
+          "720p": 0.155,
+          "720p+video_input": 0.124
+        }
+      },
+      "tasks": [
+        "text_to_video",
+        "image_to_video",
+        "first_last_frame",
+        "reference_to_video",
+        "video_to_video"
       ]
     },
     {
@@ -9011,26 +8242,6 @@
           "4K": 0.04
         }
       },
-      "route_prices": {
-        "1K": [
-          [
-            0.03,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.03,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.04,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -9122,26 +8333,6 @@
           "turbo": 0.08
         }
       },
-      "route_prices": {
-        "balanced": [
-          [
-            0.12,
-            0
-          ]
-        ],
-        "quality": [
-          [
-            0.15,
-            0
-          ]
-        ],
-        "turbo": [
-          [
-            0.08,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "image_to_image"
       ]
@@ -9232,26 +8423,6 @@
           "turbo": 0.03
         }
       },
-      "route_prices": {
-        "balanced": [
-          [
-            0.05,
-            0
-          ]
-        ],
-        "quality": [
-          [
-            0.07,
-            0
-          ]
-        ],
-        "turbo": [
-          [
-            0.03,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -9327,18 +8498,6 @@
         "unit": "per_image",
         "usd": 0.05
       },
-      "route_prices": {
-        "*": [
-          [
-            0.05,
-            0
-          ],
-          [
-            0.05,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image"
       ]
@@ -9394,14 +8553,6 @@
         "unit": "per_image",
         "usd": 0.03
       },
-      "route_prices": {
-        "*": [
-          [
-            0.03,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image"
       ]
@@ -9456,14 +8607,6 @@
       "price": {
         "unit": "per_image",
         "usd": 0.08
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.08,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image"
@@ -9683,14 +8826,6 @@
           "standard": 0.32
         }
       },
-      "route_prices": {
-        "standard": [
-          [
-            0.32,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video"
@@ -9758,14 +8893,6 @@
         "usd": {
           "standard": 0.11
         }
-      },
-      "route_prices": {
-        "standard": [
-          [
-            0.11,
-            0
-          ]
-        ]
       },
       "tasks": [
         "image_to_video"
@@ -9846,14 +8973,6 @@
         "usd": {
           "720p": 0.07
         }
-      },
-      "route_prices": {
-        "720p": [
-          [
-            0.07,
-            0
-          ]
-        ]
       },
       "tasks": [
         "image_to_video"
@@ -9939,14 +9058,6 @@
           "standard": 0.08
         }
       },
-      "route_prices": {
-        "standard": [
-          [
-            0.08,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video"
@@ -10024,20 +9135,6 @@
           "1080p": 0.12,
           "720p": 0.08
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.12,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.08,
-            0
-          ]
-        ]
       },
       "tasks": [
         "video_to_video"
@@ -10149,34 +9246,6 @@
           "1080p+audio+voice": 0.19
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.08,
-            0
-          ],
-          [
-            0.08,
-            0
-          ]
-        ],
-        "1080p+audio": [
-          [
-            0.16,
-            0
-          ],
-          [
-            0.16,
-            0
-          ]
-        ],
-        "1080p+audio+voice": [
-          [
-            0.19,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -10274,14 +9343,6 @@
       "price": {
         "unit": "per_second",
         "usd": 0.05
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.05,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -10398,64 +9459,6 @@
           "720p+audio": 0.13
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.12,
-            0
-          ],
-          [
-            0.12,
-            0
-          ]
-        ],
-        "1080p+audio": [
-          [
-            0.17,
-            0
-          ],
-          [
-            0.17,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.42,
-            0
-          ],
-          [
-            0.42,
-            0
-          ]
-        ],
-        "4K+audio": [
-          [
-            0.42,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.09,
-            0
-          ],
-          [
-            0.09,
-            0
-          ]
-        ],
-        "720p+audio": [
-          [
-            0.13,
-            0
-          ],
-          [
-            0.13,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -10534,20 +9537,6 @@
           "1080p": 0.18,
           "720p": 0.13
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.18,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.13,
-            0
-          ]
-        ]
       },
       "tasks": [
         "video_to_video"
@@ -10689,70 +9678,6 @@
           "720p+video_input": 0.13
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.12,
-            0
-          ],
-          [
-            0.12,
-            0
-          ]
-        ],
-        "1080p+audio": [
-          [
-            0.14,
-            0
-          ],
-          [
-            0.14,
-            0
-          ]
-        ],
-        "1080p+video_input": [
-          [
-            0.17,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.48,
-            0
-          ],
-          [
-            0.48,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.09,
-            0
-          ],
-          [
-            0.09,
-            0
-          ]
-        ],
-        "720p+audio": [
-          [
-            0.13,
-            0
-          ],
-          [
-            0.13,
-            0
-          ]
-        ],
-        "720p+video_input": [
-          [
-            0.13,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -10852,28 +9777,6 @@
           "1080p": 0.16,
           "720p": 0.13
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.16,
-            0
-          ],
-          [
-            0.16,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.13,
-            0
-          ],
-          [
-            0.13,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -11063,54 +9966,6 @@
           "720p+video_input": 0.08
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.2,
-            0
-          ],
-          [
-            0.2,
-            0
-          ],
-          [
-            0.2,
-            0
-          ]
-        ],
-        "1080p+video_input": [
-          [
-            0.12,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.62,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.136,
-            0
-          ],
-          [
-            0.136,
-            0
-          ],
-          [
-            0.136,
-            0
-          ]
-        ],
-        "720p+video_input": [
-          [
-            0.08,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -11230,18 +10085,6 @@
           "720p": 0.1
         }
       },
-      "route_prices": {
-        "720p": [
-          [
-            0.1,
-            0
-          ],
-          [
-            0.1,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -11316,6 +10159,7 @@
           }
         },
         "required": [
+          "image_url",
           "audio_url"
         ],
         "type": "object"
@@ -11338,18 +10182,6 @@
       "price": {
         "unit": "per_second",
         "usd": 0.13
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.13,
-            0
-          ],
-          [
-            0.13,
-            0
-          ]
-        ]
       },
       "tasks": [
         "image_to_video"
@@ -11423,6 +10255,7 @@
           }
         },
         "required": [
+          "image_url",
           "audio_url"
         ],
         "type": "object"
@@ -11445,18 +10278,6 @@
       "price": {
         "unit": "per_second",
         "usd": 0.07
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.07,
-            0
-          ],
-          [
-            0.07,
-            0
-          ]
-        ]
       },
       "tasks": [
         "image_to_video"
@@ -11548,34 +10369,6 @@
           "4K": 0.11,
           "8K": 0.18
         }
-      },
-      "route_prices": {
-        "2K": [
-          [
-            0.08,
-            0
-          ],
-          [
-            0.08,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.11,
-            0
-          ],
-          [
-            0.11,
-            0
-          ]
-        ],
-        "8K": [
-          [
-            0.18,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -11679,44 +10472,6 @@
           "short": 0.24,
           "short_2k": 0.28
         }
-      },
-      "route_prices": {
-        "long": [
-          [
-            0.77,
-            0
-          ]
-        ],
-        "long_2k": [
-          [
-            0.85,
-            0
-          ]
-        ],
-        "medium": [
-          [
-            0.47,
-            0
-          ]
-        ],
-        "medium_2k": [
-          [
-            0.54,
-            0
-          ]
-        ],
-        "short": [
-          [
-            0.24,
-            0
-          ]
-        ],
-        "short_2k": [
-          [
-            0.28,
-            0
-          ]
-        ]
       },
       "tasks": [
         "image_to_image"
@@ -11829,20 +10584,6 @@
           "720p": 0.09
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.12,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.09,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -11918,20 +10659,6 @@
           "2K": 0.59
         }
       },
-      "route_prices": {
-        "1K": [
-          [
-            0.54,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.59,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image"
       ]
@@ -11958,9 +10685,9 @@
         "source_audio": {
           "field": "audio_url",
           "max_files": 1,
-          "max_seconds": 30,
-          "min_seconds": 2,
-          "total_seconds": 30
+          "max_seconds": 180,
+          "min_seconds": 1,
+          "total_seconds": 180
         }
       },
       "input_schema": {
@@ -12005,6 +10732,7 @@
           }
         },
         "required": [
+          "image_url",
           "audio_url"
         ],
         "type": "object"
@@ -12032,20 +10760,6 @@
           "480p": 0.04,
           "720p": 0.08
         }
-      },
-      "route_prices": {
-        "480p": [
-          [
-            0.04,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.08,
-            0
-          ]
-        ]
       },
       "tasks": [
         "image_to_video"
@@ -12169,20 +10883,6 @@
           "720p": 0.12
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.18,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.12,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -12300,20 +11000,6 @@
           "1080p": 0.23,
           "720p": 0.16
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.23,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.16,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -12490,18 +11176,6 @@
           "1080p+video_input": 0.11
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.076,
-            0
-          ],
-          [
-            0.076,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -12593,20 +11267,6 @@
           "2K": 0.09
         }
       },
-      "route_prices": {
-        "1K": [
-          [
-            0.04,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.09,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -12695,20 +11355,6 @@
           "1K": 0.02,
           "2K": 0.05
         }
-      },
-      "route_prices": {
-        "1K": [
-          [
-            0.02,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.05,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -12799,20 +11445,6 @@
           "2K": 0.14
         }
       },
-      "route_prices": {
-        "1K": [
-          [
-            0.04,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.14,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -12901,20 +11533,6 @@
           "1K": 0.02,
           "2K": 0.05
         }
-      },
-      "route_prices": {
-        "1K": [
-          [
-            0.02,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.05,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -13006,26 +11624,6 @@
           "relax": 0.06,
           "turbo": 0.13
         }
-      },
-      "route_prices": {
-        "fast": [
-          [
-            0.07,
-            0
-          ]
-        ],
-        "relax": [
-          [
-            0.06,
-            0
-          ]
-        ],
-        "turbo": [
-          [
-            0.13,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -13190,36 +11788,6 @@
           "768p+video_input": 0.05
         }
       },
-      "route_prices": {
-        "2K": [
-          [
-            0.08,
-            0
-          ],
-          [
-            0.08,
-            0
-          ],
-          [
-            0.086,
-            0
-          ]
-        ],
-        "768p": [
-          [
-            0.05,
-            0
-          ],
-          [
-            0.05,
-            0
-          ],
-          [
-            0.054,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -13314,38 +11882,6 @@
           "2K": 0.02,
           "4K": 0.04
         }
-      },
-      "route_prices": {
-        "1K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.09,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -13478,20 +12014,6 @@
           "768p": 0.05
         }
       },
-      "route_prices": {
-        "480p": [
-          [
-            0.03,
-            0
-          ]
-        ],
-        "768p": [
-          [
-            0.05,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -13613,26 +12135,6 @@
           "768p": 0.08
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.16,
-            0
-          ]
-        ],
-        "480p": [
-          [
-            0.05,
-            0
-          ]
-        ],
-        "768p": [
-          [
-            0.08,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -13699,14 +12201,6 @@
         "usd": {
           "2K": 0.045
         }
-      },
-      "route_prices": {
-        "2K": [
-          [
-            0.046,
-            0
-          ]
-        ]
       },
       "tasks": [
         "upscale"
@@ -13866,14 +12360,6 @@
         "unit": "per_image",
         "usd": 0.01
       },
-      "route_prices": {
-        "*": [
-          [
-            0.01,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -13988,14 +12474,6 @@
           "720p": 0.01
         }
       },
-      "route_prices": {
-        "720p": [
-          [
-            0.01,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "reference_to_video"
@@ -14066,18 +12544,6 @@
       "price": {
         "unit": "per_image",
         "usd": 0.03
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -14211,68 +12677,6 @@
           "4K": 0.04
         }
       },
-      "route_prices": {
-        "0.5K": [
-          [
-            0.07,
-            0
-          ]
-        ],
-        "1K": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ],
-          [
-            0.05,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ],
-          [
-            0.07,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ],
-          [
-            0.1,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -14387,22 +12791,6 @@
         "usd": {
           "1K": 0.02
         }
-      },
-      "route_prices": {
-        "1K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -14533,62 +12921,6 @@
           "4K": 0.04
         }
       },
-      "route_prices": {
-        "1K": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ],
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ],
-          [
-            0.06,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -14710,62 +13042,6 @@
           "4K": 0.08
         }
       },
-      "route_prices": {
-        "1K": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ],
-          [
-            0.1,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ],
-          [
-            0.1,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.08,
-            0
-          ],
-          [
-            0.08,
-            0
-          ],
-          [
-            0.08,
-            0
-          ],
-          [
-            0.12,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -14824,78 +13100,6 @@
           "720p": 0.17
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.36,
-            0
-          ],
-          [
-            0.36,
-            0
-          ],
-          [
-            0.36,
-            0
-          ],
-          [
-            0.36,
-            0
-          ],
-          [
-            0.449,
-            0
-          ]
-        ],
-        "480p": [
-          [
-            0.08,
-            0
-          ],
-          [
-            0.08,
-            0
-          ],
-          [
-            0.08,
-            0
-          ],
-          [
-            0.08,
-            0
-          ],
-          [
-            0.098,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.17,
-            0
-          ],
-          [
-            0.17,
-            0
-          ],
-          [
-            0.17,
-            0
-          ],
-          [
-            0.17,
-            0
-          ],
-          [
-            0.17,
-            0
-          ],
-          [
-            0.192,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "video_to_video"
       ]
@@ -14952,38 +13156,6 @@
           "480p": 0.065,
           "720p": 0.095
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.165,
-            0
-          ],
-          [
-            0.165,
-            0
-          ]
-        ],
-        "480p": [
-          [
-            0.065,
-            0
-          ],
-          [
-            0.065,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.095,
-            0
-          ],
-          [
-            0.095,
-            0
-          ]
-        ]
       },
       "tasks": [
         "video_to_video"
@@ -15173,6 +13345,7 @@
           }
         },
         "required": [
+          "image_url",
           "audio_url"
         ],
         "type": "object"
@@ -15188,14 +13361,6 @@
       "price": {
         "unit": "per_second",
         "usd": 0.17
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.17,
-            0
-          ]
-        ]
       },
       "tasks": [
         "image_to_video"
@@ -15223,9 +13388,9 @@
         "source_audio": {
           "field": "audio_url",
           "max_files": 1,
-          "max_seconds": 30,
+          "max_seconds": 300,
           "min_seconds": 4,
-          "total_seconds": 30
+          "total_seconds": 300
         }
       },
       "input_schema": {
@@ -15255,6 +13420,7 @@
           }
         },
         "required": [
+          "image_url",
           "audio_url"
         ],
         "type": "object"
@@ -15270,14 +13436,6 @@
       "price": {
         "unit": "per_second",
         "usd": 0.09
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.09,
-            0
-          ]
-        ]
       },
       "tasks": [
         "image_to_video"
@@ -15438,88 +13596,6 @@
           "720p+audio": 0.05
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.08,
-            0
-          ],
-          [
-            0.08,
-            0
-          ]
-        ],
-        "1080p+audio": [
-          [
-            0.1,
-            0
-          ],
-          [
-            0.1,
-            0
-          ]
-        ],
-        "360p": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.02,
-            0
-          ]
-        ],
-        "360p+audio": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ]
-        ],
-        "540p": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ]
-        ],
-        "540p+audio": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "720p+audio": [
-          [
-            0.05,
-            0
-          ],
-          [
-            0.05,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -15653,88 +13729,6 @@
           "720p+audio": 0.07
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.1,
-            0
-          ],
-          [
-            0.1,
-            0
-          ]
-        ],
-        "1080p+audio": [
-          [
-            0.13,
-            0
-          ],
-          [
-            0.13,
-            0
-          ]
-        ],
-        "360p": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ]
-        ],
-        "360p+audio": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "540p": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "540p+audio": [
-          [
-            0.05,
-            0
-          ],
-          [
-            0.05,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.05,
-            0
-          ],
-          [
-            0.05,
-            0
-          ]
-        ],
-        "720p+audio": [
-          [
-            0.07,
-            0
-          ],
-          [
-            0.07,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video"
@@ -15804,14 +13798,6 @@
       "price": {
         "unit": "per_image",
         "usd": 0.03
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.03,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -15922,18 +13908,6 @@
         "unit": "per_image",
         "usd": 0.03
       },
-      "route_prices": {
-        "*": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -16042,14 +14016,6 @@
         "unit": "per_image",
         "usd": 0.07
       },
-      "route_prices": {
-        "*": [
-          [
-            0.07,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -16138,20 +14104,6 @@
           "1K": 0.03,
           "2K": 0.05
         }
-      },
-      "route_prices": {
-        "1K": [
-          [
-            0.03,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.05,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -16265,28 +14217,6 @@
           "2K": 0.03
         }
       },
-      "route_prices": {
-        "1K": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -16399,28 +14329,6 @@
           "2K": 0.08
         }
       },
-      "route_prices": {
-        "1K": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.08,
-            0
-          ],
-          [
-            0.08,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -16490,14 +14398,6 @@
       "price": {
         "unit": "per_image",
         "usd": 0.04
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.04,
-            0
-          ]
-        ]
       },
       "tasks": [
         "image_to_image"
@@ -16779,14 +14679,6 @@
         "unit": "per_image",
         "usd": 0.01
       },
-      "route_prices": {
-        "*": [
-          [
-            0.01,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "upscale"
       ]
@@ -16851,14 +14743,6 @@
       "price": {
         "unit": "per_1k_chars",
         "usd": 0.57
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.57,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_speech"
@@ -16980,14 +14864,6 @@
         "unit": "per_second",
         "usd": 0.011
       },
-      "route_prices": {
-        "*": [
-          [
-            0.012,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "video_dubbing"
       ]
@@ -17045,14 +14921,6 @@
       "price": {
         "unit": "per_second",
         "usd": 0.016
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.016,
-            0
-          ]
-        ]
       },
       "tasks": [
         "video_to_audio"
@@ -17209,48 +15077,6 @@
           "720p": 0.15
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.4,
-            0
-          ],
-          [
-            0.4,
-            0
-          ]
-        ],
-        "480p": [
-          [
-            0.08,
-            0
-          ],
-          [
-            0.08,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.83,
-            0
-          ],
-          [
-            0.83,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.15,
-            0
-          ],
-          [
-            0.15,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -17381,26 +15207,6 @@
           "480p": 0.13,
           "720p": 0.27
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.63,
-            0
-          ]
-        ],
-        "480p": [
-          [
-            0.13,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.27,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -17554,36 +15360,6 @@
           "720p": 0.11
         }
       },
-      "route_prices": {
-        "480p": [
-          [
-            0.05,
-            0
-          ],
-          [
-            0.05,
-            0
-          ],
-          [
-            0.056,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.11,
-            0
-          ],
-          [
-            0.11,
-            0
-          ],
-          [
-            0.114,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -17711,20 +15487,6 @@
           "480p": 0.1,
           "720p": 0.22
         }
-      },
-      "route_prices": {
-        "480p": [
-          [
-            0.1,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.22,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -17877,36 +15639,6 @@
           "480p": 0.03,
           "720p": 0.05
         }
-      },
-      "route_prices": {
-        "480p": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ],
-          [
-            0.03,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.05,
-            0
-          ],
-          [
-            0.05,
-            0
-          ],
-          [
-            0.054,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -18102,148 +15834,6 @@
           "720p+video_input": 0.15
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.52,
-            0
-          ],
-          [
-            0.52,
-            0
-          ],
-          [
-            0.52,
-            0
-          ],
-          [
-            0.52,
-            0
-          ],
-          [
-            0.714,
-            0
-          ]
-        ],
-        "1080p+video_input": [
-          [
-            0.34,
-            0
-          ],
-          [
-            0.34,
-            0
-          ],
-          [
-            0.34,
-            0
-          ],
-          [
-            0.34,
-            0
-          ],
-          [
-            0.429,
-            0
-          ]
-        ],
-        "480p": [
-          [
-            0.09,
-            0
-          ],
-          [
-            0.09,
-            0
-          ],
-          [
-            0.09,
-            0
-          ],
-          [
-            0.09,
-            0
-          ],
-          [
-            0.128,
-            0
-          ]
-        ],
-        "480p+video_input": [
-          [
-            0.059,
-            0
-          ],
-          [
-            0.059,
-            0
-          ],
-          [
-            0.059,
-            0
-          ],
-          [
-            0.059,
-            0
-          ],
-          [
-            0.078,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.21,
-            0
-          ],
-          [
-            0.21,
-            0
-          ],
-          [
-            0.21,
-            0
-          ],
-          [
-            0.21,
-            0
-          ],
-          [
-            0.21,
-            0
-          ],
-          [
-            0.286,
-            0
-          ]
-        ],
-        "720p+video_input": [
-          [
-            0.15,
-            0
-          ],
-          [
-            0.15,
-            0
-          ],
-          [
-            0.15,
-            0
-          ],
-          [
-            0.15,
-            0
-          ],
-          [
-            0.15,
-            0
-          ],
-          [
-            0.172,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -18412,40 +16002,6 @@
           "720p+video_input": 0.109
         }
       },
-      "route_prices": {
-        "480p": [
-          [
-            0.086,
-            0
-          ],
-          [
-            0.086,
-            0
-          ]
-        ],
-        "480p+video_input": [
-          [
-            0.053,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.186,
-            0
-          ],
-          [
-            0.186,
-            0
-          ]
-        ],
-        "720p+video_input": [
-          [
-            0.109,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -18504,14 +16060,6 @@
       "price": {
         "unit": "per_image",
         "usd": 0.03
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.03,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image"
@@ -18600,18 +16148,6 @@
         "unit": "per_image",
         "usd": 0.03
       },
-      "route_prices": {
-        "*": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -18697,18 +16233,6 @@
       "price": {
         "unit": "per_image",
         "usd": 0.04
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -18797,18 +16321,6 @@
       "price": {
         "unit": "per_image",
         "usd": 0.02
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.03,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -18930,38 +16442,6 @@
           "3K": 0.03,
           "4K": 0.04
         }
-      },
-      "route_prices": {
-        "2K": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "3K": [
-          [
-            0.03,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -19085,34 +16565,6 @@
           "1K": 0.04,
           "2K": 0.08
         }
-      },
-      "route_prices": {
-        "1.5K": [
-          [
-            0.05,
-            0
-          ]
-        ],
-        "1K": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.05,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.08,
-            0
-          ],
-          [
-            0.08,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -19238,46 +16690,6 @@
           "2K": 0.055
         }
       },
-      "route_prices": {
-        "1.5K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.03,
-            0
-          ]
-        ],
-        "1K": [
-          [
-            0.02,
-            0
-          ],
-          [
-            0.03,
-            0
-          ],
-          [
-            0.02,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.06,
-            0
-          ],
-          [
-            0.06,
-            0
-          ],
-          [
-            0.06,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_image",
         "image_to_image"
@@ -19397,26 +16809,6 @@
           "480p": 0.08,
           "720p": 0.11
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.28,
-            0
-          ]
-        ],
-        "480p": [
-          [
-            0.08,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.11,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -19540,26 +16932,6 @@
           "720p": 0.14
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.35,
-            0
-          ]
-        ],
-        "480p": [
-          [
-            0.11,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.14,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -19663,14 +17035,6 @@
         "unit": "per_job",
         "usd": 0.32
       },
-      "route_prices": {
-        "*": [
-          [
-            0.32,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "music_separate"
       ]
@@ -19770,14 +17134,6 @@
         "unit": "per_job",
         "usd": 0.08
       },
-      "route_prices": {
-        "*": [
-          [
-            0.08,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_music",
         "music_cover",
@@ -19858,14 +17214,6 @@
       "price": {
         "unit": "per_job",
         "usd": 0.07
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.07,
-            0
-          ]
-        ]
       },
       "tasks": [
         "music_separate"
@@ -19981,56 +17329,6 @@
           "720p": 0.2,
           "720p+audio": 0.4
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.2,
-            0
-          ]
-        ],
-        "1080p+audio": [
-          [
-            0.4,
-            0
-          ],
-          [
-            0.4,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.4,
-            0
-          ]
-        ],
-        "4K+audio": [
-          [
-            0.58,
-            0
-          ],
-          [
-            0.58,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.2,
-            0
-          ]
-        ],
-        "720p+audio": [
-          [
-            0.4,
-            0
-          ],
-          [
-            0.4,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -20170,68 +17468,6 @@
           "720p": 0.08,
           "720p+audio": 0.1
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.1,
-            0
-          ],
-          [
-            0.1,
-            0
-          ]
-        ],
-        "1080p+audio": [
-          [
-            0.11,
-            0
-          ],
-          [
-            0.11,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.25,
-            0
-          ],
-          [
-            0.25,
-            0
-          ]
-        ],
-        "4K+audio": [
-          [
-            0.29,
-            0
-          ],
-          [
-            0.29,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.08,
-            0
-          ],
-          [
-            0.08,
-            0
-          ]
-        ],
-        "720p+audio": [
-          [
-            0.1,
-            0
-          ],
-          [
-            0.1,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -20373,26 +17609,6 @@
           "720p": 0.05
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.06,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.24,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.05,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -20440,8 +17656,7 @@
               "9:16",
               "1:1",
               "4:3",
-              "3:4",
-              "21:9"
+              "3:4"
             ],
             "maxLength": 12,
             "minLength": 1,
@@ -20455,7 +17670,6 @@
           "resolution": {
             "default": "720p",
             "enum": [
-              "540p",
               "720p",
               "1080p"
             ],
@@ -20479,7 +17693,7 @@
         "type": "object"
       },
       "kind": "video",
-      "maker": "Luma AI",
+      "maker": "Alibaba",
       "name": "Video Reframe",
       "object": "model",
       "options": {
@@ -20488,13 +17702,11 @@
           "9:16",
           "1:1",
           "4:3",
-          "3:4",
-          "21:9"
+          "3:4"
         ],
         "default_resolution": "720p",
-        "max_prompt": 6000,
+        "max_prompt": 5000,
         "resolutions": [
-          "540p",
           "720p",
           "1080p"
         ]
@@ -20503,37 +17715,8 @@
         "unit": "per_second",
         "usd": {
           "1080p": 0.45,
-          "540p": 0.08,
           "720p": 0.15
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.45,
-            0
-          ],
-          [
-            0.45,
-            0
-          ]
-        ],
-        "540p": [
-          [
-            0.08,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.15,
-            0
-          ],
-          [
-            0.15,
-            0
-          ]
-        ]
       },
       "tasks": [
         "video_reframe"
@@ -20618,26 +17801,6 @@
           "2K": 0.02,
           "4K": 0.04
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.01,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.02,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.04,
-            0
-          ]
-        ]
       },
       "tasks": [
         "upscale"
@@ -20749,26 +17912,6 @@
           "720p": 0.1
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.13,
-            0
-          ]
-        ],
-        "540p": [
-          [
-            0.05,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.1,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "reference_to_video"
       ]
@@ -20875,20 +18018,6 @@
           "1080p": 0.15,
           "720p": 0.13
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.15,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.13,
-            0
-          ]
-        ]
       },
       "tasks": [
         "reference_to_video"
@@ -21003,26 +18132,6 @@
           "720p": 0.15
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.16,
-            0
-          ]
-        ],
-        "540p": [
-          [
-            0.07,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.15,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -21037,7 +18146,7 @@
         "first_last_frame": true,
         "image_input": true,
         "reference_images": false,
-        "seed": true,
+        "seed": false,
         "upscale": false,
         "video_input": false
       },
@@ -21047,10 +18156,7 @@
         "max_input_audios": 0,
         "max_input_images": 0,
         "max_input_videos": 0,
-        "seed": {
-          "max": 4294967295,
-          "min": 0
-        }
+        "seed": null
       },
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -21104,12 +18210,6 @@
             "maxLength": 20,
             "minLength": 1,
             "type": "string"
-          },
-          "seed": {
-            "description": "Same seed + same input gives a similar result on the same route",
-            "maximum": 4294967295,
-            "minimum": 0,
-            "type": "integer"
           }
         },
         "type": "object"
@@ -21146,38 +18246,6 @@
           "540p": 0.04,
           "720p": 0.06
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.07,
-            0
-          ],
-          [
-            0.07,
-            0
-          ]
-        ],
-        "540p": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.06,
-            0
-          ],
-          [
-            0.06,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -21292,38 +18360,6 @@
           "540p": 0.05,
           "720p": 0.1
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.12,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.19,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.39,
-            0
-          ]
-        ],
-        "540p": [
-          [
-            0.05,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.1,
-            0
-          ]
-        ]
       },
       "tasks": [
         "image_to_video",
@@ -21450,38 +18486,6 @@
           "720p": 0.12
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.13,
-            0
-          ]
-        ],
-        "2K": [
-          [
-            0.21,
-            0
-          ]
-        ],
-        "4K": [
-          [
-            0.42,
-            0
-          ]
-        ],
-        "540p": [
-          [
-            0.06,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.12,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "image_to_video",
         "reference_to_video"
@@ -21556,14 +18560,6 @@
         "usd": {
           "720p": 0.085
         }
-      },
-      "route_prices": {
-        "720p": [
-          [
-            0.086,
-            0
-          ]
-        ]
       },
       "tasks": [
         "video_to_video"
@@ -21649,20 +18645,6 @@
           "480p": 0.055,
           "720p": 0.105
         }
-      },
-      "route_prices": {
-        "480p": [
-          [
-            0.056,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.106,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -21774,34 +18756,6 @@
           "480p": 0.055,
           "720p": 0.085
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.136,
-            0
-          ],
-          [
-            0.136,
-            0
-          ]
-        ],
-        "480p": [
-          [
-            0.056,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.086,
-            0
-          ],
-          [
-            0.086,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -21932,28 +18886,6 @@
           "720p": 0.075
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.116,
-            0
-          ],
-          [
-            0.116,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.076,
-            0
-          ],
-          [
-            0.076,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -22067,48 +18999,6 @@
           "720p+audio": 0.055
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.046,
-            0
-          ],
-          [
-            0.046,
-            0
-          ]
-        ],
-        "1080p+audio": [
-          [
-            0.076,
-            0
-          ],
-          [
-            0.076,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.036,
-            0
-          ],
-          [
-            0.036,
-            0
-          ]
-        ],
-        "720p+audio": [
-          [
-            0.056,
-            0
-          ],
-          [
-            0.056,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "image_to_video",
         "video_to_video"
@@ -22188,28 +19078,6 @@
           "1080p": 0.145,
           "720p": 0.095
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.146,
-            0
-          ],
-          [
-            0.146,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.096,
-            0
-          ],
-          [
-            0.096,
-            0
-          ]
-        ]
       },
       "tasks": [
         "image_to_video"
@@ -22296,48 +19164,6 @@
           "720p": 0.035,
           "720p+audio": 0.055
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.046,
-            0
-          ],
-          [
-            0.046,
-            0
-          ]
-        ],
-        "1080p+audio": [
-          [
-            0.076,
-            0
-          ],
-          [
-            0.076,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.036,
-            0
-          ],
-          [
-            0.036,
-            0
-          ]
-        ],
-        "720p+audio": [
-          [
-            0.056,
-            0
-          ],
-          [
-            0.056,
-            0
-          ]
-        ]
       },
       "tasks": [
         "image_to_video"
@@ -22492,28 +19318,6 @@
           "720p": 0.095
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.146,
-            0
-          ],
-          [
-            0.146,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.096,
-            0
-          ],
-          [
-            0.096,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -22587,18 +19391,6 @@
       "price": {
         "unit": "per_image",
         "usd": 0.035
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.04,
-            0
-          ],
-          [
-            0.04,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -22687,18 +19479,6 @@
       "price": {
         "unit": "per_image",
         "usd": 0.075
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.08,
-            0
-          ],
-          [
-            0.08,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image",
@@ -22812,28 +19592,6 @@
           "1080p": 0.145,
           "720p": 0.095
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.146,
-            0
-          ],
-          [
-            0.146,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.096,
-            0
-          ],
-          [
-            0.096,
-            0
-          ]
-        ]
       },
       "tasks": [
         "reference_to_video"
@@ -22955,28 +19713,6 @@
           "1080p": 0.145,
           "720p": 0.095
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.146,
-            0
-          ],
-          [
-            0.146,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.096,
-            0
-          ],
-          [
-            0.096,
-            0
-          ]
-        ]
       },
       "tasks": [
         "video_to_video"
@@ -23171,62 +19907,6 @@
           "720p": 0.075
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.146,
-            0
-          ],
-          [
-            0.146,
-            0
-          ],
-          [
-            0.146,
-            0
-          ],
-          [
-            0.146,
-            0
-          ]
-        ],
-        "480p": [
-          [
-            0.046,
-            0
-          ],
-          [
-            0.046,
-            0
-          ],
-          [
-            0.046,
-            0
-          ],
-          [
-            0.046,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.076,
-            0
-          ],
-          [
-            0.076,
-            0
-          ],
-          [
-            0.076,
-            0
-          ],
-          [
-            0.076,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -23399,50 +20079,6 @@
           "720p": 0.135
         }
       },
-      "route_prices": {
-        "1080p": [
-          [
-            0.266,
-            0
-          ],
-          [
-            0.266,
-            0
-          ],
-          [
-            0.266,
-            0
-          ]
-        ],
-        "480p": [
-          [
-            0.076,
-            0
-          ],
-          [
-            0.076,
-            0
-          ],
-          [
-            0.076,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.136,
-            0
-          ],
-          [
-            0.136,
-            0
-          ],
-          [
-            0.136,
-            0
-          ]
-        ]
-      },
       "tasks": [
         "text_to_video",
         "image_to_video",
@@ -23456,7 +20092,7 @@
         "happy-wan"
       ],
       "capabilities": {
-        "audio_input": false,
+        "audio_input": true,
         "audio_output": true,
         "edit": true,
         "first_last_frame": true,
@@ -23468,10 +20104,24 @@
       },
       "id": "wan-4-preview",
       "input_limits": {
-        "audio_field": null,
-        "max_input_audios": 0,
+        "audio_field": "audio_urls",
+        "max_input_audios": 5,
         "max_input_images": 50,
-        "max_input_videos": 1,
+        "max_input_videos": 10,
+        "reference_audios": {
+          "field": "audio_urls",
+          "max_files": 5,
+          "max_seconds": 15,
+          "min_seconds": 1,
+          "total_seconds": 15
+        },
+        "reference_videos": {
+          "field": "video_urls",
+          "max_files": 10,
+          "max_seconds": 45,
+          "min_seconds": 2,
+          "total_seconds": 45
+        },
         "seed": null,
         "source_video": {
           "field": "video_url",
@@ -23500,12 +20150,29 @@
             "type": "string"
           },
           "audio": {
-            "description": "Make sound with the video",
+            "description": "Make sound with the video (on whenever a reference sound is sent)",
             "type": "boolean"
+          },
+          "audio_url": {
+            "description": "One voice or sound",
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "audio_urls": {
+            "description": "Voices or sounds for the video to use (one may go as audio_url)",
+            "items": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "type": "array"
           },
           "duration": {
             "maximum": 45,
-            "minimum": 2,
+            "minimum": 4,
             "type": "integer"
           },
           "end_image_url": {
@@ -23552,6 +20219,17 @@
             "maxLength": 4096,
             "minLength": 1,
             "type": "string"
+          },
+          "video_urls": {
+            "description": "Reference clips to follow (look, motion, camera); not edited",
+            "items": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
           }
         },
         "type": "object"
@@ -23574,7 +20252,7 @@
         "default_resolution": "720p",
         "durations": {
           "max": 45,
-          "min": 2
+          "min": 4
         },
         "max_input_images": 50,
         "max_prompt": 20000,
@@ -23587,30 +20265,10 @@
       "price": {
         "unit": "per_second",
         "usd": {
-          "1080p": 0.299,
-          "480p": 0.078,
-          "720p": 0.156
+          "1080p": 0.146,
+          "480p": 0.037,
+          "720p": 0.073
         }
-      },
-      "route_prices": {
-        "1080p": [
-          [
-            0.3,
-            0
-          ]
-        ],
-        "480p": [
-          [
-            0.078,
-            0
-          ]
-        ],
-        "720p": [
-          [
-            0.156,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_video",
@@ -23671,14 +20329,6 @@
       "price": {
         "unit": "per_image",
         "usd": 0.01
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.01,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image"
@@ -23749,14 +20399,6 @@
       "price": {
         "unit": "per_image",
         "usd": 0.02
-      },
-      "route_prices": {
-        "*": [
-          [
-            0.02,
-            0
-          ]
-        ]
       },
       "tasks": [
         "text_to_image"

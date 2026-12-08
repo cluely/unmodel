@@ -130,6 +130,7 @@ const optionsSchema = z.strictObject({
   max_input_images: z.number().int().positive().optional(),
   max_images: z.number().int().positive().optional(),
   max_prompt: z.number().int().positive().optional(),
+  max_lyrics: z.number().int().positive().optional(),
   qualities: z.array(z.string().min(1)).min(1).optional(),
   default_quality: z.string().min(1).optional(),
   voices: z
@@ -204,10 +205,9 @@ const mediaModelSchema = z.strictObject({
   // Snapshotted from GET /v1/models for per-model input bounds and schemas.
   input_limits: z.record(z.string(), z.unknown()).optional(),
   input_schema: z.record(z.string(), z.unknown()).optional(),
-  // Every route's `[usd, fee_usd]`. Snapshotted, deliberately not lowered: which
-  // route runs is decided per request, so only the listed price is a fact about
-  // the model (src/providers/revana/pricing.ts).
-  route_prices: z.record(z.string(), z.array(z.tuple([z.number(), z.number()]))),
+  // Every route's `[usd, fee_usd]` when published; deliberately not lowered.
+  // Revana stopped emitting `route_prices` on `/v1/models` as of 2026-12-08.
+  route_prices: z.record(z.string(), z.array(z.tuple([z.number(), z.number()]))).optional(),
 });
 
 const chatPriceSchema = z.strictObject({

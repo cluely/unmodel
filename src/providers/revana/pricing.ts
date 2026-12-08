@@ -109,7 +109,10 @@ function settingKey(
   const variants = keys.filter((key) => key.startsWith(`${base}+`));
   if (variants.length === 0) return base;
   // The clip's length decides the bill and the request only links to it.
-  if (input["video_url"] !== undefined && variants.some((key) => key.includes("video_input"))) {
+  const hasVideoInput =
+    input["video_url"] !== undefined ||
+    (Array.isArray(input["video_urls"]) && input["video_urls"].length > 0);
+  if (hasVideoInput && variants.some((key) => key.includes("video_input"))) {
     return undefined;
   }
   if (!variants.includes(`${base}+audio`)) return base;

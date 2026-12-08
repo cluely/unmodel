@@ -2549,6 +2549,66 @@
       "verified": "2026-08-24",
       "quote": "Text tokens (per 1M): $0.3125 input, $1.875 output. Image tokens (per 1M): $0.3125 input, $37.50 output. Output images are generated at a fixed 1K (1024x1024px)"
     },
+    "google/nano-banana-2.1": {
+      "unpriced": "Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M output text/thinking, $35.294/1M output image), so total request cost depends on token counts no request body bounds. Estimates return {}.",
+      "source": "https://fal.ai/models/google/nano-banana-2.1",
+      "verified": "2026-12-08",
+      "quote": "Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M): $1.764 input, $35.294 output. Changing the resolution parameter significantly affects cost."
+    },
+    "google/nano-banana-2.1/edit": {
+      "unpriced": "Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M output text/thinking, $35.294/1M output image), so total request cost depends on token counts no request body bounds. Estimates return {}.",
+      "source": "https://fal.ai/models/google/nano-banana-2.1/edit",
+      "verified": "2026-12-08",
+      "quote": "Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M): $1.764 input, $35.294 output. Changing the resolution parameter significantly affects cost; by default we use 1K."
+    },
+    "google/nano-banana-3": {
+      "unpriced": "Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M output text/reasoning, $35.294/1M output image), so total request cost depends on token counts no request body bounds. Estimates return {}.",
+      "source": "https://fal.ai/models/google/nano-banana-3",
+      "verified": "2026-12-08",
+      "quote": "Billing is based on token usage at $1 per unit. Input text and image tokens cost $1.764 per million tokens; output text and reasoning tokens cost $8.823 per million tokens; output image tokens cost $35.294 per million tokens. Total cost varies with the input, resolution, reasoning, and generated cutouts."
+    },
+    "google/nano-banana-3/dense-perception": {
+      "unpriced": "Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M output text/thinking, $35.294/1M output image), so total request cost depends on token counts no request body bounds. Estimates return {}.",
+      "source": "https://fal.ai/models/google/nano-banana-3/dense-perception",
+      "verified": "2026-12-08",
+      "quote": "Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M): $1.764 input, $35.294 output. Changing the resolution parameter significantly affects cost; by default we use 1K."
+    },
+    "google/nano-banana-3/edit": {
+      "unpriced": "Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M output text/thinking, $35.294/1M output image), so total request cost depends on token counts no request body bounds. Estimates return {}.",
+      "source": "https://fal.ai/models/google/nano-banana-3/edit",
+      "verified": "2026-12-08",
+      "quote": "Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M): $1.764 input, $35.294 output. Changing the resolution parameter significantly affects cost; by default we use 1K."
+    },
+    "google/nano-banana-3/layer-decomposition": {
+      "unpriced": "Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M output text/thinking, $35.294/1M output image), so total request cost depends on token counts no request body bounds. Estimates return {}.",
+      "source": "https://fal.ai/models/google/nano-banana-3/layer-decomposition",
+      "verified": "2026-12-08",
+      "quote": "Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M): $1.764 input, $35.294 output. Changing the resolution parameter significantly affects cost; by default we use 1K."
+    },
+    "google/nano-banana-3/segment": {
+      "unpriced": "Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M output text/thinking, $35.294/1M output image), so total request cost depends on token counts no request body bounds. Estimates return {}.",
+      "source": "https://fal.ai/models/google/nano-banana-3/segment",
+      "verified": "2026-12-08",
+      "quote": "Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M): $1.764 input, $35.294 output. Changing the resolution parameter significantly affects cost; by default we use 1K."
+    },
+    "google/nano-banana-3/svg-layering": {
+      "unpriced": "Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M output text/thinking, $35.294/1M output image), so total request cost depends on token counts no request body bounds. Estimates return {}.",
+      "source": "https://fal.ai/models/google/nano-banana-3/svg-layering",
+      "verified": "2026-12-08",
+      "quote": "Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M): $1.764 input, $35.294 output. Changing the resolution parameter significantly affects cost; by default we use 1K."
+    },
+    "google/nano-banana-3/upsample": {
+      "unpriced": "Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M output text/thinking, $35.294/1M output image), so total request cost depends on token counts no request body bounds. Estimates return {}.",
+      "source": "https://fal.ai/models/google/nano-banana-3/upsample",
+      "verified": "2026-12-08",
+      "quote": "Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M): $1.764 input, $35.294 output. Changing the resolution parameter significantly affects cost; by default we use 1K."
+    },
+    "google/nano-banana-3/video-to-image": {
+      "unpriced": "Priced purely in input/output TOKENS ($1.764/1M input text/image, $8.823/1M output text/thinking, $35.294/1M output image), so total request cost depends on token counts no request body bounds. Estimates return {}.",
+      "source": "https://fal.ai/models/google/nano-banana-3/video-to-image",
+      "verified": "2026-12-08",
+      "quote": "Text/thinking tokens (per 1M): $1.764 input, $8.823 output. Image tokens (per 1M): $1.764 input, $35.294 output. Changing the resolution parameter significantly affects cost; by default we use 1K."
+    },
     "hitem3d/hi3d/v3.0/image-to-3d": {
       "unit": "conditional",
       "tierKey": "resolution — geometry credits scale with it; texture and PBR are flat credit adders, billed at $0.02 per credit",
@@ -3171,6 +3231,64 @@
       "source": "https://fal.ai/models/tripo3d/h3.1/text-to-3d",
       "verified": "2026-08-25",
       "quote": "Your request will cost $0.10 (without textures), $0.20 (with standard textures), or $0.30 (with HD textures), plus an additional $0.20 for detailed geometry and $0.05 for quad mesh if selected."
+    },
+    "tripo3d/h3.5/image-to-3d": {
+      "unit": "conditional",
+      "tierKey": "`texture` and `texture_quality`, plus stacking add-on for `geometry_quality`",
+      "tiers": [
+        {
+          "when": "per generation without textures (`texture: false`)",
+          "usd": 0.3
+        },
+        {
+          "when": "per generation with standard textures (`texture_quality: \"standard\"`)",
+          "usd": 0.4
+        },
+        {
+          "when": "per generation with detailed textures (`texture_quality: \"detailed\"`)",
+          "usd": 0.5
+        },
+        {
+          "when": "per generation with extreme textures (`texture_quality: \"extreme\"`)",
+          "usd": 0.6
+        },
+        {
+          "when": "added when `geometry_quality: \"detailed\"`",
+          "usd": 0.15
+        }
+      ],
+      "source": "https://fal.ai/models/tripo3d/h3.5/image-to-3d",
+      "verified": "2026-12-08",
+      "quote": "Your request will cost $0.30 without textures, $0.40 with standard textures, $0.50 with detailed textures, or $0.60 with extreme textures. Detailed geometry adds $0.15."
+    },
+    "tripo3d/h3.5/text-to-3d": {
+      "unit": "conditional",
+      "tierKey": "`texture` and `texture_quality`, plus stacking add-on for `geometry_quality`",
+      "tiers": [
+        {
+          "when": "per generation without textures (`texture: false`)",
+          "usd": 0.3
+        },
+        {
+          "when": "per generation with standard textures (`texture_quality: \"standard\"`)",
+          "usd": 0.4
+        },
+        {
+          "when": "per generation with detailed textures (`texture_quality: \"detailed\"`)",
+          "usd": 0.5
+        },
+        {
+          "when": "per generation with extreme textures (`texture_quality: \"extreme\"`)",
+          "usd": 0.6
+        },
+        {
+          "when": "added when `geometry_quality: \"detailed\"`",
+          "usd": 0.15
+        }
+      ],
+      "source": "https://fal.ai/models/tripo3d/h3.5/text-to-3d",
+      "verified": "2026-12-08",
+      "quote": "Your request will cost $0.30 without textures, $0.40 with standard textures, $0.50 with detailed textures, or $0.60 with extreme textures. Detailed geometry adds $0.15."
     },
     "tripo3d/p1/image-to-3d": {
       "unit": "conditional",

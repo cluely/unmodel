@@ -7,9 +7,10 @@
  * ## What is here
  *
  * Both generation routes: `threeD` (`POST /v3/generation/text-to-model`) and
- * `threeDFromImage` (`POST /v3/generation/image-to-model`), across five models —
- * `v3.1-20260211`, `v3.0-20250812`, `v2.5-20250123`, the low-poly
- * `P1-20260311` and its quad-capable successor `P2-20260801`. Tripo's mesh-processing surface (texture, convert, segment,
+ * `threeDFromImage` (`POST /v3/generation/image-to-model`), across six models —
+ * `v3.5-20261108` (H3.5 Preview), `v3.1-20260211`, `v3.0-20250812`, the
+ * deprecated `v2.5-20250123`, the low-poly `P1-20260311`, and its quad-capable
+ * successor `P2-20260801`. Tripo's mesh-processing surface (texture, convert, segment,
  * decimate, rig, retarget) takes a MESH and returns one, which no unmodel verb
  * describes; its text-to-image routes resell seedream, gemini and gpt-image,
  * which unmodel already carries from the vendors themselves.

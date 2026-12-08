@@ -414,7 +414,7 @@ on DashScope video-synthesis, async create-then-poll), xai (Grok Imagine `video`
 2.0/2.0-fast/2.0-mini/2.0-us/2.5/2.5-flash/2.5-us plus wire-only `draft/complete`, Kling v2.5-turbo/v2.6/v3, v3 motion-control and the o1/o3 video edits, MiniMax H3 +
 Hailuo-02 + Hailuo-2.3, Veo 3.1 and its fast / i2v / first-last / extend / reference arms, Wan
 v2.2/v2.7, LTX-2.5, PixVerse v6, Grok Imagine, Gemini Omni Flash, Light-X relight),
-atlascloud (`video`, 41 curated models on ONE url — HappyWan (text / image / reference / video-edit / video-extend), Seedance 2.5 (incl. the wire-only
+atlascloud (`video`, 46 curated models on ONE url — HappyWan and HappyWan Prime (text / image / reference / video-edit / video-extend), Seedance 2.5 (incl. the wire-only
 `draft-complete`, `2.5-flash`, and `2.5-us`) / 2.0 / 2.0-us / 2.0-mini / 2.0-fast (incl.
 `1080p-esr`), Wan 3.0 + 3.0-prime (incl. their
 `refers` reference routes), Veo 3.1 / 3.1 Fast / 3.1 Lite; async create-then-poll,
@@ -797,9 +797,10 @@ later; this one waited for one before shipping at all, because a 3D vocabulary r
 single vendor would have been that vendor's request schema with the field names changed. Two
 schemas in, `texture` already had five spellings and the output container four more.
 
-**Tripo — `tripo3d.threeD` and `tripo3d.threeDFromImage`, 5 models.** Tier: **native**.
+**Tripo — `tripo3d.threeD` and `tripo3d.threeDFromImage`, 6 models.** Tier: **native**.
 `https://openapi.tripo3d.ai/v3`, flat JSON, `Authorization: Bearer <TRIPO_API_KEY>`, one endpoint
-per operation. Models `v3.1-20260211`, `v3.0-20250812`, `v2.5-20250123`, the low-poly
+per operation. Models `v3.5-20261108` (H3.5 Preview), `v3.1-20260211`, `v3.0-20250812`, the retired
+`v2.5-20250123` (deprecated December 1, 2026, `400 / 2015`), the low-poly
 `P1-20260311` and its quad-capable successor `P2-20260801` — the DATED ids every endpoint
 reference page, every `curl` example and the `models-and-versions` roster publish. Two
 routes, both qualified the way `vidu.videoFromImage` is, because they are two URLs with
@@ -812,8 +813,8 @@ Four cross-field rules Tripo documents and unmodel checks, each of them a 4xx ot
 seven parameters are gated on the model version — `v2.5-20250123` takes none of them, P1 three
 and P2 four; `generate_parts: true` requires `texture` and `pbr` both false, and both DEFAULT
 to true (`quad` with it is ignored and `smart_low_poly` suppresses the parts — both warnings);
-`texture_quality: "fast"` requires `texture_version: "v3.5-20260815"`, which no model derives
-by default; and the polycount ceiling moves with the model, with Ultra mode and with `quad`
+`texture_quality: "fast"` requires `texture_version: "v3.5-20260815"` (which is now the default
+when omitted or when `v3.0-20250812` is sent on active geometry); and the polycount ceiling moves with the model, with Ultra mode and with `quad`
 (150,000 quads on the H series, 25,000 on P2). A fifth is a heuristic: `input` is one
 polymorphic string that accepts a `file_…` token, a public URL or a prior task's id (a bare
 UUID), and never inline bytes. `texture_version`, `delight` and `export_orientation` sit
@@ -1584,7 +1585,7 @@ leaves rather than whole validators.
 | `unmodel/lipsync` | `lipsync`, `createLipsync` | 5 | fal (10 endpoints behind one adapter, because at fal the route is a parameter rather than a provider), heygen (2 ids that are one wire field, `mode`), revana (1 curated model on the one route it serves every media model from), sync (5 models on one url — four of fal's ten are these same weights resold), veed (1 model, and the smallest request surface in the library: two required URLs and no dials) |
 | `unmodel/avatar` | `avatar`, `createAvatar` | 5 | fal (8 endpoints; the still-driven twin of lipsync), heygen (`avatar_iv`, the one engine that renders raw image input — Avatar V and Avatar III do not), revana (4 curated models, every one still-driven, with `prompt` as a per-model extra), sync (`sync-3` alone, the same id its lipsync adapter serves — here the split is the tag on the input item), veed (`fabric-1.0`, the one route in the category with a REQUIRED extra the vocabulary has no word for) |
 | `unmodel/upscale` | `upscale`, `createUpscale` | 3 | fal (11 endpoints, seven taking a still and four taking a clip), revana (1 model, a still, no multiplier), topaz (18 models over two routes, stills only, multipart bodies) |
-| `unmodel/3d` | `threeD`, `createThreeD` | 2 | fal (19 endpoints from seven vendors), tripo3d (5 models over two routes) — the first category shipped with two witnesses, and the only one where an aggregator's resale and the vendor's own API are both in the pack |
+| `unmodel/3d` | `threeD`, `createThreeD` | 2 | fal (22 endpoints from seven vendors), tripo3d (6 models over two routes) — the first category shipped with two witnesses, and the only one where an aggregator's resale and the vendor's own API are both in the pack |
 | `unmodel/sts` | `sts`, `createSts` | 2 | elevenlabs (3 models, `POST /v1/speech-to-speech/{voice_id}`), hume (1 synthetic id, `POST /v0/tts/voice_conversion/file`; the API was retired 2026-11-13 and the route answers 404) — the smallest pack in the library, the only one with no fal arm, and the only category where three of five words are REQUIRED. Both endpoints are `MULTIPART_ONLY`, so there is no `unified.sts` CLI entry |
 | `unmodel/voice-clone` | `voiceClone`, `createVoiceClone` | 6 | cartesia, elevenlabs, fish-audio, inworld, lmnt, minimax — speechify's clone route is wire-only (its consent challenge/response ceremony is a one-provider, multi-request flow) |
 | `unmodel/voice-design` | `voiceDesign`, `createVoiceDesign` | 4 | elevenlabs, fish-audio, inworld, minimax — the unified surface is phase 1 (the generative call); the ElevenLabs/Inworld save steps are wire-only (`voiceDesignSave`, `voiceDesignPublish`) |

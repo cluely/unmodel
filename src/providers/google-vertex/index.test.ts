@@ -378,6 +378,79 @@ describe("google-vertex gemini-nano-banana-2.1 sampling (Vertex model page, 2026
   });
 });
 
+describe("google-vertex gemini-nano-banana-3 (Vertex model page, 2026-12-08)", () => {
+  const globalVertex = createGoogleVertex({ project: "my-project", location: "global" });
+
+  test("validates clean, prices from the supplement row, and allows Google Search grounding", () => {
+    const priced = globalVertex.chat.safe({
+      model: "gemini-nano-banana-3",
+      contents: textContents("hello world!"),
+      generationConfig: {
+        responseModalities: ["TEXT", "IMAGE"],
+        maxOutputTokens: 100,
+        imageConfig: { aspectRatio: "16:9", imageSize: "8K", background: "TRANSPARENT" },
+      },
+    });
+    expect(priced.ok).toBe(true);
+    if (priced.ok) {
+      expect(priced.warnings).toEqual([]);
+      expect(priced.estimate.costUSD).toBeCloseTo((7 * 1.5 + 100 * 30) / 1e6, 12);
+    }
+
+    const grounded = globalVertex.chat.safe({
+      model: "gemini-nano-banana-3",
+      contents: textContents("hello world!"),
+      tools: [{ googleSearch: { searchTypes: { imageSearch: {}, webSearch: {} } } }],
+    });
+    expect(grounded.ok).toBe(true);
+    if (grounded.ok) expect(grounded.warnings).toEqual([]);
+  });
+
+  test("refuses temperature, topP, topK, seed, logprobs, and responseLogprobs", () => {
+    const r = vertex.chat.safe({
+      model: "gemini-nano-banana-3",
+      contents: textContents("a red bicycle"),
+      generationConfig: {
+        temperature: 0.5,
+        topP: 0.9,
+        topK: 40,
+        seed: 7,
+        logprobs: 2,
+        responseLogprobs: true,
+      },
+    });
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.errors.map((e) => e.path.at(-1))).toEqual([
+        "temperature",
+        "topP",
+        "topK",
+        "seed",
+        "logprobs",
+        "responseLogprobs",
+      ]);
+      expect(new Set(r.errors.map((e) => e.code))).toEqual(new Set(["unsupported_param"]));
+      expect(r.errors[0]?.meta?.source).toBe(
+        "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3",
+      );
+    }
+  });
+
+  test("refuses functionDeclarations while allowing googleSearch", () => {
+    const r = vertex.chat.safe({
+      model: "gemini-nano-banana-3",
+      contents: textContents("hi"),
+      tools: [{ functionDeclarations: [{ name: "f" }] }],
+    });
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.errors.map((e) => [e.code, e.path])).toEqual([
+        ["unsupported_capability", ["tools", 0, "functionDeclarations"]],
+      ]);
+    }
+  });
+});
+
 describe("google-vertex built-in tools on models without function calling (Vertex model pages, 2026-11-13)", () => {
   const imageModels = ["gemini-nano-banana-2.1", "gemini-3-pro-image", "gemini-3.1-flash-image"] as const;
 
@@ -678,5 +751,42 @@ describe("google-vertex.chat toApi", () => {
     expect(() => gemini().toApi("openrouter")).toThrow(
       /crosses wire dialects \(gemini → openai-chat\)/,
     );
+  });
+});
+
+describe("google-vertex gemini-nano-banana-3 wire typing and global endpoint warning", () => {
+  test("VertexImageConfig accepts Vertex-only output fields and custom WxH imageSize at compile time and runtime", () => {
+    const globalVertex = createGoogleVertex({ project: "p", location: "global" });
+    const ok = globalVertex.chat.safe({
+      model: "gemini-nano-banana-3",
+      contents: textContents("a minimal logo"),
+      generationConfig: {
+        responseModalities: ["IMAGE"],
+        imageConfig: {
+          imageSize: "1536x768",
+          background: "TRANSPARENT",
+          outputMimeType: "image/png",
+          outputCompressionQuality: 90,
+          imageOutputOptions: { mimeType: "image/png" },
+          prominentPeople: "ALLOW_PROMINENT_PEOPLE",
+        },
+      },
+    });
+    expect(ok.ok).toBe(true);
+    if (ok.ok) expect(ok.warnings).toEqual([]);
+  });
+
+  test("regional location warns that gemini-nano-banana-3 serves exclusively on global", () => {
+    const regional = createGoogleVertex({ project: "p", location: "us-central1" });
+    const res = regional.chat.safe({
+      model: "gemini-nano-banana-3",
+      contents: textContents("a minimal logo"),
+      generationConfig: { responseModalities: ["IMAGE"] },
+    });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.warnings.map((w) => w.code)).toEqual(["unsupported_capability"]);
+      expect(res.warnings[0]?.message).toContain("global");
+    }
   });
 });

@@ -8,7 +8,7 @@ export const provider = {
   id: "hetzner",
   name: "Hetzner",
   env: ["HETZNER_API_KEY"],
-  doc: "https://experiments.hetzner.com/docs/inference",
+  doc: "https://docs.hetzner.com/ai/inference-api/overview",
   api: "https://inference.hetzner.com/v1",
 } as const satisfies ProviderInfo;
 
@@ -28,40 +28,7 @@ export const models = {
     lastUpdated: "2026-10-03",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
-  },
-  "Qwen/Qwen3.6-35B-A3B-FP8": {
-    id: "Qwen/Qwen3.6-35B-A3B-FP8",
-    name: "Qwen3.6 35B A3B FP8",
-    family: "qwen",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-04-17",
-    lastUpdated: "2026-04-17",
-    status: "deprecated",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 262144, output: 262144 },
-    cost: { input: 0, output: 0, cacheRead: 0 },
-  },
-  "Qwen3.8-27B": {
-    id: "Qwen3.8-27B",
-    name: "Qwen3.8-27B",
-    family: "qwen",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-08-14",
-    lastUpdated: "2026-08-14",
-    status: "deprecated",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 262144, output: 262144 },
-    cost: { input: 0, output: 0, cacheRead: 0 },
+    cost: { input: 0.08, output: 0.33, cacheRead: 0.021 },
   },
   "zai-org/GLM-5.3": {
     id: "zai-org/GLM-5.3",
@@ -77,6 +44,7 @@ export const models = {
     lastUpdated: "2026-08-14",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.74, output: 2.97, cacheRead: 0.186 },
   },
   "zai-org/GLM-5.3-Flash": {
     id: "zai-org/GLM-5.3-Flash",
@@ -92,11 +60,12 @@ export const models = {
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.12, output: 0.47, cacheRead: 0.03 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type HetznerModelId = keyof typeof models;
-export type HetznerTextModelId = "Aleph-Alpha/Kolibri-1" | "Qwen/Qwen3.6-35B-A3B-FP8" | "Qwen3.8-27B" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash";
+export type HetznerTextModelId = "Aleph-Alpha/Kolibri-1" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash";
 export type HetznerImageModelId = never;
 export type HetznerAudioModelId = never;
 export type HetznerVideoModelId = never;

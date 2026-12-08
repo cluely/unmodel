@@ -13,6 +13,91 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "amazon/ergo-1.0": {
+    id: "amazon/ergo-1.0",
+    name: "Amazon Ergo-1.0",
+    family: "ergo",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: true,
+    knowledge: "2026-05",
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1000000, output: 131072 },
+    cost: { input: 1.1, output: 3.3, cacheRead: 0.033, cacheWrite: 1.375 },
+  },
+  "amazon/nova-2-lite": {
+    id: "amazon/nova-2-lite",
+    name: "Amazon Nova 2 Lite",
+    family: "nova-lite",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    knowledge: "2025-10",
+    releaseDate: "2025-12-02",
+    lastUpdated: "2025-12-01",
+    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
+    limit: { context: 1000000, output: 64000 },
+    cost: { input: 0.3, output: 2.5, cacheRead: 0.03, cacheWrite: 0.375 },
+  },
+  "amazon/nova-lite": {
+    id: "amazon/nova-lite",
+    name: "Amazon Nova Lite",
+    family: "nova-lite",
+    attachment: true,
+    reasoning: false,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    knowledge: "2024-10",
+    releaseDate: "2024-12-03",
+    lastUpdated: "2024-12-03",
+    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
+    limit: { context: 300000, output: 10000 },
+    cost: { input: 0.06, output: 0.24, cacheRead: 0.006, cacheWrite: 0.075 },
+  },
+  "amazon/nova-micro": {
+    id: "amazon/nova-micro",
+    name: "Amazon Nova Micro",
+    family: "nova-micro",
+    attachment: false,
+    reasoning: false,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    knowledge: "2024-10",
+    releaseDate: "2024-12-03",
+    lastUpdated: "2024-12-03",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 128000, output: 10000 },
+    cost: { input: 0.035, output: 0.14, cacheRead: 0.0035, cacheWrite: 0.04375 },
+  },
+  "amazon/nova-pro": {
+    id: "amazon/nova-pro",
+    name: "Amazon Nova Pro",
+    family: "nova-pro",
+    attachment: true,
+    reasoning: false,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    knowledge: "2024-10",
+    releaseDate: "2024-12-03",
+    lastUpdated: "2024-12-03",
+    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
+    limit: { context: 300000, output: 10000 },
+    cost: { input: 0.8, output: 3.2, cacheRead: 0.08, cacheWrite: 1 },
+  },
   "anthropic/claude-fable-5": {
     id: "anthropic/claude-fable-5",
     name: "Claude Fable 5",
@@ -330,7 +415,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 256000, output: 128000, input: 224000 },
+    limit: { context: 256000, output: 128000 },
     cost: { input: 0.31, output: 2.5 },
   },
   "bytedance/dola-seed-2.0-mini": {
@@ -346,7 +431,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 256000, output: 128000, input: 224000 },
+    limit: { context: 256000, output: 128000 },
     cost: { input: 0.12, output: 0.5 },
   },
   "bytedance/dola-seed-2.0-pro": {
@@ -362,7 +447,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 256000, output: 128000, input: 224000 },
+    limit: { context: 256000, output: 128000 },
     cost: { input: 0.63, output: 3.79 },
   },
   "cohere/command-a-03-2025": {
@@ -3596,7 +3681,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type MergeGatewayModelId = keyof typeof models;
-export type MergeGatewayTextModelId = "anthropic/claude-fable-5" | "anthropic/claude-fable-5-1" | "anthropic/claude-fable-5-2" | "anthropic/claude-haiku-4-5-20251001" | "anthropic/claude-haiku-5-5" | "anthropic/claude-opus-4-1-20250805" | "anthropic/claude-opus-4-5-20251101" | "anthropic/claude-opus-4-6" | "anthropic/claude-opus-4-7" | "anthropic/claude-opus-4-8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5-5" | "anthropic/claude-sonnet-4-5-20250929" | "anthropic/claude-sonnet-4-6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5-5" | "bytedance/dola-seed-2.0-code" | "bytedance/dola-seed-2.0-code-preview" | "bytedance/dola-seed-2.0-lite" | "bytedance/dola-seed-2.0-mini" | "bytedance/dola-seed-2.0-pro" | "cohere/command-a-03-2025" | "cohere/command-r-08-2024" | "cohere/command-r-plus-08-2024" | "cohere/command-r7b-12-2024" | "deepseek/deepseek-r1" | "deepseek/deepseek-r1-0528" | "deepseek/deepseek-v3" | "deepseek/deepseek-v3.1" | "deepseek/deepseek-v3.2" | "deepseek/deepseek-v4-flash" | "deepseek/deepseek-v4-flash-0423" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-flash-0731-fast" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4-pro-0423" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-1017" | "google/gemini-2.5-computer-use-preview-10-2025" | "google/gemini-2.5-flash" | "google/gemini-2.5-flash-image" | "google/gemini-2.5-flash-lite" | "google/gemini-2.5-pro" | "google/gemini-3-flash-preview" | "google/gemini-3-pro-image" | "google/gemini-3.1-flash-image" | "google/gemini-3.1-flash-lite" | "google/gemini-3.1-pro-preview" | "google/gemini-3.1-pro-preview-customtools" | "google/gemini-3.5-flash" | "google/gemini-3.5-flash-lite" | "google/gemini-3.6-flash" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "google/gemini-4-argon" | "google/gemini-4-carbon" | "google/gemini-4-hydrogen" | "google/gemini-4-neon" | "google/gemini-embedding-001" | "google/gemini-embedding-2" | "google/gemini-flash-latest" | "google/gemini-flash-lite-latest" | "google/gemma-3-12b-it" | "google/gemma-3-27b-it" | "google/gemma-3-4b-it" | "google/gemma-4-26b-a4b-it" | "google/gemma-4-31b-it" | "meta/llama-3.1-70b-instruct" | "meta/llama-3.1-8b-instruct" | "meta/llama-3.3-70b-instruct" | "meta/muse-spark-open" | "minimax/minimax-m2" | "minimax/minimax-m2.1" | "minimax/minimax-m2.5" | "minimax/minimax-m2.5-highspeed" | "minimax/minimax-m2.7" | "minimax/minimax-m2.7-highspeed" | "minimax/minimax-m3" | "minimax/minimax-m3.1-flash" | "minimax/minimax-m4" | "mistral/codestral-latest" | "mistral/devstral-2512" | "mistral/devstral-medium-latest" | "mistral/magistral-medium-latest" | "mistral/mistral-large-2512" | "mistral/mistral-large-latest" | "mistral/mistral-medium-2505" | "mistral/mistral-medium-latest" | "mistral/mistral-small-latest" | "mistral/pixtral-large-latest" | "moonshot/kimi-k2.5" | "moonshot/kimi-k2.6" | "moonshot/kimi-k2.7-code" | "moonshot/kimi-k2.7-code-highspeed" | "moonshot/kimi-k3" | "moonshot/kimi-k3.1-pro" | "nvidia/nemotron-3-nano-30b-a3b" | "nvidia/nemotron-3.5-lightning-30b-a3b" | "nvidia/nemotron-nano-9b-v2" | "openai/gpt-3.5-turbo" | "openai/gpt-4" | "openai/gpt-4-turbo" | "openai/gpt-4.1" | "openai/gpt-4.1-mini" | "openai/gpt-4.1-nano" | "openai/gpt-4o" | "openai/gpt-4o-2024-05-13" | "openai/gpt-4o-2024-08-06" | "openai/gpt-4o-2024-11-20" | "openai/gpt-4o-mini" | "openai/gpt-5" | "openai/gpt-5-chat-latest" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5-search-api" | "openai/gpt-5.1" | "openai/gpt-5.1-chat-latest" | "openai/gpt-5.2" | "openai/gpt-5.2-chat-latest" | "openai/gpt-5.3-chat-latest" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.5" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "openai/gpt-audio" | "openai/gpt-audio-mini" | "openai/gpt-oss-120b" | "openai/gpt-oss-20b" | "openai/gpt-oss-safeguard-120b" | "openai/gpt-oss-safeguard-20b" | "openai/o1" | "openai/o3" | "openai/o3-mini" | "openai/o4-mini" | "openai/whisper-1" | "qwen/qwen-flash" | "qwen/qwen-plus" | "qwen/qwen3-235b-a22b" | "qwen/qwen3-235b-a22b-instruct-2507" | "qwen/qwen3-30b-a3b" | "qwen/qwen3-32b" | "qwen/qwen3-coder-480b-a35b-instruct" | "qwen/qwen3-coder-flash" | "qwen/qwen3-coder-next" | "qwen/qwen3-coder-plus" | "qwen/qwen3-max" | "qwen/qwen3-max-preview" | "qwen/qwen3-next-80b-a3b-instruct" | "qwen/qwen3-next-80b-a3b-thinking" | "qwen/qwen3-vl-235b-a22b-instruct" | "qwen/qwen3-vl-235b-a22b-thinking" | "qwen/qwen3-vl-30b-a3b-instruct" | "qwen/qwen3-vl-8b-instruct" | "qwen/qwen3-vl-flash" | "qwen/qwen3-vl-plus" | "qwen/qwen3.5-122b-a10b" | "qwen/qwen3.5-27b" | "qwen/qwen3.5-35b-a3b" | "qwen/qwen3.5-397b-a17b" | "qwen/qwen3.5-4b" | "qwen/qwen3.5-9b" | "qwen/qwen3.5-flash" | "qwen/qwen3.5-omni-flash" | "qwen/qwen3.5-omni-plus" | "qwen/qwen3.5-plus" | "qwen/qwen3.6-27b" | "qwen/qwen3.6-35b-a3b" | "qwen/qwen3.6-flash" | "qwen/qwen3.6-max-preview" | "qwen/qwen3.6-plus" | "qwen/qwen3.7-max" | "qwen/qwen3.7-plus" | "qwen/qwen3.8-2.4t-a95b" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-flash" | "qwen/qwen3.8-max" | "sakana/fugu-max" | "sakana/fugu-ultra" | "sakana/sakana-namazu" | "thinkingmachines/inkling" | "writer/palmyra-x4" | "writer/palmyra-x5" | "xai/grok-4.20-0309-non-reasoning" | "xai/grok-4.20-0309-reasoning" | "xai/grok-4.3" | "xai/grok-4.5" | "xai/grok-4.6" | "xai/grok-4.7" | "xai/grok-build-0.1" | "zai/glm-4-32b-0414-128k" | "zai/glm-4.5" | "zai/glm-4.5-air" | "zai/glm-4.5v" | "zai/glm-4.6" | "zai/glm-4.7" | "zai/glm-4.7-flash" | "zai/glm-4.7-flashx" | "zai/glm-5" | "zai/glm-5-turbo" | "zai/glm-5.1" | "zai/glm-5.2" | "zai/glm-5.3" | "zai/glm-5.3-flash" | "zai/glm-5.3-flashx" | "zai/glm-5.4";
+export type MergeGatewayTextModelId = "amazon/ergo-1.0" | "amazon/nova-2-lite" | "amazon/nova-lite" | "amazon/nova-micro" | "amazon/nova-pro" | "anthropic/claude-fable-5" | "anthropic/claude-fable-5-1" | "anthropic/claude-fable-5-2" | "anthropic/claude-haiku-4-5-20251001" | "anthropic/claude-haiku-5-5" | "anthropic/claude-opus-4-1-20250805" | "anthropic/claude-opus-4-5-20251101" | "anthropic/claude-opus-4-6" | "anthropic/claude-opus-4-7" | "anthropic/claude-opus-4-8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5-5" | "anthropic/claude-sonnet-4-5-20250929" | "anthropic/claude-sonnet-4-6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5-5" | "bytedance/dola-seed-2.0-code" | "bytedance/dola-seed-2.0-code-preview" | "bytedance/dola-seed-2.0-lite" | "bytedance/dola-seed-2.0-mini" | "bytedance/dola-seed-2.0-pro" | "cohere/command-a-03-2025" | "cohere/command-r-08-2024" | "cohere/command-r-plus-08-2024" | "cohere/command-r7b-12-2024" | "deepseek/deepseek-r1" | "deepseek/deepseek-r1-0528" | "deepseek/deepseek-v3" | "deepseek/deepseek-v3.1" | "deepseek/deepseek-v3.2" | "deepseek/deepseek-v4-flash" | "deepseek/deepseek-v4-flash-0423" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-flash-0731-fast" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4-pro-0423" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-1017" | "google/gemini-2.5-computer-use-preview-10-2025" | "google/gemini-2.5-flash" | "google/gemini-2.5-flash-image" | "google/gemini-2.5-flash-lite" | "google/gemini-2.5-pro" | "google/gemini-3-flash-preview" | "google/gemini-3-pro-image" | "google/gemini-3.1-flash-image" | "google/gemini-3.1-flash-lite" | "google/gemini-3.1-pro-preview" | "google/gemini-3.1-pro-preview-customtools" | "google/gemini-3.5-flash" | "google/gemini-3.5-flash-lite" | "google/gemini-3.6-flash" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "google/gemini-4-argon" | "google/gemini-4-carbon" | "google/gemini-4-hydrogen" | "google/gemini-4-neon" | "google/gemini-embedding-001" | "google/gemini-embedding-2" | "google/gemini-flash-latest" | "google/gemini-flash-lite-latest" | "google/gemma-3-12b-it" | "google/gemma-3-27b-it" | "google/gemma-3-4b-it" | "google/gemma-4-26b-a4b-it" | "google/gemma-4-31b-it" | "meta/llama-3.1-70b-instruct" | "meta/llama-3.1-8b-instruct" | "meta/llama-3.3-70b-instruct" | "meta/muse-spark-open" | "minimax/minimax-m2" | "minimax/minimax-m2.1" | "minimax/minimax-m2.5" | "minimax/minimax-m2.5-highspeed" | "minimax/minimax-m2.7" | "minimax/minimax-m2.7-highspeed" | "minimax/minimax-m3" | "minimax/minimax-m3.1-flash" | "minimax/minimax-m4" | "mistral/codestral-latest" | "mistral/devstral-2512" | "mistral/devstral-medium-latest" | "mistral/magistral-medium-latest" | "mistral/mistral-large-2512" | "mistral/mistral-large-latest" | "mistral/mistral-medium-2505" | "mistral/mistral-medium-latest" | "mistral/mistral-small-latest" | "mistral/pixtral-large-latest" | "moonshot/kimi-k2.5" | "moonshot/kimi-k2.6" | "moonshot/kimi-k2.7-code" | "moonshot/kimi-k2.7-code-highspeed" | "moonshot/kimi-k3" | "moonshot/kimi-k3.1-pro" | "nvidia/nemotron-3-nano-30b-a3b" | "nvidia/nemotron-3.5-lightning-30b-a3b" | "nvidia/nemotron-nano-9b-v2" | "openai/gpt-3.5-turbo" | "openai/gpt-4" | "openai/gpt-4-turbo" | "openai/gpt-4.1" | "openai/gpt-4.1-mini" | "openai/gpt-4.1-nano" | "openai/gpt-4o" | "openai/gpt-4o-2024-05-13" | "openai/gpt-4o-2024-08-06" | "openai/gpt-4o-2024-11-20" | "openai/gpt-4o-mini" | "openai/gpt-5" | "openai/gpt-5-chat-latest" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5-search-api" | "openai/gpt-5.1" | "openai/gpt-5.1-chat-latest" | "openai/gpt-5.2" | "openai/gpt-5.2-chat-latest" | "openai/gpt-5.3-chat-latest" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.5" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "openai/gpt-audio" | "openai/gpt-audio-mini" | "openai/gpt-oss-120b" | "openai/gpt-oss-20b" | "openai/gpt-oss-safeguard-120b" | "openai/gpt-oss-safeguard-20b" | "openai/o1" | "openai/o3" | "openai/o3-mini" | "openai/o4-mini" | "openai/whisper-1" | "qwen/qwen-flash" | "qwen/qwen-plus" | "qwen/qwen3-235b-a22b" | "qwen/qwen3-235b-a22b-instruct-2507" | "qwen/qwen3-30b-a3b" | "qwen/qwen3-32b" | "qwen/qwen3-coder-480b-a35b-instruct" | "qwen/qwen3-coder-flash" | "qwen/qwen3-coder-next" | "qwen/qwen3-coder-plus" | "qwen/qwen3-max" | "qwen/qwen3-max-preview" | "qwen/qwen3-next-80b-a3b-instruct" | "qwen/qwen3-next-80b-a3b-thinking" | "qwen/qwen3-vl-235b-a22b-instruct" | "qwen/qwen3-vl-235b-a22b-thinking" | "qwen/qwen3-vl-30b-a3b-instruct" | "qwen/qwen3-vl-8b-instruct" | "qwen/qwen3-vl-flash" | "qwen/qwen3-vl-plus" | "qwen/qwen3.5-122b-a10b" | "qwen/qwen3.5-27b" | "qwen/qwen3.5-35b-a3b" | "qwen/qwen3.5-397b-a17b" | "qwen/qwen3.5-4b" | "qwen/qwen3.5-9b" | "qwen/qwen3.5-flash" | "qwen/qwen3.5-omni-flash" | "qwen/qwen3.5-omni-plus" | "qwen/qwen3.5-plus" | "qwen/qwen3.6-27b" | "qwen/qwen3.6-35b-a3b" | "qwen/qwen3.6-flash" | "qwen/qwen3.6-max-preview" | "qwen/qwen3.6-plus" | "qwen/qwen3.7-max" | "qwen/qwen3.7-plus" | "qwen/qwen3.8-2.4t-a95b" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-flash" | "qwen/qwen3.8-max" | "sakana/fugu-max" | "sakana/fugu-ultra" | "sakana/sakana-namazu" | "thinkingmachines/inkling" | "writer/palmyra-x4" | "writer/palmyra-x5" | "xai/grok-4.20-0309-non-reasoning" | "xai/grok-4.20-0309-reasoning" | "xai/grok-4.3" | "xai/grok-4.5" | "xai/grok-4.6" | "xai/grok-4.7" | "xai/grok-build-0.1" | "zai/glm-4-32b-0414-128k" | "zai/glm-4.5" | "zai/glm-4.5-air" | "zai/glm-4.5v" | "zai/glm-4.6" | "zai/glm-4.7" | "zai/glm-4.7-flash" | "zai/glm-4.7-flashx" | "zai/glm-5" | "zai/glm-5-turbo" | "zai/glm-5.1" | "zai/glm-5.2" | "zai/glm-5.3" | "zai/glm-5.3-flash" | "zai/glm-5.3-flashx" | "zai/glm-5.4";
 export type MergeGatewayImageModelId = "google/gemini-2.5-flash-image" | "google/gemini-3-pro-image" | "google/gemini-3.1-flash-image";
 export type MergeGatewayAudioModelId = never;
 export type MergeGatewayVideoModelId = never;

@@ -8,6 +8,7 @@
 //   data/fal/openapi/fal-ai__recraft__upscale__crisp.json
 //   data/fal/openapi/fal-ai__seedvr__upscale__image.json
 //   data/fal/openapi/fal-ai__seedvr__upscale__video.json
+//   data/fal/openapi/google__nano-banana-3__upsample.json
 //   data/fal/openapi/topaz__upscale__image__generative.json
 //   data/fal/openapi/topaz__upscale__image__precision.json
 //   data/fal/openapi/topaz__upscale__video__generative.json
@@ -90,6 +91,12 @@ export type FalUpscaleSchemaChecks = [
   AssertExtends<wire.FalAiSeedvrUpscaleVideoInput["output_quality"], Gate["output_quality"]>,
   AssertExtends<wire.FalAiSeedvrUpscaleVideoInput["output_write_mode"], Gate["output_write_mode"]>,
   AssertExtends<wire.FalAiSeedvrUpscaleVideoInput["sync_mode"], Gate["sync_mode"]>,
+  // google/nano-banana-3/upsample
+  AssertExtends<wire.GoogleNanoBanana3UpsampleInput["image_urls"], Gate["image_urls"]>,
+  AssertExtends<wire.GoogleNanoBanana3UpsampleInput["resolution"], Gate["resolution"]>,
+  AssertExtends<wire.GoogleNanoBanana3UpsampleInput["output_format"], Gate["output_format"]>,
+  AssertExtends<wire.GoogleNanoBanana3UpsampleInput["sync_mode"], Gate["sync_mode"]>,
+  AssertExtends<wire.GoogleNanoBanana3UpsampleInput["safety_tolerance"], Gate["safety_tolerance"]>,
   // topaz/upscale/image/generative
   AssertExtends<wire.TopazUpscaleImageGenerativeInput["image_url"], Gate["image_url"]>,
   AssertExtends<wire.TopazUpscaleImageGenerativeInput["model"], Gate["model"]>,

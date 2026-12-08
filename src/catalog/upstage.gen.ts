@@ -13,6 +13,23 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "solar-mini-4-5": {
+    id: "solar-mini-4-5",
+    name: "Solar Mini 4.5",
+    family: "solar-mini",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    knowledge: "2026-08",
+    releaseDate: "2026-12-03",
+    lastUpdated: "2026-12-03",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 524288, output: 131072 },
+    cost: { input: 0.1, output: 0.4, cacheRead: 0.01 },
+  },
   "solar-mini4": {
     id: "solar-mini4",
     name: "Solar Mini 4",
@@ -50,7 +67,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type UpstageModelId = keyof typeof models;
-export type UpstageTextModelId = "solar-mini4" | "solar-pro4";
+export type UpstageTextModelId = "solar-mini-4-5" | "solar-mini4" | "solar-pro4";
 export type UpstageImageModelId = never;
 export type UpstageAudioModelId = never;
 export type UpstageVideoModelId = never;

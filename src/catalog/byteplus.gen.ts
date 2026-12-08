@@ -142,7 +142,7 @@ export const models = {
     releaseDate: "2026-06-23",
     lastUpdated: "2026-06-23",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 256000, output: 256000 },
+    limit: { context: 262144, output: 262144 },
     cost: { input: 0.5, output: 2.5, cacheRead: 0.1 },
   },
   "glm-5-2-260617": {
@@ -204,7 +204,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
-    limit: { context: 256000, output: 131072, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.25, output: 2, cacheRead: 0.05 },
   },
   "seed-2-0-mini-260428": {
@@ -220,7 +220,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
-    limit: { context: 256000, output: 131072, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.1, output: 0.4, cacheRead: 0.02 },
   },
   "seed-2-0-pro-260328": {
@@ -235,7 +235,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 256000, output: 128000, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.5, output: 3, cacheRead: 0.1 },
   },
 } as const satisfies Record<string, ModelInfo>;

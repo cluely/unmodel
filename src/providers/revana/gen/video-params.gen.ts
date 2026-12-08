@@ -64,7 +64,7 @@ const X_40573b = { audio: EXTRA as boolean } as const;
 const X_d55281 = { guide: EXTRA as (typeof G_2acbe6)[number], sound: EXTRA as (typeof S_4fff04)[number], roles: EXTRA as readonly (typeof O_236751)[number][] } as const;
 
 /** The ids `unmodel/video` addresses as `revana/<id>` — each one finishes in `revana.video`. */
-export const REVANA_VIDEO_UNIFIED_MODELS = ["flux-3-video", "gemini-omni", "gemini-omni-1.1-flash", "gemini-omni-1.2-flash", "gemini-omni-flash-preview", "grok-imagine-video", "grok-imagine-video-1.5", "grok-imagine-video-1.5-preview", "hailuo-02", "hailuo-02-pro", "hailuo-02-std", "hailuo-2.3", "hailuo-2.3-fast", "hailuo-2.3-std", "happyhorse-1.0", "happyhorse-1.1", "kling-2.1-master", "kling-2.1-pro", "kling-2.1-std", "kling-2.5-turbo-pro", "kling-2.6-motion-control", "kling-2.6-pro", "kling-2.6-std", "kling-3.0", "kling-3.0-motion-control", "kling-3.0-omni", "kling-3.0-turbo", "kling-4.0", "kling-4.0-flash", "kling-o1", "ltx-2.5-fast", "ltx-2.5-pro", "magi-2", "minimax-h3", "minimax-h3-lite", "minimax-h3-max", "minimax-h3-regeneration", "muse-video", "nemesis", "nemesis-lite", "pixverse-v6", "pixverse-v6-max", "seedance-2.0", "seedance-2.0-face", "seedance-2.0-fast", "seedance-2.0-fast-face", "seedance-2.0-mini", "seedance-2.5", "seedance-2.5-flash", "skyreels-v4-fast", "skyreels-v4-std", "veo-3.1", "veo-3.1-fast", "veo-3.1-lite", "video-reframe", "video-upscaler", "vidu-q3", "vidu-q3-mix", "vidu-q3-pro", "vidu-q3-turbo", "vidu-q4", "vidu-q4-preview", "wan-2.2-animate", "wan-2.2-turbo", "wan-2.5", "wan-2.6", "wan-2.6-flash", "wan-2.6-i2v", "wan-2.6-i2v-flash", "wan-2.7", "wan-2.7-r2v", "wan-2.7-videoedit", "wan-3.0", "wan-3.0-prime", "wan-4-preview"] as const;
+export const REVANA_VIDEO_UNIFIED_MODELS = ["flux-3-video", "gemini-omni", "gemini-omni-1.1-flash", "gemini-omni-1.2-flash", "gemini-omni-flash-preview", "grok-imagine-video", "grok-imagine-video-1.5", "grok-imagine-video-1.5-preview", "hailuo-02", "hailuo-02-pro", "hailuo-02-std", "hailuo-2.3", "hailuo-2.3-fast", "hailuo-2.3-std", "happyhorse-1.0", "happyhorse-1.1", "happywan-prime", "kling-2.1-master", "kling-2.1-pro", "kling-2.1-std", "kling-2.5-turbo-pro", "kling-2.6-motion-control", "kling-2.6-pro", "kling-2.6-std", "kling-3.0", "kling-3.0-motion-control", "kling-3.0-omni", "kling-3.0-turbo", "kling-4.0", "kling-4.0-flash", "kling-o1", "ltx-2.5-fast", "ltx-2.5-pro", "magi-2", "minimax-h3", "minimax-h3-lite", "minimax-h3-max", "minimax-h3-regeneration", "muse-video", "nemesis", "nemesis-lite", "pixverse-v6", "pixverse-v6-max", "seedance-2.0", "seedance-2.0-face", "seedance-2.0-fast", "seedance-2.0-fast-face", "seedance-2.0-mini", "seedance-2.5", "seedance-2.5-flash", "skyreels-v4-fast", "skyreels-v4-std", "veo-3.1", "veo-3.1-fast", "veo-3.1-lite", "video-reframe", "video-upscaler", "vidu-q3", "vidu-q3-mix", "vidu-q3-pro", "vidu-q3-turbo", "vidu-q4", "vidu-q4-preview", "wan-2.2-animate", "wan-2.2-turbo", "wan-2.5", "wan-2.6", "wan-2.6-flash", "wan-2.6-i2v", "wan-2.6-i2v-flash", "wan-2.7", "wan-2.7-r2v", "wan-2.7-videoedit", "wan-3.0", "wan-3.0-prime", "wan-4-preview"] as const;
 
 /**
  * What each of those models narrows in `unmodel/video`'s vocabulary — the
@@ -88,6 +88,7 @@ export const REVANA_VIDEO_UNIFIED_PARAMS = {
   "hailuo-2.3-std": { durations: D_964e04, resolutions: T_47032a, resolutionWire: W_93b619 },
   "happyhorse-1.0": { resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_0a9127 },
   "happyhorse-1.1": { resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_2347fb },
+  "happywan-prime": { resolutions: T_0f8e6d, resolutionWire: W_906005, ratios: A_eabbb9, extras: X_40573b },
   "kling-2.1-master": { durations: D_4136bf, resolutions: [], ratios: A_7687c1 },
   "kling-2.1-pro": { durations: D_4136bf, resolutions: [] },
   "kling-2.1-std": { durations: D_4136bf, resolutions: T_960098, resolutionWire: W_aa4d6f },
@@ -126,7 +127,7 @@ export const REVANA_VIDEO_UNIFIED_PARAMS = {
   "veo-3.1": { durations: D_1501f3, resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_e69777, extras: X_40573b },
   "veo-3.1-fast": { durations: D_1501f3, resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_e69777, extras: X_40573b },
   "veo-3.1-lite": { durations: D_1501f3, resolutions: T_203580, resolutionWire: W_afd4bd, ratios: A_e69777, extras: X_40573b },
-  "video-reframe": { durations: [], resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_07e7eb },
+  "video-reframe": { durations: [], resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_0a9127 },
   "video-upscaler": { durations: [], resolutions: T_2e298b, resolutionWire: W_9de18f },
   "vidu-q3": { resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_e6c1ef },
   "vidu-q3-mix": { resolutions: T_14c6c1, resolutionWire: W_4c5adb, ratios: A_e6c1ef },

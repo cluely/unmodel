@@ -28,7 +28,7 @@ export const models = {
     lastUpdated: "2026-12-01",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
-    cost: { input: 0.85, output: 2.65, cacheRead: 0.030005 },
+    cost: { input: 0.85, output: 2.65, cacheRead: 0.028475 },
   },
   "Qwen/Qwen3.5-27B-TEE": {
     id: "Qwen/Qwen3.5-27B-TEE",
@@ -76,7 +76,7 @@ export const models = {
     lastUpdated: "2026-04-22",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 65536 },
-    cost: { input: 0.25, output: 2.43, cacheRead: 0.025 },
+    cost: { input: 0.249, output: 2.43, cacheRead: 0.0249 },
   },
   "Qwen/Qwen3.8-2.4T-A95B": {
     id: "Qwen/Qwen3.8-2.4T-A95B",
@@ -289,7 +289,7 @@ export const models = {
     lastUpdated: "2026-04-02",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 65536 },
-    cost: { input: 0.045, output: 0.165, cacheRead: 0.0045 },
+    cost: { input: 0.0433, output: 0.159, cacheRead: 0.00433 },
   },
   "google/gemma-4-31B-turbo-TEE": {
     id: "google/gemma-4-31B-turbo-TEE",
@@ -388,7 +388,7 @@ export const models = {
     lastUpdated: "2026-11-20",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 65536 },
-    cost: { input: 0.025, output: 0.1, cacheRead: 0.0025 },
+    cost: { input: 0.0241, output: 0.0965, cacheRead: 0.00241 },
   },
   "zai-org/GLM-5.1-TEE": {
     id: "zai-org/GLM-5.1-TEE",
@@ -438,22 +438,6 @@ export const models = {
     limit: { context: 1048576, output: 65535 },
     cost: { input: 1.25, output: 3.95, cacheRead: 0.125 },
   },
-  "zai-org/GLM-5.2-W4AFP8-TEE": {
-    id: "zai-org/GLM-5.2-W4AFP8-TEE",
-    name: "GLM 5.2 W4AFP8 TEE",
-    family: "glm",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1048576, output: 65535 },
-    cost: { input: 0.55, output: 1.75, cacheRead: 0.055 },
-  },
   "zai-org/GLM-5.3": {
     id: "zai-org/GLM-5.3",
     name: "GLM 5.3",
@@ -473,7 +457,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type ChutesModelId = keyof typeof models;
-export type ChutesTextModelId = "Amazon-FMR/Ergo-TEE" | "Qwen/Qwen3.5-27B-TEE" | "Qwen/Qwen3.5-397B-A17B-TEE" | "Qwen/Qwen3.6-27B-TEE" | "Qwen/Qwen3.8-2.4T-A95B" | "Qwen/Qwen3.8-27B-TEE" | "Qwen/Qwen3.8-Max-0902" | "Qwen/Qwen4-35B-A3B-TEE" | "Qwen/Qwen4-Max" | "coder3101/gemma-4-31B-it-heretic-TEE" | "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE" | "dealignai/GLM-5.3-Flash-UNCENSORED-TEE" | "deepseek-ai/DeepSeek-V3.2-TEE" | "deepseek-ai/DeepSeek-V4-Flash-0731-TEE" | "deepseek-ai/DeepSeek-V4-Pro-0813" | "deepseek-ai/DeepSeek-V4.1-Flash-1017" | "google/gemma-4-26B-A4B-it-TEE" | "google/gemma-4-31B-turbo-TEE" | "moonshotai/Kimi-K2.6-TEE" | "moonshotai/Kimi-K2.7-Code" | "moonshotai/Kimi-K3-TEE" | "orcarouter/Qwen3.8-27B-Uncensored-TEE" | "thinkingmachines/Inkling-2-Mini-TEE" | "zai-org/GLM-5.1-TEE" | "zai-org/GLM-5.2-Fast" | "zai-org/GLM-5.2-TEE" | "zai-org/GLM-5.2-W4AFP8-TEE" | "zai-org/GLM-5.3";
+export type ChutesTextModelId = "Amazon-FMR/Ergo-TEE" | "Qwen/Qwen3.5-27B-TEE" | "Qwen/Qwen3.5-397B-A17B-TEE" | "Qwen/Qwen3.6-27B-TEE" | "Qwen/Qwen3.8-2.4T-A95B" | "Qwen/Qwen3.8-27B-TEE" | "Qwen/Qwen3.8-Max-0902" | "Qwen/Qwen4-35B-A3B-TEE" | "Qwen/Qwen4-Max" | "coder3101/gemma-4-31B-it-heretic-TEE" | "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE" | "dealignai/GLM-5.3-Flash-UNCENSORED-TEE" | "deepseek-ai/DeepSeek-V3.2-TEE" | "deepseek-ai/DeepSeek-V4-Flash-0731-TEE" | "deepseek-ai/DeepSeek-V4-Pro-0813" | "deepseek-ai/DeepSeek-V4.1-Flash-1017" | "google/gemma-4-26B-A4B-it-TEE" | "google/gemma-4-31B-turbo-TEE" | "moonshotai/Kimi-K2.6-TEE" | "moonshotai/Kimi-K2.7-Code" | "moonshotai/Kimi-K3-TEE" | "orcarouter/Qwen3.8-27B-Uncensored-TEE" | "thinkingmachines/Inkling-2-Mini-TEE" | "zai-org/GLM-5.1-TEE" | "zai-org/GLM-5.2-Fast" | "zai-org/GLM-5.2-TEE" | "zai-org/GLM-5.3";
 export type ChutesImageModelId = never;
 export type ChutesAudioModelId = never;
 export type ChutesVideoModelId = never;

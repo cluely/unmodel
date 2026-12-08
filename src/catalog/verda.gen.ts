@@ -29,6 +29,21 @@ export const models = {
     limit: { context: 1048576, output: 393216 },
     cost: { input: 0.15, output: 0.6, cacheRead: 0.006 },
   },
+  "glm-5-4": {
+    id: "glm-5-4",
+    name: "GLM-5.4",
+    family: "glm",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-11-23",
+    lastUpdated: "2026-11-23",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
+  },
   "kimi-k3-1-pro": {
     id: "kimi-k3-1-pro",
     name: "Kimi K3.1 Pro",
@@ -47,7 +62,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type VerdaModelId = keyof typeof models;
-export type VerdaTextModelId = "deepseek-4-1-flash-1017" | "kimi-k3-1-pro";
+export type VerdaTextModelId = "deepseek-4-1-flash-1017" | "glm-5-4" | "kimi-k3-1-pro";
 export type VerdaImageModelId = never;
 export type VerdaAudioModelId = never;
 export type VerdaVideoModelId = never;

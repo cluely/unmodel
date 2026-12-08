@@ -180,6 +180,16 @@ export const videoModels = {
     modalities: { input: ["text", "image"], output: ["video"] },
     limit: { context: 0 },
   },
+  "happywan-prime": {
+    id: "happywan-prime",
+    name: "HappyWan Prime (Wan 4)",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    openWeights: false,
+    modalities: { input: ["text", "image", "video"], output: ["video"] },
+    limit: { context: 0 },
+  },
   "kling-2.1-master": {
     id: "kling-2.1-master",
     name: "Kling 2.1 Master",
@@ -822,7 +832,7 @@ export const videoModels = {
     reasoning: false,
     toolCall: false,
     openWeights: false,
-    modalities: { input: ["text", "image", "video"], output: ["video"] },
+    modalities: { input: ["text", "image", "audio", "video"], output: ["video"] },
     limit: { context: 0 },
   },
 } as const satisfies Record<string, ModelInfo>;

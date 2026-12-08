@@ -20,6 +20,13 @@
 //   data/fal/openapi/fal-ai__nano-banana-pro__edit.json
 //   data/fal/openapi/fal-ai__nano-banana__edit.json
 //   data/fal/openapi/fal-ai__qwen-image-edit-2511.json
+//   data/fal/openapi/google__nano-banana-2.1__edit.json
+//   data/fal/openapi/google__nano-banana-3__dense-perception.json
+//   data/fal/openapi/google__nano-banana-3__edit.json
+//   data/fal/openapi/google__nano-banana-3__layer-decomposition.json
+//   data/fal/openapi/google__nano-banana-3__segment.json
+//   data/fal/openapi/google__nano-banana-3__svg-layering.json
+//   data/fal/openapi/google__nano-banana-3__video-to-image.json
 //   data/fal/openapi/microsoft__mai-image-2.7__edit.json
 //   data/fal/openapi/microsoft__mai-image-2.7__flash__edit.json
 //   data/fal/openapi/openai__gpt-image-2__edit.json
@@ -247,6 +254,100 @@ export type FalImageEditSchemaChecks = [
   AssertExtends<wire.FalAiQwenImageEdit2511Input["enable_safety_checker"], Gate["enable_safety_checker"]>,
   AssertExtends<wire.FalAiQwenImageEdit2511Input["output_format"], Gate["output_format"]>,
   AssertExtends<wire.FalAiQwenImageEdit2511Input["acceleration"], Gate["acceleration"]>,
+  // google/nano-banana-2.1/edit
+  AssertExtends<wire.GoogleNanoBanana21EditInput["prompt"], Gate["prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana21EditInput["num_images"], Gate["num_images"]>,
+  AssertExtends<wire.GoogleNanoBanana21EditInput["seed"], Gate["seed"]>,
+  AssertExtends<wire.GoogleNanoBanana21EditInput["aspect_ratio"], Gate["aspect_ratio"]>,
+  AssertExtends<wire.GoogleNanoBanana21EditInput["output_format"], Gate["output_format"]>,
+  AssertExtends<wire.GoogleNanoBanana21EditInput["safety_tolerance"], Gate["safety_tolerance"]>,
+  AssertExtends<wire.GoogleNanoBanana21EditInput["sync_mode"], Gate["sync_mode"]>,
+  AssertExtends<wire.GoogleNanoBanana21EditInput["image_urls"], Gate["image_urls"]>,
+  AssertExtends<wire.GoogleNanoBanana21EditInput["system_prompt"], Gate["system_prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana21EditInput["resolution"], Gate["resolution"]>,
+  AssertExtends<wire.GoogleNanoBanana21EditInput["video_url"], Gate["video_url"]>,
+  AssertExtends<wire.GoogleNanoBanana21EditInput["pdf_url"], Gate["pdf_url"]>,
+  AssertExtends<wire.GoogleNanoBanana21EditInput["limit_generations"], Gate["limit_generations"]>,
+  AssertExtends<wire.GoogleNanoBanana21EditInput["enable_web_search"], Gate["enable_web_search"]>,
+  AssertExtends<wire.GoogleNanoBanana21EditInput["thinking_level"], Gate["thinking_level"]>,
+  // google/nano-banana-3/dense-perception
+  AssertExtends<wire.GoogleNanoBanana3DensePerceptionInput["image_url"], Gate["image_url"]>,
+  AssertExtends<wire.GoogleNanoBanana3DensePerceptionInput["task"], Gate["task"]>,
+  AssertExtends<wire.GoogleNanoBanana3DensePerceptionInput["target"], Gate["target"]>,
+  AssertExtends<wire.GoogleNanoBanana3DensePerceptionInput["prompt"], Gate["prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana3DensePerceptionInput["aspect_ratio"], Gate["aspect_ratio"]>,
+  AssertExtends<wire.GoogleNanoBanana3DensePerceptionInput["resolution"], Gate["resolution"]>,
+  AssertExtends<wire.GoogleNanoBanana3DensePerceptionInput["thinking_level"], Gate["thinking_level"]>,
+  AssertExtends<wire.GoogleNanoBanana3DensePerceptionInput["seed"], Gate["seed"]>,
+  AssertExtends<wire.GoogleNanoBanana3DensePerceptionInput["sync_mode"], Gate["sync_mode"]>,
+  AssertExtends<wire.GoogleNanoBanana3DensePerceptionInput["safety_tolerance"], Gate["safety_tolerance"]>,
+  // google/nano-banana-3/edit
+  AssertExtends<wire.GoogleNanoBanana3EditInput["prompt"], Gate["prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["num_images"], Gate["num_images"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["seed"], Gate["seed"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["aspect_ratio"], Gate["aspect_ratio"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["output_format"], Gate["output_format"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["safety_tolerance"], Gate["safety_tolerance"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["sync_mode"], Gate["sync_mode"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["image_urls"], Gate["image_urls"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["system_prompt"], Gate["system_prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["resolution"], Gate["resolution"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["mask_image_url"], Gate["mask_image_url"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["video_url"], Gate["video_url"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["pdf_url"], Gate["pdf_url"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["limit_generations"], Gate["limit_generations"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["enable_web_search"], Gate["enable_web_search"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["enable_image_search"], Gate["enable_image_search"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["background"], Gate["background"]>,
+  AssertExtends<wire.GoogleNanoBanana3EditInput["thinking_level"], Gate["thinking_level"]>,
+  // google/nano-banana-3/layer-decomposition
+  AssertExtends<wire.GoogleNanoBanana3LayerDecompositionInput["image_url"], Gate["image_url"]>,
+  AssertExtends<wire.GoogleNanoBanana3LayerDecompositionInput["layers"], Gate["layers"]>,
+  AssertExtends<wire.GoogleNanoBanana3LayerDecompositionInput["num_layers"], Gate["num_layers"]>,
+  AssertExtends<wire.GoogleNanoBanana3LayerDecompositionInput["prompt"], Gate["prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana3LayerDecompositionInput["aspect_ratio"], Gate["aspect_ratio"]>,
+  AssertExtends<wire.GoogleNanoBanana3LayerDecompositionInput["resolution"], Gate["resolution"]>,
+  AssertExtends<wire.GoogleNanoBanana3LayerDecompositionInput["thinking_level"], Gate["thinking_level"]>,
+  AssertExtends<wire.GoogleNanoBanana3LayerDecompositionInput["seed"], Gate["seed"]>,
+  AssertExtends<wire.GoogleNanoBanana3LayerDecompositionInput["sync_mode"], Gate["sync_mode"]>,
+  AssertExtends<wire.GoogleNanoBanana3LayerDecompositionInput["safety_tolerance"], Gate["safety_tolerance"]>,
+  // google/nano-banana-3/segment
+  AssertExtends<wire.GoogleNanoBanana3SegmentInput["image_url"], Gate["image_url"]>,
+  AssertExtends<wire.GoogleNanoBanana3SegmentInput["objects"], Gate["objects"]>,
+  AssertExtends<wire.GoogleNanoBanana3SegmentInput["marked_image_url"], Gate["marked_image_url"]>,
+  AssertExtends<wire.GoogleNanoBanana3SegmentInput["prompt"], Gate["prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana3SegmentInput["placement"], Gate["placement"]>,
+  AssertExtends<wire.GoogleNanoBanana3SegmentInput["aspect_ratio"], Gate["aspect_ratio"]>,
+  AssertExtends<wire.GoogleNanoBanana3SegmentInput["resolution"], Gate["resolution"]>,
+  AssertExtends<wire.GoogleNanoBanana3SegmentInput["thinking_level"], Gate["thinking_level"]>,
+  AssertExtends<wire.GoogleNanoBanana3SegmentInput["seed"], Gate["seed"]>,
+  AssertExtends<wire.GoogleNanoBanana3SegmentInput["sync_mode"], Gate["sync_mode"]>,
+  AssertExtends<wire.GoogleNanoBanana3SegmentInput["safety_tolerance"], Gate["safety_tolerance"]>,
+  // google/nano-banana-3/svg-layering
+  AssertExtends<wire.GoogleNanoBanana3SvgLayeringInput["prompt"], Gate["prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana3SvgLayeringInput["system_prompt"], Gate["system_prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana3SvgLayeringInput["image_urls"], Gate["image_urls"]>,
+  AssertExtends<wire.GoogleNanoBanana3SvgLayeringInput["aspect_ratio"], Gate["aspect_ratio"]>,
+  AssertExtends<wire.GoogleNanoBanana3SvgLayeringInput["resolution"], Gate["resolution"]>,
+  AssertExtends<wire.GoogleNanoBanana3SvgLayeringInput["thinking_level"], Gate["thinking_level"]>,
+  AssertExtends<wire.GoogleNanoBanana3SvgLayeringInput["seed"], Gate["seed"]>,
+  AssertExtends<wire.GoogleNanoBanana3SvgLayeringInput["sync_mode"], Gate["sync_mode"]>,
+  AssertExtends<wire.GoogleNanoBanana3SvgLayeringInput["safety_tolerance"], Gate["safety_tolerance"]>,
+  // google/nano-banana-3/video-to-image
+  AssertExtends<wire.GoogleNanoBanana3VideoToImageInput["prompt"], Gate["prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana3VideoToImageInput["num_images"], Gate["num_images"]>,
+  AssertExtends<wire.GoogleNanoBanana3VideoToImageInput["seed"], Gate["seed"]>,
+  AssertExtends<wire.GoogleNanoBanana3VideoToImageInput["aspect_ratio"], Gate["aspect_ratio"]>,
+  AssertExtends<wire.GoogleNanoBanana3VideoToImageInput["output_format"], Gate["output_format"]>,
+  AssertExtends<wire.GoogleNanoBanana3VideoToImageInput["safety_tolerance"], Gate["safety_tolerance"]>,
+  AssertExtends<wire.GoogleNanoBanana3VideoToImageInput["sync_mode"], Gate["sync_mode"]>,
+  AssertExtends<wire.GoogleNanoBanana3VideoToImageInput["image_urls"], Gate["image_urls"]>,
+  AssertExtends<wire.GoogleNanoBanana3VideoToImageInput["video_url"], Gate["video_url"]>,
+  AssertExtends<wire.GoogleNanoBanana3VideoToImageInput["system_prompt"], Gate["system_prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana3VideoToImageInput["resolution"], Gate["resolution"]>,
+  AssertExtends<wire.GoogleNanoBanana3VideoToImageInput["limit_generations"], Gate["limit_generations"]>,
+  AssertExtends<wire.GoogleNanoBanana3VideoToImageInput["enable_web_search"], Gate["enable_web_search"]>,
+  AssertExtends<wire.GoogleNanoBanana3VideoToImageInput["thinking_level"], Gate["thinking_level"]>,
   // microsoft/mai-image-2.7/edit
   AssertExtends<wire.MicrosoftMaiImage27EditInput["prompt"], Gate["prompt"]>,
   AssertExtends<wire.MicrosoftMaiImage27EditInput["image_urls"], Gate["image_urls"]>,

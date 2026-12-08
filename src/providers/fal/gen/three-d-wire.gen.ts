@@ -17,6 +17,8 @@
 //   data/fal/openapi/meshy__v7__text-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__image-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__text-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__image-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__text-to-3d.json
 //   data/fal/openapi/tripo3d__p1__image-to-3d.json
 //   data/fal/openapi/tripo3d__p1__text-to-3d.json
 //   data/fal/openapi/tripo3d__tripo__v2.5__image-to-3d.json
@@ -1349,6 +1351,167 @@ export interface Tripo3dH31TextTo3dOutput {
 }
 
 /**
+ * The request body `tripo3d/h3.5/image-to-3d` accepts.
+ *
+ * Tripo H3.5 image-to-3D through fal — the fal resale of native `v3.5-20261108`, adding
+ * `upscale` and higher face limits. Conditional pricing by texture tier and
+ * geometry_quality.
+ *
+ * fal serves this endpoint at two live routes: the published id above, and the internal
+ * alias `fal-ai/tripo3d/h3.5/image-to-3d` its OpenAPI document is written against. unmodel
+ * submits to the published id — that is the one fal documents and the one this catalog is
+ * keyed on.
+ *
+ * Docs: https://fal.ai/models/fal-ai/tripo3d/h3.5/image-to-3d/api
+ */
+export interface Tripo3dH35ImageTo3dInput {
+  /**
+   * URL of the input image for 3D model creation. Carries a image reference — an https URL
+   * or a `data:` URI.
+   */
+  image_url: string;
+  /**
+   * Maximum number of faces for the generated mesh. Up to 2,000,000 with standard geometry
+   * and 5,000,000 with detailed geometry. If not set, the model adaptively determines the
+   * count.
+   */
+  face_limit?: number | null;
+  /** Whether to generate textures for the model. Default: `true`. */
+  texture?: boolean;
+  /**
+   * Whether to generate PBR (Physically Based Rendering) materials. If true, texture is also
+   * enabled. Default: `true`.
+   */
+  pbr?: boolean;
+  /** Seed for geometry generation reproducibility. */
+  model_seed?: number | null;
+  /** Seed for texture generation reproducibility. */
+  texture_seed?: number | null;
+  /**
+   * Texture quality level. 'detailed' produces higher-resolution textures; 'extreme'
+   * produces 8K textures. Default: `"standard"`.
+   */
+  texture_quality?: "standard" | "detailed" | "extreme";
+  /** Quality level for geometry. Default: `"standard"`. */
+  geometry_quality?: "standard" | "detailed";
+  /**
+   * How textures are aligned. 'original_image' aligns to input image, 'geometry' aligns to
+   * generated geometry. Default: `"original_image"`.
+   */
+  texture_alignment?: "original_image" | "geometry";
+  /** Auto-scale the model to real-world dimensions (meters). Default: `false`. */
+  auto_size?: boolean;
+  /**
+   * Model orientation. 'align_image' auto-rotates to match the input image. Default:
+   * `"default"`.
+   */
+  orientation?: "default" | "align_image";
+  /**
+   * Upscale the reference image(s) before 3D generation; for text-to-3D, the intermediate
+   * concept image. Off by default. Default: `false`.
+   */
+  upscale?: boolean;
+  /** Authorized callers may set false to request relaxed screening. Default: `true`. */
+  enable_safety_checker?: boolean;
+}
+
+/**
+ * The result document `tripo3d/h3.5/image-to-3d` produces.
+ *
+ * This is the body of the queue RESULT, fetched from the `response_url` a submit returns —
+ * not the body of the submit response itself, which is the queue envelope.
+ */
+export interface Tripo3dH35ImageTo3dOutput {
+  /** Generated 3D model file. May be GLB or FBX depending on Tripo output. */
+  model_mesh: FalFile;
+  /** URLs for different 3D model variants. */
+  model_urls: FalModelUrls_3cc361;
+  /** Preview render of the generated 3D model. */
+  rendered_image?: FalFile | null;
+  /**
+   * Tripo task ID for a generated model. Pass this to rig or rig-check to use the model
+   * without uploading it again.
+   */
+  task_id?: string | null;
+}
+
+/**
+ * The request body `tripo3d/h3.5/text-to-3d` accepts.
+ *
+ * Tripo H3.5 text-to-3D through fal — the text-driven half of `v3.5-20261108`, with
+ * `upscale`, three seeds (`model_seed` mapped to canonical `seed`), and conditional
+ * texture/geometry pricing.
+ *
+ * fal serves this endpoint at two live routes: the published id above, and the internal
+ * alias `fal-ai/tripo3d/h3.5/text-to-3d` its OpenAPI document is written against. unmodel
+ * submits to the published id — that is the one fal documents and the one this catalog is
+ * keyed on.
+ *
+ * Docs: https://fal.ai/models/fal-ai/tripo3d/h3.5/text-to-3d/api
+ */
+export interface Tripo3dH35TextTo3dInput {
+  /** Text description of the 3D object to generate. Maximum 1024 characters. */
+  prompt: string;
+  /** Text describing features to avoid in the generated model. Maximum 255 characters. */
+  negative_prompt?: string | null;
+  /**
+   * Maximum number of faces for the generated mesh. Up to 2,000,000 with standard geometry
+   * and 5,000,000 with detailed geometry. If not set, the model adaptively determines the
+   * count.
+   */
+  face_limit?: number | null;
+  /** Whether to generate textures for the model. Default: `true`. */
+  texture?: boolean;
+  /**
+   * Whether to generate PBR (Physically Based Rendering) materials. If true, texture is also
+   * enabled. Default: `true`.
+   */
+  pbr?: boolean;
+  /** Seed for geometry generation reproducibility. */
+  model_seed?: number | null;
+  /** Seed for the text-to-image step. */
+  image_seed?: number | null;
+  /** Seed for texture generation reproducibility. */
+  texture_seed?: number | null;
+  /**
+   * Texture quality level. 'detailed' produces higher-resolution textures; 'extreme'
+   * produces 8K textures. Default: `"standard"`.
+   */
+  texture_quality?: "standard" | "detailed" | "extreme";
+  /** Quality level for geometry. Default: `"standard"`. */
+  geometry_quality?: "standard" | "detailed";
+  /** Auto-scale the model to real-world dimensions (meters). Default: `false`. */
+  auto_size?: boolean;
+  /**
+   * Upscale the reference image(s) before 3D generation; for text-to-3D, the intermediate
+   * concept image. Off by default. Default: `false`.
+   */
+  upscale?: boolean;
+  /** Authorized callers may set false to request relaxed screening. Default: `true`. */
+  enable_safety_checker?: boolean;
+}
+
+/**
+ * The result document `tripo3d/h3.5/text-to-3d` produces.
+ *
+ * This is the body of the queue RESULT, fetched from the `response_url` a submit returns —
+ * not the body of the submit response itself, which is the queue envelope.
+ */
+export interface Tripo3dH35TextTo3dOutput {
+  /** Generated 3D model file. May be GLB or FBX depending on Tripo output. */
+  model_mesh: FalFile;
+  /** URLs for different 3D model variants. */
+  model_urls: FalModelUrls_3cc361;
+  /** Preview render of the generated 3D model. */
+  rendered_image?: FalFile | null;
+  /**
+   * Tripo task ID for a generated model. Pass this to rig or rig-check to use the model
+   * without uploading it again.
+   */
+  task_id?: string | null;
+}
+
+/**
  * The request body `tripo3d/p1/image-to-3d` accepts.
  *
  * Tripo P1, the low-poly series: four parameters, and a `face_limit` in the thousands
@@ -1647,7 +1810,7 @@ export interface Tripo3dTripoV25MultiviewTo3dOutput {
 /**
  * Endpoint id → its request body type.
  *
- * A map rather than a union: a union of 20 object types re-instantiates at every
+ * A map rather than a union: a union of 22 object types re-instantiates at every
  * comparison site, while a keyed lookup resolves in one. The per-endpoint narrowing a
  * validator exposes indexes into this, so adding an endpoint costs one line here and
  * nothing at any call site.
@@ -1669,6 +1832,8 @@ export interface FalThreeDBodyById {
   "meshy/v7/text-to-3d": MeshyV7TextTo3dInput;
   "tripo3d/h3.1/image-to-3d": Tripo3dH31ImageTo3dInput;
   "tripo3d/h3.1/text-to-3d": Tripo3dH31TextTo3dInput;
+  "tripo3d/h3.5/image-to-3d": Tripo3dH35ImageTo3dInput;
+  "tripo3d/h3.5/text-to-3d": Tripo3dH35TextTo3dInput;
   "tripo3d/p1/image-to-3d": Tripo3dP1ImageTo3dInput;
   "tripo3d/p1/text-to-3d": Tripo3dP1TextTo3dInput;
   "tripo3d/tripo/v2.5/image-to-3d": Tripo3dTripoV25ImageTo3dInput;
@@ -1693,6 +1858,8 @@ export interface FalThreeDResultById {
   "meshy/v7/text-to-3d": MeshyV7TextTo3dOutput;
   "tripo3d/h3.1/image-to-3d": Tripo3dH31ImageTo3dOutput;
   "tripo3d/h3.1/text-to-3d": Tripo3dH31TextTo3dOutput;
+  "tripo3d/h3.5/image-to-3d": Tripo3dH35ImageTo3dOutput;
+  "tripo3d/h3.5/text-to-3d": Tripo3dH35TextTo3dOutput;
   "tripo3d/p1/image-to-3d": Tripo3dP1ImageTo3dOutput;
   "tripo3d/p1/text-to-3d": Tripo3dP1TextTo3dOutput;
   "tripo3d/tripo/v2.5/image-to-3d": Tripo3dTripoV25ImageTo3dOutput;

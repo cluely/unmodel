@@ -626,7 +626,6 @@ export const availability = {
     "vercel": "inclusionai/ling-3.0-flash-vl",
   },
   "inclusionai/ling-3.1-flash": {
-    "novita-ai": "inclusionai/ling-3.1-flash",
     "openrouter": "inclusionai/ling-3.1-flash",
     "vercel": "inclusionai/ling-3.1-flash",
   },
@@ -670,6 +669,10 @@ export const availability = {
   "meta/muse-ember": {
     "openrouter": "meta/muse-ember",
     "vercel": "meta/muse-ember",
+  },
+  "meta/muse-ember-1.1": {
+    "openrouter": "meta/muse-ember-1.1:free",
+    "vercel": "meta/muse-ember-1.1",
   },
   "meta/muse-glimmer-30b": {
     "deepinfra": "meta-models/Muse-Glimmer-30B",
@@ -1377,10 +1380,6 @@ export const availability = {
   },
   "stealth/glyph-cluster": {
     "vercel": "stealth/glyph-cluster",
-  },
-  "stealth/tinsel-alpha": {
-    "openrouter": "stealth/tinsel-alpha",
-    "vercel": "stealth/tinsel-alpha",
   },
   "stepfun/step-3.7-flash": {
     "novita-ai": "stepfun/step-3.7-flash",

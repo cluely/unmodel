@@ -28,6 +28,8 @@
 //   data/fal/openapi/fal-ai__stable-diffusion-v35-large.json
 //   data/fal/openapi/fal-ai__z-image__turbo.json
 //   data/fal/openapi/google__nano-banana-2-lite.json
+//   data/fal/openapi/google__nano-banana-2.1.json
+//   data/fal/openapi/google__nano-banana-3.json
 //   data/fal/openapi/ideogram__v4.json
 //   data/fal/openapi/krea__v2__large__text-to-image.json
 //   data/fal/openapi/krea__v2__medium__text-to-image.json
@@ -327,6 +329,34 @@ export type FalImageSchemaChecks = [
   AssertExtends<wire.GoogleNanoBanana2LiteInput["sync_mode"], Gate["sync_mode"]>,
   AssertExtends<wire.GoogleNanoBanana2LiteInput["limit_generations"], Gate["limit_generations"]>,
   AssertExtends<wire.GoogleNanoBanana2LiteInput["thinking_level"], Gate["thinking_level"]>,
+  // google/nano-banana-2.1
+  AssertExtends<wire.GoogleNanoBanana21Input["prompt"], Gate["prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana21Input["num_images"], Gate["num_images"]>,
+  AssertExtends<wire.GoogleNanoBanana21Input["seed"], Gate["seed"]>,
+  AssertExtends<wire.GoogleNanoBanana21Input["aspect_ratio"], Gate["aspect_ratio"]>,
+  AssertExtends<wire.GoogleNanoBanana21Input["output_format"], Gate["output_format"]>,
+  AssertExtends<wire.GoogleNanoBanana21Input["safety_tolerance"], Gate["safety_tolerance"]>,
+  AssertExtends<wire.GoogleNanoBanana21Input["sync_mode"], Gate["sync_mode"]>,
+  AssertExtends<wire.GoogleNanoBanana21Input["system_prompt"], Gate["system_prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana21Input["resolution"], Gate["resolution"]>,
+  AssertExtends<wire.GoogleNanoBanana21Input["limit_generations"], Gate["limit_generations"]>,
+  AssertExtends<wire.GoogleNanoBanana21Input["enable_web_search"], Gate["enable_web_search"]>,
+  AssertExtends<wire.GoogleNanoBanana21Input["thinking_level"], Gate["thinking_level"]>,
+  // google/nano-banana-3
+  AssertExtends<wire.GoogleNanoBanana3Input["prompt"], Gate["prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana3Input["num_images"], Gate["num_images"]>,
+  AssertExtends<wire.GoogleNanoBanana3Input["seed"], Gate["seed"]>,
+  AssertExtends<wire.GoogleNanoBanana3Input["aspect_ratio"], Gate["aspect_ratio"]>,
+  AssertExtends<wire.GoogleNanoBanana3Input["output_format"], Gate["output_format"]>,
+  AssertExtends<wire.GoogleNanoBanana3Input["safety_tolerance"], Gate["safety_tolerance"]>,
+  AssertExtends<wire.GoogleNanoBanana3Input["sync_mode"], Gate["sync_mode"]>,
+  AssertExtends<wire.GoogleNanoBanana3Input["system_prompt"], Gate["system_prompt"]>,
+  AssertExtends<wire.GoogleNanoBanana3Input["resolution"], Gate["resolution"]>,
+  AssertExtends<wire.GoogleNanoBanana3Input["background"], Gate["background"]>,
+  AssertExtends<wire.GoogleNanoBanana3Input["limit_generations"], Gate["limit_generations"]>,
+  AssertExtends<wire.GoogleNanoBanana3Input["enable_web_search"], Gate["enable_web_search"]>,
+  AssertExtends<wire.GoogleNanoBanana3Input["enable_image_search"], Gate["enable_image_search"]>,
+  AssertExtends<wire.GoogleNanoBanana3Input["thinking_level"], Gate["thinking_level"]>,
   // ideogram/v4
   AssertExtends<wire.IdeogramV4Input["prompt"], Gate["prompt"]>,
   AssertExtends<wire.IdeogramV4Input["expansion_model"], Gate["expansion_model"]>,

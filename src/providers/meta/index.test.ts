@@ -48,14 +48,17 @@ describe("unmodel/meta", () => {
 });
 
 // Rates per 1M tokens (input / output), https://dev.meta.ai/docs/pricing-rate-limits
-// (checked 2026-11-12): Muse Spark "Standard mode" $1.25 / $4.25 and "Contributor
-// mode" $0.10 / $0.20; Muse Ember "Up to 200K input tokens" $0.10 / $0.50; Muse
-// Wonder "Standard mode" $4.00 / $20.00.
+// (checked 2026-11-12, updated 2026-12-08 for muse-ember-1.1): Muse Spark
+// "Standard mode" $1.25 / $4.25 and "Contributor mode" $0.10 / $0.20; Muse
+// Ember 1.0 "Up to 200K input tokens" $0.10 / $0.50; Muse Ember 1.1 $0.07 /
+// $0.35 (flat across all context lengths); Muse Wonder "Standard mode" $4.00 /
+// $20.00.
 describe("meta.chat — Muse Spark 1.3, Muse Ember and Muse Wonder", () => {
   const rates = [
     ["muse-spark-1.3", 1.25, 4.25],
     ["muse-spark-1.3-contributor", 0.1, 0.2],
     ["muse-ember-1.0", 0.1, 0.5],
+    ["muse-ember-1.1", 0.07, 0.35],
     ["muse-wonder-1.0", 4, 20],
   ] as const;
 
@@ -76,12 +79,13 @@ describe("meta.chat — Muse Spark 1.3, Muse Ember and Muse Wonder", () => {
     });
   }
 
-  test("muse-ember-1.0 takes its documented 524,288-token output budget", () => {
+  test("muse-ember-1.0 and muse-ember-1.1 take their documented 524,288-token output budget", () => {
     // "Max output: 524,288 tokens" — https://dev.meta.ai/docs/muse-ember
-    const model = "muse-ember-1.0";
-    expect(chat.safe({ model, messages: hi, max_completion_tokens: 524_288 }).ok).toBe(true);
-    const over = chat.safe({ model, messages: hi, max_completion_tokens: 524_289 });
-    expect(codes(over)).toEqual(["over_output_limit"]);
+    for (const model of ["muse-ember-1.0", "muse-ember-1.1"] as const) {
+      expect(chat.safe({ model, messages: hi, max_completion_tokens: 524_288 }).ok).toBe(true);
+      const over = chat.safe({ model, messages: hi, max_completion_tokens: 524_289 });
+      expect(codes(over)).toEqual(["over_output_limit"]);
+    }
   });
 });
 
@@ -249,7 +253,12 @@ describe("meta.chat — warned, not refused", () => {
   // "`"max"` isn't available on `muse-spark-1.2`, `muse-spark-1.1`, or
   // `muse-spark-1.3-contributor`." — https://dev.meta.ai/docs/choose-a-model
   test('reasoning_effort "max" warns on the ids that lack it, and only there', () => {
-    for (const id of ["muse-spark-1.3", "muse-wonder-1.0", "muse-ember-1.0"] as const) {
+    for (const id of [
+      "muse-spark-1.3",
+      "muse-wonder-1.0",
+      "muse-ember-1.0",
+      "muse-ember-1.1",
+    ] as const) {
       const r = chat.safe({ model: id, messages: hi, reasoning_effort: "max" });
       expect(r.ok).toBe(true);
       if (r.ok) expect(r.warnings).toEqual([]);

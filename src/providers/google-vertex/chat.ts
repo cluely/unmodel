@@ -12,7 +12,7 @@ import type { ModelInfo } from "../../core/catalog-types";
 import type { EndpointConstraints } from "../../core/constraint-types";
 import { computeCostUSD } from "../../core/cost";
 import { estimateToolDefinitionTokens, PER_MESSAGE_TOKEN_OVERHEAD } from "../../core/tokens";
-import { GEMINI_IMAGE_TOKENS } from "../google";
+import { GEMINI_IMAGE_TOKENS } from "../google/image-constraints";
 import { neonBillableInputTokens } from "../google/thinking-constraints";
 import type { GoogleContent, GoogleThinkingLevel, GoogleTool } from "../google/wire";
 import { models } from "../../catalog/google-vertex.gen";
@@ -31,7 +31,12 @@ import type { VertexGenerateContentBody } from "./wire";
 // only zod and the sibling Gemini wire leaf), so translation machinery can
 // reach the dialect without pulling in this validator. Re-exported here so
 // the module's public surface is unchanged.
-export type { VertexGenerateContentBody } from "./wire";
+export type {
+  VertexGenerateContentBody,
+  VertexGenerationConfig,
+  VertexImageConfig,
+  VertexImageOutputOptions,
+} from "./wire";
 
 // ---------------------------------------------------------------------------
 // SDK view — @google/genai with `vertexai: true` takes the same
@@ -297,8 +302,49 @@ const VERTEX_GUIDES_DOCS_URL = "https://docs.cloud.google.com/gemini-enterprise-
  * `gemini-2.5-flash-image` has no row on purpose: its page reads "Grounding
  * Not supported", like every other tool on it.
  */
+/**
+ * Vertex Gemini model ids published by Google Cloud that are not yet in
+ * models.dev's `google-vertex` section (checked 2026-12-08).
+ *
+ * - `gemini-nano-banana-3` (https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3,
+ *   retrieved 2026-12-08): GA release 2026-12-08, global endpoint, 131,072
+ *   input / 65,536 output tokens, Text/Image/Video/PDF input -> Text/Image
+ *   output, Thinking supported, Grounding (Google Search + Image search)
+ *   supported, Function calling and Structured output not supported. Standard
+ *   pricing matches the Gemini API ($1.50/1M input, $7.50/1M text+thinking
+ *   output, $30.00/1M image output — `output` carries the image rate).
+ */
+export const chatSupplementModels = {
+  "gemini-nano-banana-3": {
+    id: "gemini-nano-banana-3",
+    name: "Nano Banana 3",
+    family: "nano-banana",
+    attachment: true,
+    reasoning: true,
+    toolCall: false,
+    structuredOutput: false,
+    temperature: false,
+    openWeights: false,
+    releaseDate: "2026-12-08",
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["text", "image", "video", "pdf"], output: ["text", "image"] },
+    limit: { context: 131072, output: 65536 },
+    cost: { input: 1.5, output: 30 },
+  },
+} as const satisfies Record<string, ModelInfo>;
+
+/** Catalog consumed by `google-vertex.chat` and `checkChat`: generated rows plus hand supplements. */
+export const chatModels = {
+  ...models,
+  ...chatSupplementModels,
+} as const satisfies Record<string, ModelInfo>;
+
 const SUPPORTED_BUILTIN_TOOLS = {
   "gemini-nano-banana-2.1": { tools: ["googleSearch"], source: `${VERTEX_GEMINI_DOCS_URL}/nano-banana-2-1` },
+  "gemini-nano-banana-3": {
+    tools: ["googleSearch"],
+    source: "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3",
+  },
   "gemini-3-pro-image": { tools: ["googleSearch"], source: `${VERTEX_GEMINI_DOCS_URL}/3-pro-image` },
   "gemini-3.1-flash-image": { tools: ["googleSearch"], source: `${VERTEX_GEMINI_DOCS_URL}/3-1-flash-image` },
 } as const satisfies Record<string, { tools: readonly (keyof GoogleTool)[]; source: string }>;
@@ -363,7 +409,7 @@ const GEMINI_4_THINKING_LEVELS = {
 } as const satisfies Record<string, { levels: readonly GoogleThinkingLevel[]; source: string }>;
 
 /** The `generationConfig` sampling fields a per-model rule can name. */
-type SamplingParam = "temperature" | "topP" | "topK" | "seed" | "logprobs";
+type SamplingParam = "temperature" | "topP" | "topK" | "seed" | "logprobs" | "responseLogprobs";
 
 /**
  * Sampling fields a model page says return an API error.
@@ -372,11 +418,18 @@ type SamplingParam = "temperature" | "topP" | "topK" | "seed" | "logprobs";
  *   , temperature , and topP parameters aren't supported for Nano Banana 2.1.
  *   Setting any of these parameters returns an API error." `logprobs` is the
  *   integer field; `responseLogprobs` is not named, so it is not refused.
+ * - `gemini-nano-banana-3` (`https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3`,
+ *   retrieved 2026-12-08): "Setting temperature, topP, topK, seed, logprobs,
+ *   or responseLogprobs returns an HTTP 400 INVALID_ARGUMENT error."
  */
 const REFUSED_SAMPLING_PARAMS = {
   "gemini-nano-banana-2.1": {
     params: ["temperature", "topP", "topK", "seed", "logprobs"],
     source: `${VERTEX_GEMINI_DOCS_URL}/nano-banana-2-1`,
+  },
+  "gemini-nano-banana-3": {
+    params: ["temperature", "topP", "topK", "seed", "logprobs", "responseLogprobs"],
+    source: "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3",
   },
 } as const satisfies Record<string, { params: readonly SamplingParam[]; source: string }>;
 
@@ -787,13 +840,36 @@ export type GoogleVertexChat = {
  * models like Claude on Vertex use different endpoints/dialects).
  */
 export function createChat(config: GoogleVertexConfig): GoogleVertexChat {
+  function checkGlobalOnlyLocation(
+    params: VertexGenerateContentBody,
+    _info: ModelInfo | undefined,
+    ctx: PipelineContext,
+  ): void {
+    const id = stripModelPath(params.model);
+    if (id === "gemini-nano-banana-3" && config.location !== "global") {
+      ctx.report({
+        severity: "warning",
+        code: "unsupported_capability",
+        path: ["model"],
+        model: params.model,
+        message: `"${id}" serves exclusively on the Vertex AI "global" endpoint (configured location is "${config.location}").`,
+        meta: {
+          location: config.location,
+          requiredLocation: "global",
+          source: "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3",
+        },
+      });
+    }
+  }
+
   const validator = createValidator<VertexGenerateContentBody, unknown>({
     endpoint: "google-vertex.chat",
     schema: vertexGenerateContentSchema,
     modelId: (params) => stripModelPath(params.model),
-    catalog: models,
+    catalog: chatModels,
     checks: [
       checkPartnerRoute,
+      checkGlobalOnlyLocation,
       checkCapabilities,
       checkMediaModalities,
       checkGemini4Thinking,

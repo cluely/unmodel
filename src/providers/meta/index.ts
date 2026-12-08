@@ -103,13 +103,47 @@ const chatFamilyRules: readonly FamilyRule[] = [
 ];
 
 /**
+ * Model ids published on Meta's Model API that are not yet in models.dev's
+ * `meta` catalog section (checked 2026-12-08 against https://models.dev/api.json).
+ *
+ * Each row is transcribed from the vendor docs:
+ * - https://dev.meta.ai/docs/muse-ember (checked 2026-12-08): `muse-ember-1.1`
+ *   takes Text, image, video, audio, and PDF input, returns Text, has a
+ *   1,048,576-token context window, 524,288-token max output, and supports
+ *   reasoning effort `"minimal"` to `"max"` (default `"max"`).
+ * - https://dev.meta.ai/docs/pricing-rate-limits#muse-ember-pricing (checked
+ *   2026-12-08): Standard mode list rates are $0.07 input / $0.35 output /
+ *   $0.002 cached input per 1M tokens with no long-context surcharge over 200K
+ *   input tokens (a launch promotion waives charges through 2026-12-15; the
+ *   catalog records the published standard list rates).
+ */
+export const chatSupplementModels = {
+  "muse-ember-1.1": {
+    id: "muse-ember-1.1",
+    name: "Muse Ember 1.1",
+    family: "muse-ember",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    openWeights: false,
+    releaseDate: "2026-12-08",
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["text", "image", "video", "audio", "pdf"], output: ["text"] },
+    limit: { context: 1_048_576, output: 524_288 },
+    cost: { input: 0.07, output: 0.35, cacheRead: 0.002 },
+  },
+} as const satisfies Record<string, ModelInfo>;
+
+/**
  * The catalog `meta.chat` validates against: the generated rows, with one
- * doc-sourced correction. models.dev lists muse-spark-1.1's input as
- * text/image/pdf/video, but Meta's model page says of every Spark version
- * "All take text, image, video, audio, and PDF input, return text, and have a
- * 1,048,576-token context window." (https://dev.meta.ai/docs/muse-spark,
- * checked 2026-11-12). Without it, an `input_audio` part on muse-spark-1.1 is
- * refused as `unsupported_capability` although the API accepts it.
+ * doc-sourced correction and the hand supplement above. models.dev lists
+ * muse-spark-1.1's input as text/image/pdf/video, but Meta's model page says
+ * of every Spark version "All take text, image, video, audio, and PDF input,
+ * return text, and have a 1,048,576-token context window."
+ * (https://dev.meta.ai/docs/muse-spark, checked 2026-11-12). Without it, an
+ * `input_audio` part on muse-spark-1.1 is refused as `unsupported_capability`
+ * although the API accepts it.
  *
  * `models` stays the generated table, untouched; this is the one to read for
  * what `meta.chat` accepts.
@@ -117,10 +151,11 @@ const chatFamilyRules: readonly FamilyRule[] = [
 const chatModels = {
   ...models,
   "muse-spark-1.1": withAudioInput(models["muse-spark-1.1"]),
-} satisfies Record<string, ModelInfo>;
+  ...chatSupplementModels,
+} as const satisfies Record<string, ModelInfo>;
 
 const { chat, chatUrl, checkChat, estimateChatTokens } = createOpenAICompatible<
-  MetaTextModelId,
+  keyof typeof chatModels,
   typeof availability,
   "meta"
 >({
@@ -254,7 +289,7 @@ function checkMaxEffortAvailability(
     severity: "warning",
     path: ["reasoning_effort"],
     model: params.model,
-    message: `Meta's docs say \`reasoning_effort: "max"\` isn't available on "${params.model}"; it is offered on muse-wonder-1.0, muse-spark-1.3 and muse-ember-1.0. The docs don't say whether the API rejects or lowers it; "xhigh" is the highest level they leave open to this model.`,
+    message: `Meta's docs say \`reasoning_effort: "max"\` isn't available on "${params.model}"; it is offered on muse-wonder-1.0, muse-spark-1.3, muse-ember-1.0 and muse-ember-1.1. The docs don't say whether the API rejects or lowers it; "xhigh" is the highest level they leave open to this model.`,
     meta: { source: `${CHOOSE_A_MODEL_DOC}; ${REASONING_DOC}` },
   });
 }

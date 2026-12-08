@@ -7,7 +7,6 @@ import type { RevanaModelShape } from "../shape-types";
 
 // Vocabularies, hoisted and named by content: the same list is shared by
 // many models, and a content-derived name means a new model renumbers nothing.
-const A_07e7eb = ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"] as const;
 const A_0a9127 = ["16:9", "9:16", "1:1", "4:3", "3:4"] as const;
 const A_22ab89 = ["16:9", "9:16", "1:1", "4:3", "3:4", "adaptive", "4:5", "5:4", "21:9", "9:21"] as const;
 const A_2963cd = ["16:9", "9:16", "adaptive"] as const;
@@ -87,6 +86,7 @@ export const REVANA_VIDEO_SHAPES = {
   "hailuo-2.3-std": { kind: "video", tasks: ["image_to_video"], media: ["image_url"], resolutions: R_ca7b95, durations: D_964e04 },
   "happyhorse-1.0": { kind: "video", tasks: ["text_to_video", "image_to_video", "reference_to_video", "video_to_video"], media: ["image_url", "image_urls", "video_url"], resolutions: R_14c6c1, aspectRatios: A_a9255d, durations: { min: 3, max: 15 }, maxInputImages: 9 },
   "happyhorse-1.1": { kind: "video", tasks: ["text_to_video", "image_to_video", "reference_to_video"], media: ["image_url", "image_urls"], resolutions: R_14c6c1, aspectRatios: A_22ab89, durations: { min: 3, max: 15 }, maxInputImages: 9 },
+  "happywan-prime": { kind: "video", tasks: ["text_to_video", "image_to_video", "first_last_frame", "reference_to_video", "video_to_video"], media: ["image_url", "end_image_url", "image_urls", "video_url", "video_urls"], resolutions: R_0f8e6d, aspectRatios: A_f4f7f3, durations: { min: 2, max: 45 }, audio: true, maxInputImages: 50 },
   "kling-2.1-master": { kind: "video", tasks: ["text_to_video", "image_to_video"], media: ["image_url"], aspectRatios: A_957dfb, durations: D_4136bf },
   "kling-2.1-pro": { kind: "video", tasks: ["image_to_video"], media: ["image_url"], durations: D_4136bf },
   "kling-2.1-std": { kind: "video", tasks: ["image_to_video"], media: ["image_url"], resolutions: R_960098, durations: D_4136bf },
@@ -130,7 +130,7 @@ export const REVANA_VIDEO_SHAPES = {
   "veo-3.1": { kind: "video", tasks: ["text_to_video", "image_to_video", "first_last_frame"], media: ["image_url", "end_image_url"], resolutions: R_e86660, aspectRatios: A_e69777, durations: D_1501f3, audio: true },
   "veo-3.1-fast": { kind: "video", tasks: ["text_to_video", "image_to_video", "first_last_frame", "reference_to_video"], media: ["image_url", "end_image_url", "image_urls"], resolutions: R_e86660, aspectRatios: A_cfb118, durations: D_1501f3, audio: true, maxInputImages: 3 },
   "veo-3.1-lite": { kind: "video", tasks: ["text_to_video", "image_to_video", "first_last_frame", "reference_to_video"], media: ["image_url", "end_image_url", "image_urls"], resolutions: R_e86660, aspectRatios: A_cfb118, durations: D_1501f3, audio: true, maxInputImages: 3 },
-  "video-reframe": { kind: "video", tasks: ["video_reframe"], media: ["video_url"], resolutions: R_157ee6, aspectRatios: A_07e7eb },
+  "video-reframe": { kind: "video", tasks: ["video_reframe"], media: ["video_url"], resolutions: R_14c6c1, aspectRatios: A_0a9127 },
   "video-upscaler": { kind: "video", tasks: ["upscale"], media: ["video_url"], resolutions: R_09174c },
   "vidu-q3": { kind: "video", tasks: ["reference_to_video"], media: ["image_urls"], resolutions: R_157ee6, aspectRatios: A_e6c1ef, durations: { min: 3, max: 16 }, maxInputImages: 7 },
   "vidu-q3-mix": { kind: "video", tasks: ["reference_to_video"], media: ["image_urls"], resolutions: R_14c6c1, aspectRatios: A_e6c1ef, durations: { min: 1, max: 16 }, maxInputImages: 7 },
@@ -150,5 +150,5 @@ export const REVANA_VIDEO_SHAPES = {
   "wan-2.7-videoedit": { kind: "video", tasks: ["video_to_video"], media: ["video_url"], resolutions: R_14c6c1, aspectRatios: A_0a9127, durations: { min: 2, max: 10 }, maxInputImages: 4 },
   "wan-3.0": { kind: "video", tasks: ["text_to_video", "image_to_video", "first_last_frame", "reference_to_video", "video_to_video"], media: ["image_url", "end_image_url", "image_urls", "video_url", "video_urls", "audio_url", "audio_urls"], resolutions: R_0f8e6d, aspectRatios: A_d4726b, durations: { min: 2, max: 30 }, audio: true, maxInputImages: 10 },
   "wan-3.0-prime": { kind: "video", tasks: ["text_to_video", "image_to_video", "first_last_frame", "reference_to_video"], media: ["image_url", "end_image_url", "image_urls", "video_urls", "audio_url", "audio_urls"], resolutions: R_0f8e6d, aspectRatios: A_2a4ba7, durations: { min: 2, max: 30 }, audio: true, maxInputImages: 10 },
-  "wan-4-preview": { kind: "video", tasks: ["text_to_video", "image_to_video", "first_last_frame", "reference_to_video", "video_to_video"], media: ["image_url", "end_image_url", "image_urls", "video_url"], resolutions: R_0f8e6d, aspectRatios: A_f4f7f3, durations: { min: 2, max: 45 }, audio: true, maxInputImages: 50 },
+  "wan-4-preview": { kind: "video", tasks: ["text_to_video", "image_to_video", "first_last_frame", "reference_to_video", "video_to_video"], media: ["image_url", "end_image_url", "image_urls", "video_url", "video_urls", "audio_url", "audio_urls"], resolutions: R_0f8e6d, aspectRatios: A_f4f7f3, durations: { min: 4, max: 45 }, audio: true, maxInputImages: 50 },
 } as const satisfies Record<string, RevanaModelShape>;

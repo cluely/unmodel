@@ -1449,6 +1449,86 @@
       "status": "active",
       "updated_at": "2026-08-19T21:49:37.630Z"
     },
+    "google/nano-banana-2.1": {
+      "file": "openapi/google__nano-banana-2.1.json",
+      "category": "unknown",
+      "display_name": "Nano Banana 2.1",
+      "status": "active",
+      "updated_at": "2026-11-11T21:53:19.210Z",
+      "sha256": "cf9df5220e7df9b9c1552e7fc083716cf1d82eb8a731c9275892191e99ce127f"
+    },
+    "google/nano-banana-2.1/edit": {
+      "file": "openapi/google__nano-banana-2.1__edit.json",
+      "category": "unknown",
+      "display_name": "Nano Banana 2.1 Edit",
+      "status": "active",
+      "updated_at": "2026-10-20T22:22:33.129Z",
+      "sha256": "20389b8e5e9e54cc2ba87e1de229f08e23ac1fcb60c48cc4e7073ff1499fa658"
+    },
+    "google/nano-banana-3": {
+      "file": "openapi/google__nano-banana-3.json",
+      "category": "text-to-image",
+      "display_name": "Nano Banana 3",
+      "status": "active",
+      "updated_at": "2026-12-08T19:39:42.004Z",
+      "sha256": "c556e556cf8d0ba247d232e5546f5ddd0a8648607b728f494061c72cd41b7b35"
+    },
+    "google/nano-banana-3/dense-perception": {
+      "file": "openapi/google__nano-banana-3__dense-perception.json",
+      "category": "image-to-image",
+      "display_name": "Nano Banana 3",
+      "status": "active",
+      "updated_at": "2026-12-08T18:56:10.334Z",
+      "sha256": "939a96f5a920d3b7135042db4b53542763f75b74cf225f823c13882f01b9129c"
+    },
+    "google/nano-banana-3/edit": {
+      "file": "openapi/google__nano-banana-3__edit.json",
+      "category": "image-to-image",
+      "display_name": "Nano Banana 3 Edit",
+      "status": "active",
+      "updated_at": "2026-12-08T18:52:13.658Z",
+      "sha256": "e206df3ad8a1c7f3651fb78827f40e6844927cf67de762f82ef55261fb4db49e"
+    },
+    "google/nano-banana-3/layer-decomposition": {
+      "file": "openapi/google__nano-banana-3__layer-decomposition.json",
+      "category": "image-to-image",
+      "display_name": "Nano Banana 3",
+      "status": "active",
+      "updated_at": "2026-12-08T18:55:37.896Z",
+      "sha256": "c6e5d6714f396807321ad2bf9886808e080f652c72e8057bfd8d9d109950fdcd"
+    },
+    "google/nano-banana-3/segment": {
+      "file": "openapi/google__nano-banana-3__segment.json",
+      "category": "image-to-image",
+      "display_name": "Nano Banana 3",
+      "status": "active",
+      "updated_at": "2026-12-08T19:45:54.085Z",
+      "sha256": "b5d7d305a282adac39d9aeae584caa48e41bef67e7777e4047ca74e7e04f9e4d"
+    },
+    "google/nano-banana-3/svg-layering": {
+      "file": "openapi/google__nano-banana-3__svg-layering.json",
+      "category": "image-to-image",
+      "display_name": "Nano Banana 3 SVG Layering",
+      "status": "active",
+      "updated_at": "2026-12-08T19:40:41.534Z",
+      "sha256": "765100c9504278d11ecce4d52b1e97bf338155247f3c231a618f37c22c9fda9c"
+    },
+    "google/nano-banana-3/upsample": {
+      "file": "openapi/google__nano-banana-3__upsample.json",
+      "category": "image-to-image",
+      "display_name": "Nano Banana 3 Upsample",
+      "status": "active",
+      "updated_at": "2026-12-08T19:41:46.692Z",
+      "sha256": "db526cb069f9b216864de1cba757dcdd65f15f13d281abc43c45de1c8e7ae75e"
+    },
+    "google/nano-banana-3/video-to-image": {
+      "file": "openapi/google__nano-banana-3__video-to-image.json",
+      "category": "unknown",
+      "display_name": "Nano Banana 3 Video to Image",
+      "status": "active",
+      "updated_at": "2026-12-08T18:55:25.670Z",
+      "sha256": "1701006df02bf8122bb1a5692d351bfb4d81d822c411772a86e3deafd621af15"
+    },
     "hitem3d/hi3d/v3.0/image-to-3d": {
       "category": "image-to-3d",
       "display_name": "Hi3D Image to 3D",
@@ -1664,6 +1744,22 @@
       "sha256": "f7801fd1ddc4f555a41fa2c6a5ed064f0021102c6fbea1caac39a21290df3115",
       "status": "active",
       "updated_at": "2026-05-07T21:06:01.289Z"
+    },
+    "tripo3d/h3.5/image-to-3d": {
+      "file": "openapi/tripo3d__h3.5__image-to-3d.json",
+      "category": "image-to-3d",
+      "display_name": "Tripo H3.5 Image to 3D",
+      "status": "active",
+      "updated_at": "2026-12-04T20:29:08.219Z",
+      "sha256": "8d85d40ebe2d3351414ef37c536b9c5c6172195c2bf6bd210b7cfde32408db51"
+    },
+    "tripo3d/h3.5/text-to-3d": {
+      "file": "openapi/tripo3d__h3.5__text-to-3d.json",
+      "category": "text-to-3d",
+      "display_name": "Tripo H3.5 Text to 3D",
+      "status": "active",
+      "updated_at": "2026-12-04T20:29:03.309Z",
+      "sha256": "5229fd31df32840118bfabd71a004487e62d8e328d1f2ca9c18b0f6d26d93ce4"
     },
     "tripo3d/p1/image-to-3d": {
       "category": "image-to-3d",

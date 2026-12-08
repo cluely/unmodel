@@ -445,7 +445,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
-    limit: { context: 262144, output: 131072, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.1058, output: 0.4232 },
   },
   "cognitivecomputations/dolphin-mistral-24b-venice-edition": {
@@ -1756,7 +1756,7 @@ export const models = {
     lastUpdated: "2026-07-09",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 4, output: 20, cacheRead: 0.4, cacheWrite: 5 },
+    cost: { input: 5, output: 30, cacheRead: 0.5, cacheWrite: 6.25 },
   },
   "openai/gpt-5.6-sol-pro": {
     id: "openai/gpt-5.6-sol-pro",

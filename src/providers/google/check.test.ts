@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { checkChat } from "./check";
+import { checkChat } from "./index";
 import { models } from "../../catalog/google.gen";
 
 describe("finish reasons", () => {

@@ -45,10 +45,26 @@ export const models = {
     limit: { context: 1048576, output: 131072 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
+  "mimo-v2.6-pro-ultraspeed": {
+    id: "mimo-v2.6-pro-ultraspeed",
+    name: "MiMo-V2.6-Pro-UltraSpeed",
+    family: "mimo-pro",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-09-22",
+    lastUpdated: "2026-09-22",
+    modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0, output: 0, cacheRead: 0 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type XiaomiTokenPlanAmsModelId = keyof typeof models;
-export type XiaomiTokenPlanAmsTextModelId = "mimo-v2.6-flash" | "mimo-v2.6-pro";
+export type XiaomiTokenPlanAmsTextModelId = "mimo-v2.6-flash" | "mimo-v2.6-pro" | "mimo-v2.6-pro-ultraspeed";
 export type XiaomiTokenPlanAmsImageModelId = never;
 export type XiaomiTokenPlanAmsAudioModelId = never;
 export type XiaomiTokenPlanAmsVideoModelId = never;

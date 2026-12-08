@@ -17,6 +17,8 @@
 //   data/fal/openapi/meshy__v7__text-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__image-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__text-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__image-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__text-to-3d.json
 //   data/fal/openapi/tripo3d__p1__image-to-3d.json
 //   data/fal/openapi/tripo3d__p1__text-to-3d.json
 //   data/fal/openapi/tripo3d__tripo__v2.5__image-to-3d.json
@@ -243,6 +245,34 @@ export type FalThreeDSchemaChecks = [
   AssertExtends<wire.Tripo3dH31TextTo3dInput["geometry_quality"], Gate["geometry_quality"]>,
   AssertExtends<wire.Tripo3dH31TextTo3dInput["auto_size"], Gate["auto_size"]>,
   AssertExtends<wire.Tripo3dH31TextTo3dInput["quad"], Gate["quad"]>,
+  // tripo3d/h3.5/image-to-3d
+  AssertExtends<wire.Tripo3dH35ImageTo3dInput["image_url"], Gate["image_url"]>,
+  AssertExtends<wire.Tripo3dH35ImageTo3dInput["face_limit"], Gate["face_limit"]>,
+  AssertExtends<wire.Tripo3dH35ImageTo3dInput["texture"], Gate["texture"]>,
+  AssertExtends<wire.Tripo3dH35ImageTo3dInput["pbr"], Gate["pbr"]>,
+  AssertExtends<wire.Tripo3dH35ImageTo3dInput["model_seed"], Gate["model_seed"]>,
+  AssertExtends<wire.Tripo3dH35ImageTo3dInput["texture_seed"], Gate["texture_seed"]>,
+  AssertExtends<wire.Tripo3dH35ImageTo3dInput["texture_quality"], Gate["texture_quality"]>,
+  AssertExtends<wire.Tripo3dH35ImageTo3dInput["geometry_quality"], Gate["geometry_quality"]>,
+  AssertExtends<wire.Tripo3dH35ImageTo3dInput["texture_alignment"], Gate["texture_alignment"]>,
+  AssertExtends<wire.Tripo3dH35ImageTo3dInput["auto_size"], Gate["auto_size"]>,
+  AssertExtends<wire.Tripo3dH35ImageTo3dInput["orientation"], Gate["orientation"]>,
+  AssertExtends<wire.Tripo3dH35ImageTo3dInput["upscale"], Gate["upscale"]>,
+  AssertExtends<wire.Tripo3dH35ImageTo3dInput["enable_safety_checker"], Gate["enable_safety_checker"]>,
+  // tripo3d/h3.5/text-to-3d
+  AssertExtends<wire.Tripo3dH35TextTo3dInput["prompt"], Gate["prompt"]>,
+  AssertExtends<wire.Tripo3dH35TextTo3dInput["negative_prompt"], Gate["negative_prompt"]>,
+  AssertExtends<wire.Tripo3dH35TextTo3dInput["face_limit"], Gate["face_limit"]>,
+  AssertExtends<wire.Tripo3dH35TextTo3dInput["texture"], Gate["texture"]>,
+  AssertExtends<wire.Tripo3dH35TextTo3dInput["pbr"], Gate["pbr"]>,
+  AssertExtends<wire.Tripo3dH35TextTo3dInput["model_seed"], Gate["model_seed"]>,
+  AssertExtends<wire.Tripo3dH35TextTo3dInput["image_seed"], Gate["image_seed"]>,
+  AssertExtends<wire.Tripo3dH35TextTo3dInput["texture_seed"], Gate["texture_seed"]>,
+  AssertExtends<wire.Tripo3dH35TextTo3dInput["texture_quality"], Gate["texture_quality"]>,
+  AssertExtends<wire.Tripo3dH35TextTo3dInput["geometry_quality"], Gate["geometry_quality"]>,
+  AssertExtends<wire.Tripo3dH35TextTo3dInput["auto_size"], Gate["auto_size"]>,
+  AssertExtends<wire.Tripo3dH35TextTo3dInput["upscale"], Gate["upscale"]>,
+  AssertExtends<wire.Tripo3dH35TextTo3dInput["enable_safety_checker"], Gate["enable_safety_checker"]>,
   // tripo3d/p1/image-to-3d
   AssertExtends<wire.Tripo3dP1ImageTo3dInput["image_url"], Gate["image_url"]>,
   AssertExtends<wire.Tripo3dP1ImageTo3dInput["face_limit"], Gate["face_limit"]>,

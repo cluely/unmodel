@@ -601,7 +601,7 @@ export const models = {
     releaseDate: "2026-04-28",
     lastUpdated: "2026-04-28",
     modalities: { input: ["text", "image", "video", "audio", "pdf"], output: ["text"] },
-    limit: { context: 256000, output: 128000, input: 224000 },
+    limit: { context: 262144, output: 128000, input: 229376 },
     cost: { input: 0.09041, output: 0.54246, cacheRead: 0.018082, inputAudio: 1.35615 },
   },
   "doubao-seed-2-0-mini-260428": {
@@ -617,7 +617,7 @@ export const models = {
     releaseDate: "2026-04-28",
     lastUpdated: "2026-04-28",
     modalities: { input: ["text", "image", "video", "audio", "pdf"], output: ["text"] },
-    limit: { context: 256000, output: 128000, input: 224000 },
+    limit: { context: 262144, output: 128000, input: 229376 },
     cost: { input: 0.030136, output: 0.30136, cacheRead: 0.0060272, inputAudio: 0.423 },
   },
   "doubao-seed-2-0-pro": {
@@ -633,7 +633,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 256000, output: 128000, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.4958, output: 2.479, cacheRead: 0.09916 },
   },
   "gemini-2.5-flash-image": {

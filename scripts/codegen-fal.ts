@@ -3338,7 +3338,25 @@ function renderParamsFile(verb: Verb, models: readonly EndpointModel[]): string 
   const rowOwner = new Map<string, EndpointModel>();
   for (const model of models) {
     const row = unifiedRow(verb, model);
-    const key = hash6(canonical(row));
+    // Endpoints sharing extra key names can share a row only when every extra's
+    // wire type matches — the shared row types `extras` off `rowOwner.inputTypeName`,
+    // so differing enums (e.g. nano-banana-2 vs nano-banana-2.1 `thinking_level`)
+    // must stay distinct rows.
+    const extraSignatures =
+      row.extras.length === 0
+        ? undefined
+        : Object.fromEntries(
+            row.extras.map((name) => {
+              const prop = model.input.props[name];
+              return [
+                name,
+                prop === undefined
+                  ? null
+                  : { node: prop.node, required: prop.required, nullable: prop.nullable },
+              ];
+            }),
+          );
+    const key = hash6(canonical(extraSignatures === undefined ? row : { row, extraSignatures }));
     if (!rows.has(key)) {
       rows.set(key, row);
       rowOwner.set(key, model);

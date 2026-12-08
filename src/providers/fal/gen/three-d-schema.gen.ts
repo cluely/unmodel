@@ -17,6 +17,8 @@
 //   data/fal/openapi/meshy__v7__text-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__image-to-3d.json
 //   data/fal/openapi/tripo3d__h3.1__text-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__image-to-3d.json
+//   data/fal/openapi/tripo3d__h3.5__text-to-3d.json
 //   data/fal/openapi/tripo3d__p1__image-to-3d.json
 //   data/fal/openapi/tripo3d__p1__text-to-3d.json
 //   data/fal/openapi/tripo3d__tripo__v2.5__image-to-3d.json
@@ -26,7 +28,7 @@
 /**
  * The ONE request schema for every `fal.threeD` endpoint.
  *
- * One `z.looseObject` for the whole category, not 20 per-endpoint schemas: zod objects are
+ * One `z.looseObject` for the whole category, not 22 per-endpoint schemas: zod objects are
  * built eagerly, and a hundred of them would be constructed on import for the one the
  * caller actually used.
  *
@@ -86,10 +88,10 @@ export const falThreeDInputSchema = z.looseObject({
   face_count: z.number().nullable().optional(),
   /**
    * Every `fal.threeD` endpoint types `face_limit` as number, but they disagree on the
-   * details (tripo3d/h3.1/image-to-3d, tripo3d/h3.1/text-to-3d, tripo3d/p1/image-to-3d,
-   * tripo3d/p1/text-to-3d, tripo3d/tripo/v2.5/image-to-3d,
-   * tripo3d/tripo/v2.5/multiview-to-3d), so the union takes the bare type and the exact
-   * vocabulary is enforced per endpoint from FAL_THREE_D_SHAPES.
+   * details (tripo3d/h3.1/image-to-3d, tripo3d/h3.1/text-to-3d, tripo3d/h3.5/image-to-3d,
+   * tripo3d/h3.5/text-to-3d, tripo3d/p1/image-to-3d, tripo3d/p1/text-to-3d,
+   * tripo3d/tripo/v2.5/image-to-3d, tripo3d/tripo/v2.5/multiview-to-3d), so the union takes
+   * the bare type and the exact vocabulary is enforced per endpoint from FAL_THREE_D_SHAPES.
    */
   face_limit: z.number().nullable().optional(),
   face_strict_mode: z.boolean().optional(),
@@ -115,6 +117,11 @@ export const falThreeDInputSchema = z.looseObject({
   model: z.enum(["hi3dv3.0"]).optional(),
   model_seed: z.number().nullable().optional(),
   model_type: z.enum(["standard", "lowpoly", "smart-topology"]).optional(),
+  /**
+   * Every `fal.threeD` endpoint types `negative_prompt` as string, but they disagree on the
+   * details (tripo3d/h3.1/text-to-3d, tripo3d/h3.5/text-to-3d), so the union takes the bare
+   * type and the exact vocabulary is enforced per endpoint from FAL_THREE_D_SHAPES.
+   */
   negative_prompt: z.string().nullable().optional(),
   num_inference_steps: z.number().optional(),
   octree_resolution: z.number().optional(),
@@ -127,8 +134,8 @@ export const falThreeDInputSchema = z.looseObject({
    * Every `fal.threeD` endpoint types `prompt` as string, but they disagree on the details
    * (fal-ai/hunyuan-3d/v3.1/pro/text-to-3d, fal-ai/hyper3d/rodin/v2.5,
    * fal-ai/hyper3d/rodin/v2.5/text-to-3d, meshy/v7/text-to-3d, tripo3d/h3.1/text-to-3d,
-   * tripo3d/p1/text-to-3d), so the union takes the bare type and the exact vocabulary is
-   * enforced per endpoint from FAL_THREE_D_SHAPES.
+   * tripo3d/h3.5/text-to-3d, tripo3d/p1/text-to-3d), so the union takes the bare type and
+   * the exact vocabulary is enforced per endpoint from FAL_THREE_D_SHAPES.
    */
   prompt: z.string().optional(),
   quad: z.boolean().nullable().optional(),
@@ -188,6 +195,7 @@ export const falThreeDInputSchema = z.looseObject({
   /**
    * `texture` means different things at different endpoints — boolean at
    * tripo3d/h3.1/image-to-3d, boolean at tripo3d/h3.1/text-to-3d, boolean at
+   * tripo3d/h3.5/image-to-3d, boolean at tripo3d/h3.5/text-to-3d, boolean at
    * tripo3d/p1/image-to-3d, boolean at tripo3d/p1/text-to-3d, string at
    * tripo3d/tripo/v2.5/image-to-3d, string at tripo3d/tripo/v2.5/multiview-to-3d.
    *
@@ -203,7 +211,13 @@ export const falThreeDInputSchema = z.looseObject({
   texture_image_url: z.string().nullable().optional(),
   texture_mode: z.enum(["legacy", "extreme-low", "low", "medium", "high"]).nullable().optional(),
   texture_prompt: z.string().nullable().optional(),
-  texture_quality: z.enum(["standard", "detailed"]).optional(),
+  /**
+   * Every `fal.threeD` endpoint types `texture_quality` as string, but they disagree on the
+   * details (tripo3d/h3.1/image-to-3d, tripo3d/h3.1/text-to-3d, tripo3d/h3.5/image-to-3d,
+   * tripo3d/h3.5/text-to-3d), so the union takes the bare type and the exact vocabulary is
+   * enforced per endpoint from FAL_THREE_D_SHAPES.
+   */
+  texture_quality: z.string().optional(),
   texture_resolution: z.enum(["2k", "4k", "8k"]).optional(),
   texture_seed: z.number().nullable().optional(),
   /**
@@ -217,6 +231,7 @@ export const falThreeDInputSchema = z.looseObject({
   top_image_url: z.string().nullable().optional(),
   topology: z.enum(["quad", "triangle"]).optional(),
   ultra_mode: z.boolean().optional(),
+  upscale: z.boolean().optional(),
   use_original_alpha: z.boolean().optional(),
   uv_unwrap_angle_threshold_deg: z.number().optional(),
   uv_unwrap_global_iterations: z.number().optional(),

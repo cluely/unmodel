@@ -57,109 +57,21 @@ import type {
 const EXTRA: never = undefined as never;
 
 /**
- * fal-ai/lyria2.
+ * fal-ai/minimax-music/v2.6.
  *
- * The extras are typed from `FalAiLyria2Input`, so the value an editor offers here and the
- * value `fal.music` validates are one declaration.
- */
-const ROW_162fe6 = {
-  classes: ["fixedGeometry"],
-  keys: ["prompt", "negative_prompt", "seed"],
-  textWire: "prompt",
-  codecs: [],
-  extras: {
-    negative_prompt: EXTRA as FalAiLyria2Input["negative_prompt"],
-  },
-} as const;
-
-/**
- * fal-ai/lyria3/pro.
- *
- * The extras are typed from `FalAiLyria3ProInput`, so the value an editor offers here and
- * the value `fal.music` validates are one declaration.
- */
-const ROW_21be07 = {
-  classes: ["fixedGeometry"],
-  keys: ["prompt", "negative_prompt", "image_url"],
-  textWire: "prompt",
-  codecs: [],
-  extras: {
-    negative_prompt: EXTRA as FalAiLyria3ProInput["negative_prompt"],
-    image_url: EXTRA as FalAiLyria3ProInput["image_url"],
-  },
-} as const;
-
-/**
- * fal-ai/ace-step.
- *
- * The extras are typed from `FalAiAceStepInput`, so the value an editor offers here and
- * the value `fal.music` validates are one declaration.
- */
-const ROW_239a60 = {
-  classes: ["durationNumber"],
-  keys: ["tags", "lyrics", "duration", "number_of_steps", "seed", "scheduler", "guidance_type", "granularity_scale", "guidance_interval", "guidance_interval_decay", "guidance_scale", "minimum_guidance_scale", "tag_guidance_scale", "lyric_guidance_scale"],
-  textWire: "tags",
-  codecs: [],
-  lengthWire: "duration",
-  bounds: { duration: { min: 5, max: 240 } },
-  extras: {
-    lyrics: EXTRA as FalAiAceStepInput["lyrics"],
-    number_of_steps: EXTRA as FalAiAceStepInput["number_of_steps"],
-    scheduler: EXTRA as FalAiAceStepInput["scheduler"],
-    guidance_type: EXTRA as FalAiAceStepInput["guidance_type"],
-    granularity_scale: EXTRA as FalAiAceStepInput["granularity_scale"],
-    guidance_interval: EXTRA as FalAiAceStepInput["guidance_interval"],
-    guidance_interval_decay: EXTRA as FalAiAceStepInput["guidance_interval_decay"],
-    guidance_scale: EXTRA as FalAiAceStepInput["guidance_scale"],
-    minimum_guidance_scale: EXTRA as FalAiAceStepInput["minimum_guidance_scale"],
-    tag_guidance_scale: EXTRA as FalAiAceStepInput["tag_guidance_scale"],
-    lyric_guidance_scale: EXTRA as FalAiAceStepInput["lyric_guidance_scale"],
-  },
-} as const;
-
-/**
- * fal-ai/elevenlabs/music.
- *
- * The extras are typed from `FalAiElevenlabsMusicInput`, so the value an editor offers
+ * The extras are typed from `FalAiMinimaxMusicV26Input`, so the value an editor offers
  * here and the value `fal.music` validates are one declaration.
  */
-const ROW_39f075 = {
+const ROW_22d49a = {
   classes: ["fixedGeometry"],
-  keys: ["prompt", "composition_plan", "music_length_ms", "force_instrumental", "respect_sections_durations", "output_format"],
+  keys: ["prompt", "lyrics", "lyrics_optimizer", "is_instrumental", "audio_setting"],
   textWire: "prompt",
-  formatWire: "output_format",
-  codecs: ["mp3", "opus", "pcm_alaw", "pcm_mulaw", "pcm_s16le"],
-  codecValues: { mp3: "mp3_44100_128", opus: "opus_48000_32", pcm_alaw: "alaw_8000", pcm_mulaw: "ulaw_8000", pcm_s16le: "pcm_8000" },
-  lengthWire: "music_length_ms",
-  lengthUnit: "ms",
-  instrumentalWire: "force_instrumental",
-  bounds: { music_length_ms: { min: 3000, max: 600000 } },
-  extras: {
-    composition_plan: EXTRA as FalAiElevenlabsMusicInput["composition_plan"],
-    respect_sections_durations: EXTRA as FalAiElevenlabsMusicInput["respect_sections_durations"],
-  },
-} as const;
-
-/**
- * fal-ai/diffrhythm.
- *
- * The extras are typed from `FalAiDiffrhythmInput`, so the value an editor offers here and
- * the value `fal.music` validates are one declaration.
- */
-const ROW_6633e2 = {
-  classes: ["fixedGeometry"],
-  keys: ["lyrics", "reference_audio_url", "style_prompt", "music_duration", "cfg_strength", "scheduler", "num_inference_steps"],
-  textWire: "lyrics",
   codecs: [],
-  lengthWire: "music_duration",
-  lengths: [95, 285],
-  lengthValues: { "285": "285s", "95": "95s" },
+  instrumentalWire: "is_instrumental",
   extras: {
-    reference_audio_url: EXTRA as FalAiDiffrhythmInput["reference_audio_url"],
-    style_prompt: EXTRA as FalAiDiffrhythmInput["style_prompt"],
-    cfg_strength: EXTRA as FalAiDiffrhythmInput["cfg_strength"],
-    scheduler: EXTRA as FalAiDiffrhythmInput["scheduler"],
-    num_inference_steps: EXTRA as FalAiDiffrhythmInput["num_inference_steps"],
+    lyrics: EXTRA as FalAiMinimaxMusicV26Input["lyrics"],
+    lyrics_optimizer: EXTRA as FalAiMinimaxMusicV26Input["lyrics_optimizer"],
+    audio_setting: EXTRA as FalAiMinimaxMusicV26Input["audio_setting"],
   },
 } as const;
 
@@ -169,7 +81,7 @@ const ROW_6633e2 = {
  * The extras are typed from `MinimaxMusic3Input`, so the value an editor offers here and
  * the value `fal.music` validates are one declaration.
  */
-const ROW_665927 = {
+const ROW_2a5ef1 = {
   classes: ["durationNumber"],
   keys: ["prompt", "lyrics", "duration", "seed", "num_inference_steps", "guidance_scale"],
   textWire: "prompt",
@@ -184,32 +96,12 @@ const ROW_665927 = {
 } as const;
 
 /**
- * fal-ai/stable-audio-25/text-to-audio.
- *
- * The extras are typed from `FalAiStableAudio25TextToAudioInput`, so the value an editor
- * offers here and the value `fal.music` validates are one declaration.
- */
-const ROW_6c5a1b = {
-  classes: ["fixedGeometry"],
-  keys: ["prompt", "seconds_total", "num_inference_steps", "guidance_scale", "sync_mode", "seed"],
-  textWire: "prompt",
-  codecs: [],
-  lengthWire: "seconds_total",
-  bounds: { seconds_total: { min: 1, max: 190 } },
-  extras: {
-    num_inference_steps: EXTRA as FalAiStableAudio25TextToAudioInput["num_inference_steps"],
-    guidance_scale: EXTRA as FalAiStableAudio25TextToAudioInput["guidance_scale"],
-    sync_mode: EXTRA as FalAiStableAudio25TextToAudioInput["sync_mode"],
-  },
-} as const;
-
-/**
  * fal-ai/stable-audio-3/medium/text-to-audio.
  *
  * The extras are typed from `FalAiStableAudio3MediumTextToAudioInput`, so the value an
  * editor offers here and the value `fal.music` validates are one declaration.
  */
-const ROW_77206f = {
+const ROW_7199ea = {
   classes: ["durationNumber"],
   keys: ["negative_prompt", "duration", "num_inference_steps", "guidance_scale", "seed", "enable_prompt_expansion", "enable_safety_checker", "sync_mode", "output_format", "bitrate", "prompt"],
   textWire: "prompt",
@@ -235,7 +127,7 @@ const ROW_77206f = {
  * The extras are typed from `FalAiMinimaxMusicV2Input`, so the value an editor offers here
  * and the value `fal.music` validates are one declaration.
  */
-const ROW_bf04a3 = {
+const ROW_80835f = {
   classes: ["fixedGeometry"],
   keys: ["prompt", "lyrics_prompt", "audio_setting"],
   textWire: "prompt",
@@ -247,35 +139,143 @@ const ROW_bf04a3 = {
 } as const;
 
 /**
- * fal-ai/minimax-music/v2.6.
+ * fal-ai/diffrhythm.
  *
- * The extras are typed from `FalAiMinimaxMusicV26Input`, so the value an editor offers
+ * The extras are typed from `FalAiDiffrhythmInput`, so the value an editor offers here and
+ * the value `fal.music` validates are one declaration.
+ */
+const ROW_aaa27e = {
+  classes: ["fixedGeometry"],
+  keys: ["lyrics", "reference_audio_url", "style_prompt", "music_duration", "cfg_strength", "scheduler", "num_inference_steps"],
+  textWire: "lyrics",
+  codecs: [],
+  lengthWire: "music_duration",
+  lengths: [95, 285],
+  lengthValues: { "285": "285s", "95": "95s" },
+  extras: {
+    reference_audio_url: EXTRA as FalAiDiffrhythmInput["reference_audio_url"],
+    style_prompt: EXTRA as FalAiDiffrhythmInput["style_prompt"],
+    cfg_strength: EXTRA as FalAiDiffrhythmInput["cfg_strength"],
+    scheduler: EXTRA as FalAiDiffrhythmInput["scheduler"],
+    num_inference_steps: EXTRA as FalAiDiffrhythmInput["num_inference_steps"],
+  },
+} as const;
+
+/**
+ * fal-ai/elevenlabs/music.
+ *
+ * The extras are typed from `FalAiElevenlabsMusicInput`, so the value an editor offers
  * here and the value `fal.music` validates are one declaration.
  */
-const ROW_c93950 = {
+const ROW_abee31 = {
   classes: ["fixedGeometry"],
-  keys: ["prompt", "lyrics", "lyrics_optimizer", "is_instrumental", "audio_setting"],
+  keys: ["prompt", "composition_plan", "music_length_ms", "force_instrumental", "respect_sections_durations", "output_format"],
+  textWire: "prompt",
+  formatWire: "output_format",
+  codecs: ["mp3", "opus", "pcm_alaw", "pcm_mulaw", "pcm_s16le"],
+  codecValues: { mp3: "mp3_44100_128", opus: "opus_48000_32", pcm_alaw: "alaw_8000", pcm_mulaw: "ulaw_8000", pcm_s16le: "pcm_8000" },
+  lengthWire: "music_length_ms",
+  lengthUnit: "ms",
+  instrumentalWire: "force_instrumental",
+  bounds: { music_length_ms: { min: 3000, max: 600000 } },
+  extras: {
+    composition_plan: EXTRA as FalAiElevenlabsMusicInput["composition_plan"],
+    respect_sections_durations: EXTRA as FalAiElevenlabsMusicInput["respect_sections_durations"],
+  },
+} as const;
+
+/**
+ * fal-ai/lyria3/pro.
+ *
+ * The extras are typed from `FalAiLyria3ProInput`, so the value an editor offers here and
+ * the value `fal.music` validates are one declaration.
+ */
+const ROW_ae2cf6 = {
+  classes: ["fixedGeometry"],
+  keys: ["prompt", "negative_prompt", "image_url"],
   textWire: "prompt",
   codecs: [],
-  instrumentalWire: "is_instrumental",
   extras: {
-    lyrics: EXTRA as FalAiMinimaxMusicV26Input["lyrics"],
-    lyrics_optimizer: EXTRA as FalAiMinimaxMusicV26Input["lyrics_optimizer"],
-    audio_setting: EXTRA as FalAiMinimaxMusicV26Input["audio_setting"],
+    negative_prompt: EXTRA as FalAiLyria3ProInput["negative_prompt"],
+    image_url: EXTRA as FalAiLyria3ProInput["image_url"],
+  },
+} as const;
+
+/**
+ * fal-ai/lyria2.
+ *
+ * The extras are typed from `FalAiLyria2Input`, so the value an editor offers here and the
+ * value `fal.music` validates are one declaration.
+ */
+const ROW_cd9709 = {
+  classes: ["fixedGeometry"],
+  keys: ["prompt", "negative_prompt", "seed"],
+  textWire: "prompt",
+  codecs: [],
+  extras: {
+    negative_prompt: EXTRA as FalAiLyria2Input["negative_prompt"],
+  },
+} as const;
+
+/**
+ * fal-ai/ace-step.
+ *
+ * The extras are typed from `FalAiAceStepInput`, so the value an editor offers here and
+ * the value `fal.music` validates are one declaration.
+ */
+const ROW_f3de2c = {
+  classes: ["durationNumber"],
+  keys: ["tags", "lyrics", "duration", "number_of_steps", "seed", "scheduler", "guidance_type", "granularity_scale", "guidance_interval", "guidance_interval_decay", "guidance_scale", "minimum_guidance_scale", "tag_guidance_scale", "lyric_guidance_scale"],
+  textWire: "tags",
+  codecs: [],
+  lengthWire: "duration",
+  bounds: { duration: { min: 5, max: 240 } },
+  extras: {
+    lyrics: EXTRA as FalAiAceStepInput["lyrics"],
+    number_of_steps: EXTRA as FalAiAceStepInput["number_of_steps"],
+    scheduler: EXTRA as FalAiAceStepInput["scheduler"],
+    guidance_type: EXTRA as FalAiAceStepInput["guidance_type"],
+    granularity_scale: EXTRA as FalAiAceStepInput["granularity_scale"],
+    guidance_interval: EXTRA as FalAiAceStepInput["guidance_interval"],
+    guidance_interval_decay: EXTRA as FalAiAceStepInput["guidance_interval_decay"],
+    guidance_scale: EXTRA as FalAiAceStepInput["guidance_scale"],
+    minimum_guidance_scale: EXTRA as FalAiAceStepInput["minimum_guidance_scale"],
+    tag_guidance_scale: EXTRA as FalAiAceStepInput["tag_guidance_scale"],
+    lyric_guidance_scale: EXTRA as FalAiAceStepInput["lyric_guidance_scale"],
+  },
+} as const;
+
+/**
+ * fal-ai/stable-audio-25/text-to-audio.
+ *
+ * The extras are typed from `FalAiStableAudio25TextToAudioInput`, so the value an editor
+ * offers here and the value `fal.music` validates are one declaration.
+ */
+const ROW_f69fa2 = {
+  classes: ["fixedGeometry"],
+  keys: ["prompt", "seconds_total", "num_inference_steps", "guidance_scale", "sync_mode", "seed"],
+  textWire: "prompt",
+  codecs: [],
+  lengthWire: "seconds_total",
+  bounds: { seconds_total: { min: 1, max: 190 } },
+  extras: {
+    num_inference_steps: EXTRA as FalAiStableAudio25TextToAudioInput["num_inference_steps"],
+    guidance_scale: EXTRA as FalAiStableAudio25TextToAudioInput["guidance_scale"],
+    sync_mode: EXTRA as FalAiStableAudio25TextToAudioInput["sync_mode"],
   },
 } as const;
 
 export const FAL_MUSIC_PARAM_SHAPES = {
-  "fal-ai/ace-step": ROW_239a60,
-  "fal-ai/diffrhythm": ROW_6633e2,
-  "fal-ai/elevenlabs/music": ROW_39f075,
-  "fal-ai/lyria2": ROW_162fe6,
-  "fal-ai/lyria3/pro": ROW_21be07,
-  "fal-ai/minimax-music/v2": ROW_bf04a3,
-  "fal-ai/minimax-music/v2.6": ROW_c93950,
-  "fal-ai/stable-audio-25/text-to-audio": ROW_6c5a1b,
-  "fal-ai/stable-audio-3/medium/text-to-audio": ROW_77206f,
-  "minimax/music-3": ROW_665927,
+  "fal-ai/ace-step": ROW_f3de2c,
+  "fal-ai/diffrhythm": ROW_aaa27e,
+  "fal-ai/elevenlabs/music": ROW_abee31,
+  "fal-ai/lyria2": ROW_cd9709,
+  "fal-ai/lyria3/pro": ROW_ae2cf6,
+  "fal-ai/minimax-music/v2": ROW_80835f,
+  "fal-ai/minimax-music/v2.6": ROW_22d49a,
+  "fal-ai/stable-audio-25/text-to-audio": ROW_f69fa2,
+  "fal-ai/stable-audio-3/medium/text-to-audio": ROW_7199ea,
+  "minimax/music-3": ROW_2a5ef1,
 } as const satisfies Record<string, FalParamShape>;
 
 /**

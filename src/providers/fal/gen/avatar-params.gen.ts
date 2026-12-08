@@ -51,29 +51,12 @@ import type {
 const EXTRA: never = undefined as never;
 
 /**
- * argil/avatars/audio-to-video.
- *
- * The extras are typed from `ArgilAvatarsAudioToVideoInput`, so the value an editor offers
- * here and the value `fal.avatar` validates are one declaration.
- */
-const ROW_1ced83 = {
-  classes: ["fixedGeometry"],
-  keys: ["avatar", "audio_url", "remove_background"],
-  sources: [],
-  audioWire: "audio_url",
-  extras: {
-    avatar: EXTRA as ArgilAvatarsAudioToVideoInput["avatar"],
-    remove_background: EXTRA as ArgilAvatarsAudioToVideoInput["remove_background"],
-  },
-} as const;
-
-/**
  * fal-ai/longcat-single-avatar/image-audio-to-video.
  *
  * The extras are typed from `FalAiLongcatSingleAvatarImageAudioToVideoInput`, so the value
  * an editor offers here and the value `fal.avatar` validates are one declaration.
  */
-const ROW_1df126 = {
+const ROW_03341f = {
   classes: ["resolutionEnum"],
   keys: ["image_url", "audio_url", "prompt", "negative_prompt", "num_inference_steps", "text_guidance_scale", "audio_guidance_scale", "resolution", "num_segments", "seed", "enable_safety_checker", "enable_prompt_expansion"],
   sources: ["image"],
@@ -92,13 +75,78 @@ const ROW_1df126 = {
   },
 } as const;
 
+/** fal-ai/sync-lipsync/v3/image-to-video. */
+const ROW_57c9ee = {
+  classes: ["fixedGeometry"],
+  keys: ["image_url", "audio_url"],
+  sources: ["image"],
+  sourceWire: "image_url",
+  audioWire: "audio_url",
+  extras: {},
+} as const;
+
+/**
+ * Shared by 2 endpoints with an identical surface: fal-ai/kling-video/ai-avatar/v2/pro,
+ * fal-ai/kling-video/ai-avatar/v2/standard.
+ *
+ * The extras are typed from `FalAiKlingVideoAiAvatarV2ProInput`, so the value an editor
+ * offers here and the value `fal.avatar` validates are one declaration.
+ */
+const ROW_7af171 = {
+  classes: ["fixedGeometry"],
+  keys: ["image_url", "audio_url", "prompt"],
+  sources: ["image"],
+  sourceWire: "image_url",
+  audioWire: "audio_url",
+  extras: {
+    prompt: EXTRA as FalAiKlingVideoAiAvatarV2ProInput["prompt"],
+  },
+} as const;
+
+/**
+ * argil/avatars/audio-to-video.
+ *
+ * The extras are typed from `ArgilAvatarsAudioToVideoInput`, so the value an editor offers
+ * here and the value `fal.avatar` validates are one declaration.
+ */
+const ROW_806bb8 = {
+  classes: ["fixedGeometry"],
+  keys: ["avatar", "audio_url", "remove_background"],
+  sources: [],
+  audioWire: "audio_url",
+  extras: {
+    avatar: EXTRA as ArgilAvatarsAudioToVideoInput["avatar"],
+    remove_background: EXTRA as ArgilAvatarsAudioToVideoInput["remove_background"],
+  },
+} as const;
+
+/**
+ * fal-ai/bytedance/omnihuman/v1.5.
+ *
+ * The extras are typed from `FalAiBytedanceOmnihumanV15Input`, so the value an editor
+ * offers here and the value `fal.avatar` validates are one declaration.
+ */
+const ROW_b4c4be = {
+  classes: ["resolutionEnum"],
+  keys: ["prompt", "image_url", "mask_url", "audio_url", "turbo_mode", "resolution"],
+  sources: ["image"],
+  sourceWire: "image_url",
+  audioWire: "audio_url",
+  extras: {
+    prompt: EXTRA as FalAiBytedanceOmnihumanV15Input["prompt"],
+    mask_url: EXTRA as FalAiBytedanceOmnihumanV15Input["mask_url"],
+    turbo_mode: EXTRA as FalAiBytedanceOmnihumanV15Input["turbo_mode"],
+    resolution: EXTRA as FalAiBytedanceOmnihumanV15Input["resolution"],
+  },
+} as const;
+
 /**
  * fal-ai/echomimic-v3.
  *
  * The extras are typed from `FalAiEchomimicV3Input`, so the value an editor offers here
  * and the value `fal.avatar` validates are one declaration.
  */
-const ROW_40d68b = {
+const ROW_f217eb = {
   classes: ["fixedGeometry"],
   keys: ["image_url", "audio_url", "prompt", "negative_prompt", "num_frames_per_generation", "guidance_scale", "audio_guidance_scale", "seed"],
   sources: ["image"],
@@ -119,7 +167,7 @@ const ROW_40d68b = {
  * The extras are typed from `VeedAvatarsAudioToVideoInput`, so the value an editor offers
  * here and the value `fal.avatar` validates are one declaration.
  */
-const ROW_41a96d = {
+const ROW_ff3119 = {
   classes: ["fixedGeometry"],
   keys: ["avatar_id", "audio_url"],
   sources: [],
@@ -129,63 +177,15 @@ const ROW_41a96d = {
   },
 } as const;
 
-/** fal-ai/sync-lipsync/v3/image-to-video. */
-const ROW_57c9ee = {
-  classes: ["fixedGeometry"],
-  keys: ["image_url", "audio_url"],
-  sources: ["image"],
-  sourceWire: "image_url",
-  audioWire: "audio_url",
-  extras: {},
-} as const;
-
-/**
- * fal-ai/bytedance/omnihuman/v1.5.
- *
- * The extras are typed from `FalAiBytedanceOmnihumanV15Input`, so the value an editor
- * offers here and the value `fal.avatar` validates are one declaration.
- */
-const ROW_5af1a3 = {
-  classes: ["resolutionEnum"],
-  keys: ["prompt", "image_url", "mask_url", "audio_url", "turbo_mode", "resolution"],
-  sources: ["image"],
-  sourceWire: "image_url",
-  audioWire: "audio_url",
-  extras: {
-    prompt: EXTRA as FalAiBytedanceOmnihumanV15Input["prompt"],
-    mask_url: EXTRA as FalAiBytedanceOmnihumanV15Input["mask_url"],
-    turbo_mode: EXTRA as FalAiBytedanceOmnihumanV15Input["turbo_mode"],
-    resolution: EXTRA as FalAiBytedanceOmnihumanV15Input["resolution"],
-  },
-} as const;
-
-/**
- * Shared by 2 endpoints with an identical surface: fal-ai/kling-video/ai-avatar/v2/pro,
- * fal-ai/kling-video/ai-avatar/v2/standard.
- *
- * The extras are typed from `FalAiKlingVideoAiAvatarV2ProInput`, so the value an editor
- * offers here and the value `fal.avatar` validates are one declaration.
- */
-const ROW_60c4be = {
-  classes: ["fixedGeometry"],
-  keys: ["image_url", "audio_url", "prompt"],
-  sources: ["image"],
-  sourceWire: "image_url",
-  audioWire: "audio_url",
-  extras: {
-    prompt: EXTRA as FalAiKlingVideoAiAvatarV2ProInput["prompt"],
-  },
-} as const;
-
 export const FAL_AVATAR_PARAM_SHAPES = {
-  "argil/avatars/audio-to-video": ROW_1ced83,
-  "fal-ai/bytedance/omnihuman/v1.5": ROW_5af1a3,
-  "fal-ai/echomimic-v3": ROW_40d68b,
-  "fal-ai/kling-video/ai-avatar/v2/pro": ROW_60c4be,
-  "fal-ai/kling-video/ai-avatar/v2/standard": ROW_60c4be,
-  "fal-ai/longcat-single-avatar/image-audio-to-video": ROW_1df126,
+  "argil/avatars/audio-to-video": ROW_806bb8,
+  "fal-ai/bytedance/omnihuman/v1.5": ROW_b4c4be,
+  "fal-ai/echomimic-v3": ROW_f217eb,
+  "fal-ai/kling-video/ai-avatar/v2/pro": ROW_7af171,
+  "fal-ai/kling-video/ai-avatar/v2/standard": ROW_7af171,
+  "fal-ai/longcat-single-avatar/image-audio-to-video": ROW_03341f,
   "fal-ai/sync-lipsync/v3/image-to-video": ROW_57c9ee,
-  "veed/avatars/audio-to-video": ROW_41a96d,
+  "veed/avatars/audio-to-video": ROW_ff3119,
 } as const satisfies Record<string, FalParamShape>;
 
 /**

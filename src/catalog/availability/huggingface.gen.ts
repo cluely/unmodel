@@ -242,9 +242,6 @@ export const availability = {
   "Sao10K/L3-8B-Lunaris-v1": {
     "huggingface": "Sao10K/L3-8B-Lunaris-v1",
   },
-  "Undi95/ReMM-SLERP-L2-13B": {
-    "huggingface": "Undi95/ReMM-SLERP-L2-13B",
-  },
   "XiaomiMiMo/MiMo-V2.6-Flash-MOPD": {
     "huggingface": "XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
     "openrouter": "xiaomi/mimo-v2.6-flash-mopd",
@@ -254,9 +251,6 @@ export const availability = {
   },
   "XiaomiMiMo/MiMo-V2.6-Pro-RL": {
     "huggingface": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
-  },
-  "anthracite-org/magnum-v4-72b": {
-    "huggingface": "anthracite-org/magnum-v4-72b",
   },
   "deepseek-ai/DeepSeek-R1-0528": {
     "deepinfra": "deepseek-ai/DeepSeek-R1-0528",

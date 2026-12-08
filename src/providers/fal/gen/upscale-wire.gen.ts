@@ -8,6 +8,7 @@
 //   data/fal/openapi/fal-ai__recraft__upscale__crisp.json
 //   data/fal/openapi/fal-ai__seedvr__upscale__image.json
 //   data/fal/openapi/fal-ai__seedvr__upscale__video.json
+//   data/fal/openapi/google__nano-banana-3__upsample.json
 //   data/fal/openapi/topaz__upscale__image__generative.json
 //   data/fal/openapi/topaz__upscale__image__precision.json
 //   data/fal/openapi/topaz__upscale__video__generative.json
@@ -361,6 +362,50 @@ export interface FalAiSeedvrUpscaleVideoOutput {
 }
 
 /**
+ * The request body `google/nano-banana-3/upsample` accepts.
+ *
+ * Nano Banana 3 direct upsampling (`image_urls` array + `resolution` 2K/4K/8K).
+ * Provider-native only: accepts an `image_urls` batch with resolution tiers rather than a
+ * single `image_url` and scale factor.
+ *
+ * fal serves this endpoint at two live routes: the published id above, and the internal
+ * alias `fal-ai/nano-banana-3/upsample` its OpenAPI document is written against. unmodel
+ * submits to the published id — that is the one fal documents and the one this catalog is
+ * keyed on.
+ *
+ * Docs: https://fal.ai/models/fal-ai/nano-banana-3/upsample/api
+ */
+export interface GoogleNanoBanana3UpsampleInput {
+  /**
+   * 1 to 14 input images to upscale while preserving composition and aspect ratio. Carries a
+   * image reference — an https URL or a `data:` URI.
+   */
+  image_urls: string[];
+  /**
+   * Target upscale resolution tier (`2K`, `4K`, or `8K`). `8K` requires at least a `2K`-tier
+   * input image. Default: `"2K"`.
+   */
+  resolution?: "2K" | "4K" | "8K";
+  /** The format of the upscaled output images. Default: `"png"`. */
+  output_format?: "jpeg" | "png" | "webp";
+  /** If `True`, return data URIs directly instead of uploading to CDN. Default: `false`. */
+  sync_mode?: boolean;
+  /** The safety tolerance level for the upsampling request. Default: `"4"`. */
+  safety_tolerance?: "1" | "2" | "3" | "4" | "5" | "6";
+}
+
+/**
+ * The result document `google/nano-banana-3/upsample` produces.
+ *
+ * This is the body of the queue RESULT, fetched from the `response_url` a submit returns —
+ * not the body of the submit response itself, which is the queue envelope.
+ */
+export interface GoogleNanoBanana3UpsampleOutput {
+  /** The upscaled images, one per input image in input order. */
+  images: FalImageFile[];
+}
+
+/**
  * The request body `topaz/upscale/image/generative` accepts.
  *
  * Topaz's generative image upscaler: a prompt steers it and `model` picks the
@@ -635,7 +680,7 @@ export interface TopazUpscaleVideoPrecisionOutput {
 /**
  * Endpoint id → its request body type.
  *
- * A map rather than a union: a union of 11 object types re-instantiates at every
+ * A map rather than a union: a union of 12 object types re-instantiates at every
  * comparison site, while a keyed lookup resolves in one. The per-endpoint narrowing a
  * validator exposes indexes into this, so adding an endpoint costs one line here and
  * nothing at any call site.
@@ -648,6 +693,7 @@ export interface FalUpscaleBodyById {
   "fal-ai/recraft/upscale/crisp": FalAiRecraftUpscaleCrispInput;
   "fal-ai/seedvr/upscale/image": FalAiSeedvrUpscaleImageInput;
   "fal-ai/seedvr/upscale/video": FalAiSeedvrUpscaleVideoInput;
+  "google/nano-banana-3/upsample": GoogleNanoBanana3UpsampleInput;
   "topaz/upscale/image/generative": TopazUpscaleImageGenerativeInput;
   "topaz/upscale/image/precision": TopazUpscaleImagePrecisionInput;
   "topaz/upscale/video/generative": TopazUpscaleVideoGenerativeInput;
@@ -663,6 +709,7 @@ export interface FalUpscaleResultById {
   "fal-ai/recraft/upscale/crisp": FalAiRecraftUpscaleCrispOutput;
   "fal-ai/seedvr/upscale/image": FalAiSeedvrUpscaleImageOutput;
   "fal-ai/seedvr/upscale/video": FalAiSeedvrUpscaleVideoOutput;
+  "google/nano-banana-3/upsample": GoogleNanoBanana3UpsampleOutput;
   "topaz/upscale/image/generative": TopazUpscaleImageGenerativeOutput;
   "topaz/upscale/image/precision": TopazUpscaleImagePrecisionOutput;
   "topaz/upscale/video/generative": TopazUpscaleVideoGenerativeOutput;

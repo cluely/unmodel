@@ -1261,7 +1261,23 @@ export const models = {
     lastUpdated: "2026-12-04",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
-    cost: { input: 0.1886, output: 0.9714, cacheRead: 0.0383 },
+    cost: { input: 0.0943, output: 0.4857, cacheRead: 0.0191 },
+  },
+  "solar-mini-4-5:free": {
+    id: "solar-mini-4-5:free",
+    name: "Solar Mini 4.5",
+    family: "solar-mini",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: false,
+    knowledge: "2026-08",
+    releaseDate: "2026-12-03",
+    lastUpdated: "2026-12-03",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 524288, output: 131072 },
+    cost: { input: 0, output: 0 },
   },
   "step-3-7-flash": {
     id: "step-3-7-flash",
@@ -1310,7 +1326,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type KenariModelId = keyof typeof models;
-export type KenariTextModelId = "claude-fable-5" | "claude-haiku-5-5" | "claude-opus-4-7" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-4-6" | "claude-sonnet-5" | "claude-sonnet-5-5" | "deepseek-v4-1-flash" | "deepseek-v4-flash" | "deepseek-v4-pro" | "gemini-3-1-flash-lite" | "gemini-3-1-pro" | "gemini-3-6-flash" | "gemini-3-7-flash" | "gemini-3-8-flash" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-hydrogen" | "gemini-4-neon" | "glm-4-6v-flash:free" | "glm-4-7-flash:free" | "glm-5-2" | "glm-5-3" | "glm-5-3-flash" | "glm-5-4" | "gpt-5-6-luna" | "gpt-5-6-sol" | "gpt-6-1-sol" | "gpt-6-1-terra" | "gpt-6-2-astra" | "gpt-6-2-sol" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-oss-120b" | "gpt-oss-20b" | "gpt-transcribe" | "grok-4-5" | "grok-4-6" | "grok-4-7" | "hy3" | "hy4" | "hy4-flash" | "inkling-2-mini-uncensored" | "kimi-k2-6" | "kimi-k2-7-code" | "kimi-k3" | "kimi-k3-1-pro" | "lyria-3-5" | "minimax-m2-7" | "minimax-m2-7-highspeed" | "minimax-m3" | "minimax-m3-1-flash" | "minimax-m4" | "muse-ember-1-0" | "muse-spark-1-2" | "muse-spark-1-2-contributor" | "muse-spark-1-3" | "muse-spark-1-3-contributor" | "muse-wonder-1-0" | "nano-banana-2" | "nano-banana-2-lite" | "nano-banana-pro" | "nemotron-3-super-120b-a12b" | "nemotron-3-ultra-550b-a55b" | "nemotron-3-ultra-550b-a55b:free" | "qwen3-7-plus" | "qwen3-8-max" | "qwen4-35b-a3b-uncensored" | "step-3-7-flash" | "whisper-1" | "whisper-large-v3-turbo";
+export type KenariTextModelId = "claude-fable-5" | "claude-haiku-5-5" | "claude-opus-4-7" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-4-6" | "claude-sonnet-5" | "claude-sonnet-5-5" | "deepseek-v4-1-flash" | "deepseek-v4-flash" | "deepseek-v4-pro" | "gemini-3-1-flash-lite" | "gemini-3-1-pro" | "gemini-3-6-flash" | "gemini-3-7-flash" | "gemini-3-8-flash" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-hydrogen" | "gemini-4-neon" | "glm-4-6v-flash:free" | "glm-4-7-flash:free" | "glm-5-2" | "glm-5-3" | "glm-5-3-flash" | "glm-5-4" | "gpt-5-6-luna" | "gpt-5-6-sol" | "gpt-6-1-sol" | "gpt-6-1-terra" | "gpt-6-2-astra" | "gpt-6-2-sol" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-oss-120b" | "gpt-oss-20b" | "gpt-transcribe" | "grok-4-5" | "grok-4-6" | "grok-4-7" | "hy3" | "hy4" | "hy4-flash" | "inkling-2-mini-uncensored" | "kimi-k2-6" | "kimi-k2-7-code" | "kimi-k3" | "kimi-k3-1-pro" | "lyria-3-5" | "minimax-m2-7" | "minimax-m2-7-highspeed" | "minimax-m3" | "minimax-m3-1-flash" | "minimax-m4" | "muse-ember-1-0" | "muse-spark-1-2" | "muse-spark-1-2-contributor" | "muse-spark-1-3" | "muse-spark-1-3-contributor" | "muse-wonder-1-0" | "nano-banana-2" | "nano-banana-2-lite" | "nano-banana-pro" | "nemotron-3-super-120b-a12b" | "nemotron-3-ultra-550b-a55b" | "nemotron-3-ultra-550b-a55b:free" | "qwen3-7-plus" | "qwen3-8-max" | "qwen4-35b-a3b-uncensored" | "solar-mini-4-5:free" | "step-3-7-flash" | "whisper-1" | "whisper-large-v3-turbo";
 export type KenariImageModelId = "gpt-image-2" | "gpt-image-2-5-flare" | "gpt-image-2-5-sunburst" | "gpt-image-2-6-flare" | "gpt-image-2-6-sunburst" | "grok-imagine-image" | "grok-imagine-image-2-0" | "grok-imagine-image-quality" | "nano-banana-2" | "nano-banana-2-lite" | "nano-banana-pro";
 export type KenariAudioModelId = "gemini-3-8-flash-lite-tts" | "lyria-3-5";
 export type KenariVideoModelId = never;

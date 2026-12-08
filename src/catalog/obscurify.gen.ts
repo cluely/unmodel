@@ -243,7 +243,7 @@ export const models = {
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
-    cost: { input: 0.0845, output: 0.312 },
+    cost: { input: 0.117, output: 0.351 },
   },
 } as const satisfies Record<string, ModelInfo>;
 

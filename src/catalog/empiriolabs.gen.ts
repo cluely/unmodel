@@ -45,7 +45,7 @@ export const models = {
     lastUpdated: "2026-07-31",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 393216 },
-    cost: { input: 0.424, output: 1.272, cacheRead: 0.424 },
+    cost: { input: 0.435, output: 1.3, cacheRead: 0.044 },
   },
   "deepseek-v4-pro": {
     id: "deepseek-v4-pro",
@@ -62,7 +62,7 @@ export const models = {
     lastUpdated: "2026-04-24",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 393216 },
-    cost: { input: 1.65, output: 3.3, cacheRead: 1.65 },
+    cost: { input: 1.7, output: 3.4, cacheRead: 0.165 },
   },
   "deepseek-v4-pro-0813": {
     id: "deepseek-v4-pro-0813",
@@ -78,7 +78,7 @@ export const models = {
     lastUpdated: "2026-08-22",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 393216 },
-    cost: { input: 1.32, output: 3.96, cacheRead: 1.32 },
+    cost: { input: 1.32, output: 3.96, cacheRead: 0.132 },
   },
   "fugu-max": {
     id: "fugu-max",
@@ -110,7 +110,7 @@ export const models = {
     lastUpdated: "2026-06-15",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
-    cost: { input: 7.5, output: 45, cacheRead: 1.5 },
+    cost: { input: 5.25, output: 31.5, cacheRead: 0.55 },
   },
   "fugu-ultra-v1-1": {
     id: "fugu-ultra-v1-1",
@@ -242,7 +242,7 @@ export const models = {
     lastUpdated: "2026-04-07",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 202745, output: 128000 },
-    cost: { input: 0.825, output: 3.301, cacheRead: 0.165 },
+    cost: { input: 0.99, output: 3.8, cacheRead: 0.2 },
   },
   "glm-5-2": {
     id: "glm-5-2",
@@ -274,7 +274,7 @@ export const models = {
     lastUpdated: "2026-08-14",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
-    cost: { input: 1.4, output: 4.4, cacheRead: 1.4 },
+    cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
   },
   "glm-5-3-flash": {
     id: "glm-5-3-flash",
@@ -304,9 +304,9 @@ export const models = {
     openWeights: false,
     releaseDate: "2026-11-23",
     lastUpdated: "2026-11-23",
-    modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
+    modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
-    cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
+    cost: { input: 1.4, output: 4.4, cacheRead: 0.3 },
   },
   "kimi-k2-6": {
     id: "kimi-k2-6",
@@ -323,7 +323,7 @@ export const models = {
     lastUpdated: "2026-04-20",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 262144, output: 16000 },
-    cost: { input: 0.8939, output: 3.7131, cacheRead: 0.1788 },
+    cost: { input: 0.93, output: 3.9, cacheRead: 0.18 },
   },
   "kimi-k2-7-code": {
     id: "kimi-k2-7-code",
@@ -340,7 +340,7 @@ export const models = {
     lastUpdated: "2026-06-12",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 262144, output: 131072 },
-    cost: { input: 0.95, output: 4, cacheRead: 0.95 },
+    cost: { input: 0.95, output: 4, cacheRead: 0.22 },
   },
   "kimi-k2-7-code-highspeed": {
     id: "kimi-k2-7-code-highspeed",
@@ -357,7 +357,7 @@ export const models = {
     lastUpdated: "2026-06-12",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 262144, output: 131072 },
-    cost: { input: 1.9, output: 8, cacheRead: 1.9 },
+    cost: { input: 1.9, output: 8, cacheRead: 0.44 },
   },
   "kimi-k3": {
     id: "kimi-k3",
@@ -371,9 +371,9 @@ export const models = {
     openWeights: true,
     releaseDate: "2026-07-16",
     lastUpdated: "2026-07-16",
-    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
-    cost: { input: 3, output: 15, cacheRead: 3 },
+    cost: { input: 3, output: 15, cacheRead: 0.32 },
   },
   "kimi-k3-1-pro": {
     id: "kimi-k3-1-pro",
@@ -405,7 +405,7 @@ export const models = {
     lastUpdated: "2026-09-22",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
-    cost: { input: 0.14, output: 0.28, cacheRead: 0.14 },
+    cost: { input: 0.14, output: 0.28, cacheRead: 0.003 },
   },
   "mimo-v2-6-pro": {
     id: "mimo-v2-6-pro",
@@ -421,7 +421,7 @@ export const models = {
     lastUpdated: "2026-09-22",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
-    cost: { input: 0.435, output: 0.87, cacheRead: 0.435 },
+    cost: { input: 0.435, output: 0.87, cacheRead: 0.004 },
   },
   "mimo-v2-6-pro-ultraspeed": {
     id: "mimo-v2-6-pro-ultraspeed",
@@ -437,7 +437,7 @@ export const models = {
     lastUpdated: "2026-09-22",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
-    cost: { input: 4.35, output: 8.7, cacheRead: 4.35 },
+    cost: { input: 4.35, output: 8.7, cacheRead: 0.04 },
   },
   "minimax-m3": {
     id: "minimax-m3",
@@ -584,7 +584,7 @@ export const models = {
     status: "deprecated",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 258048, output: 64000 },
-    cost: { input: 0.115, output: 0.917, cacheRead: 0.115 },
+    cost: { input: 0.17, output: 1.35, cacheRead: 0.17 },
   },
   "qwen3-5-27b": {
     id: "qwen3-5-27b",
@@ -601,7 +601,7 @@ export const models = {
     status: "deprecated",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 258048, output: 64000 },
-    cost: { input: 0.086, output: 0.688, cacheRead: 0.086 },
+    cost: { input: 0.13, output: 1, cacheRead: 0.13 },
   },
   "qwen3-5-35b-a3b": {
     id: "qwen3-5-35b-a3b",
@@ -635,7 +635,7 @@ export const models = {
     status: "deprecated",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 258048, output: 64000 },
-    cost: { input: 0.172, output: 1.032, cacheRead: 0.172 },
+    cost: { input: 0.25, output: 1.5, cacheRead: 0.25 },
   },
   "qwen3-5-4b": {
     id: "qwen3-5-4b",
@@ -700,7 +700,7 @@ export const models = {
     lastUpdated: "2026-03-30",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text", "audio"] },
     limit: { context: 196608, output: 32768 },
-    cost: { input: 0.8, output: 4.4, cacheRead: 0.8 },
+    cost: { input: 0.4, output: 2.2, cacheRead: 0.4 },
   },
   "qwen3-5-omni-plus": {
     id: "qwen3-5-omni-plus",
@@ -716,7 +716,7 @@ export const models = {
     lastUpdated: "2026-03-30",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text", "audio"] },
     limit: { context: 196608, output: 32768 },
-    cost: { input: 2.8, output: 16.6, cacheRead: 2.8 },
+    cost: { input: 1.4, output: 8.3, cacheRead: 1.4 },
   },
   "qwen3-5-plus": {
     id: "qwen3-5-plus",
@@ -749,7 +749,7 @@ export const models = {
     lastUpdated: "2026-04-22",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 229376, output: 64000 },
-    cost: { input: 0.412564, output: 2.475384, cacheRead: 0.412564 },
+    cost: { input: 0.5, output: 3, cacheRead: 0.5 },
   },
   "qwen3-6-35b-a3b": {
     id: "qwen3-6-35b-a3b",
@@ -829,7 +829,7 @@ export const models = {
     lastUpdated: "2026-05-21",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 983616, output: 65536 },
-    cost: { input: 2.5, output: 7.5, cacheRead: 2.5 },
+    cost: { input: 2.5, output: 7.5, cacheRead: 0.55 },
   },
   "qwen3-7-plus": {
     id: "qwen3-7-plus",
@@ -845,7 +845,7 @@ export const models = {
     lastUpdated: "2026-06-02",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 983616, output: 65536 },
-    cost: { input: 0.4, output: 1.6, cacheRead: 0.4 },
+    cost: { input: 0.4, output: 1.6, cacheRead: 0.09 },
   },
   "qwen3-8-27b": {
     id: "qwen3-8-27b",
@@ -877,7 +877,7 @@ export const models = {
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 983616, output: 131072 },
-    cost: { input: 0.16, output: 0.47, cacheRead: 0.16 },
+    cost: { input: 0.15, output: 0.47, cacheRead: 0.016 },
   },
   "qwen3-8-max": {
     id: "qwen3-8-max",
@@ -893,7 +893,7 @@ export const models = {
     lastUpdated: "2026-08-03",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 983616, output: 131072 },
-    cost: { input: 2, output: 6, cacheRead: 2 },
+    cost: { input: 2, output: 6, cacheRead: 0.25 },
   },
   "qwen3-8-max-0902": {
     id: "qwen3-8-max-0902",
@@ -909,7 +909,7 @@ export const models = {
     lastUpdated: "2026-09-02",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 983616, output: 131072 },
-    cost: { input: 2, output: 6, cacheRead: 2 },
+    cost: { input: 2, output: 6, cacheRead: 0.25 },
   },
   "qwen3-8-omni-flash": {
     id: "qwen3-8-omni-flash",
@@ -925,7 +925,7 @@ export const models = {
     lastUpdated: "2026-09-17",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
     limit: { context: 1006592, output: 131072 },
-    cost: { input: 0.3, output: 0.94, cacheRead: 0.3 },
+    cost: { input: 0.15, output: 0.47, cacheRead: 0.016 },
   },
   "qwen4-35b-a3b": {
     id: "qwen4-35b-a3b",
@@ -973,7 +973,7 @@ export const models = {
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 229096, output: 128000 },
-    cost: { input: 0.4, output: 2.4, cacheRead: 0.4 },
+    cost: { input: 0.55, output: 3.3, cacheRead: 0.11 },
   },
   "seed-2-0-lite": {
     id: "seed-2-0-lite",
@@ -988,8 +988,8 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
-    limit: { context: 229096, output: 128000, input: 224000 },
-    cost: { input: 0.31, output: 2.5, cacheRead: 0.31 },
+    limit: { context: 229096, output: 128000 },
+    cost: { input: 0.27, output: 2.15, cacheRead: 0.054 },
   },
   "seed-2-0-mini": {
     id: "seed-2-0-mini",
@@ -1004,8 +1004,8 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
-    limit: { context: 229156, output: 128000, input: 224000 },
-    cost: { input: 0.12, output: 0.5, cacheRead: 0.12 },
+    limit: { context: 229156, output: 128000 },
+    cost: { input: 0.11, output: 0.44, cacheRead: 0.022 },
   },
   "seed-2-0-pro": {
     id: "seed-2-0-pro",
@@ -1020,8 +1020,8 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 229096, output: 128000, input: 224000 },
-    cost: { input: 0.63, output: 3.79, cacheRead: 0.63 },
+    limit: { context: 229096, output: 128000 },
+    cost: { input: 0.55, output: 3.3, cacheRead: 0.11 },
   },
   "seed-2-1-turbo": {
     id: "seed-2-1-turbo",
@@ -1037,7 +1037,7 @@ export const models = {
     lastUpdated: "2026-06-23",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 229093, output: 65536 },
-    cost: { input: 0.63, output: 3.13, cacheRead: 0.63 },
+    cost: { input: 0.55, output: 2.75, cacheRead: 0.11 },
   },
   "step-3-5-flash": {
     id: "step-3-5-flash",

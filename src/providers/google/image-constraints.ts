@@ -11,6 +11,14 @@
  */
 
 /**
+ * Per-image input token estimate: "Images with both dimensions <=384px are
+ * counted as 258 tokens; larger images are tiled in 768x768 tiles, each
+ * costing 258 tokens." We estimate one tile per image (lower bound).
+ * Source: https://ai.google.dev/gemini-api/docs/image-understanding
+ */
+export const GEMINI_IMAGE_TOKENS = 258;
+
+/**
  * Every aspect ratio the REST reference's `ImageConfig.aspectRatio` documents.
  * WIDENED vs the SDK: @google/genai@2.17.0's `ImageConfig.aspectRatio`
  * docstring lists only 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9 and 21:9 — it is
@@ -35,11 +43,43 @@ export const GEMINI_IMAGE_ASPECT_RATIOS = [
 ] as const;
 
 /**
- * Every size the REST reference's `ImageConfig.imageSize` documents
- * ("Supported values are 512, 1K, 2K, 4K"). WIDENED vs the SDK, whose
- * docstring omits "512". Source: GENERATE_CONTENT_API_DOCS_URL (ImageConfig).
+ * Every size `ImageConfig.imageSize` documents across the Gemini image family:
+ * `512`, `1K`, `2K`, `4K` (REST reference, 2026-11-12) plus `8K` (added with
+ * `gemini-nano-banana-3`, https://aistudio.google.com/docs/models/gemini-nano-banana-3,
+ * 2026-12-08). Per-model support is narrowed by `GEMINI_IMAGE_MODEL_RULES`.
  */
-export const GEMINI_IMAGE_SIZES = ["512", "1K", "2K", "4K"] as const;
+export const GEMINI_IMAGE_SIZES = ["512", "1K", "2K", "4K", "8K"] as const;
+
+/**
+ * `ImageConfig.background` enum values (REST reference, 2026-12-08):
+ * native alpha transparency mode for `gemini-nano-banana-3`.
+ */
+export const GEMINI_IMAGE_BACKGROUNDS = [
+  "BACKGROUND_UNSPECIFIED",
+  "AUTO",
+  "TRANSPARENT",
+  "OPAQUE",
+] as const;
+
+/**
+ * `ImageConfig.task` enum values (REST reference, 2026-12-08):
+ * direct upsampling and layered SVG generation on `gemini-nano-banana-3`.
+ */
+export const GEMINI_IMAGE_TASKS = [
+  "TASK_UNSPECIFIED",
+  "UPSCALE",
+  "SVG_LAYERING",
+] as const;
+
+/**
+ * `Part.imageMetadata.referenceType` enum values (REST reference, 2026-12-08):
+ * hard mask-based editing roles on `gemini-nano-banana-3`.
+ */
+export const GEMINI_IMAGE_REFERENCE_TYPES = [
+  "REFERENCE_TYPE_UNSPECIFIED",
+  "BASE_IMAGE",
+  "MASK",
+] as const;
 
 // ---------------------------------------------------------------------------
 // Imagen (image / models.{model}:predict) constraints.

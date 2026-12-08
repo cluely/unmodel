@@ -48,12 +48,51 @@ import type {
 const EXTRA: never = undefined as never;
 
 /**
+ * fal-ai/elevenlabs/speech-to-text/scribe-v2.
+ *
+ * The extras are typed from `FalAiElevenlabsSpeechToTextScribeV2Input`, so the value an
+ * editor offers here and the value `fal.stt` validates are one declaration.
+ */
+const ROW_2051a6 = {
+  classes: ["fixedGeometry"],
+  keys: ["audio_url", "language_code", "tag_audio_events", "diarize", "keyterms"],
+  audioWire: "audio_url",
+  languageWire: "language_code",
+  languageOpen: true,
+  timestamps: [],
+  diarizeWire: "diarize",
+  extras: {
+    tag_audio_events: EXTRA as FalAiElevenlabsSpeechToTextScribeV2Input["tag_audio_events"],
+    keyterms: EXTRA as FalAiElevenlabsSpeechToTextScribeV2Input["keyterms"],
+  },
+} as const;
+
+/**
+ * fal-ai/elevenlabs/speech-to-text.
+ *
+ * The extras are typed from `FalAiElevenlabsSpeechToTextInput`, so the value an editor
+ * offers here and the value `fal.stt` validates are one declaration.
+ */
+const ROW_800101 = {
+  classes: ["fixedGeometry"],
+  keys: ["audio_url", "language_code", "tag_audio_events", "diarize"],
+  audioWire: "audio_url",
+  languageWire: "language_code",
+  languageOpen: true,
+  timestamps: [],
+  diarizeWire: "diarize",
+  extras: {
+    tag_audio_events: EXTRA as FalAiElevenlabsSpeechToTextInput["tag_audio_events"],
+  },
+} as const;
+
+/**
  * fal-ai/wizper.
  *
  * The extras are typed from `FalAiWizperInput`, so the value an editor offers here and the
  * value `fal.stt` validates are one declaration.
  */
-const ROW_091006 = {
+const ROW_9d358d = {
   classes: ["fixedGeometry"],
   keys: ["audio_url", "task", "language", "chunk_level", "max_segment_len", "merge_chunks", "version"],
   audioWire: "audio_url",
@@ -171,48 +210,12 @@ const ROW_091006 = {
 } as const;
 
 /**
- * fal-ai/elevenlabs/speech-to-text.
- *
- * The extras are typed from `FalAiElevenlabsSpeechToTextInput`, so the value an editor
- * offers here and the value `fal.stt` validates are one declaration.
- */
-const ROW_09e70c = {
-  classes: ["fixedGeometry"],
-  keys: ["audio_url", "language_code", "tag_audio_events", "diarize"],
-  audioWire: "audio_url",
-  languageWire: "language_code",
-  languageOpen: true,
-  timestamps: [],
-  diarizeWire: "diarize",
-  extras: {
-    tag_audio_events: EXTRA as FalAiElevenlabsSpeechToTextInput["tag_audio_events"],
-  },
-} as const;
-
-/**
- * Shared by 2 endpoints with an identical surface: fal-ai/speech-to-text,
- * fal-ai/speech-to-text/turbo.
- *
- * The extras are typed from `FalAiSpeechToTextInput`, so the value an editor offers here
- * and the value `fal.stt` validates are one declaration.
- */
-const ROW_49fd68 = {
-  classes: ["fixedGeometry"],
-  keys: ["audio_url", "use_pnc"],
-  audioWire: "audio_url",
-  timestamps: [],
-  extras: {
-    use_pnc: EXTRA as FalAiSpeechToTextInput["use_pnc"],
-  },
-} as const;
-
-/**
  * fal-ai/cohere-transcribe.
  *
  * The extras are typed from `FalAiCohereTranscribeInput`, so the value an editor offers
  * here and the value `fal.stt` validates are one declaration.
  */
-const ROW_57a2a5 = {
+const ROW_bfc003 = {
   classes: ["fixedGeometry"],
   keys: ["audio_url", "language", "punctuation", "max_new_tokens"],
   audioWire: "audio_url",
@@ -242,32 +245,29 @@ const ROW_57a2a5 = {
 } as const;
 
 /**
- * fal-ai/elevenlabs/speech-to-text/scribe-v2.
+ * Shared by 2 endpoints with an identical surface: fal-ai/speech-to-text,
+ * fal-ai/speech-to-text/turbo.
  *
- * The extras are typed from `FalAiElevenlabsSpeechToTextScribeV2Input`, so the value an
- * editor offers here and the value `fal.stt` validates are one declaration.
+ * The extras are typed from `FalAiSpeechToTextInput`, so the value an editor offers here
+ * and the value `fal.stt` validates are one declaration.
  */
-const ROW_aa7ece = {
+const ROW_fe66d9 = {
   classes: ["fixedGeometry"],
-  keys: ["audio_url", "language_code", "tag_audio_events", "diarize", "keyterms"],
+  keys: ["audio_url", "use_pnc"],
   audioWire: "audio_url",
-  languageWire: "language_code",
-  languageOpen: true,
   timestamps: [],
-  diarizeWire: "diarize",
   extras: {
-    tag_audio_events: EXTRA as FalAiElevenlabsSpeechToTextScribeV2Input["tag_audio_events"],
-    keyterms: EXTRA as FalAiElevenlabsSpeechToTextScribeV2Input["keyterms"],
+    use_pnc: EXTRA as FalAiSpeechToTextInput["use_pnc"],
   },
 } as const;
 
 export const FAL_STT_PARAM_SHAPES = {
-  "fal-ai/cohere-transcribe": ROW_57a2a5,
-  "fal-ai/elevenlabs/speech-to-text": ROW_09e70c,
-  "fal-ai/elevenlabs/speech-to-text/scribe-v2": ROW_aa7ece,
-  "fal-ai/speech-to-text": ROW_49fd68,
-  "fal-ai/speech-to-text/turbo": ROW_49fd68,
-  "fal-ai/wizper": ROW_091006,
+  "fal-ai/cohere-transcribe": ROW_bfc003,
+  "fal-ai/elevenlabs/speech-to-text": ROW_800101,
+  "fal-ai/elevenlabs/speech-to-text/scribe-v2": ROW_2051a6,
+  "fal-ai/speech-to-text": ROW_fe66d9,
+  "fal-ai/speech-to-text/turbo": ROW_fe66d9,
+  "fal-ai/wizper": ROW_9d358d,
 } as const satisfies Record<string, FalParamShape>;
 
 /**

@@ -19,6 +19,7 @@ import {
 import {
   GEMINI_IMAGE_ASPECT_RATIOS,
   GEMINI_IMAGE_SIZES,
+  GEMINI_IMAGE_TOKENS,
   IMAGEN_ASPECT_RATIOS,
   IMAGEN_DOCS_URL,
   IMAGEN_IMAGE_SIZES,
@@ -48,13 +49,6 @@ export const GOOGLE_MEDIA_DOC_URLS = {
  * the limit is 50 MB." Sources: same two pages as INLINE_MEDIA_MAX_BYTES.
  */
 export const INLINE_PDF_MAX_BYTES = 50 * 1024 * 1024;
-
-/**
- * "258 tokens if both dimensions <= 384 pixels. Larger images are tiled …
- * each costing 258 tokens." We estimate one tile per image (lower bound).
- * Source: GOOGLE_MEDIA_DOC_URLS.image
- */
-export const GEMINI_IMAGE_TOKENS = 258;
 
 /**
  * What one image or PDF page costs at `MEDIA_RESOLUTION_LOW`: "280 tokens"
@@ -240,6 +234,7 @@ export const GEMINI_IMAGE_SIZE_ENUM_NAMES = {
   "1K": "IMAGE_SIZE_ONE_K",
   "2K": "IMAGE_SIZE_TWO_K",
   "4K": "IMAGE_SIZE_FOUR_K",
+  "8K": "IMAGE_SIZE_EIGHT_K",
 } as const satisfies Readonly<Record<string, string>>;
 
 /** Per-model image-generation capability, from the guide's resolution tables. */
@@ -251,6 +246,12 @@ export interface GeminiImageRule {
    * single fixed output resolution and takes no `imageSize` at all.
    */
   imageSizes?: readonly string[];
+  /**
+   * Whether the model supports `imageConfig.background` (`TRANSPARENT`/`OPAQUE`/`AUTO`)
+   * and `imageConfig.task` (`UPSCALE`/`SVG_LAYERING`). Documented only for
+   * `gemini-nano-banana-3`.
+   */
+  supportsBackgroundAndTask?: true;
 }
 
 /** Ratios shared by Nano Banana Pro / Nano Banana (their tables omit the 1:4/4:1/1:8/8:1 extremes). */
@@ -287,6 +288,10 @@ const GEMINI_IMAGE_CORE_RATIOS = [
  *   2.1" table carries 1K / 2K / 4K columns — and NO 512: "Gemini 3.1 Flash
  *   Image adds the smaller 512 (0.5K) resolution (not supported on Gemini Nano
  *   Banana 2.1)."
+ * - Nano Banana 3 (`gemini-nano-banana-3`, verified 2026-12-08): all 14 ratios,
+ *   1K / 2K / 4K / 8K (adds 8K; no 512). Source:
+ *   https://aistudio.google.com/docs/models/gemini-nano-banana-3 and
+ *   https://aistudio.google.com/docs/image-generation.
  *
  * Only ids the deprecations page lists as served have a row: the two image
  * `-preview` ids shut down on 2026-06-25 and are gone from the catalog.
@@ -302,7 +307,7 @@ const GEMINI_IMAGE_CORE_RATIOS = [
 export const GEMINI_IMAGE_MODEL_RULES = {
   "gemini-3.1-flash-image": {
     aspectRatios: GEMINI_IMAGE_ASPECT_RATIOS,
-    imageSizes: GEMINI_IMAGE_SIZES,
+    imageSizes: ["512", "1K", "2K", "4K"],
   },
   "gemini-3.1-flash-lite-image": {
     aspectRatios: GEMINI_IMAGE_ASPECT_RATIOS,
@@ -316,6 +321,11 @@ export const GEMINI_IMAGE_MODEL_RULES = {
   "gemini-nano-banana-2.1": {
     aspectRatios: GEMINI_IMAGE_ASPECT_RATIOS,
     imageSizes: ["1K", "2K", "4K"],
+  },
+  "gemini-nano-banana-3": {
+    aspectRatios: GEMINI_IMAGE_ASPECT_RATIOS,
+    imageSizes: ["1K", "2K", "4K", "8K"],
+    supportsBackgroundAndTask: true,
   },
 } as const satisfies Readonly<Partial<Record<string, GeminiImageRule>>>;
 

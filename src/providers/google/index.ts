@@ -19,10 +19,14 @@ export {
   type GoogleHarmCategory,
   type GoogleImageAspectRatio,
   type GoogleImageAspectRatioEnumName,
+  type GoogleImageBackground,
   type GoogleImageConfig,
+  type GoogleImageMetadata,
+  type GoogleImageReferenceType,
   type GoogleImageResponseFormat,
   type GoogleImageSize,
   type GoogleImageSizeEnumName,
+  type GoogleImageTask,
   type GoogleInlineData,
   type GoogleModality,
   type GoogleMultiSpeakerVoiceConfig,
@@ -194,11 +198,11 @@ export {
 export { sttModels, sttSupplementModels, type GoogleSttSupplementModelId } from "./stt-models";
 export {
   audioPromptTokens,
-  checkChat,
-  checkStt,
+  checkGenerateContent,
   type ChatResponseLike,
   type GoogleFinishReason,
 } from "./check";
+export { checkChat, checkStt } from "./check-chat";
 export { checkTts, type TtsResponseLike, type GoogleTtsFinishReason } from "./tts-check";
 export {
   GEMINI_1M_VIDEO_MAX_DURATION_SECONDS,
@@ -213,12 +217,15 @@ export {
   GEMINI_COMPRESSED_AUDIO_MIME_TYPES,
   GEMINI_IMAGE_ASPECT_RATIOS,
   GEMINI_IMAGE_ASPECT_RATIO_ENUM_NAMES,
+  GEMINI_IMAGE_BACKGROUNDS,
   GEMINI_IMAGE_CONFIG_VERTEX_ONLY_KEYS,
   GEMINI_IMAGE_FORMATS,
   GEMINI_IMAGE_GENERATION_DOCS_URL,
   GEMINI_IMAGE_MODEL_RULES,
+  GEMINI_IMAGE_REFERENCE_TYPES,
   GEMINI_IMAGE_SIZES,
   GEMINI_IMAGE_SIZE_ENUM_NAMES,
+  GEMINI_IMAGE_TASKS,
   GEMINI_IMAGE_TOKENS,
   GEMINI_LOGPROBS_RANGE,
   GEMINI_MAX_STOP_SEQUENCES,

@@ -44,6 +44,7 @@ import {
   checkTextureVersion,
   checkImageInput,
   checkPbrForcesTexture,
+  checkUpscale,
   checkVersionGatedParams,
   generationCommonSchema,
   type Tripo3dCompression,
@@ -104,8 +105,9 @@ export interface ImageToModelParams {
   /** Defaults to true. False is faster and smaller; UVs are done at texturing. */
   export_uv?: boolean;
   /**
-   * Pins the texture model independently of `model`. Omitted, it derives
-   * `v2.5-20250123` from v2.5 geometry and `v3.0-20250812` from every other.
+   * Pins the texture model independently of `model`. Omitted or set to
+   * `v3.0-20250812`, Tripo runs `v3.5-20260815` (with `delight=false` unless
+   * `delight` is set explicitly).
    */
   texture_version?: Tripo3dTextureVersion | (string & {});
   /**
@@ -119,6 +121,8 @@ export interface ImageToModelParams {
    * `status: success`.
    */
   export_orientation?: Tripo3dExportOrientation;
+  /** Upscales a low-resolution input before generation. H3.5 (`v3.5-20261108`) only. */
+  upscale?: boolean;
 }
 
 const imageToModelSchema = z.looseObject({
@@ -165,6 +169,7 @@ const validator = createValidator<ImageToModelParams, unknown>({
   checks: [
     checkImageInput(SOURCE),
     checkVersionGatedParams(SOURCE),
+    checkUpscale(SOURCE),
     checkGenerateParts(SOURCE),
     checkTextureVersion(SOURCE),
     checkPbrForcesTexture(SOURCE),

@@ -599,7 +599,7 @@ export const models = {
     lastUpdated: "2026-08-22",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 384000 },
-    cost: { input: 0.66, output: 1.98, cacheRead: 0.022 },
+    cost: { input: 0.636, output: 1.908, cacheRead: 0.064 },
   },
   "deepseek-v4.1-flash": {
     id: "deepseek-v4.1-flash",
@@ -2487,7 +2487,7 @@ export const models = {
     lastUpdated: "2026-04-20",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
-    cost: { input: 0.64806, output: 3.240301 },
+    cost: { input: 0.6519, output: 3.259498 },
   },
   "kimi-k2.7-code": {
     id: "kimi-k2.7-code",
@@ -2569,7 +2569,7 @@ export const models = {
     lastUpdated: "2026-10-23",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1048576, output: 1048576 },
-    cost: { input: 1.9, output: 9.5, cacheRead: 0.19 },
+    cost: { input: 1.837, output: 9.611, cacheRead: 0.184, cacheWrite: 1.837 },
   },
   "kimi-k3.1-pro-highspeed": {
     id: "kimi-k3.1-pro-highspeed",
@@ -2928,7 +2928,7 @@ export const models = {
     lastUpdated: "2025-12-02",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 100000, output: 100000 },
-    cost: { input: 0.32403, output: 0.43204 },
+    cost: { input: 0.32595, output: 0.4346 },
   },
   "ministral-3b-2512": {
     id: "ministral-3b-2512",
@@ -3668,7 +3668,7 @@ export const models = {
     lastUpdated: "2026-02-03",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 262144, output: 65536 },
-    cost: { input: 0.162015, output: 0.86408 },
+    cost: { input: 0.162975, output: 0.8692 },
   },
   "qwen3-max": {
     id: "qwen3-max",
@@ -3780,7 +3780,7 @@ export const models = {
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
-    cost: { input: 0.113, output: 0.382, cacheRead: 0.0141 },
+    cost: { input: 0.113, output: 0.382, cacheRead: 0.014, cacheWrite: 0.177 },
   },
   "qwen3.8-max": {
     id: "qwen3.8-max",
@@ -4175,7 +4175,7 @@ export const models = {
     lastUpdated: "2026-08-22",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 384000 },
-    cost: { input: 0.66, output: 1.98, cacheRead: 0.022 },
+    cost: { input: 0.636, output: 1.908, cacheRead: 0.064 },
   },
   "~deepseek-v4-flash-latest": {
     id: "~deepseek-v4-flash-latest",

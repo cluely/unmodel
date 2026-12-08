@@ -57,7 +57,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "audio", "video"], output: ["text"] },
-    limit: { context: 256000, output: 131072, input: 224000 },
+    limit: { context: 262144, output: 131072, input: 229376 },
     cost: { input: 0.1714, output: 1.0286, cacheRead: 0.0343 },
   },
   "doubao-seed-2.1-pro": {
@@ -72,7 +72,7 @@ export const models = {
     releaseDate: "2026-06-23",
     lastUpdated: "2026-06-23",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1024000, output: 256000 },
+    limit: { context: 1048576, output: 262144 },
     cost: { input: 1.7143, output: 8.5714, cacheRead: 0.3429 },
   },
   "glm-5.3": {

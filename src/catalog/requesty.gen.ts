@@ -3529,7 +3529,7 @@ export const models = {
     releaseDate: "2026-02-14",
     lastUpdated: "2026-02-14",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 256000, output: 128000, input: 224000 },
+    limit: { context: 256000, output: 131072 },
     cost: { input: 0.5, output: 3, cacheRead: 0.1 },
   },
   "step-5-preview": {

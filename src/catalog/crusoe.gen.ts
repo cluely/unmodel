@@ -29,6 +29,22 @@ export const models = {
     limit: { context: 262144, output: 16384 },
     cost: { input: 0.22, output: 0.8, cacheRead: 0.11 },
   },
+  "Qwen/Qwen3.8-27B": {
+    id: "Qwen/Qwen3.8-27B",
+    name: "Qwen3.8 27B",
+    family: "qwen",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-08-14",
+    lastUpdated: "2026-08-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 262144, output: 131072 },
+    cost: { input: 0.25, output: 2, cacheRead: 0.15 },
+  },
   "deepseek-ai/DeepSeek-V3-0324": {
     id: "deepseek-ai/DeepSeek-V3-0324",
     name: "DeepSeek V3 0324",
@@ -126,6 +142,7 @@ export const models = {
     knowledge: "2025-06-25",
     releaseDate: "2025-12-15",
     lastUpdated: "2025-12-15",
+    status: "deprecated",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
     cost: { input: 0.05, output: 0.2, cacheRead: 0.03 },
@@ -142,6 +159,7 @@ export const models = {
     knowledge: "2025-06",
     releaseDate: "2026-03-11",
     lastUpdated: "2026-03-11",
+    status: "deprecated",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
     cost: { input: 0.3, output: 2.4, cacheRead: 0.15 },
@@ -177,6 +195,23 @@ export const models = {
     limit: { context: 256000, output: 65536 },
     cost: { input: 0.3, output: 1.83, cacheRead: 0.3, inputAudio: 0.5 },
   },
+  "nvidia/Nemotron-3.5-Lightning-30B-A3B": {
+    id: "nvidia/Nemotron-3.5-Lightning-30B-A3B",
+    name: "Nemotron 3.5 Lightning 30B A3B",
+    family: "nemotron-lightning",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-09",
+    releaseDate: "2026-08-11",
+    lastUpdated: "2026-08-11",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 262144, output: 262144 },
+    cost: { input: 0.05, output: 0.2, cacheRead: 0.03 },
+  },
   "openai/gpt-oss-120b": {
     id: "openai/gpt-oss-120b",
     name: "GPT OSS 120B",
@@ -209,6 +244,22 @@ export const models = {
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
+  },
+  "zai-org/GLM-5.3-Flash": {
+    id: "zai-org/GLM-5.3-Flash",
+    name: "GLM-5.3-Flash",
+    family: "glm-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-08-26",
+    lastUpdated: "2026-08-26",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.15, output: 0.5, cacheRead: 0.03 },
   },
   "zai/GLM-5.1": {
     id: "zai/GLM-5.1",
@@ -247,7 +298,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type CrusoeModelId = keyof typeof models;
-export type CrusoeTextModelId = "Qwen/Qwen3-235B-A22B-Instruct-2507" | "deepseek-ai/DeepSeek-V3-0324" | "deepseek-ai/DeepSeek-V4.1-Flash" | "google/gemma-4-31b-it" | "meta-llama/Llama-3.3-70B-Instruct" | "moonshotai/Kimi-K2.6" | "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B" | "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B" | "nvidia/NVIDIA-Nemotron-3.5-Super-VL" | "nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B" | "openai/gpt-oss-120b" | "zai-org/GLM-5.3" | "zai/GLM-5.1" | "zai/GLM-5.2";
+export type CrusoeTextModelId = "Qwen/Qwen3-235B-A22B-Instruct-2507" | "Qwen/Qwen3.8-27B" | "deepseek-ai/DeepSeek-V3-0324" | "deepseek-ai/DeepSeek-V4.1-Flash" | "google/gemma-4-31b-it" | "meta-llama/Llama-3.3-70B-Instruct" | "moonshotai/Kimi-K2.6" | "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B" | "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B" | "nvidia/NVIDIA-Nemotron-3.5-Super-VL" | "nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B" | "nvidia/Nemotron-3.5-Lightning-30B-A3B" | "openai/gpt-oss-120b" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash" | "zai/GLM-5.1" | "zai/GLM-5.2";
 export type CrusoeImageModelId = never;
 export type CrusoeAudioModelId = never;
 export type CrusoeVideoModelId = never;

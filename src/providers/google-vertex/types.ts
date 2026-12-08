@@ -48,6 +48,9 @@ export type {
   GoogleVertexConfig,
   GoogleVertexChat,
   VertexGenerateContentBody,
+  VertexGenerationConfig,
+  VertexImageConfig,
+  VertexImageOutputOptions,
   VertexGenerateContentSdkParams,
   VertexChatSdkTargets,
 } from "./chat";

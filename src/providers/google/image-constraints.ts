@@ -11,6 +11,14 @@
  */
 
 /**
+ * Per-image input token estimate: "Images with both dimensions <=384px are
+ * counted as 258 tokens; larger images are tiled in 768x768 tiles, each
+ * costing 258 tokens." We estimate one tile per image (lower bound).
+ * Source: https://ai.google.dev/gemini-api/docs/image-understanding
+ */
+export const GEMINI_IMAGE_TOKENS = 258;
+
+/**
  * Every aspect ratio the REST reference's `ImageConfig.aspectRatio` documents.
  * WIDENED vs the SDK: @google/genai@2.17.0's `ImageConfig.aspectRatio`
  * docstring lists only 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9 and 21:9 — it is
@@ -61,6 +69,16 @@ export const GEMINI_IMAGE_TASKS = [
   "TASK_UNSPECIFIED",
   "UPSCALE",
   "SVG_LAYERING",
+] as const;
+
+/**
+ * `Part.imageMetadata.referenceType` enum values (REST reference, 2026-12-08):
+ * hard mask-based editing roles on `gemini-nano-banana-3`.
+ */
+export const GEMINI_IMAGE_REFERENCE_TYPES = [
+  "REFERENCE_TYPE_UNSPECIFIED",
+  "BASE_IMAGE",
+  "MASK",
 ] as const;
 
 // ---------------------------------------------------------------------------

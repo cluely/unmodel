@@ -19,6 +19,7 @@ import {
 import {
   GEMINI_IMAGE_ASPECT_RATIOS,
   GEMINI_IMAGE_SIZES,
+  GEMINI_IMAGE_TOKENS,
   IMAGEN_ASPECT_RATIOS,
   IMAGEN_DOCS_URL,
   IMAGEN_IMAGE_SIZES,
@@ -48,13 +49,6 @@ export const GOOGLE_MEDIA_DOC_URLS = {
  * the limit is 50 MB." Sources: same two pages as INLINE_MEDIA_MAX_BYTES.
  */
 export const INLINE_PDF_MAX_BYTES = 50 * 1024 * 1024;
-
-/**
- * "258 tokens if both dimensions <= 384 pixels. Larger images are tiled …
- * each costing 258 tokens." We estimate one tile per image (lower bound).
- * Source: GOOGLE_MEDIA_DOC_URLS.image
- */
-export const GEMINI_IMAGE_TOKENS = 258;
 
 /**
  * What one image or PDF page costs at `MEDIA_RESOLUTION_LOW`: "280 tokens"
@@ -252,6 +246,12 @@ export interface GeminiImageRule {
    * single fixed output resolution and takes no `imageSize` at all.
    */
   imageSizes?: readonly string[];
+  /**
+   * Whether the model supports `imageConfig.background` (`TRANSPARENT`/`OPAQUE`/`AUTO`)
+   * and `imageConfig.task` (`UPSCALE`/`SVG_LAYERING`). Documented only for
+   * `gemini-nano-banana-3`.
+   */
+  supportsBackgroundAndTask?: true;
 }
 
 /** Ratios shared by Nano Banana Pro / Nano Banana (their tables omit the 1:4/4:1/1:8/8:1 extremes). */
@@ -325,6 +325,7 @@ export const GEMINI_IMAGE_MODEL_RULES = {
   "gemini-nano-banana-3": {
     aspectRatios: GEMINI_IMAGE_ASPECT_RATIOS,
     imageSizes: ["1K", "2K", "4K", "8K"],
+    supportsBackgroundAndTask: true,
   },
 } as const satisfies Readonly<Partial<Record<string, GeminiImageRule>>>;
 

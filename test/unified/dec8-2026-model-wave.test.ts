@@ -4,7 +4,7 @@ import { image } from "../../src/unified/image";
 import { imageEdit } from "../../src/unified/image-edit";
 import { threeD } from "../../src/unified/3d";
 import { video } from "../../src/unified/video";
-import { chat as googleChat } from "../../src/providers/google";
+import { chat as googleChat, checkChat as googleCheckChat } from "../../src/providers/google";
 import { createGoogleVertex } from "../../src/providers/google-vertex";
 import { chat as metaChat } from "../../src/providers/meta";
 import { threeD as tripoThreeD } from "../../src/providers/tripo3d";
@@ -15,7 +15,7 @@ import {
   threeD as falThreeD,
 } from "../../src/providers/fal";
 import { video as atlasVideo } from "../../src/providers/atlascloud";
-import { video as revanaVideo } from "../../src/providers/revana";
+import { video as revanaVideo, videoQueue as revanaQueue } from "../../src/providers/revana";
 
 const vertex = createGoogleVertex({ project: "test-proj", location: "global" });
 
@@ -205,6 +205,46 @@ describe("December 8, 2026 model sweep", () => {
       duration: 10,
     });
     expect(revUnified.ok).toBe(true);
+
+    // Reference video_urls bill at +video_input (clip length unknown), so costUSD is declined.
+    const revRefVideo = revanaVideo.safe({
+      model: "happywan-prime",
+      input: {
+        prompt: "Waves",
+        video_urls: ["https://example.com/a.mp4"],
+        resolution: "720p",
+        duration: 10,
+      },
+    });
+    expect(revRefVideo.ok).toBe(true);
+    if (revRefVideo.ok) expect(revRefVideo.estimate.costUSD).toBeUndefined();
+
+    const revRefQueue = revanaQueue.safe({
+      model: "happywan-prime",
+      prompt: "Waves",
+      video_urls: ["https://example.com/a.mp4"],
+      resolution: "720p",
+      duration: 10,
+    });
+    expect(revRefQueue.ok).toBe(true);
+    if (revRefQueue.ok) expect(revRefQueue.estimate.costUSD).toBeUndefined();
+  });
+
+  test("google.checkChat prices gemini-nano-banana-3 and fal/google/nano-banana-2.1 types thinking_level medium", () => {
+    const report = googleCheckChat({
+      modelVersion: "gemini-nano-banana-3",
+      candidates: [{ finishReason: "STOP" }],
+      usageMetadata: { promptTokenCount: 1000, candidatesTokenCount: 1120 },
+    });
+    expect(report.costUSD).toBeCloseTo(0.0351, 8);
+
+    const nb21 = image.safe({
+      model: "fal/google/nano-banana-2.1",
+      prompt: "A red bicycle",
+      thinking_level: "medium",
+    });
+    expect(nb21.ok).toBe(true);
+    if (nb21.ok) expect(nb21.warnings).toEqual([]);
   });
 
   test("models.dev refresh exposes December 2026 models through unmodel/chat", () => {

@@ -59,12 +59,171 @@ import type {
 const EXTRA: never = undefined as never;
 
 /**
+ * fal-ai/clarity-upscaler.
+ *
+ * The extras are typed from `FalAiClarityUpscalerInput`, so the value an editor offers
+ * here and the value `fal.upscale` validates are one declaration.
+ */
+const ROW_1f2522 = {
+  classes: ["scaleFactor"],
+  keys: ["image_url", "prompt", "upscale_factor", "negative_prompt", "creativity", "resemblance", "guidance_scale", "num_inference_steps", "seed", "enable_safety_checker"],
+  sources: ["image"],
+  sourceWire: "image_url",
+  factorWire: "upscale_factor",
+  textWire: "prompt",
+  bounds: { upscale_factor: { min: 1, max: 4 } },
+  extras: {
+    negative_prompt: EXTRA as FalAiClarityUpscalerInput["negative_prompt"],
+    creativity: EXTRA as FalAiClarityUpscalerInput["creativity"],
+    resemblance: EXTRA as FalAiClarityUpscalerInput["resemblance"],
+    guidance_scale: EXTRA as FalAiClarityUpscalerInput["guidance_scale"],
+    num_inference_steps: EXTRA as FalAiClarityUpscalerInput["num_inference_steps"],
+    seed: EXTRA as FalAiClarityUpscalerInput["seed"],
+    enable_safety_checker: EXTRA as FalAiClarityUpscalerInput["enable_safety_checker"],
+  },
+} as const;
+
+/**
+ * blackforestlabs/flux-video-upscale.
+ *
+ * The extras are typed from `BlackforestlabsFluxVideoUpscaleInput`, so the value an editor
+ * offers here and the value `fal.upscale` validates are one declaration.
+ */
+const ROW_22da5c = {
+  classes: ["scaleFactor"],
+  keys: ["video_url", "upscale_factor", "creativity", "prompt", "safety_tolerance"],
+  sources: ["video"],
+  sourceWire: "video_url",
+  factorWire: "upscale_factor",
+  textWire: "prompt",
+  bounds: { upscale_factor: { min: 1.5, max: 3 } },
+  extras: {
+    creativity: EXTRA as BlackforestlabsFluxVideoUpscaleInput["creativity"],
+    safety_tolerance: EXTRA as BlackforestlabsFluxVideoUpscaleInput["safety_tolerance"],
+  },
+} as const;
+
+/**
+ * topaz/upscale/image/precision.
+ *
+ * The extras are typed from `TopazUpscaleImagePrecisionInput`, so the value an editor
+ * offers here and the value `fal.upscale` validates are one declaration.
+ */
+const ROW_3299aa = {
+  classes: ["scaleFactor"],
+  keys: ["image_url", "model", "upscale_factor", "crop_to_fill", "output_format", "subject_detection", "face_enhancement", "face_enhancement_creativity", "face_enhancement_strength", "sharpen", "denoise", "fix_compression", "strength"],
+  sources: ["image"],
+  sourceWire: "image_url",
+  factorWire: "upscale_factor",
+  bounds: { upscale_factor: { min: 1, max: 4 } },
+  extras: {
+    crop_to_fill: EXTRA as TopazUpscaleImagePrecisionInput["crop_to_fill"],
+    output_format: EXTRA as TopazUpscaleImagePrecisionInput["output_format"],
+    subject_detection: EXTRA as TopazUpscaleImagePrecisionInput["subject_detection"],
+    face_enhancement: EXTRA as TopazUpscaleImagePrecisionInput["face_enhancement"],
+    face_enhancement_creativity: EXTRA as TopazUpscaleImagePrecisionInput["face_enhancement_creativity"],
+    face_enhancement_strength: EXTRA as TopazUpscaleImagePrecisionInput["face_enhancement_strength"],
+    sharpen: EXTRA as TopazUpscaleImagePrecisionInput["sharpen"],
+    denoise: EXTRA as TopazUpscaleImagePrecisionInput["denoise"],
+    fix_compression: EXTRA as TopazUpscaleImagePrecisionInput["fix_compression"],
+    strength: EXTRA as TopazUpscaleImagePrecisionInput["strength"],
+  },
+} as const;
+
+/**
+ * fal-ai/esrgan.
+ *
+ * The extras are typed from `FalAiEsrganInput`, so the value an editor offers here and the
+ * value `fal.upscale` validates are one declaration.
+ */
+const ROW_4687bc = {
+  classes: ["scaleFactor"],
+  keys: ["image_url", "scale", "tile", "face", "model", "output_format"],
+  sources: ["image"],
+  sourceWire: "image_url",
+  factorWire: "scale",
+  bounds: { scale: { min: 1, max: 8 } },
+  extras: {
+    tile: EXTRA as FalAiEsrganInput["tile"],
+    face: EXTRA as FalAiEsrganInput["face"],
+    output_format: EXTRA as FalAiEsrganInput["output_format"],
+  },
+} as const;
+
+/**
+ * topaz/upscale/video/generative.
+ *
+ * The extras are typed from `TopazUpscaleVideoGenerativeInput`, so the value an editor
+ * offers here and the value `fal.upscale` validates are one declaration.
+ */
+const ROW_47116a = {
+  classes: ["scaleFactor"],
+  keys: ["video_url", "model", "upscale_factor", "target_fps", "softness", "H264_output"],
+  sources: ["video"],
+  sourceWire: "video_url",
+  factorWire: "upscale_factor",
+  bounds: { upscale_factor: { min: 1, max: 4 } },
+  extras: {
+    target_fps: EXTRA as TopazUpscaleVideoGenerativeInput["target_fps"],
+    softness: EXTRA as TopazUpscaleVideoGenerativeInput["softness"],
+    H264_output: EXTRA as TopazUpscaleVideoGenerativeInput["H264_output"],
+  },
+} as const;
+
+/**
+ * topaz/upscale/video/precision.
+ *
+ * The extras are typed from `TopazUpscaleVideoPrecisionInput`, so the value an editor
+ * offers here and the value `fal.upscale` validates are one declaration.
+ */
+const ROW_5a7f37 = {
+  classes: ["scaleFactor"],
+  keys: ["video_url", "model", "upscale_factor", "target_fps", "compression", "noise", "halo", "grain", "recover_detail", "H264_output"],
+  sources: ["video"],
+  sourceWire: "video_url",
+  factorWire: "upscale_factor",
+  bounds: { upscale_factor: { min: 1, max: 4 } },
+  extras: {
+    target_fps: EXTRA as TopazUpscaleVideoPrecisionInput["target_fps"],
+    compression: EXTRA as TopazUpscaleVideoPrecisionInput["compression"],
+    noise: EXTRA as TopazUpscaleVideoPrecisionInput["noise"],
+    halo: EXTRA as TopazUpscaleVideoPrecisionInput["halo"],
+    grain: EXTRA as TopazUpscaleVideoPrecisionInput["grain"],
+    recover_detail: EXTRA as TopazUpscaleVideoPrecisionInput["recover_detail"],
+    H264_output: EXTRA as TopazUpscaleVideoPrecisionInput["H264_output"],
+  },
+} as const;
+
+/**
+ * fal-ai/seedvr/upscale/image.
+ *
+ * The extras are typed from `FalAiSeedvrUpscaleImageInput`, so the value an editor offers
+ * here and the value `fal.upscale` validates are one declaration.
+ */
+const ROW_5afe39 = {
+  classes: ["scaleFactor"],
+  keys: ["image_url", "upscale_mode", "upscale_factor", "target_resolution", "seed", "noise_scale", "output_format", "sync_mode"],
+  sources: ["image"],
+  sourceWire: "image_url",
+  factorWire: "upscale_factor",
+  bounds: { upscale_factor: { min: 1, max: 10 } },
+  extras: {
+    upscale_mode: EXTRA as FalAiSeedvrUpscaleImageInput["upscale_mode"],
+    target_resolution: EXTRA as FalAiSeedvrUpscaleImageInput["target_resolution"],
+    seed: EXTRA as FalAiSeedvrUpscaleImageInput["seed"],
+    noise_scale: EXTRA as FalAiSeedvrUpscaleImageInput["noise_scale"],
+    output_format: EXTRA as FalAiSeedvrUpscaleImageInput["output_format"],
+    sync_mode: EXTRA as FalAiSeedvrUpscaleImageInput["sync_mode"],
+  },
+} as const;
+
+/**
  * fal-ai/recraft/upscale/crisp.
  *
  * The extras are typed from `FalAiRecraftUpscaleCrispInput`, so the value an editor offers
  * here and the value `fal.upscale` validates are one declaration.
  */
-const ROW_0f6f07 = {
+const ROW_7d2c3d = {
   classes: ["fixedGeometry"],
   keys: ["image_url", "sync_mode", "enable_safety_checker"],
   sources: ["image"],
@@ -77,12 +236,56 @@ const ROW_0f6f07 = {
 } as const;
 
 /**
+ * fal-ai/aura-sr.
+ *
+ * The extras are typed from `FalAiAuraSrInput`, so the value an editor offers here and the
+ * value `fal.upscale` validates are one declaration.
+ */
+const ROW_aae261 = {
+  classes: ["scaleFactor"],
+  keys: ["image_url", "upscale_factor", "overlapping_tiles", "checkpoint"],
+  sources: ["image"],
+  sourceWire: "image_url",
+  factorWire: "upscale_factor",
+  factors: [4],
+  extras: {
+    overlapping_tiles: EXTRA as FalAiAuraSrInput["overlapping_tiles"],
+    checkpoint: EXTRA as FalAiAuraSrInput["checkpoint"],
+  },
+} as const;
+
+/**
+ * fal-ai/seedvr/upscale/video.
+ *
+ * The extras are typed from `FalAiSeedvrUpscaleVideoInput`, so the value an editor offers
+ * here and the value `fal.upscale` validates are one declaration.
+ */
+const ROW_e71a51 = {
+  classes: ["scaleFactor"],
+  keys: ["video_url", "upscale_mode", "upscale_factor", "target_resolution", "seed", "noise_scale", "output_format", "output_quality", "output_write_mode", "sync_mode"],
+  sources: ["video"],
+  sourceWire: "video_url",
+  factorWire: "upscale_factor",
+  bounds: { upscale_factor: { min: 1, max: 10 } },
+  extras: {
+    upscale_mode: EXTRA as FalAiSeedvrUpscaleVideoInput["upscale_mode"],
+    target_resolution: EXTRA as FalAiSeedvrUpscaleVideoInput["target_resolution"],
+    seed: EXTRA as FalAiSeedvrUpscaleVideoInput["seed"],
+    noise_scale: EXTRA as FalAiSeedvrUpscaleVideoInput["noise_scale"],
+    output_format: EXTRA as FalAiSeedvrUpscaleVideoInput["output_format"],
+    output_quality: EXTRA as FalAiSeedvrUpscaleVideoInput["output_quality"],
+    output_write_mode: EXTRA as FalAiSeedvrUpscaleVideoInput["output_write_mode"],
+    sync_mode: EXTRA as FalAiSeedvrUpscaleVideoInput["sync_mode"],
+  },
+} as const;
+
+/**
  * topaz/upscale/image/generative.
  *
  * The extras are typed from `TopazUpscaleImageGenerativeInput`, so the value an editor
  * offers here and the value `fal.upscale` validates are one declaration.
  */
-const ROW_24744c = {
+const ROW_ed8525 = {
   classes: ["scaleFactor"],
   keys: ["image_url", "model", "upscale_factor", "crop_to_fill", "output_format", "subject_detection", "face_enhancement", "face_enhancement_creativity", "face_enhancement_strength", "enhancement_strength", "creativity", "texture", "prompt", "autoprompt", "sharpen", "denoise", "detail"],
   sources: ["image"],
@@ -107,221 +310,18 @@ const ROW_24744c = {
   },
 } as const;
 
-/**
- * topaz/upscale/video/precision.
- *
- * The extras are typed from `TopazUpscaleVideoPrecisionInput`, so the value an editor
- * offers here and the value `fal.upscale` validates are one declaration.
- */
-const ROW_32b13a = {
-  classes: ["scaleFactor"],
-  keys: ["video_url", "model", "upscale_factor", "target_fps", "compression", "noise", "halo", "grain", "recover_detail", "H264_output"],
-  sources: ["video"],
-  sourceWire: "video_url",
-  factorWire: "upscale_factor",
-  bounds: { upscale_factor: { min: 1, max: 4 } },
-  extras: {
-    target_fps: EXTRA as TopazUpscaleVideoPrecisionInput["target_fps"],
-    compression: EXTRA as TopazUpscaleVideoPrecisionInput["compression"],
-    noise: EXTRA as TopazUpscaleVideoPrecisionInput["noise"],
-    halo: EXTRA as TopazUpscaleVideoPrecisionInput["halo"],
-    grain: EXTRA as TopazUpscaleVideoPrecisionInput["grain"],
-    recover_detail: EXTRA as TopazUpscaleVideoPrecisionInput["recover_detail"],
-    H264_output: EXTRA as TopazUpscaleVideoPrecisionInput["H264_output"],
-  },
-} as const;
-
-/**
- * fal-ai/clarity-upscaler.
- *
- * The extras are typed from `FalAiClarityUpscalerInput`, so the value an editor offers
- * here and the value `fal.upscale` validates are one declaration.
- */
-const ROW_348165 = {
-  classes: ["scaleFactor"],
-  keys: ["image_url", "prompt", "upscale_factor", "negative_prompt", "creativity", "resemblance", "guidance_scale", "num_inference_steps", "seed", "enable_safety_checker"],
-  sources: ["image"],
-  sourceWire: "image_url",
-  factorWire: "upscale_factor",
-  textWire: "prompt",
-  bounds: { upscale_factor: { min: 1, max: 4 } },
-  extras: {
-    negative_prompt: EXTRA as FalAiClarityUpscalerInput["negative_prompt"],
-    creativity: EXTRA as FalAiClarityUpscalerInput["creativity"],
-    resemblance: EXTRA as FalAiClarityUpscalerInput["resemblance"],
-    guidance_scale: EXTRA as FalAiClarityUpscalerInput["guidance_scale"],
-    num_inference_steps: EXTRA as FalAiClarityUpscalerInput["num_inference_steps"],
-    seed: EXTRA as FalAiClarityUpscalerInput["seed"],
-    enable_safety_checker: EXTRA as FalAiClarityUpscalerInput["enable_safety_checker"],
-  },
-} as const;
-
-/**
- * fal-ai/seedvr/upscale/image.
- *
- * The extras are typed from `FalAiSeedvrUpscaleImageInput`, so the value an editor offers
- * here and the value `fal.upscale` validates are one declaration.
- */
-const ROW_34b17c = {
-  classes: ["scaleFactor"],
-  keys: ["image_url", "upscale_mode", "upscale_factor", "target_resolution", "seed", "noise_scale", "output_format", "sync_mode"],
-  sources: ["image"],
-  sourceWire: "image_url",
-  factorWire: "upscale_factor",
-  bounds: { upscale_factor: { min: 1, max: 10 } },
-  extras: {
-    upscale_mode: EXTRA as FalAiSeedvrUpscaleImageInput["upscale_mode"],
-    target_resolution: EXTRA as FalAiSeedvrUpscaleImageInput["target_resolution"],
-    seed: EXTRA as FalAiSeedvrUpscaleImageInput["seed"],
-    noise_scale: EXTRA as FalAiSeedvrUpscaleImageInput["noise_scale"],
-    output_format: EXTRA as FalAiSeedvrUpscaleImageInput["output_format"],
-    sync_mode: EXTRA as FalAiSeedvrUpscaleImageInput["sync_mode"],
-  },
-} as const;
-
-/**
- * topaz/upscale/video/generative.
- *
- * The extras are typed from `TopazUpscaleVideoGenerativeInput`, so the value an editor
- * offers here and the value `fal.upscale` validates are one declaration.
- */
-const ROW_6d253e = {
-  classes: ["scaleFactor"],
-  keys: ["video_url", "model", "upscale_factor", "target_fps", "softness", "H264_output"],
-  sources: ["video"],
-  sourceWire: "video_url",
-  factorWire: "upscale_factor",
-  bounds: { upscale_factor: { min: 1, max: 4 } },
-  extras: {
-    target_fps: EXTRA as TopazUpscaleVideoGenerativeInput["target_fps"],
-    softness: EXTRA as TopazUpscaleVideoGenerativeInput["softness"],
-    H264_output: EXTRA as TopazUpscaleVideoGenerativeInput["H264_output"],
-  },
-} as const;
-
-/**
- * fal-ai/esrgan.
- *
- * The extras are typed from `FalAiEsrganInput`, so the value an editor offers here and the
- * value `fal.upscale` validates are one declaration.
- */
-const ROW_833e11 = {
-  classes: ["scaleFactor"],
-  keys: ["image_url", "scale", "tile", "face", "model", "output_format"],
-  sources: ["image"],
-  sourceWire: "image_url",
-  factorWire: "scale",
-  bounds: { scale: { min: 1, max: 8 } },
-  extras: {
-    tile: EXTRA as FalAiEsrganInput["tile"],
-    face: EXTRA as FalAiEsrganInput["face"],
-    output_format: EXTRA as FalAiEsrganInput["output_format"],
-  },
-} as const;
-
-/**
- * blackforestlabs/flux-video-upscale.
- *
- * The extras are typed from `BlackforestlabsFluxVideoUpscaleInput`, so the value an editor
- * offers here and the value `fal.upscale` validates are one declaration.
- */
-const ROW_8a6013 = {
-  classes: ["scaleFactor"],
-  keys: ["video_url", "upscale_factor", "creativity", "prompt", "safety_tolerance"],
-  sources: ["video"],
-  sourceWire: "video_url",
-  factorWire: "upscale_factor",
-  textWire: "prompt",
-  bounds: { upscale_factor: { min: 1.5, max: 3 } },
-  extras: {
-    creativity: EXTRA as BlackforestlabsFluxVideoUpscaleInput["creativity"],
-    safety_tolerance: EXTRA as BlackforestlabsFluxVideoUpscaleInput["safety_tolerance"],
-  },
-} as const;
-
-/**
- * fal-ai/seedvr/upscale/video.
- *
- * The extras are typed from `FalAiSeedvrUpscaleVideoInput`, so the value an editor offers
- * here and the value `fal.upscale` validates are one declaration.
- */
-const ROW_90aa8e = {
-  classes: ["scaleFactor"],
-  keys: ["video_url", "upscale_mode", "upscale_factor", "target_resolution", "seed", "noise_scale", "output_format", "output_quality", "output_write_mode", "sync_mode"],
-  sources: ["video"],
-  sourceWire: "video_url",
-  factorWire: "upscale_factor",
-  bounds: { upscale_factor: { min: 1, max: 10 } },
-  extras: {
-    upscale_mode: EXTRA as FalAiSeedvrUpscaleVideoInput["upscale_mode"],
-    target_resolution: EXTRA as FalAiSeedvrUpscaleVideoInput["target_resolution"],
-    seed: EXTRA as FalAiSeedvrUpscaleVideoInput["seed"],
-    noise_scale: EXTRA as FalAiSeedvrUpscaleVideoInput["noise_scale"],
-    output_format: EXTRA as FalAiSeedvrUpscaleVideoInput["output_format"],
-    output_quality: EXTRA as FalAiSeedvrUpscaleVideoInput["output_quality"],
-    output_write_mode: EXTRA as FalAiSeedvrUpscaleVideoInput["output_write_mode"],
-    sync_mode: EXTRA as FalAiSeedvrUpscaleVideoInput["sync_mode"],
-  },
-} as const;
-
-/**
- * fal-ai/aura-sr.
- *
- * The extras are typed from `FalAiAuraSrInput`, so the value an editor offers here and the
- * value `fal.upscale` validates are one declaration.
- */
-const ROW_b55902 = {
-  classes: ["scaleFactor"],
-  keys: ["image_url", "upscale_factor", "overlapping_tiles", "checkpoint"],
-  sources: ["image"],
-  sourceWire: "image_url",
-  factorWire: "upscale_factor",
-  factors: [4],
-  extras: {
-    overlapping_tiles: EXTRA as FalAiAuraSrInput["overlapping_tiles"],
-    checkpoint: EXTRA as FalAiAuraSrInput["checkpoint"],
-  },
-} as const;
-
-/**
- * topaz/upscale/image/precision.
- *
- * The extras are typed from `TopazUpscaleImagePrecisionInput`, so the value an editor
- * offers here and the value `fal.upscale` validates are one declaration.
- */
-const ROW_ed4a66 = {
-  classes: ["scaleFactor"],
-  keys: ["image_url", "model", "upscale_factor", "crop_to_fill", "output_format", "subject_detection", "face_enhancement", "face_enhancement_creativity", "face_enhancement_strength", "sharpen", "denoise", "fix_compression", "strength"],
-  sources: ["image"],
-  sourceWire: "image_url",
-  factorWire: "upscale_factor",
-  bounds: { upscale_factor: { min: 1, max: 4 } },
-  extras: {
-    crop_to_fill: EXTRA as TopazUpscaleImagePrecisionInput["crop_to_fill"],
-    output_format: EXTRA as TopazUpscaleImagePrecisionInput["output_format"],
-    subject_detection: EXTRA as TopazUpscaleImagePrecisionInput["subject_detection"],
-    face_enhancement: EXTRA as TopazUpscaleImagePrecisionInput["face_enhancement"],
-    face_enhancement_creativity: EXTRA as TopazUpscaleImagePrecisionInput["face_enhancement_creativity"],
-    face_enhancement_strength: EXTRA as TopazUpscaleImagePrecisionInput["face_enhancement_strength"],
-    sharpen: EXTRA as TopazUpscaleImagePrecisionInput["sharpen"],
-    denoise: EXTRA as TopazUpscaleImagePrecisionInput["denoise"],
-    fix_compression: EXTRA as TopazUpscaleImagePrecisionInput["fix_compression"],
-    strength: EXTRA as TopazUpscaleImagePrecisionInput["strength"],
-  },
-} as const;
-
 export const FAL_UPSCALE_PARAM_SHAPES = {
-  "blackforestlabs/flux-video-upscale": ROW_8a6013,
-  "fal-ai/aura-sr": ROW_b55902,
-  "fal-ai/clarity-upscaler": ROW_348165,
-  "fal-ai/esrgan": ROW_833e11,
-  "fal-ai/recraft/upscale/crisp": ROW_0f6f07,
-  "fal-ai/seedvr/upscale/image": ROW_34b17c,
-  "fal-ai/seedvr/upscale/video": ROW_90aa8e,
-  "topaz/upscale/image/generative": ROW_24744c,
-  "topaz/upscale/image/precision": ROW_ed4a66,
-  "topaz/upscale/video/generative": ROW_6d253e,
-  "topaz/upscale/video/precision": ROW_32b13a,
+  "blackforestlabs/flux-video-upscale": ROW_22da5c,
+  "fal-ai/aura-sr": ROW_aae261,
+  "fal-ai/clarity-upscaler": ROW_1f2522,
+  "fal-ai/esrgan": ROW_4687bc,
+  "fal-ai/recraft/upscale/crisp": ROW_7d2c3d,
+  "fal-ai/seedvr/upscale/image": ROW_5afe39,
+  "fal-ai/seedvr/upscale/video": ROW_e71a51,
+  "topaz/upscale/image/generative": ROW_ed8525,
+  "topaz/upscale/image/precision": ROW_3299aa,
+  "topaz/upscale/video/generative": ROW_47116a,
+  "topaz/upscale/video/precision": ROW_5a7f37,
 } as const satisfies Record<string, FalParamShape>;
 
 /**

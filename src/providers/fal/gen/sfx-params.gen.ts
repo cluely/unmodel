@@ -48,24 +48,33 @@ import type {
 const EXTRA: never = undefined as never;
 
 /**
- * fal-ai/elevenlabs/sound-effects/v2.
+ * Shared by 2 endpoints with an identical surface:
+ * fal-ai/stable-audio-3/small/sfx/base/text-to-audio,
+ * fal-ai/stable-audio-3/small/sfx/text-to-audio.
  *
- * The extras are typed from `FalAiElevenlabsSoundEffectsV2Input`, so the value an editor
- * offers here and the value `fal.sfx` validates are one declaration.
+ * The extras are typed from `FalAiStableAudio3SmallSfxBaseTextToAudioInput`, so the value
+ * an editor offers here and the value `fal.sfx` validates are one declaration.
  */
-const ROW_22229f = {
-  classes: ["fixedGeometry"],
-  keys: ["text", "duration_seconds", "prompt_influence", "output_format", "loop"],
-  textWire: "text",
+const ROW_154b74 = {
+  classes: ["durationNumber"],
+  keys: ["negative_prompt", "duration", "num_inference_steps", "guidance_scale", "seed", "enable_prompt_expansion", "enable_safety_checker", "sync_mode", "output_format", "bitrate", "prompt"],
+  textWire: "prompt",
   formatWire: "output_format",
-  codecs: ["mp3", "opus", "pcm_alaw", "pcm_mulaw", "pcm_s16le"],
-  codecValues: { mp3: "mp3_44100_128", opus: "opus_48000_32", pcm_alaw: "alaw_8000", pcm_mulaw: "ulaw_8000", pcm_s16le: "pcm_8000" },
-  lengthWire: "duration_seconds",
-  durationRange: [0.5, 22],
-  bounds: { duration_seconds: { min: 0.5, max: 22 } },
+  codecs: ["aac", "flac", "mp3", "opus", "pcm_s16le"],
+  codecValues: { aac: "aac", flac: "flac", mp3: "mp3", opus: "opus", pcm_s16le: "wav" },
+  lengthWire: "duration",
+  durationRange: [1, 120],
+  durationDefault: 30,
+  bitrateWire: "bitrate",
+  bounds: { duration: { min: 1, max: 120 } },
   extras: {
-    prompt_influence: EXTRA as FalAiElevenlabsSoundEffectsV2Input["prompt_influence"],
-    loop: EXTRA as FalAiElevenlabsSoundEffectsV2Input["loop"],
+    negative_prompt: EXTRA as FalAiStableAudio3SmallSfxBaseTextToAudioInput["negative_prompt"],
+    num_inference_steps: EXTRA as FalAiStableAudio3SmallSfxBaseTextToAudioInput["num_inference_steps"],
+    guidance_scale: EXTRA as FalAiStableAudio3SmallSfxBaseTextToAudioInput["guidance_scale"],
+    seed: EXTRA as FalAiStableAudio3SmallSfxBaseTextToAudioInput["seed"],
+    enable_prompt_expansion: EXTRA as FalAiStableAudio3SmallSfxBaseTextToAudioInput["enable_prompt_expansion"],
+    enable_safety_checker: EXTRA as FalAiStableAudio3SmallSfxBaseTextToAudioInput["enable_safety_checker"],
+    sync_mode: EXTRA as FalAiStableAudio3SmallSfxBaseTextToAudioInput["sync_mode"],
   },
 } as const;
 
@@ -84,37 +93,12 @@ const ROW_2bf141 = {
 } as const;
 
 /**
- * mirelo-ai/sfx1.6/text-to-audio.
- *
- * The extras are typed from `MireloAiSfx16TextToAudioInput`, so the value an editor offers
- * here and the value `fal.sfx` validates are one declaration.
- */
-const ROW_342834 = {
-  classes: ["durationNumber"],
-  keys: ["text_prompt", "duration", "ambience", "double_output", "num_samples", "seed", "upload_audio_format"],
-  textWire: "text_prompt",
-  formatWire: "upload_audio_format",
-  codecs: ["aac", "flac", "mp3", "pcm_s16le"],
-  codecValues: { aac: "aac", flac: "flac", mp3: "mp3", pcm_s16le: "wav" },
-  lengthWire: "duration",
-  durationRange: [0.1, 60],
-  durationDefault: 10,
-  bounds: { duration: { min: 0.1, max: 60 } },
-  extras: {
-    ambience: EXTRA as MireloAiSfx16TextToAudioInput["ambience"],
-    double_output: EXTRA as MireloAiSfx16TextToAudioInput["double_output"],
-    num_samples: EXTRA as MireloAiSfx16TextToAudioInput["num_samples"],
-    seed: EXTRA as MireloAiSfx16TextToAudioInput["seed"],
-  },
-} as const;
-
-/**
  * elevenlabs/sound-effects/v3.
  *
  * The extras are typed from `ElevenlabsSoundEffectsV3Input`, so the value an editor offers
  * here and the value `fal.sfx` validates are one declaration.
  */
-const ROW_4660af = {
+const ROW_4213cd = {
   classes: ["fixedGeometry"],
   keys: ["text", "enable_safety_checker", "duration_seconds", "prompt_influence", "output_format", "loop"],
   textWire: "text",
@@ -148,43 +132,59 @@ const ROW_798636 = {
 } as const;
 
 /**
- * Shared by 2 endpoints with an identical surface:
- * fal-ai/stable-audio-3/small/sfx/base/text-to-audio,
- * fal-ai/stable-audio-3/small/sfx/text-to-audio.
+ * mirelo-ai/sfx1.6/text-to-audio.
  *
- * The extras are typed from `FalAiStableAudio3SmallSfxBaseTextToAudioInput`, so the value
- * an editor offers here and the value `fal.sfx` validates are one declaration.
+ * The extras are typed from `MireloAiSfx16TextToAudioInput`, so the value an editor offers
+ * here and the value `fal.sfx` validates are one declaration.
  */
-const ROW_96408f = {
+const ROW_9c6dcd = {
   classes: ["durationNumber"],
-  keys: ["negative_prompt", "duration", "num_inference_steps", "guidance_scale", "seed", "enable_prompt_expansion", "enable_safety_checker", "sync_mode", "output_format", "bitrate", "prompt"],
-  textWire: "prompt",
-  formatWire: "output_format",
-  codecs: ["aac", "flac", "mp3", "opus", "pcm_s16le"],
-  codecValues: { aac: "aac", flac: "flac", mp3: "mp3", opus: "opus", pcm_s16le: "wav" },
+  keys: ["text_prompt", "duration", "ambience", "double_output", "num_samples", "seed", "upload_audio_format"],
+  textWire: "text_prompt",
+  formatWire: "upload_audio_format",
+  codecs: ["aac", "flac", "mp3", "pcm_s16le"],
+  codecValues: { aac: "aac", flac: "flac", mp3: "mp3", pcm_s16le: "wav" },
   lengthWire: "duration",
-  durationRange: [1, 120],
-  durationDefault: 30,
-  bitrateWire: "bitrate",
-  bounds: { duration: { min: 1, max: 120 } },
+  durationRange: [0.1, 60],
+  durationDefault: 10,
+  bounds: { duration: { min: 0.1, max: 60 } },
   extras: {
-    negative_prompt: EXTRA as FalAiStableAudio3SmallSfxBaseTextToAudioInput["negative_prompt"],
-    num_inference_steps: EXTRA as FalAiStableAudio3SmallSfxBaseTextToAudioInput["num_inference_steps"],
-    guidance_scale: EXTRA as FalAiStableAudio3SmallSfxBaseTextToAudioInput["guidance_scale"],
-    seed: EXTRA as FalAiStableAudio3SmallSfxBaseTextToAudioInput["seed"],
-    enable_prompt_expansion: EXTRA as FalAiStableAudio3SmallSfxBaseTextToAudioInput["enable_prompt_expansion"],
-    enable_safety_checker: EXTRA as FalAiStableAudio3SmallSfxBaseTextToAudioInput["enable_safety_checker"],
-    sync_mode: EXTRA as FalAiStableAudio3SmallSfxBaseTextToAudioInput["sync_mode"],
+    ambience: EXTRA as MireloAiSfx16TextToAudioInput["ambience"],
+    double_output: EXTRA as MireloAiSfx16TextToAudioInput["double_output"],
+    num_samples: EXTRA as MireloAiSfx16TextToAudioInput["num_samples"],
+    seed: EXTRA as MireloAiSfx16TextToAudioInput["seed"],
+  },
+} as const;
+
+/**
+ * fal-ai/elevenlabs/sound-effects/v2.
+ *
+ * The extras are typed from `FalAiElevenlabsSoundEffectsV2Input`, so the value an editor
+ * offers here and the value `fal.sfx` validates are one declaration.
+ */
+const ROW_a24f70 = {
+  classes: ["fixedGeometry"],
+  keys: ["text", "duration_seconds", "prompt_influence", "output_format", "loop"],
+  textWire: "text",
+  formatWire: "output_format",
+  codecs: ["mp3", "opus", "pcm_alaw", "pcm_mulaw", "pcm_s16le"],
+  codecValues: { mp3: "mp3_44100_128", opus: "opus_48000_32", pcm_alaw: "alaw_8000", pcm_mulaw: "ulaw_8000", pcm_s16le: "pcm_8000" },
+  lengthWire: "duration_seconds",
+  durationRange: [0.5, 22],
+  bounds: { duration_seconds: { min: 0.5, max: 22 } },
+  extras: {
+    prompt_influence: EXTRA as FalAiElevenlabsSoundEffectsV2Input["prompt_influence"],
+    loop: EXTRA as FalAiElevenlabsSoundEffectsV2Input["loop"],
   },
 } as const;
 
 export const FAL_SFX_PARAM_SHAPES = {
   "cassetteai/sound-effects-generator": ROW_2bf141,
-  "elevenlabs/sound-effects/v3": ROW_4660af,
-  "fal-ai/elevenlabs/sound-effects/v2": ROW_22229f,
-  "fal-ai/stable-audio-3/small/sfx/base/text-to-audio": ROW_96408f,
-  "fal-ai/stable-audio-3/small/sfx/text-to-audio": ROW_96408f,
-  "mirelo-ai/sfx1.6/text-to-audio": ROW_342834,
+  "elevenlabs/sound-effects/v3": ROW_4213cd,
+  "fal-ai/elevenlabs/sound-effects/v2": ROW_a24f70,
+  "fal-ai/stable-audio-3/small/sfx/base/text-to-audio": ROW_154b74,
+  "fal-ai/stable-audio-3/small/sfx/text-to-audio": ROW_154b74,
+  "mirelo-ai/sfx1.6/text-to-audio": ROW_9c6dcd,
   "sonilo/v1.1/text-to-sound-effects": ROW_798636,
 } as const satisfies Record<string, FalParamShape>;
 

@@ -27,7 +27,7 @@
 
 import type { ModelInfo } from "../../core/catalog-types";
 import { models } from "../../catalog/google.gen";
-import { GEMINI_TTS_MODEL_IDS } from "./constraints";
+import { GEMINI_TTS_MODEL_IDS } from "./tts-constraints";
 import { ttsModels, type GoogleTtsModelId } from "./tts-models";
 
 /** The generated rows, looked up by an id that may not be a key of theirs. */

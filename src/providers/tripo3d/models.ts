@@ -108,6 +108,7 @@ export const models = {
     id: "v2.5-20250123",
     name: "Tripo v2.5",
     family: "tripo-v2",
+    status: "deprecated",
     attachment: false,
     reasoning: false,
     toolCall: false,
@@ -115,9 +116,10 @@ export const models = {
     releaseDate: "2025-01-23",
     modalities: threeDModality,
     limit: { context: 0 },
-    // The legacy generation. It takes NONE of the version-gated parameters —
-    // no texture_quality, no geometry_quality, no quad, no smart_low_poly —
-    // which is the sharpest per-model narrowing this provider has.
+    // Retired on December 1, 2026 (`HTTP 400 / code=2015`;
+    // https://developers.tripo3d.ai/en/docs/changelog.md, read 2026-12-08).
+    // Kept as deprecated rather than removed in a minor release; pricing is
+    // omitted so retired calls carry no estimate.
   },
   "P1-20260311": {
     id: "P1-20260311",

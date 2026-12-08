@@ -84,6 +84,7 @@ import type {
   FalAiRecraftV4TextToImageInput,
   FalAiStableDiffusionV35LargeInput,
   FalAiZImageTurboInput,
+  GoogleNanoBanana21Input,
   GoogleNanoBanana2LiteInput,
   GoogleNanoBanana3Input,
   IdeogramV4Input,
@@ -105,38 +106,65 @@ import type {
 const EXTRA: never = undefined as never;
 
 /**
- * fal-ai/gpt-image-1.5.
+ * fal-ai/flux-pro/v1.1-ultra.
  *
- * The extras are typed from `FalAiGptImage15Input`, so the value an editor offers here and
- * the value `fal.image` validates are one declaration.
+ * The extras are typed from `FalAiFluxProV11UltraInput`, so the value an editor offers
+ * here and the value `fal.image` validates are one declaration.
  */
-const ROW_018ee1 = {
-  classes: ["imageSizePresets"],
-  keys: ["prompt", "image_size", "background", "quality", "num_images", "output_format", "sync_mode"],
-  sizes: ["1024x1024", "1536x1024", "1024x1536"],
+const ROW_06bc11 = {
+  classes: ["aspectRatioEnum"],
+  keys: ["prompt", "seed", "sync_mode", "num_images", "output_format", "safety_tolerance", "enhance_prompt", "image_url", "image_prompt_strength", "aspect_ratio", "raw"],
+  ratios: ["21:9", "16:9", "4:3", "3:2", "1:1", "2:3", "3:4", "9:16", "9:21"],
+  ratioFreeform: true,
   bounds: { num_images: { min: 1, max: 4 } },
   extras: {
-    background: EXTRA as FalAiGptImage15Input["background"],
-    quality: EXTRA as FalAiGptImage15Input["quality"],
+    safety_tolerance: EXTRA as FalAiFluxProV11UltraInput["safety_tolerance"],
+    enhance_prompt: EXTRA as FalAiFluxProV11UltraInput["enhance_prompt"],
+    image_url: EXTRA as FalAiFluxProV11UltraInput["image_url"],
+    image_prompt_strength: EXTRA as FalAiFluxProV11UltraInput["image_prompt_strength"],
+    raw: EXTRA as FalAiFluxProV11UltraInput["raw"],
   },
 } as const;
 
 /**
- * Shared by 2 endpoints with an identical surface:
- * microsoft/mai-image-2.7/flash/text-to-image, microsoft/mai-image-2.7/text-to-image.
+ * fal-ai/flux/dev.
  *
- * The extras are typed from `MicrosoftMaiImage27FlashTextToImageInput`, so the value an
- * editor offers here and the value `fal.image` validates are one declaration.
+ * The extras are typed from `FalAiFluxDevInput`, so the value an editor offers here and
+ * the value `fal.image` validates are one declaration.
  */
-const ROW_0a3980 = {
-  classes: ["imageSizeUnion", "resolutionEnum"],
-  keys: ["prompt", "image_size", "resolution", "background", "output_format", "sync_mode"],
-  sizes: ["square_hd", "portrait_4_3", "landscape_4_3", "portrait_3_2", "landscape_3_2", "portrait_16_9", "landscape_16_9"],
-  tiers: ["1k", "2k"],
-  tierWire: { "1k": "1K", "2k": "2K" },
+const ROW_07a41a = {
+  classes: ["imageSizeUnion"],
+  keys: ["prompt", "image_size", "num_inference_steps", "seed", "guidance_scale", "sync_mode", "num_images", "enable_safety_checker", "output_format", "acceleration"],
+  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
   pixels: { min: 1, max: 14142 },
+  bounds: { num_images: { min: 1, max: 4 } },
   extras: {
-    background: EXTRA as MicrosoftMaiImage27FlashTextToImageInput["background"],
+    num_inference_steps: EXTRA as FalAiFluxDevInput["num_inference_steps"],
+    guidance_scale: EXTRA as FalAiFluxDevInput["guidance_scale"],
+    enable_safety_checker: EXTRA as FalAiFluxDevInput["enable_safety_checker"],
+    acceleration: EXTRA as FalAiFluxDevInput["acceleration"],
+  },
+} as const;
+
+/**
+ * fal-ai/nano-banana-2.
+ *
+ * The extras are typed from `FalAiNanoBanana2Input`, so the value an editor offers here
+ * and the value `fal.image` validates are one declaration.
+ */
+const ROW_08df51 = {
+  classes: ["aspectRatioEnum", "resolutionEnum"],
+  keys: ["prompt", "num_images", "seed", "aspect_ratio", "output_format", "safety_tolerance", "sync_mode", "system_prompt", "resolution", "limit_generations", "enable_web_search", "thinking_level"],
+  ratios: ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"],
+  tiers: ["1k", "2k", "4k"],
+  tierWire: { "1k": "1K", "2k": "2K", "4k": "4K" },
+  bounds: { num_images: { min: 1, max: 4 } },
+  extras: {
+    safety_tolerance: EXTRA as FalAiNanoBanana2Input["safety_tolerance"],
+    system_prompt: EXTRA as FalAiNanoBanana2Input["system_prompt"],
+    limit_generations: EXTRA as FalAiNanoBanana2Input["limit_generations"],
+    enable_web_search: EXTRA as FalAiNanoBanana2Input["enable_web_search"],
+    thinking_level: EXTRA as FalAiNanoBanana2Input["thinking_level"],
   },
 } as const;
 
@@ -150,22 +178,63 @@ const ROW_0bf7e4 = {
 } as const;
 
 /**
- * fal-ai/hunyuan-image/v3/text-to-image.
+ * Shared by 2 endpoints with an identical surface:
+ * blackforestlabs/flux-3.1/fast/text-to-image, blackforestlabs/flux-3.1/text-to-image.
  *
- * The extras are typed from `FalAiHunyuanImageV3TextToImageInput`, so the value an editor
- * offers here and the value `fal.image` validates are one declaration.
+ * The extras are typed from `BlackforestlabsFlux31FastTextToImageInput`, so the value an
+ * editor offers here and the value `fal.image` validates are one declaration.
  */
-const ROW_0fc74e = {
+const ROW_0e359d = {
+  classes: ["aspectRatioEnum", "resolutionEnum"],
+  keys: ["prompt", "bounding_boxes", "aspect_ratio", "resolution", "enable_prompt_expansion", "safety_tolerance", "output_format", "sync_mode", "version"],
+  ratios: ["21:9", "2:1", "16:9", "3:2", "7:5", "4:3", "5:4", "1:1", "4:5", "3:4", "5:7", "2:3", "9:16", "1:2"],
+  tiers: ["1k", "2k", "4k"],
+  tierWire: { "1k": "1k", "2k": "2k", "4k": "4k" },
+  extras: {
+    bounding_boxes: EXTRA as BlackforestlabsFlux31FastTextToImageInput["bounding_boxes"],
+    enable_prompt_expansion: EXTRA as BlackforestlabsFlux31FastTextToImageInput["enable_prompt_expansion"],
+    safety_tolerance: EXTRA as BlackforestlabsFlux31FastTextToImageInput["safety_tolerance"],
+    version: EXTRA as BlackforestlabsFlux31FastTextToImageInput["version"],
+  },
+} as const;
+
+/**
+ * Shared by 2 endpoints with an identical surface:
+ * microsoft/mai-image-2.7/flash/text-to-image, microsoft/mai-image-2.7/text-to-image.
+ *
+ * The extras are typed from `MicrosoftMaiImage27FlashTextToImageInput`, so the value an
+ * editor offers here and the value `fal.image` validates are one declaration.
+ */
+const ROW_246743 = {
+  classes: ["imageSizeUnion", "resolutionEnum"],
+  keys: ["prompt", "image_size", "resolution", "background", "output_format", "sync_mode"],
+  sizes: ["square_hd", "portrait_4_3", "landscape_4_3", "portrait_3_2", "landscape_3_2", "portrait_16_9", "landscape_16_9"],
+  tiers: ["1k", "2k"],
+  tierWire: { "1k": "1K", "2k": "2K" },
+  pixels: { min: 1, max: 14142 },
+  extras: {
+    background: EXTRA as MicrosoftMaiImage27FlashTextToImageInput["background"],
+  },
+} as const;
+
+/**
+ * fal-ai/flux-2.
+ *
+ * The extras are typed from `FalAiFlux2Input`, so the value an editor offers here and the
+ * value `fal.image` validates are one declaration.
+ */
+const ROW_26880d = {
   classes: ["imageSizeUnion"],
-  keys: ["prompt", "negative_prompt", "image_size", "num_images", "num_inference_steps", "guidance_scale", "seed", "enable_safety_checker", "sync_mode", "output_format", "enable_prompt_expansion"],
+  keys: ["prompt", "guidance_scale", "seed", "num_inference_steps", "image_size", "num_images", "acceleration", "enable_prompt_expansion", "sync_mode", "enable_safety_checker", "output_format"],
   sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
   pixels: { min: 1, max: 14142 },
   bounds: { num_images: { min: 1, max: 4 } },
   extras: {
-    num_inference_steps: EXTRA as FalAiHunyuanImageV3TextToImageInput["num_inference_steps"],
-    guidance_scale: EXTRA as FalAiHunyuanImageV3TextToImageInput["guidance_scale"],
-    enable_safety_checker: EXTRA as FalAiHunyuanImageV3TextToImageInput["enable_safety_checker"],
-    enable_prompt_expansion: EXTRA as FalAiHunyuanImageV3TextToImageInput["enable_prompt_expansion"],
+    guidance_scale: EXTRA as FalAiFlux2Input["guidance_scale"],
+    num_inference_steps: EXTRA as FalAiFlux2Input["num_inference_steps"],
+    acceleration: EXTRA as FalAiFlux2Input["acceleration"],
+    enable_prompt_expansion: EXTRA as FalAiFlux2Input["enable_prompt_expansion"],
+    enable_safety_checker: EXTRA as FalAiFlux2Input["enable_safety_checker"],
   },
 } as const;
 
@@ -175,7 +244,7 @@ const ROW_0fc74e = {
  * The extras are typed from `FalAiIdeogramV3Input`, so the value an editor offers here and
  * the value `fal.image` validates are one declaration.
  */
-const ROW_1d0935 = {
+const ROW_34bc89 = {
   classes: ["imageSizeUnion"],
   keys: ["image_urls", "rendering_speed", "color_palette", "style_codes", "style", "expand_prompt", "num_images", "seed", "sync_mode", "style_preset", "prompt", "image_size", "negative_prompt"],
   sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
@@ -193,54 +262,44 @@ const ROW_1d0935 = {
 } as const;
 
 /**
- * fal-ai/nano-banana.
+ * fal-ai/flux/schnell.
  *
- * The extras are typed from `FalAiNanoBananaInput`, so the value an editor offers here and
- * the value `fal.image` validates are one declaration.
+ * The extras are typed from `FalAiFluxSchnellInput`, so the value an editor offers here
+ * and the value `fal.image` validates are one declaration.
  */
-const ROW_2f0975 = {
-  classes: ["aspectRatioEnum"],
-  keys: ["prompt", "num_images", "seed", "aspect_ratio", "output_format", "safety_tolerance", "sync_mode", "limit_generations"],
-  ratios: ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16"],
+const ROW_4c0a68 = {
+  classes: ["imageSizeUnion"],
+  keys: ["num_inference_steps", "prompt", "image_size", "seed", "guidance_scale", "sync_mode", "num_images", "enable_safety_checker", "output_format", "acceleration"],
+  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
+  pixels: { min: 1, max: 14142 },
   bounds: { num_images: { min: 1, max: 4 } },
   extras: {
-    safety_tolerance: EXTRA as FalAiNanoBananaInput["safety_tolerance"],
-    limit_generations: EXTRA as FalAiNanoBananaInput["limit_generations"],
+    num_inference_steps: EXTRA as FalAiFluxSchnellInput["num_inference_steps"],
+    guidance_scale: EXTRA as FalAiFluxSchnellInput["guidance_scale"],
+    enable_safety_checker: EXTRA as FalAiFluxSchnellInput["enable_safety_checker"],
+    acceleration: EXTRA as FalAiFluxSchnellInput["acceleration"],
   },
 } as const;
 
 /**
- * bytedance/seedream/v5/pro/text-to-image.
+ * fal-ai/qwen-image.
  *
- * The extras are typed from `BytedanceSeedreamV5ProTextToImageInput`, so the value an
- * editor offers here and the value `fal.image` validates are one declaration.
+ * The extras are typed from `FalAiQwenImageInput`, so the value an editor offers here and
+ * the value `fal.image` validates are one declaration.
  */
-const ROW_301232 = {
+const ROW_522bb0 = {
   classes: ["imageSizeUnion"],
-  keys: ["prompt", "image_size", "num_images", "output_format", "sync_mode", "enable_safety_checker"],
-  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9", "auto_1K", "auto_2K"],
+  keys: ["prompt", "image_size", "num_inference_steps", "seed", "guidance_scale", "sync_mode", "num_images", "enable_safety_checker", "output_format", "negative_prompt", "acceleration", "loras", "use_turbo"],
+  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
   pixels: { min: 1, max: 14142 },
-  bounds: { num_images: { min: 1, max: 6 } },
+  bounds: { num_images: { min: 1, max: 4 } },
   extras: {
-    enable_safety_checker: EXTRA as BytedanceSeedreamV5ProTextToImageInput["enable_safety_checker"],
-  },
-} as const;
-
-/**
- * fal-ai/bytedance/seedream/v4.5/text-to-image.
- *
- * The extras are typed from `FalAiBytedanceSeedreamV45TextToImageInput`, so the value an
- * editor offers here and the value `fal.image` validates are one declaration.
- */
-const ROW_422a6b = {
-  classes: ["imageSizeUnion"],
-  keys: ["prompt", "image_size", "num_images", "max_images", "seed", "sync_mode", "enable_safety_checker"],
-  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9", "auto_2K", "auto_4K"],
-  pixels: { min: 1, max: 14142 },
-  bounds: { num_images: { min: 1, max: 6 } },
-  extras: {
-    max_images: EXTRA as FalAiBytedanceSeedreamV45TextToImageInput["max_images"],
-    enable_safety_checker: EXTRA as FalAiBytedanceSeedreamV45TextToImageInput["enable_safety_checker"],
+    num_inference_steps: EXTRA as FalAiQwenImageInput["num_inference_steps"],
+    guidance_scale: EXTRA as FalAiQwenImageInput["guidance_scale"],
+    enable_safety_checker: EXTRA as FalAiQwenImageInput["enable_safety_checker"],
+    acceleration: EXTRA as FalAiQwenImageInput["acceleration"],
+    loras: EXTRA as FalAiQwenImageInput["loras"],
+    use_turbo: EXTRA as FalAiQwenImageInput["use_turbo"],
   },
 } as const;
 
@@ -250,7 +309,7 @@ const ROW_422a6b = {
  * The extras are typed from `FalAiFluxGeneralInput`, so the value an editor offers here
  * and the value `fal.image` validates are one declaration.
  */
-const ROW_4271e5 = {
+const ROW_543f3c = {
   classes: ["imageSizeUnion"],
   keys: ["prompt", "image_size", "num_inference_steps", "seed", "loras", "control_loras", "controlnets", "controlnet_unions", "ip_adapters", "easycontrols", "fill_image", "guidance_scale", "real_cfg_scale", "use_real_cfg", "use_cfg_zero", "sync_mode", "num_images", "enable_safety_checker", "reference_image_url", "reference_strength", "reference_start", "reference_end", "base_shift", "max_shift", "output_format", "use_beta_schedule", "sigma_schedule", "scheduler", "negative_prompt", "nag_scale", "nag_tau", "nag_alpha", "nag_end"],
   sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
@@ -287,300 +346,12 @@ const ROW_4271e5 = {
 } as const;
 
 /**
- * fal-ai/kling-image/v3/text-to-image.
- *
- * The extras are typed from `FalAiKlingImageV3TextToImageInput`, so the value an editor
- * offers here and the value `fal.image` validates are one declaration.
- */
-const ROW_4a991d = {
-  classes: ["aspectRatioEnum", "resolutionEnum"],
-  keys: ["prompt", "negative_prompt", "elements", "resolution", "num_images", "aspect_ratio", "output_format", "sync_mode"],
-  ratios: ["16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3", "21:9"],
-  tiers: ["1k", "2k"],
-  tierWire: { "1k": "1K", "2k": "2K" },
-  bounds: { num_images: { min: 1, max: 9 } },
-  extras: {
-    elements: EXTRA as FalAiKlingImageV3TextToImageInput["elements"],
-  },
-} as const;
-
-/**
- * google/nano-banana-3.
- *
- * The extras are typed from `GoogleNanoBanana3Input`, so the value an editor offers here
- * and the value `fal.image` validates are one declaration.
- */
-const ROW_4ac984 = {
-  classes: ["aspectRatioEnum", "resolutionEnum"],
-  keys: ["prompt", "num_images", "seed", "aspect_ratio", "output_format", "safety_tolerance", "sync_mode", "system_prompt", "resolution", "background", "limit_generations", "enable_web_search", "enable_image_search", "thinking_level"],
-  ratios: ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"],
-  tiers: ["1k", "2k", "4k"],
-  tierWire: { "1k": "1K", "2k": "2K", "4k": "4K" },
-  bounds: { num_images: { min: 1, max: 4 } },
-  extras: {
-    safety_tolerance: EXTRA as GoogleNanoBanana3Input["safety_tolerance"],
-    system_prompt: EXTRA as GoogleNanoBanana3Input["system_prompt"],
-    background: EXTRA as GoogleNanoBanana3Input["background"],
-    limit_generations: EXTRA as GoogleNanoBanana3Input["limit_generations"],
-    enable_web_search: EXTRA as GoogleNanoBanana3Input["enable_web_search"],
-    enable_image_search: EXTRA as GoogleNanoBanana3Input["enable_image_search"],
-    thinking_level: EXTRA as GoogleNanoBanana3Input["thinking_level"],
-  },
-} as const;
-
-/**
- * Shared by 2 endpoints with an identical surface: fal-ai/flux-2-max, fal-ai/flux-2-pro.
- *
- * The extras are typed from `FalAiFlux2MaxInput`, so the value an editor offers here and
- * the value `fal.image` validates are one declaration.
- */
-const ROW_53c9c8 = {
-  classes: ["imageSizeUnion"],
-  keys: ["prompt", "image_size", "seed", "safety_tolerance", "enable_safety_checker", "output_format", "sync_mode"],
-  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
-  pixels: { min: 1, max: 14142 },
-  extras: {
-    safety_tolerance: EXTRA as FalAiFlux2MaxInput["safety_tolerance"],
-    enable_safety_checker: EXTRA as FalAiFlux2MaxInput["enable_safety_checker"],
-  },
-} as const;
-
-/**
- * fal-ai/flux-pro/v1.1.
- *
- * The extras are typed from `FalAiFluxProV11Input`, so the value an editor offers here and
- * the value `fal.image` validates are one declaration.
- */
-const ROW_5400e6 = {
-  classes: ["imageSizeUnion"],
-  keys: ["prompt", "image_size", "seed", "sync_mode", "num_images", "output_format", "safety_tolerance", "enhance_prompt"],
-  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
-  pixels: { min: 1, max: 14142 },
-  bounds: { num_images: { min: 1, max: 4 } },
-  extras: {
-    safety_tolerance: EXTRA as FalAiFluxProV11Input["safety_tolerance"],
-    enhance_prompt: EXTRA as FalAiFluxProV11Input["enhance_prompt"],
-  },
-} as const;
-
-/**
- * google/nano-banana-2-lite.
- *
- * The extras are typed from `GoogleNanoBanana2LiteInput`, so the value an editor offers
- * here and the value `fal.image` validates are one declaration.
- */
-const ROW_5a37f1 = {
-  classes: ["aspectRatioEnum"],
-  keys: ["prompt", "system_prompt", "aspect_ratio", "num_images", "seed", "output_format", "safety_tolerance", "sync_mode", "limit_generations", "thinking_level"],
-  ratios: ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"],
-  bounds: { num_images: { min: 1, max: 4 } },
-  extras: {
-    system_prompt: EXTRA as GoogleNanoBanana2LiteInput["system_prompt"],
-    safety_tolerance: EXTRA as GoogleNanoBanana2LiteInput["safety_tolerance"],
-    limit_generations: EXTRA as GoogleNanoBanana2LiteInput["limit_generations"],
-    thinking_level: EXTRA as GoogleNanoBanana2LiteInput["thinking_level"],
-  },
-} as const;
-
-/**
- * Shared by 2 endpoints with an identical surface:
- * blackforestlabs/flux-3.1/fast/text-to-image, blackforestlabs/flux-3.1/text-to-image.
- *
- * The extras are typed from `BlackforestlabsFlux31FastTextToImageInput`, so the value an
- * editor offers here and the value `fal.image` validates are one declaration.
- */
-const ROW_5df1cf = {
-  classes: ["aspectRatioEnum", "resolutionEnum"],
-  keys: ["prompt", "bounding_boxes", "aspect_ratio", "resolution", "enable_prompt_expansion", "safety_tolerance", "output_format", "sync_mode", "version"],
-  ratios: ["21:9", "2:1", "16:9", "3:2", "7:5", "4:3", "5:4", "1:1", "4:5", "3:4", "5:7", "2:3", "9:16", "1:2"],
-  tiers: ["1k", "2k", "4k"],
-  tierWire: { "1k": "1k", "2k": "2k", "4k": "4k" },
-  extras: {
-    bounding_boxes: EXTRA as BlackforestlabsFlux31FastTextToImageInput["bounding_boxes"],
-    enable_prompt_expansion: EXTRA as BlackforestlabsFlux31FastTextToImageInput["enable_prompt_expansion"],
-    safety_tolerance: EXTRA as BlackforestlabsFlux31FastTextToImageInput["safety_tolerance"],
-    version: EXTRA as BlackforestlabsFlux31FastTextToImageInput["version"],
-  },
-} as const;
-
-/**
- * openai/gpt-image-2.
- *
- * The extras are typed from `OpenaiGptImage2Input`, so the value an editor offers here and
- * the value `fal.image` validates are one declaration.
- */
-const ROW_632d58 = {
-  classes: ["imageSizeUnion"],
-  keys: ["prompt", "image_size", "background", "quality", "num_images", "output_format", "sync_mode"],
-  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9", "auto"],
-  pixels: { min: 1, max: 14142 },
-  bounds: { num_images: { min: 1, max: 4 } },
-  extras: {
-    background: EXTRA as OpenaiGptImage2Input["background"],
-    quality: EXTRA as OpenaiGptImage2Input["quality"],
-  },
-} as const;
-
-/** reve/2.1/text-to-image. */
-const ROW_764f83 = {
-  classes: ["aspectRatioEnum"],
-  keys: ["prompt", "aspect_ratio", "num_images", "output_format", "sync_mode"],
-  ratios: ["4:1", "3:1", "21:9", "2:1", "17:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "1:2", "1:3", "1:4"],
-  bounds: { num_images: { min: 1, max: 4 } },
-  extras: {},
-} as const;
-
-/**
- * fal-ai/recraft/v4/text-to-image.
- *
- * The extras are typed from `FalAiRecraftV4TextToImageInput`, so the value an editor
- * offers here and the value `fal.image` validates are one declaration.
- */
-const ROW_7b7441 = {
-  classes: ["imageSizeUnion"],
-  keys: ["prompt", "image_size", "colors", "background_color", "enable_safety_checker"],
-  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
-  pixels: { min: 1, max: 14142 },
-  extras: {
-    colors: EXTRA as FalAiRecraftV4TextToImageInput["colors"],
-    background_color: EXTRA as FalAiRecraftV4TextToImageInput["background_color"],
-    enable_safety_checker: EXTRA as FalAiRecraftV4TextToImageInput["enable_safety_checker"],
-  },
-} as const;
-
-/**
- * fal-ai/flux-2/flash.
- *
- * The extras are typed from `FalAiFlux2FlashInput`, so the value an editor offers here and
- * the value `fal.image` validates are one declaration.
- */
-const ROW_7fb5c0 = {
-  classes: ["imageSizeUnion"],
-  keys: ["prompt", "guidance_scale", "seed", "image_size", "num_images", "enable_prompt_expansion", "sync_mode", "enable_safety_checker", "output_format"],
-  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
-  pixels: { min: 1, max: 14142 },
-  bounds: { num_images: { min: 1, max: 4 } },
-  extras: {
-    guidance_scale: EXTRA as FalAiFlux2FlashInput["guidance_scale"],
-    enable_prompt_expansion: EXTRA as FalAiFlux2FlashInput["enable_prompt_expansion"],
-    enable_safety_checker: EXTRA as FalAiFlux2FlashInput["enable_safety_checker"],
-  },
-} as const;
-
-/**
- * Shared by 2 endpoints with an identical surface: fal-ai/nano-banana-2,
- * google/nano-banana-2.1.
- *
- * The extras are typed from `FalAiNanoBanana2Input`, so the value an editor offers here
- * and the value `fal.image` validates are one declaration.
- */
-const ROW_842b22 = {
-  classes: ["aspectRatioEnum", "resolutionEnum"],
-  keys: ["prompt", "num_images", "seed", "aspect_ratio", "output_format", "safety_tolerance", "sync_mode", "system_prompt", "resolution", "limit_generations", "enable_web_search", "thinking_level"],
-  ratios: ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"],
-  tiers: ["1k", "2k", "4k"],
-  tierWire: { "1k": "1K", "2k": "2K", "4k": "4K" },
-  bounds: { num_images: { min: 1, max: 4 } },
-  extras: {
-    safety_tolerance: EXTRA as FalAiNanoBanana2Input["safety_tolerance"],
-    system_prompt: EXTRA as FalAiNanoBanana2Input["system_prompt"],
-    limit_generations: EXTRA as FalAiNanoBanana2Input["limit_generations"],
-    enable_web_search: EXTRA as FalAiNanoBanana2Input["enable_web_search"],
-    thinking_level: EXTRA as FalAiNanoBanana2Input["thinking_level"],
-  },
-} as const;
-
-/**
- * fal-ai/flux-lora.
- *
- * The extras are typed from `FalAiFluxLoraInput`, so the value an editor offers here and
- * the value `fal.image` validates are one declaration.
- */
-const ROW_85ed26 = {
-  classes: ["imageSizeUnion"],
-  keys: ["prompt", "image_size", "num_inference_steps", "seed", "loras", "guidance_scale", "sync_mode", "num_images", "enable_safety_checker", "output_format", "acceleration"],
-  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
-  pixels: { min: 1, max: 14142 },
-  bounds: { num_images: { min: 1, max: 4 } },
-  extras: {
-    num_inference_steps: EXTRA as FalAiFluxLoraInput["num_inference_steps"],
-    loras: EXTRA as FalAiFluxLoraInput["loras"],
-    guidance_scale: EXTRA as FalAiFluxLoraInput["guidance_scale"],
-    enable_safety_checker: EXTRA as FalAiFluxLoraInput["enable_safety_checker"],
-    acceleration: EXTRA as FalAiFluxLoraInput["acceleration"],
-  },
-} as const;
-
-/**
- * fal-ai/z-image/turbo.
- *
- * The extras are typed from `FalAiZImageTurboInput`, so the value an editor offers here
- * and the value `fal.image` validates are one declaration.
- */
-const ROW_928ac6 = {
-  classes: ["imageSizeUnion"],
-  keys: ["prompt", "image_size", "num_inference_steps", "seed", "sync_mode", "num_images", "enable_safety_checker", "output_format", "acceleration", "enable_prompt_expansion"],
-  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
-  pixels: { min: 1, max: 14142 },
-  bounds: { num_images: { min: 1, max: 4 } },
-  extras: {
-    num_inference_steps: EXTRA as FalAiZImageTurboInput["num_inference_steps"],
-    enable_safety_checker: EXTRA as FalAiZImageTurboInput["enable_safety_checker"],
-    acceleration: EXTRA as FalAiZImageTurboInput["acceleration"],
-    enable_prompt_expansion: EXTRA as FalAiZImageTurboInput["enable_prompt_expansion"],
-  },
-} as const;
-
-/**
- * fal-ai/flux-pro/v1.1-ultra.
- *
- * The extras are typed from `FalAiFluxProV11UltraInput`, so the value an editor offers
- * here and the value `fal.image` validates are one declaration.
- */
-const ROW_95d754 = {
-  classes: ["aspectRatioEnum"],
-  keys: ["prompt", "seed", "sync_mode", "num_images", "output_format", "safety_tolerance", "enhance_prompt", "image_url", "image_prompt_strength", "aspect_ratio", "raw"],
-  ratios: ["21:9", "16:9", "4:3", "3:2", "1:1", "2:3", "3:4", "9:16", "9:21"],
-  ratioFreeform: true,
-  bounds: { num_images: { min: 1, max: 4 } },
-  extras: {
-    safety_tolerance: EXTRA as FalAiFluxProV11UltraInput["safety_tolerance"],
-    enhance_prompt: EXTRA as FalAiFluxProV11UltraInput["enhance_prompt"],
-    image_url: EXTRA as FalAiFluxProV11UltraInput["image_url"],
-    image_prompt_strength: EXTRA as FalAiFluxProV11UltraInput["image_prompt_strength"],
-    raw: EXTRA as FalAiFluxProV11UltraInput["raw"],
-  },
-} as const;
-
-/**
- * fal-ai/qwen-image.
- *
- * The extras are typed from `FalAiQwenImageInput`, so the value an editor offers here and
- * the value `fal.image` validates are one declaration.
- */
-const ROW_992166 = {
-  classes: ["imageSizeUnion"],
-  keys: ["prompt", "image_size", "num_inference_steps", "seed", "guidance_scale", "sync_mode", "num_images", "enable_safety_checker", "output_format", "negative_prompt", "acceleration", "loras", "use_turbo"],
-  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
-  pixels: { min: 1, max: 14142 },
-  bounds: { num_images: { min: 1, max: 4 } },
-  extras: {
-    num_inference_steps: EXTRA as FalAiQwenImageInput["num_inference_steps"],
-    guidance_scale: EXTRA as FalAiQwenImageInput["guidance_scale"],
-    enable_safety_checker: EXTRA as FalAiQwenImageInput["enable_safety_checker"],
-    acceleration: EXTRA as FalAiQwenImageInput["acceleration"],
-    loras: EXTRA as FalAiQwenImageInput["loras"],
-    use_turbo: EXTRA as FalAiQwenImageInput["use_turbo"],
-  },
-} as const;
-
-/**
  * fal-ai/stable-diffusion-v35-large.
  *
  * The extras are typed from `FalAiStableDiffusionV35LargeInput`, so the value an editor
  * offers here and the value `fal.image` validates are one declaration.
  */
-const ROW_9b9b0a = {
+const ROW_57316c = {
   classes: ["imageSizeUnion"],
   keys: ["prompt", "negative_prompt", "num_inference_steps", "seed", "guidance_scale", "sync_mode", "num_images", "enable_safety_checker", "output_format", "controlnet", "image_size", "loras", "ip_adapter"],
   sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
@@ -597,23 +368,38 @@ const ROW_9b9b0a = {
 } as const;
 
 /**
- * fal-ai/flux-2.
+ * Shared by 2 endpoints with an identical surface: fal-ai/flux-2-max, fal-ai/flux-2-pro.
  *
- * The extras are typed from `FalAiFlux2Input`, so the value an editor offers here and the
- * value `fal.image` validates are one declaration.
+ * The extras are typed from `FalAiFlux2MaxInput`, so the value an editor offers here and
+ * the value `fal.image` validates are one declaration.
  */
-const ROW_a70510 = {
+const ROW_5cb0e8 = {
   classes: ["imageSizeUnion"],
-  keys: ["prompt", "guidance_scale", "seed", "num_inference_steps", "image_size", "num_images", "acceleration", "enable_prompt_expansion", "sync_mode", "enable_safety_checker", "output_format"],
+  keys: ["prompt", "image_size", "seed", "safety_tolerance", "enable_safety_checker", "output_format", "sync_mode"],
   sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
   pixels: { min: 1, max: 14142 },
+  extras: {
+    safety_tolerance: EXTRA as FalAiFlux2MaxInput["safety_tolerance"],
+    enable_safety_checker: EXTRA as FalAiFlux2MaxInput["enable_safety_checker"],
+  },
+} as const;
+
+/**
+ * google/nano-banana-2-lite.
+ *
+ * The extras are typed from `GoogleNanoBanana2LiteInput`, so the value an editor offers
+ * here and the value `fal.image` validates are one declaration.
+ */
+const ROW_62325a = {
+  classes: ["aspectRatioEnum"],
+  keys: ["prompt", "system_prompt", "aspect_ratio", "num_images", "seed", "output_format", "safety_tolerance", "sync_mode", "limit_generations", "thinking_level"],
+  ratios: ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"],
   bounds: { num_images: { min: 1, max: 4 } },
   extras: {
-    guidance_scale: EXTRA as FalAiFlux2Input["guidance_scale"],
-    num_inference_steps: EXTRA as FalAiFlux2Input["num_inference_steps"],
-    acceleration: EXTRA as FalAiFlux2Input["acceleration"],
-    enable_prompt_expansion: EXTRA as FalAiFlux2Input["enable_prompt_expansion"],
-    enable_safety_checker: EXTRA as FalAiFlux2Input["enable_safety_checker"],
+    system_prompt: EXTRA as GoogleNanoBanana2LiteInput["system_prompt"],
+    safety_tolerance: EXTRA as GoogleNanoBanana2LiteInput["safety_tolerance"],
+    limit_generations: EXTRA as GoogleNanoBanana2LiteInput["limit_generations"],
+    thinking_level: EXTRA as GoogleNanoBanana2LiteInput["thinking_level"],
   },
 } as const;
 
@@ -623,7 +409,7 @@ const ROW_a70510 = {
  * The extras are typed from `FalAiNanoBananaProInput`, so the value an editor offers here
  * and the value `fal.image` validates are one declaration.
  */
-const ROW_aabc36 = {
+const ROW_62bb8d = {
   classes: ["aspectRatioEnum", "resolutionEnum"],
   keys: ["prompt", "num_images", "seed", "aspect_ratio", "output_format", "safety_tolerance", "sync_mode", "system_prompt", "resolution", "limit_generations", "enable_web_search"],
   ratios: ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16"],
@@ -644,7 +430,7 @@ const ROW_aabc36 = {
  * The extras are typed from `IdeogramV4Input`, so the value an editor offers here and the
  * value `fal.image` validates are one declaration.
  */
-const ROW_b8e212 = {
+const ROW_645a33 = {
   classes: ["imageSizeUnion"],
   keys: ["prompt", "expansion_model", "image_size", "rendering_speed", "acceleration", "num_images", "seed", "sync_mode", "enable_safety_checker", "output_format"],
   sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
@@ -659,22 +445,23 @@ const ROW_b8e212 = {
 } as const;
 
 /**
- * fal-ai/flux/dev.
+ * fal-ai/flux-lora.
  *
- * The extras are typed from `FalAiFluxDevInput`, so the value an editor offers here and
+ * The extras are typed from `FalAiFluxLoraInput`, so the value an editor offers here and
  * the value `fal.image` validates are one declaration.
  */
-const ROW_bf8492 = {
+const ROW_7103f0 = {
   classes: ["imageSizeUnion"],
-  keys: ["prompt", "image_size", "num_inference_steps", "seed", "guidance_scale", "sync_mode", "num_images", "enable_safety_checker", "output_format", "acceleration"],
+  keys: ["prompt", "image_size", "num_inference_steps", "seed", "loras", "guidance_scale", "sync_mode", "num_images", "enable_safety_checker", "output_format", "acceleration"],
   sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
   pixels: { min: 1, max: 14142 },
   bounds: { num_images: { min: 1, max: 4 } },
   extras: {
-    num_inference_steps: EXTRA as FalAiFluxDevInput["num_inference_steps"],
-    guidance_scale: EXTRA as FalAiFluxDevInput["guidance_scale"],
-    enable_safety_checker: EXTRA as FalAiFluxDevInput["enable_safety_checker"],
-    acceleration: EXTRA as FalAiFluxDevInput["acceleration"],
+    num_inference_steps: EXTRA as FalAiFluxLoraInput["num_inference_steps"],
+    loras: EXTRA as FalAiFluxLoraInput["loras"],
+    guidance_scale: EXTRA as FalAiFluxLoraInput["guidance_scale"],
+    enable_safety_checker: EXTRA as FalAiFluxLoraInput["enable_safety_checker"],
+    acceleration: EXTRA as FalAiFluxLoraInput["acceleration"],
   },
 } as const;
 
@@ -685,7 +472,7 @@ const ROW_bf8492 = {
  * The extras are typed from `KreaV2LargeTextToImageInput`, so the value an editor offers
  * here and the value `fal.image` validates are one declaration.
  */
-const ROW_cf6b44 = {
+const ROW_740e60 = {
   classes: ["aspectRatioEnum"],
   keys: ["prompt", "aspect_ratio", "creativity", "seed", "image_style_references", "styles", "moodboards"],
   ratios: ["1:1", "4:3", "3:2", "16:9", "2.35:1", "4:5", "2:3", "9:16"],
@@ -698,22 +485,206 @@ const ROW_cf6b44 = {
 } as const;
 
 /**
- * fal-ai/flux/schnell.
+ * fal-ai/kling-image/v3/text-to-image.
  *
- * The extras are typed from `FalAiFluxSchnellInput`, so the value an editor offers here
+ * The extras are typed from `FalAiKlingImageV3TextToImageInput`, so the value an editor
+ * offers here and the value `fal.image` validates are one declaration.
+ */
+const ROW_749620 = {
+  classes: ["aspectRatioEnum", "resolutionEnum"],
+  keys: ["prompt", "negative_prompt", "elements", "resolution", "num_images", "aspect_ratio", "output_format", "sync_mode"],
+  ratios: ["16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3", "21:9"],
+  tiers: ["1k", "2k"],
+  tierWire: { "1k": "1K", "2k": "2K" },
+  bounds: { num_images: { min: 1, max: 9 } },
+  extras: {
+    elements: EXTRA as FalAiKlingImageV3TextToImageInput["elements"],
+  },
+} as const;
+
+/** reve/2.1/text-to-image. */
+const ROW_764f83 = {
+  classes: ["aspectRatioEnum"],
+  keys: ["prompt", "aspect_ratio", "num_images", "output_format", "sync_mode"],
+  ratios: ["4:1", "3:1", "21:9", "2:1", "17:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "1:2", "1:3", "1:4"],
+  bounds: { num_images: { min: 1, max: 4 } },
+  extras: {},
+} as const;
+
+/**
+ * fal-ai/z-image/turbo.
+ *
+ * The extras are typed from `FalAiZImageTurboInput`, so the value an editor offers here
  * and the value `fal.image` validates are one declaration.
  */
-const ROW_decbc2 = {
+const ROW_77078e = {
   classes: ["imageSizeUnion"],
-  keys: ["num_inference_steps", "prompt", "image_size", "seed", "guidance_scale", "sync_mode", "num_images", "enable_safety_checker", "output_format", "acceleration"],
+  keys: ["prompt", "image_size", "num_inference_steps", "seed", "sync_mode", "num_images", "enable_safety_checker", "output_format", "acceleration", "enable_prompt_expansion"],
   sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
   pixels: { min: 1, max: 14142 },
   bounds: { num_images: { min: 1, max: 4 } },
   extras: {
-    num_inference_steps: EXTRA as FalAiFluxSchnellInput["num_inference_steps"],
-    guidance_scale: EXTRA as FalAiFluxSchnellInput["guidance_scale"],
-    enable_safety_checker: EXTRA as FalAiFluxSchnellInput["enable_safety_checker"],
-    acceleration: EXTRA as FalAiFluxSchnellInput["acceleration"],
+    num_inference_steps: EXTRA as FalAiZImageTurboInput["num_inference_steps"],
+    enable_safety_checker: EXTRA as FalAiZImageTurboInput["enable_safety_checker"],
+    acceleration: EXTRA as FalAiZImageTurboInput["acceleration"],
+    enable_prompt_expansion: EXTRA as FalAiZImageTurboInput["enable_prompt_expansion"],
+  },
+} as const;
+
+/**
+ * fal-ai/bytedance/seedream/v4.5/text-to-image.
+ *
+ * The extras are typed from `FalAiBytedanceSeedreamV45TextToImageInput`, so the value an
+ * editor offers here and the value `fal.image` validates are one declaration.
+ */
+const ROW_7a5c10 = {
+  classes: ["imageSizeUnion"],
+  keys: ["prompt", "image_size", "num_images", "max_images", "seed", "sync_mode", "enable_safety_checker"],
+  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9", "auto_2K", "auto_4K"],
+  pixels: { min: 1, max: 14142 },
+  bounds: { num_images: { min: 1, max: 6 } },
+  extras: {
+    max_images: EXTRA as FalAiBytedanceSeedreamV45TextToImageInput["max_images"],
+    enable_safety_checker: EXTRA as FalAiBytedanceSeedreamV45TextToImageInput["enable_safety_checker"],
+  },
+} as const;
+
+/**
+ * fal-ai/flux-2/flash.
+ *
+ * The extras are typed from `FalAiFlux2FlashInput`, so the value an editor offers here and
+ * the value `fal.image` validates are one declaration.
+ */
+const ROW_7d72aa = {
+  classes: ["imageSizeUnion"],
+  keys: ["prompt", "guidance_scale", "seed", "image_size", "num_images", "enable_prompt_expansion", "sync_mode", "enable_safety_checker", "output_format"],
+  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
+  pixels: { min: 1, max: 14142 },
+  bounds: { num_images: { min: 1, max: 4 } },
+  extras: {
+    guidance_scale: EXTRA as FalAiFlux2FlashInput["guidance_scale"],
+    enable_prompt_expansion: EXTRA as FalAiFlux2FlashInput["enable_prompt_expansion"],
+    enable_safety_checker: EXTRA as FalAiFlux2FlashInput["enable_safety_checker"],
+  },
+} as const;
+
+/**
+ * fal-ai/flux-pro/v1.1.
+ *
+ * The extras are typed from `FalAiFluxProV11Input`, so the value an editor offers here and
+ * the value `fal.image` validates are one declaration.
+ */
+const ROW_86dad7 = {
+  classes: ["imageSizeUnion"],
+  keys: ["prompt", "image_size", "seed", "sync_mode", "num_images", "output_format", "safety_tolerance", "enhance_prompt"],
+  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
+  pixels: { min: 1, max: 14142 },
+  bounds: { num_images: { min: 1, max: 4 } },
+  extras: {
+    safety_tolerance: EXTRA as FalAiFluxProV11Input["safety_tolerance"],
+    enhance_prompt: EXTRA as FalAiFluxProV11Input["enhance_prompt"],
+  },
+} as const;
+
+/**
+ * fal-ai/hunyuan-image/v3/text-to-image.
+ *
+ * The extras are typed from `FalAiHunyuanImageV3TextToImageInput`, so the value an editor
+ * offers here and the value `fal.image` validates are one declaration.
+ */
+const ROW_8e8d2a = {
+  classes: ["imageSizeUnion"],
+  keys: ["prompt", "negative_prompt", "image_size", "num_images", "num_inference_steps", "guidance_scale", "seed", "enable_safety_checker", "sync_mode", "output_format", "enable_prompt_expansion"],
+  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
+  pixels: { min: 1, max: 14142 },
+  bounds: { num_images: { min: 1, max: 4 } },
+  extras: {
+    num_inference_steps: EXTRA as FalAiHunyuanImageV3TextToImageInput["num_inference_steps"],
+    guidance_scale: EXTRA as FalAiHunyuanImageV3TextToImageInput["guidance_scale"],
+    enable_safety_checker: EXTRA as FalAiHunyuanImageV3TextToImageInput["enable_safety_checker"],
+    enable_prompt_expansion: EXTRA as FalAiHunyuanImageV3TextToImageInput["enable_prompt_expansion"],
+  },
+} as const;
+
+/**
+ * fal-ai/recraft/v4/text-to-image.
+ *
+ * The extras are typed from `FalAiRecraftV4TextToImageInput`, so the value an editor
+ * offers here and the value `fal.image` validates are one declaration.
+ */
+const ROW_92a59c = {
+  classes: ["imageSizeUnion"],
+  keys: ["prompt", "image_size", "colors", "background_color", "enable_safety_checker"],
+  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
+  pixels: { min: 1, max: 14142 },
+  extras: {
+    colors: EXTRA as FalAiRecraftV4TextToImageInput["colors"],
+    background_color: EXTRA as FalAiRecraftV4TextToImageInput["background_color"],
+    enable_safety_checker: EXTRA as FalAiRecraftV4TextToImageInput["enable_safety_checker"],
+  },
+} as const;
+
+/**
+ * google/nano-banana-2.1.
+ *
+ * The extras are typed from `GoogleNanoBanana21Input`, so the value an editor offers here
+ * and the value `fal.image` validates are one declaration.
+ */
+const ROW_94d41e = {
+  classes: ["aspectRatioEnum", "resolutionEnum"],
+  keys: ["prompt", "num_images", "seed", "aspect_ratio", "output_format", "safety_tolerance", "sync_mode", "system_prompt", "resolution", "limit_generations", "enable_web_search", "thinking_level"],
+  ratios: ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"],
+  tiers: ["1k", "2k", "4k"],
+  tierWire: { "1k": "1K", "2k": "2K", "4k": "4K" },
+  bounds: { num_images: { min: 1, max: 4 } },
+  extras: {
+    safety_tolerance: EXTRA as GoogleNanoBanana21Input["safety_tolerance"],
+    system_prompt: EXTRA as GoogleNanoBanana21Input["system_prompt"],
+    limit_generations: EXTRA as GoogleNanoBanana21Input["limit_generations"],
+    enable_web_search: EXTRA as GoogleNanoBanana21Input["enable_web_search"],
+    thinking_level: EXTRA as GoogleNanoBanana21Input["thinking_level"],
+  },
+} as const;
+
+/**
+ * google/nano-banana-3.
+ *
+ * The extras are typed from `GoogleNanoBanana3Input`, so the value an editor offers here
+ * and the value `fal.image` validates are one declaration.
+ */
+const ROW_c5c9ec = {
+  classes: ["aspectRatioEnum", "resolutionEnum"],
+  keys: ["prompt", "num_images", "seed", "aspect_ratio", "output_format", "safety_tolerance", "sync_mode", "system_prompt", "resolution", "background", "limit_generations", "enable_web_search", "enable_image_search", "thinking_level"],
+  ratios: ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"],
+  tiers: ["1k", "2k", "4k"],
+  tierWire: { "1k": "1K", "2k": "2K", "4k": "4K" },
+  bounds: { num_images: { min: 1, max: 4 } },
+  extras: {
+    safety_tolerance: EXTRA as GoogleNanoBanana3Input["safety_tolerance"],
+    system_prompt: EXTRA as GoogleNanoBanana3Input["system_prompt"],
+    background: EXTRA as GoogleNanoBanana3Input["background"],
+    limit_generations: EXTRA as GoogleNanoBanana3Input["limit_generations"],
+    enable_web_search: EXTRA as GoogleNanoBanana3Input["enable_web_search"],
+    enable_image_search: EXTRA as GoogleNanoBanana3Input["enable_image_search"],
+    thinking_level: EXTRA as GoogleNanoBanana3Input["thinking_level"],
+  },
+} as const;
+
+/**
+ * openai/gpt-image-2.
+ *
+ * The extras are typed from `OpenaiGptImage2Input`, so the value an editor offers here and
+ * the value `fal.image` validates are one declaration.
+ */
+const ROW_cc7032 = {
+  classes: ["imageSizeUnion"],
+  keys: ["prompt", "image_size", "background", "quality", "num_images", "output_format", "sync_mode"],
+  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9", "auto"],
+  pixels: { min: 1, max: 14142 },
+  bounds: { num_images: { min: 1, max: 4 } },
+  extras: {
+    background: EXTRA as OpenaiGptImage2Input["background"],
+    quality: EXTRA as OpenaiGptImage2Input["quality"],
   },
 } as const;
 
@@ -723,7 +694,7 @@ const ROW_decbc2 = {
  * The extras are typed from `FalAiRecraftV3TextToImageInput`, so the value an editor
  * offers here and the value `fal.image` validates are one declaration.
  */
-const ROW_f88c45 = {
+const ROW_d20dda = {
   classes: ["imageSizeUnion"],
   keys: ["prompt", "image_size", "style", "colors", "style_id", "enable_safety_checker"],
   sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
@@ -733,6 +704,57 @@ const ROW_f88c45 = {
     colors: EXTRA as FalAiRecraftV3TextToImageInput["colors"],
     style_id: EXTRA as FalAiRecraftV3TextToImageInput["style_id"],
     enable_safety_checker: EXTRA as FalAiRecraftV3TextToImageInput["enable_safety_checker"],
+  },
+} as const;
+
+/**
+ * fal-ai/nano-banana.
+ *
+ * The extras are typed from `FalAiNanoBananaInput`, so the value an editor offers here and
+ * the value `fal.image` validates are one declaration.
+ */
+const ROW_d21888 = {
+  classes: ["aspectRatioEnum"],
+  keys: ["prompt", "num_images", "seed", "aspect_ratio", "output_format", "safety_tolerance", "sync_mode", "limit_generations"],
+  ratios: ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16"],
+  bounds: { num_images: { min: 1, max: 4 } },
+  extras: {
+    safety_tolerance: EXTRA as FalAiNanoBananaInput["safety_tolerance"],
+    limit_generations: EXTRA as FalAiNanoBananaInput["limit_generations"],
+  },
+} as const;
+
+/**
+ * bytedance/seedream/v5/pro/text-to-image.
+ *
+ * The extras are typed from `BytedanceSeedreamV5ProTextToImageInput`, so the value an
+ * editor offers here and the value `fal.image` validates are one declaration.
+ */
+const ROW_e71584 = {
+  classes: ["imageSizeUnion"],
+  keys: ["prompt", "image_size", "num_images", "output_format", "sync_mode", "enable_safety_checker"],
+  sizes: ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9", "auto_1K", "auto_2K"],
+  pixels: { min: 1, max: 14142 },
+  bounds: { num_images: { min: 1, max: 6 } },
+  extras: {
+    enable_safety_checker: EXTRA as BytedanceSeedreamV5ProTextToImageInput["enable_safety_checker"],
+  },
+} as const;
+
+/**
+ * fal-ai/gpt-image-1.5.
+ *
+ * The extras are typed from `FalAiGptImage15Input`, so the value an editor offers here and
+ * the value `fal.image` validates are one declaration.
+ */
+const ROW_ef1e08 = {
+  classes: ["imageSizePresets"],
+  keys: ["prompt", "image_size", "background", "quality", "num_images", "output_format", "sync_mode"],
+  sizes: ["1024x1024", "1536x1024", "1024x1536"],
+  bounds: { num_images: { min: 1, max: 4 } },
+  extras: {
+    background: EXTRA as FalAiGptImage15Input["background"],
+    quality: EXTRA as FalAiGptImage15Input["quality"],
   },
 } as const;
 
@@ -748,42 +770,42 @@ const ROW_fe759e = {
 } as const;
 
 export const FAL_IMAGE_PARAM_SHAPES = {
-  "blackforestlabs/flux-3.1/fast/text-to-image": ROW_5df1cf,
-  "blackforestlabs/flux-3.1/text-to-image": ROW_5df1cf,
-  "bytedance/seedream/v5/pro/text-to-image": ROW_301232,
-  "fal-ai/bytedance/seedream/v4.5/text-to-image": ROW_422a6b,
-  "fal-ai/flux-2": ROW_a70510,
-  "fal-ai/flux-2-max": ROW_53c9c8,
-  "fal-ai/flux-2-pro": ROW_53c9c8,
-  "fal-ai/flux-2/flash": ROW_7fb5c0,
-  "fal-ai/flux-general": ROW_4271e5,
-  "fal-ai/flux-lora": ROW_85ed26,
-  "fal-ai/flux-pro/v1.1": ROW_5400e6,
-  "fal-ai/flux-pro/v1.1-ultra": ROW_95d754,
-  "fal-ai/flux/dev": ROW_bf8492,
-  "fal-ai/flux/schnell": ROW_decbc2,
-  "fal-ai/gpt-image-1.5": ROW_018ee1,
-  "fal-ai/hunyuan-image/v3/text-to-image": ROW_0fc74e,
-  "fal-ai/ideogram/v3": ROW_1d0935,
-  "fal-ai/kling-image/v3/text-to-image": ROW_4a991d,
-  "fal-ai/nano-banana": ROW_2f0975,
-  "fal-ai/nano-banana-2": ROW_842b22,
-  "fal-ai/nano-banana-pro": ROW_aabc36,
-  "fal-ai/qwen-image": ROW_992166,
-  "fal-ai/recraft/v3/text-to-image": ROW_f88c45,
-  "fal-ai/recraft/v4/text-to-image": ROW_7b7441,
-  "fal-ai/stable-diffusion-v35-large": ROW_9b9b0a,
-  "fal-ai/z-image/turbo": ROW_928ac6,
-  "google/nano-banana-2-lite": ROW_5a37f1,
-  "google/nano-banana-2.1": ROW_842b22,
-  "google/nano-banana-3": ROW_4ac984,
-  "ideogram/v4": ROW_b8e212,
-  "krea/v2/large/text-to-image": ROW_cf6b44,
-  "krea/v2/medium/text-to-image": ROW_cf6b44,
+  "blackforestlabs/flux-3.1/fast/text-to-image": ROW_0e359d,
+  "blackforestlabs/flux-3.1/text-to-image": ROW_0e359d,
+  "bytedance/seedream/v5/pro/text-to-image": ROW_e71584,
+  "fal-ai/bytedance/seedream/v4.5/text-to-image": ROW_7a5c10,
+  "fal-ai/flux-2": ROW_26880d,
+  "fal-ai/flux-2-max": ROW_5cb0e8,
+  "fal-ai/flux-2-pro": ROW_5cb0e8,
+  "fal-ai/flux-2/flash": ROW_7d72aa,
+  "fal-ai/flux-general": ROW_543f3c,
+  "fal-ai/flux-lora": ROW_7103f0,
+  "fal-ai/flux-pro/v1.1": ROW_86dad7,
+  "fal-ai/flux-pro/v1.1-ultra": ROW_06bc11,
+  "fal-ai/flux/dev": ROW_07a41a,
+  "fal-ai/flux/schnell": ROW_4c0a68,
+  "fal-ai/gpt-image-1.5": ROW_ef1e08,
+  "fal-ai/hunyuan-image/v3/text-to-image": ROW_8e8d2a,
+  "fal-ai/ideogram/v3": ROW_34bc89,
+  "fal-ai/kling-image/v3/text-to-image": ROW_749620,
+  "fal-ai/nano-banana": ROW_d21888,
+  "fal-ai/nano-banana-2": ROW_08df51,
+  "fal-ai/nano-banana-pro": ROW_62bb8d,
+  "fal-ai/qwen-image": ROW_522bb0,
+  "fal-ai/recraft/v3/text-to-image": ROW_d20dda,
+  "fal-ai/recraft/v4/text-to-image": ROW_92a59c,
+  "fal-ai/stable-diffusion-v35-large": ROW_57316c,
+  "fal-ai/z-image/turbo": ROW_77078e,
+  "google/nano-banana-2-lite": ROW_62325a,
+  "google/nano-banana-2.1": ROW_94d41e,
+  "google/nano-banana-3": ROW_c5c9ec,
+  "ideogram/v4": ROW_645a33,
+  "krea/v2/large/text-to-image": ROW_740e60,
+  "krea/v2/medium/text-to-image": ROW_740e60,
   "microsoft/mai-image-2.5": ROW_0bf7e4,
-  "microsoft/mai-image-2.7/flash/text-to-image": ROW_0a3980,
-  "microsoft/mai-image-2.7/text-to-image": ROW_0a3980,
-  "openai/gpt-image-2": ROW_632d58,
+  "microsoft/mai-image-2.7/flash/text-to-image": ROW_246743,
+  "microsoft/mai-image-2.7/text-to-image": ROW_246743,
+  "openai/gpt-image-2": ROW_cc7032,
   "reve/2.1/text-to-image": ROW_764f83,
   "xai/grok-imagine-image": ROW_fe759e,
 } as const satisfies Record<string, FalParamShape>;

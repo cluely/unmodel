@@ -80,83 +80,30 @@ import type {
 const EXTRA: never = undefined as never;
 
 /**
- * tripo3d/p1/text-to-3d.
+ * fal-ai/hyper3d/rodin/v2.5/text-to-3d.
  *
- * The extras are typed from `Tripo3dP1TextTo3dInput`, so the value an editor offers here
- * and the value `fal.threeD` validates are one declaration.
- */
-const ROW_00b04c = {
-  classes: ["fixedGeometry"],
-  keys: ["prompt", "face_limit", "texture", "model_seed"],
-  inputs: ["text"],
-  seedWire: "model_seed",
-  extras: {
-    face_limit: EXTRA as Tripo3dP1TextTo3dInput["face_limit"],
-    texture: EXTRA as Tripo3dP1TextTo3dInput["texture"],
-  },
-} as const;
-
-/**
- * hunyuan-3d/v3.6/image-to-3d.
- *
- * The extras are typed from `Hunyuan3dV36ImageTo3dInput`, so the value an editor offers
- * here and the value `fal.threeD` validates are one declaration.
- */
-const ROW_262bb6 = {
-  classes: ["fixedGeometry"],
-  keys: ["image_url", "view_images", "generate_type", "face_count", "face_strict_mode", "enable_pbr", "texture_resolution", "texture_format", "seamless_texture", "bake_lighting", "ao_strength"],
-  inputs: ["image"],
-  imageWire: "image_url",
-  extras: {
-    view_images: EXTRA as Hunyuan3dV36ImageTo3dInput["view_images"],
-    generate_type: EXTRA as Hunyuan3dV36ImageTo3dInput["generate_type"],
-    face_count: EXTRA as Hunyuan3dV36ImageTo3dInput["face_count"],
-    face_strict_mode: EXTRA as Hunyuan3dV36ImageTo3dInput["face_strict_mode"],
-    enable_pbr: EXTRA as Hunyuan3dV36ImageTo3dInput["enable_pbr"],
-    texture_resolution: EXTRA as Hunyuan3dV36ImageTo3dInput["texture_resolution"],
-    texture_format: EXTRA as Hunyuan3dV36ImageTo3dInput["texture_format"],
-    seamless_texture: EXTRA as Hunyuan3dV36ImageTo3dInput["seamless_texture"],
-    bake_lighting: EXTRA as Hunyuan3dV36ImageTo3dInput["bake_lighting"],
-    ao_strength: EXTRA as Hunyuan3dV36ImageTo3dInput["ao_strength"],
-  },
-} as const;
-
-/**
- * fal-ai/hunyuan-3d/v3.1/pro/text-to-3d.
- *
- * The extras are typed from `FalAiHunyuan3dV31ProTextTo3dInput`, so the value an editor
+ * The extras are typed from `FalAiHyper3dRodinV25TextTo3dInput`, so the value an editor
  * offers here and the value `fal.threeD` validates are one declaration.
  */
-const ROW_3d3b18 = {
+const ROW_139acd = {
   classes: ["fixedGeometry"],
-  keys: ["prompt", "generate_type", "enable_pbr", "face_count"],
+  keys: ["prompt", "tier", "seed", "geometry_file_format", "material", "quality_mesh_option", "texture_mode", "enable_creative_mode", "hd_texture", "texture_delight", "is_micro", "TAPose", "bbox_condition", "addons"],
   inputs: ["text"],
-  extras: {
-    generate_type: EXTRA as FalAiHunyuan3dV31ProTextTo3dInput["generate_type"],
-    enable_pbr: EXTRA as FalAiHunyuan3dV31ProTextTo3dInput["enable_pbr"],
-    face_count: EXTRA as FalAiHunyuan3dV31ProTextTo3dInput["face_count"],
-  },
-} as const;
-
-/**
- * fal-ai/trellis.
- *
- * The extras are typed from `FalAiTrellisInput`, so the value an editor offers here and
- * the value `fal.threeD` validates are one declaration.
- */
-const ROW_3e9590 = {
-  classes: ["fixedGeometry"],
-  keys: ["image_url", "seed", "ss_guidance_strength", "ss_sampling_steps", "slat_guidance_strength", "slat_sampling_steps", "mesh_simplify", "texture_size"],
-  inputs: ["image"],
-  imageWire: "image_url",
   seedWire: "seed",
+  bounds: { seed: { min: 0, max: 65535 } },
   extras: {
-    ss_guidance_strength: EXTRA as FalAiTrellisInput["ss_guidance_strength"],
-    ss_sampling_steps: EXTRA as FalAiTrellisInput["ss_sampling_steps"],
-    slat_guidance_strength: EXTRA as FalAiTrellisInput["slat_guidance_strength"],
-    slat_sampling_steps: EXTRA as FalAiTrellisInput["slat_sampling_steps"],
-    mesh_simplify: EXTRA as FalAiTrellisInput["mesh_simplify"],
-    texture_size: EXTRA as FalAiTrellisInput["texture_size"],
+    tier: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["tier"],
+    geometry_file_format: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["geometry_file_format"],
+    material: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["material"],
+    quality_mesh_option: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["quality_mesh_option"],
+    texture_mode: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["texture_mode"],
+    enable_creative_mode: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["enable_creative_mode"],
+    hd_texture: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["hd_texture"],
+    texture_delight: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["texture_delight"],
+    is_micro: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["is_micro"],
+    TAPose: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["TAPose"],
+    bbox_condition: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["bbox_condition"],
+    addons: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["addons"],
   },
 } as const;
 
@@ -166,7 +113,7 @@ const ROW_3e9590 = {
  * The extras are typed from `FalAiTriposrInput`, so the value an editor offers here and
  * the value `fal.threeD` validates are one declaration.
  */
-const ROW_44f57e = {
+const ROW_16cafc = {
   classes: ["fixedGeometry"],
   keys: ["image_url", "output_format", "do_remove_background", "foreground_ratio", "mc_resolution"],
   inputs: ["image"],
@@ -180,60 +127,12 @@ const ROW_44f57e = {
 } as const;
 
 /**
- * Shared by 2 endpoints with an identical surface: fal-ai/hunyuan3d/v2,
- * fal-ai/hunyuan3d/v2/turbo.
- *
- * The extras are typed from `FalAiHunyuan3dV2Input`, so the value an editor offers here
- * and the value `fal.threeD` validates are one declaration.
- */
-const ROW_451592 = {
-  classes: ["fixedGeometry"],
-  keys: ["input_image_url", "seed", "num_inference_steps", "guidance_scale", "octree_resolution", "textured_mesh"],
-  inputs: ["image"],
-  imageWire: "input_image_url",
-  seedWire: "seed",
-  extras: {
-    num_inference_steps: EXTRA as FalAiHunyuan3dV2Input["num_inference_steps"],
-    guidance_scale: EXTRA as FalAiHunyuan3dV2Input["guidance_scale"],
-    octree_resolution: EXTRA as FalAiHunyuan3dV2Input["octree_resolution"],
-    textured_mesh: EXTRA as FalAiHunyuan3dV2Input["textured_mesh"],
-  },
-} as const;
-
-/**
- * tripo3d/h3.5/image-to-3d.
- *
- * The extras are typed from `Tripo3dH35ImageTo3dInput`, so the value an editor offers here
- * and the value `fal.threeD` validates are one declaration.
- */
-const ROW_4c486a = {
-  classes: ["fixedGeometry"],
-  keys: ["image_url", "face_limit", "texture", "pbr", "model_seed", "texture_seed", "texture_quality", "geometry_quality", "texture_alignment", "auto_size", "orientation", "upscale", "enable_safety_checker"],
-  inputs: ["image"],
-  imageWire: "image_url",
-  seedWire: "model_seed",
-  extras: {
-    face_limit: EXTRA as Tripo3dH35ImageTo3dInput["face_limit"],
-    texture: EXTRA as Tripo3dH35ImageTo3dInput["texture"],
-    pbr: EXTRA as Tripo3dH35ImageTo3dInput["pbr"],
-    texture_seed: EXTRA as Tripo3dH35ImageTo3dInput["texture_seed"],
-    texture_quality: EXTRA as Tripo3dH35ImageTo3dInput["texture_quality"],
-    geometry_quality: EXTRA as Tripo3dH35ImageTo3dInput["geometry_quality"],
-    texture_alignment: EXTRA as Tripo3dH35ImageTo3dInput["texture_alignment"],
-    auto_size: EXTRA as Tripo3dH35ImageTo3dInput["auto_size"],
-    orientation: EXTRA as Tripo3dH35ImageTo3dInput["orientation"],
-    upscale: EXTRA as Tripo3dH35ImageTo3dInput["upscale"],
-    enable_safety_checker: EXTRA as Tripo3dH35ImageTo3dInput["enable_safety_checker"],
-  },
-} as const;
-
-/**
  * tripo3d/h3.5/text-to-3d.
  *
  * The extras are typed from `Tripo3dH35TextTo3dInput`, so the value an editor offers here
  * and the value `fal.threeD` validates are one declaration.
  */
-const ROW_79a9c4 = {
+const ROW_21b3d3 = {
   classes: ["fixedGeometry"],
   keys: ["prompt", "negative_prompt", "face_limit", "texture", "pbr", "model_seed", "image_seed", "texture_seed", "texture_quality", "geometry_quality", "auto_size", "upscale", "enable_safety_checker"],
   inputs: ["text"],
@@ -254,56 +153,81 @@ const ROW_79a9c4 = {
 } as const;
 
 /**
- * meshy/v7/image-to-3d.
+ * fal-ai/trellis.
  *
- * The extras are typed from `MeshyV7ImageTo3dInput`, so the value an editor offers here
- * and the value `fal.threeD` validates are one declaration.
+ * The extras are typed from `FalAiTrellisInput`, so the value an editor offers here and
+ * the value `fal.threeD` validates are one declaration.
  */
-const ROW_7e658e = {
+const ROW_276b3e = {
   classes: ["fixedGeometry"],
-  keys: ["image_url", "model_type", "topology", "target_polycount", "symmetry_mode", "should_remesh", "should_texture", "enable_pbr", "is_a_t_pose", "pose_mode", "texture_prompt", "texture_image_url", "enable_rigging", "rigging_height_meters", "enable_animation", "animation_action_id", "enable_safety_checker", "ultra_mode"],
+  keys: ["image_url", "seed", "ss_guidance_strength", "ss_sampling_steps", "slat_guidance_strength", "slat_sampling_steps", "mesh_simplify", "texture_size"],
   inputs: ["image"],
   imageWire: "image_url",
+  seedWire: "seed",
   extras: {
-    model_type: EXTRA as MeshyV7ImageTo3dInput["model_type"],
-    topology: EXTRA as MeshyV7ImageTo3dInput["topology"],
-    target_polycount: EXTRA as MeshyV7ImageTo3dInput["target_polycount"],
-    symmetry_mode: EXTRA as MeshyV7ImageTo3dInput["symmetry_mode"],
-    should_remesh: EXTRA as MeshyV7ImageTo3dInput["should_remesh"],
-    should_texture: EXTRA as MeshyV7ImageTo3dInput["should_texture"],
-    enable_pbr: EXTRA as MeshyV7ImageTo3dInput["enable_pbr"],
-    is_a_t_pose: EXTRA as MeshyV7ImageTo3dInput["is_a_t_pose"],
-    pose_mode: EXTRA as MeshyV7ImageTo3dInput["pose_mode"],
-    texture_prompt: EXTRA as MeshyV7ImageTo3dInput["texture_prompt"],
-    texture_image_url: EXTRA as MeshyV7ImageTo3dInput["texture_image_url"],
-    enable_rigging: EXTRA as MeshyV7ImageTo3dInput["enable_rigging"],
-    rigging_height_meters: EXTRA as MeshyV7ImageTo3dInput["rigging_height_meters"],
-    enable_animation: EXTRA as MeshyV7ImageTo3dInput["enable_animation"],
-    animation_action_id: EXTRA as MeshyV7ImageTo3dInput["animation_action_id"],
-    enable_safety_checker: EXTRA as MeshyV7ImageTo3dInput["enable_safety_checker"],
-    ultra_mode: EXTRA as MeshyV7ImageTo3dInput["ultra_mode"],
+    ss_guidance_strength: EXTRA as FalAiTrellisInput["ss_guidance_strength"],
+    ss_sampling_steps: EXTRA as FalAiTrellisInput["ss_sampling_steps"],
+    slat_guidance_strength: EXTRA as FalAiTrellisInput["slat_guidance_strength"],
+    slat_sampling_steps: EXTRA as FalAiTrellisInput["slat_sampling_steps"],
+    mesh_simplify: EXTRA as FalAiTrellisInput["mesh_simplify"],
+    texture_size: EXTRA as FalAiTrellisInput["texture_size"],
   },
 } as const;
 
 /**
- * hitem3d/hi3d/v3.0/image-to-3d.
+ * hunyuan-3d/v3.6/image-to-3d.
  *
- * The extras are typed from `Hitem3dHi3dV30ImageTo3dInput`, so the value an editor offers
+ * The extras are typed from `Hunyuan3dV36ImageTo3dInput`, so the value an editor offers
  * here and the value `fal.threeD` validates are one declaration.
  */
-const ROW_7ed3a9 = {
+const ROW_278770 = {
   classes: ["fixedGeometry"],
-  keys: ["model", "resolution", "enable_texture", "enable_pbr", "face_count", "export_format", "enable_safety_checker", "image_url", "shading"],
+  keys: ["image_url", "view_images", "generate_type", "face_count", "face_strict_mode", "enable_pbr", "texture_resolution", "texture_format", "seamless_texture", "bake_lighting", "ao_strength"],
   inputs: ["image"],
   imageWire: "image_url",
   extras: {
-    resolution: EXTRA as Hitem3dHi3dV30ImageTo3dInput["resolution"],
-    enable_texture: EXTRA as Hitem3dHi3dV30ImageTo3dInput["enable_texture"],
-    enable_pbr: EXTRA as Hitem3dHi3dV30ImageTo3dInput["enable_pbr"],
-    face_count: EXTRA as Hitem3dHi3dV30ImageTo3dInput["face_count"],
-    export_format: EXTRA as Hitem3dHi3dV30ImageTo3dInput["export_format"],
-    enable_safety_checker: EXTRA as Hitem3dHi3dV30ImageTo3dInput["enable_safety_checker"],
-    shading: EXTRA as Hitem3dHi3dV30ImageTo3dInput["shading"],
+    view_images: EXTRA as Hunyuan3dV36ImageTo3dInput["view_images"],
+    generate_type: EXTRA as Hunyuan3dV36ImageTo3dInput["generate_type"],
+    face_count: EXTRA as Hunyuan3dV36ImageTo3dInput["face_count"],
+    face_strict_mode: EXTRA as Hunyuan3dV36ImageTo3dInput["face_strict_mode"],
+    enable_pbr: EXTRA as Hunyuan3dV36ImageTo3dInput["enable_pbr"],
+    texture_resolution: EXTRA as Hunyuan3dV36ImageTo3dInput["texture_resolution"],
+    texture_format: EXTRA as Hunyuan3dV36ImageTo3dInput["texture_format"],
+    seamless_texture: EXTRA as Hunyuan3dV36ImageTo3dInput["seamless_texture"],
+    bake_lighting: EXTRA as Hunyuan3dV36ImageTo3dInput["bake_lighting"],
+    ao_strength: EXTRA as Hunyuan3dV36ImageTo3dInput["ao_strength"],
+  },
+} as const;
+
+/**
+ * fal-ai/hyper3d/rodin/v2.5.
+ *
+ * The extras are typed from `FalAiHyper3dRodinV25Input`, so the value an editor offers
+ * here and the value `fal.threeD` validates are one declaration.
+ */
+const ROW_33affb = {
+  classes: ["fixedGeometry"],
+  keys: ["prompt", "image_urls", "tier", "use_original_alpha", "seed", "geometry_file_format", "material", "quality_mesh_option", "texture_mode", "enable_creative_mode", "hd_texture", "texture_delight", "is_micro", "TAPose", "bbox_condition", "addons", "preview_render"],
+  inputs: ["image", "text"],
+  imageWire: "image_urls",
+  imageWireList: true,
+  seedWire: "seed",
+  bounds: { seed: { min: 0, max: 65535 } },
+  extras: {
+    tier: EXTRA as FalAiHyper3dRodinV25Input["tier"],
+    use_original_alpha: EXTRA as FalAiHyper3dRodinV25Input["use_original_alpha"],
+    geometry_file_format: EXTRA as FalAiHyper3dRodinV25Input["geometry_file_format"],
+    material: EXTRA as FalAiHyper3dRodinV25Input["material"],
+    quality_mesh_option: EXTRA as FalAiHyper3dRodinV25Input["quality_mesh_option"],
+    texture_mode: EXTRA as FalAiHyper3dRodinV25Input["texture_mode"],
+    enable_creative_mode: EXTRA as FalAiHyper3dRodinV25Input["enable_creative_mode"],
+    hd_texture: EXTRA as FalAiHyper3dRodinV25Input["hd_texture"],
+    texture_delight: EXTRA as FalAiHyper3dRodinV25Input["texture_delight"],
+    is_micro: EXTRA as FalAiHyper3dRodinV25Input["is_micro"],
+    TAPose: EXTRA as FalAiHyper3dRodinV25Input["TAPose"],
+    bbox_condition: EXTRA as FalAiHyper3dRodinV25Input["bbox_condition"],
+    addons: EXTRA as FalAiHyper3dRodinV25Input["addons"],
+    preview_render: EXTRA as FalAiHyper3dRodinV25Input["preview_render"],
   },
 } as const;
 
@@ -313,7 +237,7 @@ const ROW_7ed3a9 = {
  * The extras are typed from `FalAiTrellis2Input`, so the value an editor offers here and
  * the value `fal.threeD` validates are one declaration.
  */
-const ROW_81b3e0 = {
+const ROW_3f7444 = {
   classes: ["fixedGeometry"],
   keys: ["seed", "resolution", "ss_guidance_strength", "ss_guidance_rescale", "ss_guidance_interval_start", "ss_guidance_interval_end", "ss_sampling_steps", "ss_rescale_t", "shape_slat_guidance_strength", "shape_slat_guidance_rescale", "shape_slat_guidance_interval_start", "shape_slat_guidance_interval_end", "shape_slat_sampling_steps", "shape_slat_rescale_t", "tex_slat_guidance_strength", "tex_slat_guidance_rescale", "tex_slat_guidance_interval_start", "tex_slat_guidance_interval_end", "tex_slat_sampling_steps", "tex_slat_rescale_t", "decimation_target", "texture_size", "remesh", "remesh_band", "remesh_project", "uv_unwrap_angle_threshold_deg", "uv_unwrap_refine_iterations", "uv_unwrap_global_iterations", "uv_unwrap_smooth_strength", "image_url"],
   inputs: ["image"],
@@ -352,137 +276,12 @@ const ROW_81b3e0 = {
 } as const;
 
 /**
- * tripo3d/h3.1/image-to-3d.
- *
- * The extras are typed from `Tripo3dH31ImageTo3dInput`, so the value an editor offers here
- * and the value `fal.threeD` validates are one declaration.
- */
-const ROW_a41072 = {
-  classes: ["fixedGeometry"],
-  keys: ["image_url", "face_limit", "texture", "pbr", "model_seed", "texture_seed", "texture_quality", "geometry_quality", "texture_alignment", "auto_size", "orientation", "quad"],
-  inputs: ["image"],
-  imageWire: "image_url",
-  seedWire: "model_seed",
-  extras: {
-    face_limit: EXTRA as Tripo3dH31ImageTo3dInput["face_limit"],
-    texture: EXTRA as Tripo3dH31ImageTo3dInput["texture"],
-    pbr: EXTRA as Tripo3dH31ImageTo3dInput["pbr"],
-    texture_seed: EXTRA as Tripo3dH31ImageTo3dInput["texture_seed"],
-    texture_quality: EXTRA as Tripo3dH31ImageTo3dInput["texture_quality"],
-    geometry_quality: EXTRA as Tripo3dH31ImageTo3dInput["geometry_quality"],
-    texture_alignment: EXTRA as Tripo3dH31ImageTo3dInput["texture_alignment"],
-    auto_size: EXTRA as Tripo3dH31ImageTo3dInput["auto_size"],
-    orientation: EXTRA as Tripo3dH31ImageTo3dInput["orientation"],
-    quad: EXTRA as Tripo3dH31ImageTo3dInput["quad"],
-  },
-} as const;
-
-/**
- * fal-ai/hunyuan-3d/v3.1/pro/image-to-3d.
- *
- * The extras are typed from `FalAiHunyuan3dV31ProImageTo3dInput`, so the value an editor
- * offers here and the value `fal.threeD` validates are one declaration.
- */
-const ROW_a58334 = {
-  classes: ["fixedGeometry"],
-  keys: ["input_image_url", "back_image_url", "left_image_url", "right_image_url", "top_image_url", "bottom_image_url", "left_front_image_url", "right_front_image_url", "generate_type", "enable_pbr", "face_count"],
-  inputs: ["image"],
-  imageWire: "input_image_url",
-  extras: {
-    back_image_url: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["back_image_url"],
-    left_image_url: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["left_image_url"],
-    right_image_url: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["right_image_url"],
-    top_image_url: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["top_image_url"],
-    bottom_image_url: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["bottom_image_url"],
-    left_front_image_url: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["left_front_image_url"],
-    right_front_image_url: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["right_front_image_url"],
-    generate_type: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["generate_type"],
-    enable_pbr: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["enable_pbr"],
-    face_count: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["face_count"],
-  },
-} as const;
-
-/**
- * tripo3d/p1/image-to-3d.
- *
- * The extras are typed from `Tripo3dP1ImageTo3dInput`, so the value an editor offers here
- * and the value `fal.threeD` validates are one declaration.
- */
-const ROW_c32e56 = {
-  classes: ["fixedGeometry"],
-  keys: ["image_url", "face_limit", "texture", "model_seed"],
-  inputs: ["image"],
-  imageWire: "image_url",
-  seedWire: "model_seed",
-  extras: {
-    face_limit: EXTRA as Tripo3dP1ImageTo3dInput["face_limit"],
-    texture: EXTRA as Tripo3dP1ImageTo3dInput["texture"],
-  },
-} as const;
-
-/**
- * fal-ai/hyper3d/rodin/v2.5/text-to-3d.
- *
- * The extras are typed from `FalAiHyper3dRodinV25TextTo3dInput`, so the value an editor
- * offers here and the value `fal.threeD` validates are one declaration.
- */
-const ROW_ca4a90 = {
-  classes: ["fixedGeometry"],
-  keys: ["prompt", "tier", "seed", "geometry_file_format", "material", "quality_mesh_option", "texture_mode", "enable_creative_mode", "hd_texture", "texture_delight", "is_micro", "TAPose", "bbox_condition", "addons"],
-  inputs: ["text"],
-  seedWire: "seed",
-  bounds: { seed: { min: 0, max: 65535 } },
-  extras: {
-    tier: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["tier"],
-    geometry_file_format: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["geometry_file_format"],
-    material: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["material"],
-    quality_mesh_option: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["quality_mesh_option"],
-    texture_mode: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["texture_mode"],
-    enable_creative_mode: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["enable_creative_mode"],
-    hd_texture: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["hd_texture"],
-    texture_delight: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["texture_delight"],
-    is_micro: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["is_micro"],
-    TAPose: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["TAPose"],
-    bbox_condition: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["bbox_condition"],
-    addons: EXTRA as FalAiHyper3dRodinV25TextTo3dInput["addons"],
-  },
-} as const;
-
-/**
- * tripo3d/tripo/v2.5/multiview-to-3d.
- *
- * The extras are typed from `Tripo3dTripoV25MultiviewTo3dInput`, so the value an editor
- * offers here and the value `fal.threeD` validates are one declaration.
- */
-const ROW_cf1770 = {
-  classes: ["fixedGeometry"],
-  keys: ["seed", "face_limit", "pbr", "texture", "texture_seed", "auto_size", "style", "quad", "texture_alignment", "orientation", "front_image_url", "left_image_url", "back_image_url", "right_image_url"],
-  inputs: ["image"],
-  imageWire: "front_image_url",
-  seedWire: "seed",
-  extras: {
-    face_limit: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["face_limit"],
-    pbr: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["pbr"],
-    texture: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["texture"],
-    texture_seed: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["texture_seed"],
-    auto_size: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["auto_size"],
-    style: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["style"],
-    quad: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["quad"],
-    texture_alignment: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["texture_alignment"],
-    orientation: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["orientation"],
-    left_image_url: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["left_image_url"],
-    back_image_url: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["back_image_url"],
-    right_image_url: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["right_image_url"],
-  },
-} as const;
-
-/**
  * tripo3d/h3.1/text-to-3d.
  *
  * The extras are typed from `Tripo3dH31TextTo3dInput`, so the value an editor offers here
  * and the value `fal.threeD` validates are one declaration.
  */
-const ROW_d30124 = {
+const ROW_405ab0 = {
   classes: ["fixedGeometry"],
   keys: ["prompt", "negative_prompt", "face_limit", "texture", "pbr", "model_seed", "image_seed", "texture_seed", "texture_quality", "geometry_quality", "auto_size", "quad"],
   inputs: ["text"],
@@ -502,19 +301,27 @@ const ROW_d30124 = {
 } as const;
 
 /**
- * fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d.
+ * fal-ai/hunyuan-3d/v3.1/pro/image-to-3d.
  *
- * The extras are typed from `FalAiHunyuan3dV31RapidImageTo3dInput`, so the value an editor
+ * The extras are typed from `FalAiHunyuan3dV31ProImageTo3dInput`, so the value an editor
  * offers here and the value `fal.threeD` validates are one declaration.
  */
-const ROW_e73704 = {
+const ROW_68d2ae = {
   classes: ["fixedGeometry"],
-  keys: ["input_image_url", "enable_pbr", "enable_geometry"],
+  keys: ["input_image_url", "back_image_url", "left_image_url", "right_image_url", "top_image_url", "bottom_image_url", "left_front_image_url", "right_front_image_url", "generate_type", "enable_pbr", "face_count"],
   inputs: ["image"],
   imageWire: "input_image_url",
   extras: {
-    enable_pbr: EXTRA as FalAiHunyuan3dV31RapidImageTo3dInput["enable_pbr"],
-    enable_geometry: EXTRA as FalAiHunyuan3dV31RapidImageTo3dInput["enable_geometry"],
+    back_image_url: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["back_image_url"],
+    left_image_url: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["left_image_url"],
+    right_image_url: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["right_image_url"],
+    top_image_url: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["top_image_url"],
+    bottom_image_url: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["bottom_image_url"],
+    left_front_image_url: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["left_front_image_url"],
+    right_front_image_url: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["right_front_image_url"],
+    generate_type: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["generate_type"],
+    enable_pbr: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["enable_pbr"],
+    face_count: EXTRA as FalAiHunyuan3dV31ProImageTo3dInput["face_count"],
   },
 } as const;
 
@@ -524,7 +331,7 @@ const ROW_e73704 = {
  * The extras are typed from `MeshyV7TextTo3dInput`, so the value an editor offers here and
  * the value `fal.threeD` validates are one declaration.
  */
-const ROW_ef0112 = {
+const ROW_920b01 = {
   classes: ["fixedGeometry"],
   keys: ["prompt", "mode", "seed", "model_type", "topology", "target_polycount", "should_remesh", "symmetry_mode", "enable_pbr", "is_a_t_pose", "pose_mode", "enable_prompt_expansion", "texture_prompt", "texture_image_url", "enable_rigging", "rigging_height_meters", "enable_animation", "animation_action_id", "enable_safety_checker", "ultra_mode"],
   inputs: ["text"],
@@ -552,12 +359,220 @@ const ROW_ef0112 = {
 } as const;
 
 /**
+ * Shared by 2 endpoints with an identical surface: fal-ai/hunyuan3d/v2,
+ * fal-ai/hunyuan3d/v2/turbo.
+ *
+ * The extras are typed from `FalAiHunyuan3dV2Input`, so the value an editor offers here
+ * and the value `fal.threeD` validates are one declaration.
+ */
+const ROW_974303 = {
+  classes: ["fixedGeometry"],
+  keys: ["input_image_url", "seed", "num_inference_steps", "guidance_scale", "octree_resolution", "textured_mesh"],
+  inputs: ["image"],
+  imageWire: "input_image_url",
+  seedWire: "seed",
+  extras: {
+    num_inference_steps: EXTRA as FalAiHunyuan3dV2Input["num_inference_steps"],
+    guidance_scale: EXTRA as FalAiHunyuan3dV2Input["guidance_scale"],
+    octree_resolution: EXTRA as FalAiHunyuan3dV2Input["octree_resolution"],
+    textured_mesh: EXTRA as FalAiHunyuan3dV2Input["textured_mesh"],
+  },
+} as const;
+
+/**
+ * fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d.
+ *
+ * The extras are typed from `FalAiHunyuan3dV31RapidImageTo3dInput`, so the value an editor
+ * offers here and the value `fal.threeD` validates are one declaration.
+ */
+const ROW_99ba59 = {
+  classes: ["fixedGeometry"],
+  keys: ["input_image_url", "enable_pbr", "enable_geometry"],
+  inputs: ["image"],
+  imageWire: "input_image_url",
+  extras: {
+    enable_pbr: EXTRA as FalAiHunyuan3dV31RapidImageTo3dInput["enable_pbr"],
+    enable_geometry: EXTRA as FalAiHunyuan3dV31RapidImageTo3dInput["enable_geometry"],
+  },
+} as const;
+
+/**
+ * meshy/v7/image-to-3d.
+ *
+ * The extras are typed from `MeshyV7ImageTo3dInput`, so the value an editor offers here
+ * and the value `fal.threeD` validates are one declaration.
+ */
+const ROW_a1c531 = {
+  classes: ["fixedGeometry"],
+  keys: ["image_url", "model_type", "topology", "target_polycount", "symmetry_mode", "should_remesh", "should_texture", "enable_pbr", "is_a_t_pose", "pose_mode", "texture_prompt", "texture_image_url", "enable_rigging", "rigging_height_meters", "enable_animation", "animation_action_id", "enable_safety_checker", "ultra_mode"],
+  inputs: ["image"],
+  imageWire: "image_url",
+  extras: {
+    model_type: EXTRA as MeshyV7ImageTo3dInput["model_type"],
+    topology: EXTRA as MeshyV7ImageTo3dInput["topology"],
+    target_polycount: EXTRA as MeshyV7ImageTo3dInput["target_polycount"],
+    symmetry_mode: EXTRA as MeshyV7ImageTo3dInput["symmetry_mode"],
+    should_remesh: EXTRA as MeshyV7ImageTo3dInput["should_remesh"],
+    should_texture: EXTRA as MeshyV7ImageTo3dInput["should_texture"],
+    enable_pbr: EXTRA as MeshyV7ImageTo3dInput["enable_pbr"],
+    is_a_t_pose: EXTRA as MeshyV7ImageTo3dInput["is_a_t_pose"],
+    pose_mode: EXTRA as MeshyV7ImageTo3dInput["pose_mode"],
+    texture_prompt: EXTRA as MeshyV7ImageTo3dInput["texture_prompt"],
+    texture_image_url: EXTRA as MeshyV7ImageTo3dInput["texture_image_url"],
+    enable_rigging: EXTRA as MeshyV7ImageTo3dInput["enable_rigging"],
+    rigging_height_meters: EXTRA as MeshyV7ImageTo3dInput["rigging_height_meters"],
+    enable_animation: EXTRA as MeshyV7ImageTo3dInput["enable_animation"],
+    animation_action_id: EXTRA as MeshyV7ImageTo3dInput["animation_action_id"],
+    enable_safety_checker: EXTRA as MeshyV7ImageTo3dInput["enable_safety_checker"],
+    ultra_mode: EXTRA as MeshyV7ImageTo3dInput["ultra_mode"],
+  },
+} as const;
+
+/**
+ * tripo3d/p1/text-to-3d.
+ *
+ * The extras are typed from `Tripo3dP1TextTo3dInput`, so the value an editor offers here
+ * and the value `fal.threeD` validates are one declaration.
+ */
+const ROW_a58bd0 = {
+  classes: ["fixedGeometry"],
+  keys: ["prompt", "face_limit", "texture", "model_seed"],
+  inputs: ["text"],
+  seedWire: "model_seed",
+  extras: {
+    face_limit: EXTRA as Tripo3dP1TextTo3dInput["face_limit"],
+    texture: EXTRA as Tripo3dP1TextTo3dInput["texture"],
+  },
+} as const;
+
+/**
+ * hitem3d/hi3d/v3.0/image-to-3d.
+ *
+ * The extras are typed from `Hitem3dHi3dV30ImageTo3dInput`, so the value an editor offers
+ * here and the value `fal.threeD` validates are one declaration.
+ */
+const ROW_b4165a = {
+  classes: ["fixedGeometry"],
+  keys: ["model", "resolution", "enable_texture", "enable_pbr", "face_count", "export_format", "enable_safety_checker", "image_url", "shading"],
+  inputs: ["image"],
+  imageWire: "image_url",
+  extras: {
+    resolution: EXTRA as Hitem3dHi3dV30ImageTo3dInput["resolution"],
+    enable_texture: EXTRA as Hitem3dHi3dV30ImageTo3dInput["enable_texture"],
+    enable_pbr: EXTRA as Hitem3dHi3dV30ImageTo3dInput["enable_pbr"],
+    face_count: EXTRA as Hitem3dHi3dV30ImageTo3dInput["face_count"],
+    export_format: EXTRA as Hitem3dHi3dV30ImageTo3dInput["export_format"],
+    enable_safety_checker: EXTRA as Hitem3dHi3dV30ImageTo3dInput["enable_safety_checker"],
+    shading: EXTRA as Hitem3dHi3dV30ImageTo3dInput["shading"],
+  },
+} as const;
+
+/**
+ * tripo3d/tripo/v2.5/multiview-to-3d.
+ *
+ * The extras are typed from `Tripo3dTripoV25MultiviewTo3dInput`, so the value an editor
+ * offers here and the value `fal.threeD` validates are one declaration.
+ */
+const ROW_bdc7b5 = {
+  classes: ["fixedGeometry"],
+  keys: ["seed", "face_limit", "pbr", "texture", "texture_seed", "auto_size", "style", "quad", "texture_alignment", "orientation", "front_image_url", "left_image_url", "back_image_url", "right_image_url"],
+  inputs: ["image"],
+  imageWire: "front_image_url",
+  seedWire: "seed",
+  extras: {
+    face_limit: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["face_limit"],
+    pbr: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["pbr"],
+    texture: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["texture"],
+    texture_seed: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["texture_seed"],
+    auto_size: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["auto_size"],
+    style: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["style"],
+    quad: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["quad"],
+    texture_alignment: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["texture_alignment"],
+    orientation: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["orientation"],
+    left_image_url: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["left_image_url"],
+    back_image_url: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["back_image_url"],
+    right_image_url: EXTRA as Tripo3dTripoV25MultiviewTo3dInput["right_image_url"],
+  },
+} as const;
+
+/**
+ * tripo3d/h3.1/image-to-3d.
+ *
+ * The extras are typed from `Tripo3dH31ImageTo3dInput`, so the value an editor offers here
+ * and the value `fal.threeD` validates are one declaration.
+ */
+const ROW_e81cc0 = {
+  classes: ["fixedGeometry"],
+  keys: ["image_url", "face_limit", "texture", "pbr", "model_seed", "texture_seed", "texture_quality", "geometry_quality", "texture_alignment", "auto_size", "orientation", "quad"],
+  inputs: ["image"],
+  imageWire: "image_url",
+  seedWire: "model_seed",
+  extras: {
+    face_limit: EXTRA as Tripo3dH31ImageTo3dInput["face_limit"],
+    texture: EXTRA as Tripo3dH31ImageTo3dInput["texture"],
+    pbr: EXTRA as Tripo3dH31ImageTo3dInput["pbr"],
+    texture_seed: EXTRA as Tripo3dH31ImageTo3dInput["texture_seed"],
+    texture_quality: EXTRA as Tripo3dH31ImageTo3dInput["texture_quality"],
+    geometry_quality: EXTRA as Tripo3dH31ImageTo3dInput["geometry_quality"],
+    texture_alignment: EXTRA as Tripo3dH31ImageTo3dInput["texture_alignment"],
+    auto_size: EXTRA as Tripo3dH31ImageTo3dInput["auto_size"],
+    orientation: EXTRA as Tripo3dH31ImageTo3dInput["orientation"],
+    quad: EXTRA as Tripo3dH31ImageTo3dInput["quad"],
+  },
+} as const;
+
+/**
+ * tripo3d/p1/image-to-3d.
+ *
+ * The extras are typed from `Tripo3dP1ImageTo3dInput`, so the value an editor offers here
+ * and the value `fal.threeD` validates are one declaration.
+ */
+const ROW_f0c392 = {
+  classes: ["fixedGeometry"],
+  keys: ["image_url", "face_limit", "texture", "model_seed"],
+  inputs: ["image"],
+  imageWire: "image_url",
+  seedWire: "model_seed",
+  extras: {
+    face_limit: EXTRA as Tripo3dP1ImageTo3dInput["face_limit"],
+    texture: EXTRA as Tripo3dP1ImageTo3dInput["texture"],
+  },
+} as const;
+
+/**
+ * tripo3d/h3.5/image-to-3d.
+ *
+ * The extras are typed from `Tripo3dH35ImageTo3dInput`, so the value an editor offers here
+ * and the value `fal.threeD` validates are one declaration.
+ */
+const ROW_f2aca8 = {
+  classes: ["fixedGeometry"],
+  keys: ["image_url", "face_limit", "texture", "pbr", "model_seed", "texture_seed", "texture_quality", "geometry_quality", "texture_alignment", "auto_size", "orientation", "upscale", "enable_safety_checker"],
+  inputs: ["image"],
+  imageWire: "image_url",
+  seedWire: "model_seed",
+  extras: {
+    face_limit: EXTRA as Tripo3dH35ImageTo3dInput["face_limit"],
+    texture: EXTRA as Tripo3dH35ImageTo3dInput["texture"],
+    pbr: EXTRA as Tripo3dH35ImageTo3dInput["pbr"],
+    texture_seed: EXTRA as Tripo3dH35ImageTo3dInput["texture_seed"],
+    texture_quality: EXTRA as Tripo3dH35ImageTo3dInput["texture_quality"],
+    geometry_quality: EXTRA as Tripo3dH35ImageTo3dInput["geometry_quality"],
+    texture_alignment: EXTRA as Tripo3dH35ImageTo3dInput["texture_alignment"],
+    auto_size: EXTRA as Tripo3dH35ImageTo3dInput["auto_size"],
+    orientation: EXTRA as Tripo3dH35ImageTo3dInput["orientation"],
+    upscale: EXTRA as Tripo3dH35ImageTo3dInput["upscale"],
+    enable_safety_checker: EXTRA as Tripo3dH35ImageTo3dInput["enable_safety_checker"],
+  },
+} as const;
+
+/**
  * tripo3d/tripo/v2.5/image-to-3d.
  *
  * The extras are typed from `Tripo3dTripoV25ImageTo3dInput`, so the value an editor offers
  * here and the value `fal.threeD` validates are one declaration.
  */
-const ROW_fe7738 = {
+const ROW_f30a06 = {
   classes: ["fixedGeometry"],
   keys: ["seed", "face_limit", "pbr", "texture", "texture_seed", "auto_size", "style", "quad", "texture_alignment", "orientation", "image_url"],
   inputs: ["image"],
@@ -577,60 +592,45 @@ const ROW_fe7738 = {
 } as const;
 
 /**
- * fal-ai/hyper3d/rodin/v2.5.
+ * fal-ai/hunyuan-3d/v3.1/pro/text-to-3d.
  *
- * The extras are typed from `FalAiHyper3dRodinV25Input`, so the value an editor offers
- * here and the value `fal.threeD` validates are one declaration.
+ * The extras are typed from `FalAiHunyuan3dV31ProTextTo3dInput`, so the value an editor
+ * offers here and the value `fal.threeD` validates are one declaration.
  */
-const ROW_fe7869 = {
+const ROW_f90f6a = {
   classes: ["fixedGeometry"],
-  keys: ["prompt", "image_urls", "tier", "use_original_alpha", "seed", "geometry_file_format", "material", "quality_mesh_option", "texture_mode", "enable_creative_mode", "hd_texture", "texture_delight", "is_micro", "TAPose", "bbox_condition", "addons", "preview_render"],
-  inputs: ["image", "text"],
-  imageWire: "image_urls",
-  imageWireList: true,
-  seedWire: "seed",
-  bounds: { seed: { min: 0, max: 65535 } },
+  keys: ["prompt", "generate_type", "enable_pbr", "face_count"],
+  inputs: ["text"],
   extras: {
-    tier: EXTRA as FalAiHyper3dRodinV25Input["tier"],
-    use_original_alpha: EXTRA as FalAiHyper3dRodinV25Input["use_original_alpha"],
-    geometry_file_format: EXTRA as FalAiHyper3dRodinV25Input["geometry_file_format"],
-    material: EXTRA as FalAiHyper3dRodinV25Input["material"],
-    quality_mesh_option: EXTRA as FalAiHyper3dRodinV25Input["quality_mesh_option"],
-    texture_mode: EXTRA as FalAiHyper3dRodinV25Input["texture_mode"],
-    enable_creative_mode: EXTRA as FalAiHyper3dRodinV25Input["enable_creative_mode"],
-    hd_texture: EXTRA as FalAiHyper3dRodinV25Input["hd_texture"],
-    texture_delight: EXTRA as FalAiHyper3dRodinV25Input["texture_delight"],
-    is_micro: EXTRA as FalAiHyper3dRodinV25Input["is_micro"],
-    TAPose: EXTRA as FalAiHyper3dRodinV25Input["TAPose"],
-    bbox_condition: EXTRA as FalAiHyper3dRodinV25Input["bbox_condition"],
-    addons: EXTRA as FalAiHyper3dRodinV25Input["addons"],
-    preview_render: EXTRA as FalAiHyper3dRodinV25Input["preview_render"],
+    generate_type: EXTRA as FalAiHunyuan3dV31ProTextTo3dInput["generate_type"],
+    enable_pbr: EXTRA as FalAiHunyuan3dV31ProTextTo3dInput["enable_pbr"],
+    face_count: EXTRA as FalAiHunyuan3dV31ProTextTo3dInput["face_count"],
   },
 } as const;
 
 export const FAL_THREE_D_PARAM_SHAPES = {
-  "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d": ROW_a58334,
-  "fal-ai/hunyuan-3d/v3.1/pro/text-to-3d": ROW_3d3b18,
-  "fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d": ROW_e73704,
-  "fal-ai/hunyuan3d/v2": ROW_451592,
-  "fal-ai/hunyuan3d/v2/turbo": ROW_451592,
-  "fal-ai/hyper3d/rodin/v2.5": ROW_fe7869,
-  "fal-ai/hyper3d/rodin/v2.5/text-to-3d": ROW_ca4a90,
-  "fal-ai/trellis": ROW_3e9590,
-  "fal-ai/trellis-2": ROW_81b3e0,
-  "fal-ai/triposr": ROW_44f57e,
-  "hitem3d/hi3d/v3.0/image-to-3d": ROW_7ed3a9,
-  "hunyuan-3d/v3.6/image-to-3d": ROW_262bb6,
-  "meshy/v7/image-to-3d": ROW_7e658e,
-  "meshy/v7/text-to-3d": ROW_ef0112,
-  "tripo3d/h3.1/image-to-3d": ROW_a41072,
-  "tripo3d/h3.1/text-to-3d": ROW_d30124,
-  "tripo3d/h3.5/image-to-3d": ROW_4c486a,
-  "tripo3d/h3.5/text-to-3d": ROW_79a9c4,
-  "tripo3d/p1/image-to-3d": ROW_c32e56,
-  "tripo3d/p1/text-to-3d": ROW_00b04c,
-  "tripo3d/tripo/v2.5/image-to-3d": ROW_fe7738,
-  "tripo3d/tripo/v2.5/multiview-to-3d": ROW_cf1770,
+  "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d": ROW_68d2ae,
+  "fal-ai/hunyuan-3d/v3.1/pro/text-to-3d": ROW_f90f6a,
+  "fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d": ROW_99ba59,
+  "fal-ai/hunyuan3d/v2": ROW_974303,
+  "fal-ai/hunyuan3d/v2/turbo": ROW_974303,
+  "fal-ai/hyper3d/rodin/v2.5": ROW_33affb,
+  "fal-ai/hyper3d/rodin/v2.5/text-to-3d": ROW_139acd,
+  "fal-ai/trellis": ROW_276b3e,
+  "fal-ai/trellis-2": ROW_3f7444,
+  "fal-ai/triposr": ROW_16cafc,
+  "hitem3d/hi3d/v3.0/image-to-3d": ROW_b4165a,
+  "hunyuan-3d/v3.6/image-to-3d": ROW_278770,
+  "meshy/v7/image-to-3d": ROW_a1c531,
+  "meshy/v7/text-to-3d": ROW_920b01,
+  "tripo3d/h3.1/image-to-3d": ROW_e81cc0,
+  "tripo3d/h3.1/text-to-3d": ROW_405ab0,
+  "tripo3d/h3.5/image-to-3d": ROW_f2aca8,
+  "tripo3d/h3.5/text-to-3d": ROW_21b3d3,
+  "tripo3d/p1/image-to-3d": ROW_f0c392,
+  "tripo3d/p1/text-to-3d": ROW_a58bd0,
+  "tripo3d/tripo/v2.5/image-to-3d": ROW_f30a06,
+  "tripo3d/tripo/v2.5/multiview-to-3d": ROW_bdc7b5,
 } as const satisfies Record<string, FalParamShape>;
 
 /**

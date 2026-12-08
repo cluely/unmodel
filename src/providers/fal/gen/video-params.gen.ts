@@ -144,69 +144,304 @@ import type {
 const EXTRA: never = undefined as never;
 
 /**
- * fal-ai/kling-video/v2.6/pro/text-to-video.
+ * fal-ai/minimax/hailuo-02/pro/image-to-video.
  *
- * The extras are typed from `FalAiKlingVideoV26ProTextToVideoInput`, so the value an
+ * The extras are typed from `FalAiMinimaxHailuo02ProImageToVideoInput`, so the value an
  * editor offers here and the value `fal.video` validates are one declaration.
  */
-const ROW_01d4e4 = {
+const ROW_02abc9 = {
+  classes: ["fixedGeometry"],
+  keys: ["prompt", "image_url", "prompt_optimizer", "end_image_url"],
+  resolutions: [],
+  roles: ["first", "last"],
+  roleWire: { first: "image_url", last: "end_image_url" },
+  extras: {
+    prompt_optimizer: EXTRA as FalAiMinimaxHailuo02ProImageToVideoInput["prompt_optimizer"],
+  },
+} as const;
+
+/**
+ * Shared by 2 endpoints with an identical surface:
+ * alibaba/happy-wan/prime/reference-to-video, alibaba/happy-wan/reference-to-video.
+ *
+ * The extras are typed from `AlibabaHappyWanPrimeReferenceToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_0563bf = {
+  classes: ["aspectRatioEnum", "durationNumber", "resolutionEnum"],
+  keys: ["prompt", "reference_image_urls", "reference_video_urls", "reference_audio_urls", "resolution", "aspect_ratio", "duration", "audio", "enable_safety_checker"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  resolutions: ["480p", "720p", "1080p"],
+  resolutionWire: { "1080p": "1080p", "480p": "480p", "720p": "720p" },
+  roles: ["reference"],
+  roleWire: { reference: "reference_image_urls" },
+  videoWire: "reference_video_urls",
+  bounds: { duration: { min: 2, max: 45 } },
+  extras: {
+    reference_audio_urls: EXTRA as AlibabaHappyWanPrimeReferenceToVideoInput["reference_audio_urls"],
+    audio: EXTRA as AlibabaHappyWanPrimeReferenceToVideoInput["audio"],
+    enable_safety_checker: EXTRA as AlibabaHappyWanPrimeReferenceToVideoInput["enable_safety_checker"],
+  },
+} as const;
+
+/**
+ * fal-ai/wan/v2.7/image-to-video.
+ *
+ * The extras are typed from `FalAiWanV27ImageToVideoInput`, so the value an editor offers
+ * here and the value `fal.video` validates are one declaration.
+ */
+const ROW_07a29a = {
+  classes: ["durationNumber", "resolutionEnum"],
+  keys: ["prompt", "image_url", "end_image_url", "video_url", "audio_url", "resolution", "duration", "negative_prompt", "enable_prompt_expansion", "seed", "enable_safety_checker"],
+  durations: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": 10, "11": 11, "12": 12, "13": 13, "14": 14, "15": 15, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9 },
+  resolutions: ["720p", "1080p"],
+  resolutionWire: { "1080p": "1080p", "720p": "720p" },
+  roles: ["first", "last"],
+  roleWire: { first: "image_url", last: "end_image_url" },
+  videoWire: "video_url",
+  extras: {
+    audio_url: EXTRA as FalAiWanV27ImageToVideoInput["audio_url"],
+    enable_prompt_expansion: EXTRA as FalAiWanV27ImageToVideoInput["enable_prompt_expansion"],
+    enable_safety_checker: EXTRA as FalAiWanV27ImageToVideoInput["enable_safety_checker"],
+  },
+} as const;
+
+/**
+ * fal-ai/veo3.1/image-to-video.
+ *
+ * The extras are typed from `FalAiVeo31ImageToVideoInput`, so the value an editor offers
+ * here and the value `fal.video` validates are one declaration.
+ */
+const ROW_08202d = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "aspect_ratio", "duration", "negative_prompt", "resolution", "generate_audio", "seed", "auto_fix", "safety_tolerance", "image_url"],
+  ratios: ["16:9", "9:16"],
+  tiers: ["4k"],
+  tierWire: { "4k": "4k" },
+  durations: [4, 6, 8],
+  durationWire: { "4": "4s", "6": "6s", "8": "8s" },
+  resolutions: ["720p", "1080p", "4k"],
+  resolutionWire: { "1080p": "1080p", "4k": "4k", "720p": "720p" },
+  roles: ["first"],
+  roleWire: { first: "image_url" },
+  extras: {
+    generate_audio: EXTRA as FalAiVeo31ImageToVideoInput["generate_audio"],
+    auto_fix: EXTRA as FalAiVeo31ImageToVideoInput["auto_fix"],
+    safety_tolerance: EXTRA as FalAiVeo31ImageToVideoInput["safety_tolerance"],
+  },
+} as const;
+
+/**
+ * fal-ai/veo3.1/first-last-frame-to-video.
+ *
+ * The extras are typed from `FalAiVeo31FirstLastFrameToVideoInput`, so the value an editor
+ * offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_13d5d7 = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "aspect_ratio", "duration", "negative_prompt", "resolution", "generate_audio", "seed", "auto_fix", "safety_tolerance", "first_frame_url", "last_frame_url"],
+  ratios: ["16:9", "9:16"],
+  tiers: ["4k"],
+  tierWire: { "4k": "4k" },
+  durations: [4, 6, 8],
+  durationWire: { "4": "4s", "6": "6s", "8": "8s" },
+  resolutions: ["720p", "1080p", "4k"],
+  resolutionWire: { "1080p": "1080p", "4k": "4k", "720p": "720p" },
+  roles: ["first", "last"],
+  roleWire: { first: "first_frame_url", last: "last_frame_url" },
+  extras: {
+    generate_audio: EXTRA as FalAiVeo31FirstLastFrameToVideoInput["generate_audio"],
+    auto_fix: EXTRA as FalAiVeo31FirstLastFrameToVideoInput["auto_fix"],
+    safety_tolerance: EXTRA as FalAiVeo31FirstLastFrameToVideoInput["safety_tolerance"],
+  },
+} as const;
+
+/**
+ * bytedance/seedance-2.0/fast/image-to-video.
+ *
+ * The extras are typed from `BytedanceSeedance20FastImageToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_2a94ea = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "image_url", "end_image_url", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "return_last_frame", "end_user_id"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: ["480p", "720p"],
+  resolutionWire: { "480p": "480p", "720p": "720p" },
+  roles: ["first", "last"],
+  roleWire: { first: "image_url", last: "end_image_url" },
+  extras: {
+    generate_audio: EXTRA as BytedanceSeedance20FastImageToVideoInput["generate_audio"],
+    bitrate_mode: EXTRA as BytedanceSeedance20FastImageToVideoInput["bitrate_mode"],
+    codec: EXTRA as BytedanceSeedance20FastImageToVideoInput["codec"],
+    return_last_frame: EXTRA as BytedanceSeedance20FastImageToVideoInput["return_last_frame"],
+    end_user_id: EXTRA as BytedanceSeedance20FastImageToVideoInput["end_user_id"],
+  },
+} as const;
+
+/**
+ * lightricks/ltx-2.5/text-to-video/pro.
+ *
+ * The extras are typed from `LightricksLtx25TextToVideoProInput`, so the value an editor
+ * offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_2bae61 = {
+  classes: ["aspectRatioEnum", "durationNumber", "resolutionEnum"],
+  keys: ["prompt", "duration", "resolution", "aspect_ratio", "fps", "generate_audio", "camera_motion"],
+  ratios: ["16:9", "9:16"],
+  durations: [6, 8, 10],
+  durationWire: { "10": 10, "6": 6, "8": 8 },
+  resolutions: ["720p", "1080p"],
+  resolutionWire: { "1080p": "1080p", "720p": "720p" },
+  roles: [],
+  extras: {
+    fps: EXTRA as LightricksLtx25TextToVideoProInput["fps"],
+    generate_audio: EXTRA as LightricksLtx25TextToVideoProInput["generate_audio"],
+    camera_motion: EXTRA as LightricksLtx25TextToVideoProInput["camera_motion"],
+  },
+} as const;
+
+/**
+ * bytedance/seedance-2.0/us/reference-to-video.
+ *
+ * The extras are typed from `BytedanceSeedance20UsReferenceToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_2d3c49 = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "image_urls", "video_urls", "audio_urls", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "return_last_frame", "end_user_id"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  tiers: ["4k"],
+  tierWire: { "4k": "4k" },
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: ["480p", "720p", "1080p", "4k"],
+  resolutionWire: { "1080p": "1080p", "480p": "480p", "4k": "4k", "720p": "720p" },
+  roles: ["reference"],
+  roleWire: { reference: "image_urls" },
+  videoWire: "video_urls",
+  extras: {
+    audio_urls: EXTRA as BytedanceSeedance20UsReferenceToVideoInput["audio_urls"],
+    generate_audio: EXTRA as BytedanceSeedance20UsReferenceToVideoInput["generate_audio"],
+    bitrate_mode: EXTRA as BytedanceSeedance20UsReferenceToVideoInput["bitrate_mode"],
+    codec: EXTRA as BytedanceSeedance20UsReferenceToVideoInput["codec"],
+    return_last_frame: EXTRA as BytedanceSeedance20UsReferenceToVideoInput["return_last_frame"],
+    end_user_id: EXTRA as BytedanceSeedance20UsReferenceToVideoInput["end_user_id"],
+  },
+} as const;
+
+/**
+ * fal-ai/pixverse/v6/text-to-video.
+ *
+ * The extras are typed from `FalAiPixverseV6TextToVideoInput`, so the value an editor
+ * offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_2ee268 = {
+  classes: ["aspectRatioEnum", "durationNumber", "resolutionEnum"],
+  keys: ["prompt", "aspect_ratio", "resolution", "duration", "negative_prompt", "style", "seed", "generate_audio_switch", "generate_multi_clip_switch", "thinking_type"],
+  ratios: ["16:9", "4:3", "1:1", "3:4", "9:16", "2:3", "3:2", "21:9"],
+  resolutions: ["720p", "1080p"],
+  resolutionWire: { "1080p": "1080p", "720p": "720p" },
+  roles: [],
+  bounds: { duration: { min: 1, max: 15 } },
+  extras: {
+    style: EXTRA as FalAiPixverseV6TextToVideoInput["style"],
+    generate_audio_switch: EXTRA as FalAiPixverseV6TextToVideoInput["generate_audio_switch"],
+    generate_multi_clip_switch: EXTRA as FalAiPixverseV6TextToVideoInput["generate_multi_clip_switch"],
+    thinking_type: EXTRA as FalAiPixverseV6TextToVideoInput["thinking_type"],
+  },
+} as const;
+
+/**
+ * bytedance/seedance-2.0/us/text-to-video.
+ *
+ * The extras are typed from `BytedanceSeedance20UsTextToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_3a91a6 = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "return_last_frame", "end_user_id"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  tiers: ["4k"],
+  tierWire: { "4k": "4k" },
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: ["480p", "720p", "1080p", "4k"],
+  resolutionWire: { "1080p": "1080p", "480p": "480p", "4k": "4k", "720p": "720p" },
+  roles: [],
+  extras: {
+    generate_audio: EXTRA as BytedanceSeedance20UsTextToVideoInput["generate_audio"],
+    bitrate_mode: EXTRA as BytedanceSeedance20UsTextToVideoInput["bitrate_mode"],
+    codec: EXTRA as BytedanceSeedance20UsTextToVideoInput["codec"],
+    return_last_frame: EXTRA as BytedanceSeedance20UsTextToVideoInput["return_last_frame"],
+    end_user_id: EXTRA as BytedanceSeedance20UsTextToVideoInput["end_user_id"],
+  },
+} as const;
+
+/**
+ * fal-ai/minimax/hailuo-2.3/pro/text-to-video.
+ *
+ * The extras are typed from `FalAiMinimaxHailuo23ProTextToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_460da4 = {
+  classes: ["fixedGeometry"],
+  keys: ["prompt", "prompt_optimizer"],
+  resolutions: [],
+  roles: [],
+  extras: {
+    prompt_optimizer: EXTRA as FalAiMinimaxHailuo23ProTextToVideoInput["prompt_optimizer"],
+  },
+} as const;
+
+/**
+ * fal-ai/kling-video/v2.5-turbo/pro/text-to-video.
+ *
+ * The extras are typed from `FalAiKlingVideoV25TurboProTextToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_475f2f = {
   classes: ["aspectRatioEnum", "durationStringEnum"],
-  keys: ["prompt", "duration", "aspect_ratio", "negative_prompt", "cfg_scale", "generate_audio"],
+  keys: ["prompt", "duration", "aspect_ratio", "negative_prompt", "cfg_scale"],
   ratios: ["16:9", "9:16", "1:1"],
   durations: [5, 10],
   durationWire: { "10": "10", "5": "5" },
   resolutions: [],
   roles: [],
   extras: {
-    cfg_scale: EXTRA as FalAiKlingVideoV26ProTextToVideoInput["cfg_scale"],
-    generate_audio: EXTRA as FalAiKlingVideoV26ProTextToVideoInput["generate_audio"],
+    cfg_scale: EXTRA as FalAiKlingVideoV25TurboProTextToVideoInput["cfg_scale"],
   },
 } as const;
 
 /**
- * Shared by 2 endpoints with an identical surface:
- * fal-ai/kling-video/v3/pro/text-to-video, fal-ai/kling-video/v3/standard/text-to-video.
+ * Shared by 2 endpoints with an identical surface: bytedance/seedance-2.5/text-to-video,
+ * bytedance/seedance-2.5/us/text-to-video.
  *
- * The extras are typed from `FalAiKlingVideoV3ProTextToVideoInput`, so the value an editor
+ * The extras are typed from `BytedanceSeedance25TextToVideoInput`, so the value an editor
  * offers here and the value `fal.video` validates are one declaration.
  */
-const ROW_030a77 = {
-  classes: ["aspectRatioEnum", "durationStringEnum"],
-  keys: ["prompt", "duration", "multi_prompt", "generate_audio", "shot_type", "aspect_ratio", "negative_prompt", "cfg_scale"],
-  ratios: ["16:9", "9:16", "1:1"],
-  durations: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: [],
+const ROW_5344db = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "resolution", "draft", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "output_format", "return_last_frame", "end_user_id"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  tiers: ["4k"],
+  tierWire: { "4k": "4k" },
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "16": "16", "17": "17", "18": "18", "19": "19", "20": "20", "21": "21", "22": "22", "23": "23", "24": "24", "25": "25", "26": "26", "27": "27", "28": "28", "29": "29", "30": "30", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: ["480p", "720p", "1080p", "4k"],
+  resolutionWire: { "1080p": "1080p", "480p": "480p", "4k": "4k", "720p": "720p" },
   roles: [],
   extras: {
-    multi_prompt: EXTRA as FalAiKlingVideoV3ProTextToVideoInput["multi_prompt"],
-    generate_audio: EXTRA as FalAiKlingVideoV3ProTextToVideoInput["generate_audio"],
-    shot_type: EXTRA as FalAiKlingVideoV3ProTextToVideoInput["shot_type"],
-    cfg_scale: EXTRA as FalAiKlingVideoV3ProTextToVideoInput["cfg_scale"],
-  },
-} as const;
-
-/**
- * Shared by 2 endpoints with an identical surface:
- * fal-ai/kling-video/v3/pro/image-to-video, fal-ai/kling-video/v3/standard/image-to-video.
- *
- * The extras are typed from `FalAiKlingVideoV3ProImageToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_0488be = {
-  classes: ["durationStringEnum"],
-  keys: ["prompt", "multi_prompt", "start_image_url", "duration", "generate_audio", "end_image_url", "elements", "shot_type", "negative_prompt", "cfg_scale"],
-  durations: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: [],
-  roles: ["first", "last"],
-  roleWire: { first: "start_image_url", last: "end_image_url" },
-  extras: {
-    multi_prompt: EXTRA as FalAiKlingVideoV3ProImageToVideoInput["multi_prompt"],
-    generate_audio: EXTRA as FalAiKlingVideoV3ProImageToVideoInput["generate_audio"],
-    elements: EXTRA as FalAiKlingVideoV3ProImageToVideoInput["elements"],
-    shot_type: EXTRA as FalAiKlingVideoV3ProImageToVideoInput["shot_type"],
-    cfg_scale: EXTRA as FalAiKlingVideoV3ProImageToVideoInput["cfg_scale"],
+    draft: EXTRA as BytedanceSeedance25TextToVideoInput["draft"],
+    generate_audio: EXTRA as BytedanceSeedance25TextToVideoInput["generate_audio"],
+    bitrate_mode: EXTRA as BytedanceSeedance25TextToVideoInput["bitrate_mode"],
+    codec: EXTRA as BytedanceSeedance25TextToVideoInput["codec"],
+    output_format: EXTRA as BytedanceSeedance25TextToVideoInput["output_format"],
+    return_last_frame: EXTRA as BytedanceSeedance25TextToVideoInput["return_last_frame"],
+    end_user_id: EXTRA as BytedanceSeedance25TextToVideoInput["end_user_id"],
   },
 } as const;
 
@@ -216,7 +451,7 @@ const ROW_0488be = {
  * The extras are typed from `FalAiWanV22A14bTextToVideoInput`, so the value an editor
  * offers here and the value `fal.video` validates are one declaration.
  */
-const ROW_082d48 = {
+const ROW_537bf1 = {
   classes: ["aspectRatioEnum", "resolutionEnum"],
   keys: ["prompt", "negative_prompt", "num_frames", "frames_per_second", "seed", "resolution", "aspect_ratio", "num_inference_steps", "enable_safety_checker", "enable_output_safety_checker", "enable_prompt_expansion", "acceleration", "guidance_scale", "guidance_scale_2", "shift", "interpolator_model", "num_interpolated_frames", "adjust_fps_for_interpolation", "video_quality", "video_write_mode"],
   ratios: ["16:9", "9:16", "1:1"],
@@ -243,31 +478,72 @@ const ROW_082d48 = {
 } as const;
 
 /**
- * Shared by 2 endpoints with an identical surface: bytedance/seedance-2.5/image-to-video,
- * bytedance/seedance-2.5/us/image-to-video.
+ * bytedance/seedance-2.0/mini/image-to-video.
  *
- * The extras are typed from `BytedanceSeedance25ImageToVideoInput`, so the value an editor
- * offers here and the value `fal.video` validates are one declaration.
+ * The extras are typed from `BytedanceSeedance20MiniImageToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
  */
-const ROW_08b3bb = {
+const ROW_53b48f = {
   classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "image_url", "end_image_url", "resolution", "draft", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "output_format", "return_last_frame", "end_user_id"],
+  keys: ["prompt", "image_url", "end_image_url", "resolution", "duration", "aspect_ratio", "generate_audio", "codec", "return_last_frame", "end_user_id"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: ["480p", "720p"],
+  resolutionWire: { "480p": "480p", "720p": "720p" },
+  roles: ["first", "last"],
+  roleWire: { first: "image_url", last: "end_image_url" },
+  extras: {
+    generate_audio: EXTRA as BytedanceSeedance20MiniImageToVideoInput["generate_audio"],
+    codec: EXTRA as BytedanceSeedance20MiniImageToVideoInput["codec"],
+    return_last_frame: EXTRA as BytedanceSeedance20MiniImageToVideoInput["return_last_frame"],
+    end_user_id: EXTRA as BytedanceSeedance20MiniImageToVideoInput["end_user_id"],
+  },
+} as const;
+
+/**
+ * bytedance/seedance-2.0/us/image-to-video.
+ *
+ * The extras are typed from `BytedanceSeedance20UsImageToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_55bd25 = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "image_url", "end_image_url", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "return_last_frame", "end_user_id"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
   tiers: ["4k"],
   tierWire: { "4k": "4k" },
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "16": "16", "17": "17", "18": "18", "19": "19", "20": "20", "21": "21", "22": "22", "23": "23", "24": "24", "25": "25", "26": "26", "27": "27", "28": "28", "29": "29", "30": "30", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
   resolutions: ["480p", "720p", "1080p", "4k"],
   resolutionWire: { "1080p": "1080p", "480p": "480p", "4k": "4k", "720p": "720p" },
   roles: ["first", "last"],
   roleWire: { first: "image_url", last: "end_image_url" },
   extras: {
-    draft: EXTRA as BytedanceSeedance25ImageToVideoInput["draft"],
-    generate_audio: EXTRA as BytedanceSeedance25ImageToVideoInput["generate_audio"],
-    bitrate_mode: EXTRA as BytedanceSeedance25ImageToVideoInput["bitrate_mode"],
-    codec: EXTRA as BytedanceSeedance25ImageToVideoInput["codec"],
-    output_format: EXTRA as BytedanceSeedance25ImageToVideoInput["output_format"],
-    return_last_frame: EXTRA as BytedanceSeedance25ImageToVideoInput["return_last_frame"],
-    end_user_id: EXTRA as BytedanceSeedance25ImageToVideoInput["end_user_id"],
+    generate_audio: EXTRA as BytedanceSeedance20UsImageToVideoInput["generate_audio"],
+    bitrate_mode: EXTRA as BytedanceSeedance20UsImageToVideoInput["bitrate_mode"],
+    codec: EXTRA as BytedanceSeedance20UsImageToVideoInput["codec"],
+    return_last_frame: EXTRA as BytedanceSeedance20UsImageToVideoInput["return_last_frame"],
+    end_user_id: EXTRA as BytedanceSeedance20UsImageToVideoInput["end_user_id"],
+  },
+} as const;
+
+/**
+ * fal-ai/kling-video/v2.5-turbo/pro/image-to-video.
+ *
+ * The extras are typed from `FalAiKlingVideoV25TurboProImageToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_55e6c8 = {
+  classes: ["durationStringEnum"],
+  keys: ["prompt", "image_url", "duration", "negative_prompt", "cfg_scale", "tail_image_url"],
+  durations: [5, 10],
+  durationWire: { "10": "10", "5": "5" },
+  resolutions: [],
+  roles: ["first", "last"],
+  roleWire: { first: "image_url", last: "tail_image_url" },
+  extras: {
+    cfg_scale: EXTRA as FalAiKlingVideoV25TurboProImageToVideoInput["cfg_scale"],
   },
 } as const;
 
@@ -277,7 +553,7 @@ const ROW_08b3bb = {
  * The extras are typed from `FalAiVeo31Input`, so the value an editor offers here and the
  * value `fal.video` validates are one declaration.
  */
-const ROW_1574c2 = {
+const ROW_57127a = {
   classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
   keys: ["prompt", "aspect_ratio", "duration", "negative_prompt", "resolution", "generate_audio", "seed", "auto_fix", "safety_tolerance"],
   ratios: ["16:9", "9:16"],
@@ -296,162 +572,22 @@ const ROW_1574c2 = {
 } as const;
 
 /**
- * bytedance/seedance-2.0/mini/text-to-video.
+ * fal-ai/lightx/relight.
  *
- * The extras are typed from `BytedanceSeedance20MiniTextToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
+ * The extras are typed from `FalAiLightxRelightInput`, so the value an editor offers here
+ * and the value `fal.video` validates are one declaration.
  */
-const ROW_20c1dd = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "resolution", "duration", "aspect_ratio", "generate_audio", "codec", "return_last_frame", "end_user_id"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: ["480p", "720p"],
-  resolutionWire: { "480p": "480p", "720p": "720p" },
-  roles: [],
-  extras: {
-    generate_audio: EXTRA as BytedanceSeedance20MiniTextToVideoInput["generate_audio"],
-    codec: EXTRA as BytedanceSeedance20MiniTextToVideoInput["codec"],
-    return_last_frame: EXTRA as BytedanceSeedance20MiniTextToVideoInput["return_last_frame"],
-    end_user_id: EXTRA as BytedanceSeedance20MiniTextToVideoInput["end_user_id"],
-  },
-} as const;
-
-/**
- * fal-ai/kling-video/v2.5-turbo/pro/text-to-video.
- *
- * The extras are typed from `FalAiKlingVideoV25TurboProTextToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_27477e = {
-  classes: ["aspectRatioEnum", "durationStringEnum"],
-  keys: ["prompt", "duration", "aspect_ratio", "negative_prompt", "cfg_scale"],
-  ratios: ["16:9", "9:16", "1:1"],
-  durations: [5, 10],
-  durationWire: { "10": "10", "5": "5" },
+const ROW_5bb936 = {
+  classes: ["fixedGeometry"],
+  keys: ["video_url", "prompt", "seed", "relit_cond_type", "relight_parameters", "relit_cond_img_url", "ref_id"],
   resolutions: [],
   roles: [],
-  extras: {
-    cfg_scale: EXTRA as FalAiKlingVideoV25TurboProTextToVideoInput["cfg_scale"],
-  },
-} as const;
-
-/**
- * bytedance/seedance-2.0/image-to-video.
- *
- * The extras are typed from `BytedanceSeedance20ImageToVideoInput`, so the value an editor
- * offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_2c170b = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "image_url", "end_image_url", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "end_user_id"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  tiers: ["4k"],
-  tierWire: { "4k": "4k" },
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: ["480p", "720p", "1080p", "4k"],
-  resolutionWire: { "1080p": "1080p", "480p": "480p", "4k": "4k", "720p": "720p" },
-  roles: ["first", "last"],
-  roleWire: { first: "image_url", last: "end_image_url" },
-  extras: {
-    generate_audio: EXTRA as BytedanceSeedance20ImageToVideoInput["generate_audio"],
-    bitrate_mode: EXTRA as BytedanceSeedance20ImageToVideoInput["bitrate_mode"],
-    end_user_id: EXTRA as BytedanceSeedance20ImageToVideoInput["end_user_id"],
-  },
-} as const;
-
-/**
- * bytedance/seedance-2.0/fast/reference-to-video.
- *
- * The extras are typed from `BytedanceSeedance20FastReferenceToVideoInput`, so the value
- * an editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_317446 = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "image_urls", "video_urls", "audio_urls", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "return_last_frame", "end_user_id"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: ["480p", "720p"],
-  resolutionWire: { "480p": "480p", "720p": "720p" },
-  roles: ["reference"],
-  roleWire: { reference: "image_urls" },
-  videoWire: "video_urls",
-  extras: {
-    audio_urls: EXTRA as BytedanceSeedance20FastReferenceToVideoInput["audio_urls"],
-    generate_audio: EXTRA as BytedanceSeedance20FastReferenceToVideoInput["generate_audio"],
-    bitrate_mode: EXTRA as BytedanceSeedance20FastReferenceToVideoInput["bitrate_mode"],
-    codec: EXTRA as BytedanceSeedance20FastReferenceToVideoInput["codec"],
-    return_last_frame: EXTRA as BytedanceSeedance20FastReferenceToVideoInput["return_last_frame"],
-    end_user_id: EXTRA as BytedanceSeedance20FastReferenceToVideoInput["end_user_id"],
-  },
-} as const;
-
-/**
- * Shared by 2 endpoints with an identical surface: alibaba/happy-wan/edit-video,
- * alibaba/happy-wan/prime/edit-video.
- *
- * The extras are typed from `AlibabaHappyWanEditVideoInput`, so the value an editor offers
- * here and the value `fal.video` validates are one declaration.
- */
-const ROW_395549 = {
-  classes: ["resolutionEnum"],
-  keys: ["prompt", "video_url", "reference_image_urls", "reference_video_urls", "reference_audio_urls", "resolution", "audio", "enable_safety_checker"],
-  resolutions: ["480p", "720p", "1080p"],
-  resolutionWire: { "1080p": "1080p", "480p": "480p", "720p": "720p" },
-  roles: ["reference"],
-  roleWire: { reference: "reference_image_urls" },
   videoWire: "video_url",
   extras: {
-    reference_video_urls: EXTRA as AlibabaHappyWanEditVideoInput["reference_video_urls"],
-    reference_audio_urls: EXTRA as AlibabaHappyWanEditVideoInput["reference_audio_urls"],
-    audio: EXTRA as AlibabaHappyWanEditVideoInput["audio"],
-    enable_safety_checker: EXTRA as AlibabaHappyWanEditVideoInput["enable_safety_checker"],
-  },
-} as const;
-
-/**
- * Shared by 2 endpoints with an identical surface: alibaba/happy-wan/image-to-video,
- * alibaba/happy-wan/prime/image-to-video.
- *
- * The extras are typed from `AlibabaHappyWanImageToVideoInput`, so the value an editor
- * offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_3e4a96 = {
-  classes: ["aspectRatioEnum", "durationNumber", "resolutionEnum"],
-  keys: ["prompt", "start_image_url", "end_image_url", "resolution", "aspect_ratio", "duration", "audio", "enable_safety_checker"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  resolutions: ["480p", "720p", "1080p"],
-  resolutionWire: { "1080p": "1080p", "480p": "480p", "720p": "720p" },
-  roles: ["first", "last"],
-  roleWire: { first: "start_image_url", last: "end_image_url" },
-  bounds: { duration: { min: 2, max: 45 } },
-  extras: {
-    audio: EXTRA as AlibabaHappyWanImageToVideoInput["audio"],
-    enable_safety_checker: EXTRA as AlibabaHappyWanImageToVideoInput["enable_safety_checker"],
-  },
-} as const;
-
-/**
- * Shared by 2 endpoints with an identical surface: alibaba/happy-wan/prime/text-to-video,
- * alibaba/happy-wan/text-to-video.
- *
- * The extras are typed from `AlibabaHappyWanPrimeTextToVideoInput`, so the value an editor
- * offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_4b1561 = {
-  classes: ["aspectRatioEnum", "durationNumber", "resolutionEnum"],
-  keys: ["prompt", "resolution", "aspect_ratio", "duration", "audio", "enable_safety_checker"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  resolutions: ["480p", "720p", "1080p"],
-  resolutionWire: { "1080p": "1080p", "480p": "480p", "720p": "720p" },
-  roles: [],
-  bounds: { duration: { min: 2, max: 45 } },
-  extras: {
-    audio: EXTRA as AlibabaHappyWanPrimeTextToVideoInput["audio"],
-    enable_safety_checker: EXTRA as AlibabaHappyWanPrimeTextToVideoInput["enable_safety_checker"],
+    relit_cond_type: EXTRA as FalAiLightxRelightInput["relit_cond_type"],
+    relight_parameters: EXTRA as FalAiLightxRelightInput["relight_parameters"],
+    relit_cond_img_url: EXTRA as FalAiLightxRelightInput["relit_cond_img_url"],
+    ref_id: EXTRA as FalAiLightxRelightInput["ref_id"],
   },
 } as const;
 
@@ -461,7 +597,7 @@ const ROW_4b1561 = {
  * The extras are typed from `MinimaxH3TextToVideoInput`, so the value an editor offers
  * here and the value `fal.video` validates are one declaration.
  */
-const ROW_51ea5b = {
+const ROW_5ed01a = {
   classes: ["aspectRatioEnum", "durationNumber", "resolutionEnum"],
   keys: ["prompt", "duration", "resolution", "seed", "enable_safety_checker", "sync_mode", "prompt_expansion_mode", "aspect_ratio"],
   ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
@@ -479,95 +615,135 @@ const ROW_51ea5b = {
 } as const;
 
 /**
- * fal-ai/pixverse/v6/text-to-video.
+ * Shared by 2 endpoints with an identical surface: alibaba/happy-wan/prime/text-to-video,
+ * alibaba/happy-wan/text-to-video.
  *
- * The extras are typed from `FalAiPixverseV6TextToVideoInput`, so the value an editor
+ * The extras are typed from `AlibabaHappyWanPrimeTextToVideoInput`, so the value an editor
  * offers here and the value `fal.video` validates are one declaration.
  */
-const ROW_551084 = {
+const ROW_61a338 = {
   classes: ["aspectRatioEnum", "durationNumber", "resolutionEnum"],
-  keys: ["prompt", "aspect_ratio", "resolution", "duration", "negative_prompt", "style", "seed", "generate_audio_switch", "generate_multi_clip_switch", "thinking_type"],
-  ratios: ["16:9", "4:3", "1:1", "3:4", "9:16", "2:3", "3:2", "21:9"],
-  resolutions: ["720p", "1080p"],
-  resolutionWire: { "1080p": "1080p", "720p": "720p" },
+  keys: ["prompt", "resolution", "aspect_ratio", "duration", "audio", "enable_safety_checker"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  resolutions: ["480p", "720p", "1080p"],
+  resolutionWire: { "1080p": "1080p", "480p": "480p", "720p": "720p" },
   roles: [],
-  bounds: { duration: { min: 1, max: 15 } },
+  bounds: { duration: { min: 2, max: 45 } },
   extras: {
-    style: EXTRA as FalAiPixverseV6TextToVideoInput["style"],
-    generate_audio_switch: EXTRA as FalAiPixverseV6TextToVideoInput["generate_audio_switch"],
-    generate_multi_clip_switch: EXTRA as FalAiPixverseV6TextToVideoInput["generate_multi_clip_switch"],
-    thinking_type: EXTRA as FalAiPixverseV6TextToVideoInput["thinking_type"],
+    audio: EXTRA as AlibabaHappyWanPrimeTextToVideoInput["audio"],
+    enable_safety_checker: EXTRA as AlibabaHappyWanPrimeTextToVideoInput["enable_safety_checker"],
   },
 } as const;
 
 /**
- * fal-ai/wan/v2.7/image-to-video.
+ * Shared by 2 endpoints with an identical surface: alibaba/happy-wan/image-to-video,
+ * alibaba/happy-wan/prime/image-to-video.
  *
- * The extras are typed from `FalAiWanV27ImageToVideoInput`, so the value an editor offers
- * here and the value `fal.video` validates are one declaration.
- */
-const ROW_56fcd2 = {
-  classes: ["durationNumber", "resolutionEnum"],
-  keys: ["prompt", "image_url", "end_image_url", "video_url", "audio_url", "resolution", "duration", "negative_prompt", "enable_prompt_expansion", "seed", "enable_safety_checker"],
-  durations: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": 10, "11": 11, "12": 12, "13": 13, "14": 14, "15": 15, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9 },
-  resolutions: ["720p", "1080p"],
-  resolutionWire: { "1080p": "1080p", "720p": "720p" },
-  roles: ["first", "last"],
-  roleWire: { first: "image_url", last: "end_image_url" },
-  videoWire: "video_url",
-  extras: {
-    audio_url: EXTRA as FalAiWanV27ImageToVideoInput["audio_url"],
-    enable_prompt_expansion: EXTRA as FalAiWanV27ImageToVideoInput["enable_prompt_expansion"],
-    enable_safety_checker: EXTRA as FalAiWanV27ImageToVideoInput["enable_safety_checker"],
-  },
-} as const;
-
-/**
- * fal-ai/veo3.1/reference-to-video.
- *
- * The extras are typed from `FalAiVeo31ReferenceToVideoInput`, so the value an editor
+ * The extras are typed from `AlibabaHappyWanImageToVideoInput`, so the value an editor
  * offers here and the value `fal.video` validates are one declaration.
  */
-const ROW_5bd50e = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "aspect_ratio", "duration", "resolution", "generate_audio", "auto_fix", "safety_tolerance", "image_urls"],
-  ratios: ["16:9", "9:16"],
-  tiers: ["4k"],
-  tierWire: { "4k": "4k" },
-  durations: [8],
-  durationWire: { "8": "8s" },
-  resolutions: ["720p", "1080p", "4k"],
-  resolutionWire: { "1080p": "1080p", "4k": "4k", "720p": "720p" },
-  roles: ["reference"],
-  roleWire: { reference: "image_urls" },
+const ROW_63021d = {
+  classes: ["aspectRatioEnum", "durationNumber", "resolutionEnum"],
+  keys: ["prompt", "start_image_url", "end_image_url", "resolution", "aspect_ratio", "duration", "audio", "enable_safety_checker"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  resolutions: ["480p", "720p", "1080p"],
+  resolutionWire: { "1080p": "1080p", "480p": "480p", "720p": "720p" },
+  roles: ["first", "last"],
+  roleWire: { first: "start_image_url", last: "end_image_url" },
+  bounds: { duration: { min: 2, max: 45 } },
   extras: {
-    generate_audio: EXTRA as FalAiVeo31ReferenceToVideoInput["generate_audio"],
-    auto_fix: EXTRA as FalAiVeo31ReferenceToVideoInput["auto_fix"],
-    safety_tolerance: EXTRA as FalAiVeo31ReferenceToVideoInput["safety_tolerance"],
+    audio: EXTRA as AlibabaHappyWanImageToVideoInput["audio"],
+    enable_safety_checker: EXTRA as AlibabaHappyWanImageToVideoInput["enable_safety_checker"],
   },
 } as const;
 
 /**
- * fal-ai/veo3.1/extend-video.
+ * bytedance/seedance-2.0/fast/text-to-video.
  *
- * The extras are typed from `FalAiVeo31ExtendVideoInput`, so the value an editor offers
+ * The extras are typed from `BytedanceSeedance20FastTextToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_647945 = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "return_last_frame", "end_user_id"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: ["480p", "720p"],
+  resolutionWire: { "480p": "480p", "720p": "720p" },
+  roles: [],
+  extras: {
+    generate_audio: EXTRA as BytedanceSeedance20FastTextToVideoInput["generate_audio"],
+    bitrate_mode: EXTRA as BytedanceSeedance20FastTextToVideoInput["bitrate_mode"],
+    codec: EXTRA as BytedanceSeedance20FastTextToVideoInput["codec"],
+    return_last_frame: EXTRA as BytedanceSeedance20FastTextToVideoInput["return_last_frame"],
+    end_user_id: EXTRA as BytedanceSeedance20FastTextToVideoInput["end_user_id"],
+  },
+} as const;
+
+/**
+ * Shared by 2 endpoints with an identical surface: alibaba/happy-wan/edit-video,
+ * alibaba/happy-wan/prime/edit-video.
+ *
+ * The extras are typed from `AlibabaHappyWanEditVideoInput`, so the value an editor offers
  * here and the value `fal.video` validates are one declaration.
  */
-const ROW_6582a4 = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "aspect_ratio", "duration", "negative_prompt", "resolution", "generate_audio", "seed", "auto_fix", "safety_tolerance", "video_url"],
-  ratios: ["16:9", "9:16"],
-  durations: [7],
-  durationWire: { "7": "7s" },
-  resolutions: ["720p"],
-  resolutionWire: { "720p": "720p" },
-  roles: [],
+const ROW_6f9ecf = {
+  classes: ["resolutionEnum"],
+  keys: ["prompt", "video_url", "reference_image_urls", "reference_video_urls", "reference_audio_urls", "resolution", "audio", "enable_safety_checker"],
+  resolutions: ["480p", "720p", "1080p"],
+  resolutionWire: { "1080p": "1080p", "480p": "480p", "720p": "720p" },
+  roles: ["reference"],
+  roleWire: { reference: "reference_image_urls" },
   videoWire: "video_url",
   extras: {
-    generate_audio: EXTRA as FalAiVeo31ExtendVideoInput["generate_audio"],
-    auto_fix: EXTRA as FalAiVeo31ExtendVideoInput["auto_fix"],
-    safety_tolerance: EXTRA as FalAiVeo31ExtendVideoInput["safety_tolerance"],
+    reference_video_urls: EXTRA as AlibabaHappyWanEditVideoInput["reference_video_urls"],
+    reference_audio_urls: EXTRA as AlibabaHappyWanEditVideoInput["reference_audio_urls"],
+    audio: EXTRA as AlibabaHappyWanEditVideoInput["audio"],
+    enable_safety_checker: EXTRA as AlibabaHappyWanEditVideoInput["enable_safety_checker"],
+  },
+} as const;
+
+/**
+ * fal-ai/kling-video/v2.6/pro/text-to-video.
+ *
+ * The extras are typed from `FalAiKlingVideoV26ProTextToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_880616 = {
+  classes: ["aspectRatioEnum", "durationStringEnum"],
+  keys: ["prompt", "duration", "aspect_ratio", "negative_prompt", "cfg_scale", "generate_audio"],
+  ratios: ["16:9", "9:16", "1:1"],
+  durations: [5, 10],
+  durationWire: { "10": "10", "5": "5" },
+  resolutions: [],
+  roles: [],
+  extras: {
+    cfg_scale: EXTRA as FalAiKlingVideoV26ProTextToVideoInput["cfg_scale"],
+    generate_audio: EXTRA as FalAiKlingVideoV26ProTextToVideoInput["generate_audio"],
+  },
+} as const;
+
+/**
+ * Shared by 2 endpoints with an identical surface:
+ * fal-ai/kling-video/v3/pro/text-to-video, fal-ai/kling-video/v3/standard/text-to-video.
+ *
+ * The extras are typed from `FalAiKlingVideoV3ProTextToVideoInput`, so the value an editor
+ * offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_961bdf = {
+  classes: ["aspectRatioEnum", "durationStringEnum"],
+  keys: ["prompt", "duration", "multi_prompt", "generate_audio", "shot_type", "aspect_ratio", "negative_prompt", "cfg_scale"],
+  ratios: ["16:9", "9:16", "1:1"],
+  durations: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: [],
+  roles: [],
+  extras: {
+    multi_prompt: EXTRA as FalAiKlingVideoV3ProTextToVideoInput["multi_prompt"],
+    generate_audio: EXTRA as FalAiKlingVideoV3ProTextToVideoInput["generate_audio"],
+    shot_type: EXTRA as FalAiKlingVideoV3ProTextToVideoInput["shot_type"],
+    cfg_scale: EXTRA as FalAiKlingVideoV3ProTextToVideoInput["cfg_scale"],
   },
 } as const;
 
@@ -578,7 +754,7 @@ const ROW_6582a4 = {
  * The extras are typed from `BytedanceSeedance25ReferenceToVideoInput`, so the value an
  * editor offers here and the value `fal.video` validates are one declaration.
  */
-const ROW_70eb6e = {
+const ROW_9a93e1 = {
   classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
   keys: ["prompt", "task", "image_urls", "video_urls", "audio_urls", "resolution", "draft", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "output_format", "return_last_frame", "seed", "end_user_id"],
   ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
@@ -605,205 +781,22 @@ const ROW_70eb6e = {
 } as const;
 
 /**
- * fal-ai/lightx/relight.
+ * fal-ai/kling-video/v3/pro/motion-control.
  *
- * The extras are typed from `FalAiLightxRelightInput`, so the value an editor offers here
- * and the value `fal.video` validates are one declaration.
+ * The extras are typed from `FalAiKlingVideoV3ProMotionControlInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
  */
-const ROW_7ba555 = {
+const ROW_a97b1f = {
   classes: ["fixedGeometry"],
-  keys: ["video_url", "prompt", "seed", "relit_cond_type", "relight_parameters", "relit_cond_img_url", "ref_id"],
+  keys: ["prompt", "image_url", "video_url", "keep_original_sound", "character_orientation", "elements"],
   resolutions: [],
-  roles: [],
+  roles: ["first"],
+  roleWire: { first: "image_url" },
   videoWire: "video_url",
   extras: {
-    relit_cond_type: EXTRA as FalAiLightxRelightInput["relit_cond_type"],
-    relight_parameters: EXTRA as FalAiLightxRelightInput["relight_parameters"],
-    relit_cond_img_url: EXTRA as FalAiLightxRelightInput["relit_cond_img_url"],
-    ref_id: EXTRA as FalAiLightxRelightInput["ref_id"],
-  },
-} as const;
-
-/**
- * bytedance/seedance-2.0/mini/reference-to-video.
- *
- * The extras are typed from `BytedanceSeedance20MiniReferenceToVideoInput`, so the value
- * an editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_7c3634 = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "image_urls", "video_urls", "audio_urls", "resolution", "duration", "aspect_ratio", "generate_audio", "codec", "return_last_frame", "end_user_id"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: ["480p", "720p"],
-  resolutionWire: { "480p": "480p", "720p": "720p" },
-  roles: ["reference"],
-  roleWire: { reference: "image_urls" },
-  videoWire: "video_urls",
-  extras: {
-    audio_urls: EXTRA as BytedanceSeedance20MiniReferenceToVideoInput["audio_urls"],
-    generate_audio: EXTRA as BytedanceSeedance20MiniReferenceToVideoInput["generate_audio"],
-    codec: EXTRA as BytedanceSeedance20MiniReferenceToVideoInput["codec"],
-    return_last_frame: EXTRA as BytedanceSeedance20MiniReferenceToVideoInput["return_last_frame"],
-    end_user_id: EXTRA as BytedanceSeedance20MiniReferenceToVideoInput["end_user_id"],
-  },
-} as const;
-
-/**
- * bytedance/seedance-2.0/text-to-video.
- *
- * The extras are typed from `BytedanceSeedance20TextToVideoInput`, so the value an editor
- * offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_8216e2 = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "end_user_id"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  tiers: ["4k"],
-  tierWire: { "4k": "4k" },
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: ["480p", "720p", "1080p", "4k"],
-  resolutionWire: { "1080p": "1080p", "480p": "480p", "4k": "4k", "720p": "720p" },
-  roles: [],
-  extras: {
-    generate_audio: EXTRA as BytedanceSeedance20TextToVideoInput["generate_audio"],
-    bitrate_mode: EXTRA as BytedanceSeedance20TextToVideoInput["bitrate_mode"],
-    end_user_id: EXTRA as BytedanceSeedance20TextToVideoInput["end_user_id"],
-  },
-} as const;
-
-/**
- * bytedance/seedance-2.0/fast/text-to-video.
- *
- * The extras are typed from `BytedanceSeedance20FastTextToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_86e513 = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "return_last_frame", "end_user_id"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: ["480p", "720p"],
-  resolutionWire: { "480p": "480p", "720p": "720p" },
-  roles: [],
-  extras: {
-    generate_audio: EXTRA as BytedanceSeedance20FastTextToVideoInput["generate_audio"],
-    bitrate_mode: EXTRA as BytedanceSeedance20FastTextToVideoInput["bitrate_mode"],
-    codec: EXTRA as BytedanceSeedance20FastTextToVideoInput["codec"],
-    return_last_frame: EXTRA as BytedanceSeedance20FastTextToVideoInput["return_last_frame"],
-    end_user_id: EXTRA as BytedanceSeedance20FastTextToVideoInput["end_user_id"],
-  },
-} as const;
-
-/**
- * Shared by 2 endpoints with an identical surface: bytedance/seedance-2.5/text-to-video,
- * bytedance/seedance-2.5/us/text-to-video.
- *
- * The extras are typed from `BytedanceSeedance25TextToVideoInput`, so the value an editor
- * offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_8705c0 = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "resolution", "draft", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "output_format", "return_last_frame", "end_user_id"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  tiers: ["4k"],
-  tierWire: { "4k": "4k" },
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "16": "16", "17": "17", "18": "18", "19": "19", "20": "20", "21": "21", "22": "22", "23": "23", "24": "24", "25": "25", "26": "26", "27": "27", "28": "28", "29": "29", "30": "30", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: ["480p", "720p", "1080p", "4k"],
-  resolutionWire: { "1080p": "1080p", "480p": "480p", "4k": "4k", "720p": "720p" },
-  roles: [],
-  extras: {
-    draft: EXTRA as BytedanceSeedance25TextToVideoInput["draft"],
-    generate_audio: EXTRA as BytedanceSeedance25TextToVideoInput["generate_audio"],
-    bitrate_mode: EXTRA as BytedanceSeedance25TextToVideoInput["bitrate_mode"],
-    codec: EXTRA as BytedanceSeedance25TextToVideoInput["codec"],
-    output_format: EXTRA as BytedanceSeedance25TextToVideoInput["output_format"],
-    return_last_frame: EXTRA as BytedanceSeedance25TextToVideoInput["return_last_frame"],
-    end_user_id: EXTRA as BytedanceSeedance25TextToVideoInput["end_user_id"],
-  },
-} as const;
-
-/**
- * bytedance/seedance-2.0/us/reference-to-video.
- *
- * The extras are typed from `BytedanceSeedance20UsReferenceToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_8ea52b = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "image_urls", "video_urls", "audio_urls", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "return_last_frame", "end_user_id"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  tiers: ["4k"],
-  tierWire: { "4k": "4k" },
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: ["480p", "720p", "1080p", "4k"],
-  resolutionWire: { "1080p": "1080p", "480p": "480p", "4k": "4k", "720p": "720p" },
-  roles: ["reference"],
-  roleWire: { reference: "image_urls" },
-  videoWire: "video_urls",
-  extras: {
-    audio_urls: EXTRA as BytedanceSeedance20UsReferenceToVideoInput["audio_urls"],
-    generate_audio: EXTRA as BytedanceSeedance20UsReferenceToVideoInput["generate_audio"],
-    bitrate_mode: EXTRA as BytedanceSeedance20UsReferenceToVideoInput["bitrate_mode"],
-    codec: EXTRA as BytedanceSeedance20UsReferenceToVideoInput["codec"],
-    return_last_frame: EXTRA as BytedanceSeedance20UsReferenceToVideoInput["return_last_frame"],
-    end_user_id: EXTRA as BytedanceSeedance20UsReferenceToVideoInput["end_user_id"],
-  },
-} as const;
-
-/**
- * bytedance/seedance-2.0/us/text-to-video.
- *
- * The extras are typed from `BytedanceSeedance20UsTextToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_91c224 = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "return_last_frame", "end_user_id"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  tiers: ["4k"],
-  tierWire: { "4k": "4k" },
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: ["480p", "720p", "1080p", "4k"],
-  resolutionWire: { "1080p": "1080p", "480p": "480p", "4k": "4k", "720p": "720p" },
-  roles: [],
-  extras: {
-    generate_audio: EXTRA as BytedanceSeedance20UsTextToVideoInput["generate_audio"],
-    bitrate_mode: EXTRA as BytedanceSeedance20UsTextToVideoInput["bitrate_mode"],
-    codec: EXTRA as BytedanceSeedance20UsTextToVideoInput["codec"],
-    return_last_frame: EXTRA as BytedanceSeedance20UsTextToVideoInput["return_last_frame"],
-    end_user_id: EXTRA as BytedanceSeedance20UsTextToVideoInput["end_user_id"],
-  },
-} as const;
-
-/**
- * bytedance/seedance-2.0/fast/image-to-video.
- *
- * The extras are typed from `BytedanceSeedance20FastImageToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_92a376 = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "image_url", "end_image_url", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "return_last_frame", "end_user_id"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: ["480p", "720p"],
-  resolutionWire: { "480p": "480p", "720p": "720p" },
-  roles: ["first", "last"],
-  roleWire: { first: "image_url", last: "end_image_url" },
-  extras: {
-    generate_audio: EXTRA as BytedanceSeedance20FastImageToVideoInput["generate_audio"],
-    bitrate_mode: EXTRA as BytedanceSeedance20FastImageToVideoInput["bitrate_mode"],
-    codec: EXTRA as BytedanceSeedance20FastImageToVideoInput["codec"],
-    return_last_frame: EXTRA as BytedanceSeedance20FastImageToVideoInput["return_last_frame"],
-    end_user_id: EXTRA as BytedanceSeedance20FastImageToVideoInput["end_user_id"],
+    keep_original_sound: EXTRA as FalAiKlingVideoV3ProMotionControlInput["keep_original_sound"],
+    character_orientation: EXTRA as FalAiKlingVideoV3ProMotionControlInput["character_orientation"],
+    elements: EXTRA as FalAiKlingVideoV3ProMotionControlInput["elements"],
   },
 } as const;
 
@@ -813,7 +806,7 @@ const ROW_92a376 = {
  * The extras are typed from `BytedanceSeedance25FlashReferenceToVideoInput`, so the value
  * an editor offers here and the value `fal.video` validates are one declaration.
  */
-const ROW_a6e277 = {
+const ROW_b20e74 = {
   classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
   keys: ["prompt", "task", "image_urls", "video_urls", "audio_urls", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "output_format", "return_last_frame", "seed", "end_user_id"],
   ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
@@ -837,162 +830,25 @@ const ROW_a6e277 = {
 } as const;
 
 /**
- * fal-ai/kling-video/v2.6/pro/image-to-video.
+ * minimax/h3/image-to-video.
  *
- * The extras are typed from `FalAiKlingVideoV26ProImageToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
+ * The extras are typed from `MinimaxH3ImageToVideoInput`, so the value an editor offers
+ * here and the value `fal.video` validates are one declaration.
  */
-const ROW_a84ee7 = {
-  classes: ["durationStringEnum"],
-  keys: ["prompt", "start_image_url", "duration", "negative_prompt", "generate_audio", "voice_ids", "end_image_url"],
-  durations: [5, 10],
-  durationWire: { "10": "10", "5": "5" },
-  resolutions: [],
-  roles: ["first", "last"],
-  roleWire: { first: "start_image_url", last: "end_image_url" },
-  extras: {
-    generate_audio: EXTRA as FalAiKlingVideoV26ProImageToVideoInput["generate_audio"],
-    voice_ids: EXTRA as FalAiKlingVideoV26ProImageToVideoInput["voice_ids"],
-  },
-} as const;
-
-/**
- * bytedance/seedance-2.0/us/image-to-video.
- *
- * The extras are typed from `BytedanceSeedance20UsImageToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_a8824d = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "image_url", "end_image_url", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "return_last_frame", "end_user_id"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  tiers: ["4k"],
-  tierWire: { "4k": "4k" },
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: ["480p", "720p", "1080p", "4k"],
-  resolutionWire: { "1080p": "1080p", "480p": "480p", "4k": "4k", "720p": "720p" },
+const ROW_b3068d = {
+  classes: ["durationNumber", "resolutionEnum"],
+  keys: ["prompt", "duration", "resolution", "seed", "enable_safety_checker", "sync_mode", "prompt_expansion_mode", "image_url", "end_image_url"],
+  tiers: ["2k", "4k"],
+  tierWire: { "2k": "2K", "4k": "4K" },
+  resolutions: ["480p", "4k"],
+  resolutionWire: { "480p": "480P", "4k": "4K" },
   roles: ["first", "last"],
   roleWire: { first: "image_url", last: "end_image_url" },
+  bounds: { duration: { min: 5, max: 15 } },
   extras: {
-    generate_audio: EXTRA as BytedanceSeedance20UsImageToVideoInput["generate_audio"],
-    bitrate_mode: EXTRA as BytedanceSeedance20UsImageToVideoInput["bitrate_mode"],
-    codec: EXTRA as BytedanceSeedance20UsImageToVideoInput["codec"],
-    return_last_frame: EXTRA as BytedanceSeedance20UsImageToVideoInput["return_last_frame"],
-    end_user_id: EXTRA as BytedanceSeedance20UsImageToVideoInput["end_user_id"],
-  },
-} as const;
-
-/**
- * fal-ai/kling-video/o1/video-to-video/edit.
- *
- * The extras are typed from `FalAiKlingVideoO1VideoToVideoEditInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_a8d7a5 = {
-  classes: ["fixedGeometry"],
-  keys: ["prompt", "video_url", "keep_audio", "image_urls", "elements"],
-  resolutions: [],
-  roles: ["reference"],
-  roleWire: { reference: "image_urls" },
-  videoWire: "video_url",
-  extras: {
-    keep_audio: EXTRA as FalAiKlingVideoO1VideoToVideoEditInput["keep_audio"],
-    elements: EXTRA as FalAiKlingVideoO1VideoToVideoEditInput["elements"],
-  },
-} as const;
-
-/**
- * bytedance/seedance-2.0/mini/image-to-video.
- *
- * The extras are typed from `BytedanceSeedance20MiniImageToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_a92bc8 = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "image_url", "end_image_url", "resolution", "duration", "aspect_ratio", "generate_audio", "codec", "return_last_frame", "end_user_id"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: ["480p", "720p"],
-  resolutionWire: { "480p": "480p", "720p": "720p" },
-  roles: ["first", "last"],
-  roleWire: { first: "image_url", last: "end_image_url" },
-  extras: {
-    generate_audio: EXTRA as BytedanceSeedance20MiniImageToVideoInput["generate_audio"],
-    codec: EXTRA as BytedanceSeedance20MiniImageToVideoInput["codec"],
-    return_last_frame: EXTRA as BytedanceSeedance20MiniImageToVideoInput["return_last_frame"],
-    end_user_id: EXTRA as BytedanceSeedance20MiniImageToVideoInput["end_user_id"],
-  },
-} as const;
-
-/**
- * fal-ai/kling-video/o3/pro/video-to-video/edit.
- *
- * The extras are typed from `FalAiKlingVideoO3ProVideoToVideoEditInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_acd737 = {
-  classes: ["fixedGeometry"],
-  keys: ["prompt", "video_url", "image_urls", "keep_audio", "elements", "shot_type"],
-  resolutions: [],
-  roles: ["reference"],
-  roleWire: { reference: "image_urls" },
-  videoWire: "video_url",
-  extras: {
-    keep_audio: EXTRA as FalAiKlingVideoO3ProVideoToVideoEditInput["keep_audio"],
-    elements: EXTRA as FalAiKlingVideoO3ProVideoToVideoEditInput["elements"],
-    shot_type: EXTRA as FalAiKlingVideoO3ProVideoToVideoEditInput["shot_type"],
-  },
-} as const;
-
-/**
- * bytedance/seedance-2.5/flash/text-to-video.
- *
- * The extras are typed from `BytedanceSeedance25FlashTextToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_af72d9 = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "output_format", "return_last_frame", "end_user_id"],
-  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "16": "16", "17": "17", "18": "18", "19": "19", "20": "20", "21": "21", "22": "22", "23": "23", "24": "24", "25": "25", "26": "26", "27": "27", "28": "28", "29": "29", "30": "30", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: ["480p", "720p"],
-  resolutionWire: { "480p": "480p", "720p": "720p" },
-  roles: [],
-  extras: {
-    generate_audio: EXTRA as BytedanceSeedance25FlashTextToVideoInput["generate_audio"],
-    bitrate_mode: EXTRA as BytedanceSeedance25FlashTextToVideoInput["bitrate_mode"],
-    codec: EXTRA as BytedanceSeedance25FlashTextToVideoInput["codec"],
-    output_format: EXTRA as BytedanceSeedance25FlashTextToVideoInput["output_format"],
-    return_last_frame: EXTRA as BytedanceSeedance25FlashTextToVideoInput["return_last_frame"],
-    end_user_id: EXTRA as BytedanceSeedance25FlashTextToVideoInput["end_user_id"],
-  },
-} as const;
-
-/**
- * bytedance/seedance-2.5/flash/image-to-video.
- *
- * The extras are typed from `BytedanceSeedance25FlashImageToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_b1c3e6 = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "image_url", "end_image_url", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "output_format", "return_last_frame", "end_user_id"],
-  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
-  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "16": "16", "17": "17", "18": "18", "19": "19", "20": "20", "21": "21", "22": "22", "23": "23", "24": "24", "25": "25", "26": "26", "27": "27", "28": "28", "29": "29", "30": "30", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
-  resolutions: ["480p", "720p"],
-  resolutionWire: { "480p": "480p", "720p": "720p" },
-  roles: ["first", "last"],
-  roleWire: { first: "image_url", last: "end_image_url" },
-  extras: {
-    generate_audio: EXTRA as BytedanceSeedance25FlashImageToVideoInput["generate_audio"],
-    bitrate_mode: EXTRA as BytedanceSeedance25FlashImageToVideoInput["bitrate_mode"],
-    codec: EXTRA as BytedanceSeedance25FlashImageToVideoInput["codec"],
-    output_format: EXTRA as BytedanceSeedance25FlashImageToVideoInput["output_format"],
-    return_last_frame: EXTRA as BytedanceSeedance25FlashImageToVideoInput["return_last_frame"],
-    end_user_id: EXTRA as BytedanceSeedance25FlashImageToVideoInput["end_user_id"],
+    enable_safety_checker: EXTRA as MinimaxH3ImageToVideoInput["enable_safety_checker"],
+    sync_mode: EXTRA as MinimaxH3ImageToVideoInput["sync_mode"],
+    prompt_expansion_mode: EXTRA as MinimaxH3ImageToVideoInput["prompt_expansion_mode"],
   },
 } as const;
 
@@ -1020,12 +876,219 @@ const ROW_b944e0 = {
 } as const;
 
 /**
+ * fal-ai/wan/v2.7/text-to-video.
+ *
+ * The extras are typed from `FalAiWanV27TextToVideoInput`, so the value an editor offers
+ * here and the value `fal.video` validates are one declaration.
+ */
+const ROW_bb1ad9 = {
+  classes: ["aspectRatioEnum", "durationNumber", "resolutionEnum"],
+  keys: ["prompt", "audio_url", "aspect_ratio", "resolution", "duration", "negative_prompt", "enable_prompt_expansion", "seed", "enable_safety_checker"],
+  ratios: ["16:9", "9:16", "1:1", "4:3", "3:4"],
+  durations: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": 10, "11": 11, "12": 12, "13": 13, "14": 14, "15": 15, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9 },
+  resolutions: ["720p", "1080p"],
+  resolutionWire: { "1080p": "1080p", "720p": "720p" },
+  roles: [],
+  extras: {
+    audio_url: EXTRA as FalAiWanV27TextToVideoInput["audio_url"],
+    enable_prompt_expansion: EXTRA as FalAiWanV27TextToVideoInput["enable_prompt_expansion"],
+    enable_safety_checker: EXTRA as FalAiWanV27TextToVideoInput["enable_safety_checker"],
+  },
+} as const;
+
+/**
+ * bytedance/seedance-2.0/mini/text-to-video.
+ *
+ * The extras are typed from `BytedanceSeedance20MiniTextToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_bccb40 = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "resolution", "duration", "aspect_ratio", "generate_audio", "codec", "return_last_frame", "end_user_id"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: ["480p", "720p"],
+  resolutionWire: { "480p": "480p", "720p": "720p" },
+  roles: [],
+  extras: {
+    generate_audio: EXTRA as BytedanceSeedance20MiniTextToVideoInput["generate_audio"],
+    codec: EXTRA as BytedanceSeedance20MiniTextToVideoInput["codec"],
+    return_last_frame: EXTRA as BytedanceSeedance20MiniTextToVideoInput["return_last_frame"],
+    end_user_id: EXTRA as BytedanceSeedance20MiniTextToVideoInput["end_user_id"],
+  },
+} as const;
+
+/**
+ * bytedance/seedance-2.0/mini/reference-to-video.
+ *
+ * The extras are typed from `BytedanceSeedance20MiniReferenceToVideoInput`, so the value
+ * an editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_c20a69 = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "image_urls", "video_urls", "audio_urls", "resolution", "duration", "aspect_ratio", "generate_audio", "codec", "return_last_frame", "end_user_id"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: ["480p", "720p"],
+  resolutionWire: { "480p": "480p", "720p": "720p" },
+  roles: ["reference"],
+  roleWire: { reference: "image_urls" },
+  videoWire: "video_urls",
+  extras: {
+    audio_urls: EXTRA as BytedanceSeedance20MiniReferenceToVideoInput["audio_urls"],
+    generate_audio: EXTRA as BytedanceSeedance20MiniReferenceToVideoInput["generate_audio"],
+    codec: EXTRA as BytedanceSeedance20MiniReferenceToVideoInput["codec"],
+    return_last_frame: EXTRA as BytedanceSeedance20MiniReferenceToVideoInput["return_last_frame"],
+    end_user_id: EXTRA as BytedanceSeedance20MiniReferenceToVideoInput["end_user_id"],
+  },
+} as const;
+
+/**
+ * fal-ai/kling-video/o3/pro/video-to-video/edit.
+ *
+ * The extras are typed from `FalAiKlingVideoO3ProVideoToVideoEditInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_c2c89f = {
+  classes: ["fixedGeometry"],
+  keys: ["prompt", "video_url", "image_urls", "keep_audio", "elements", "shot_type"],
+  resolutions: [],
+  roles: ["reference"],
+  roleWire: { reference: "image_urls" },
+  videoWire: "video_url",
+  extras: {
+    keep_audio: EXTRA as FalAiKlingVideoO3ProVideoToVideoEditInput["keep_audio"],
+    elements: EXTRA as FalAiKlingVideoO3ProVideoToVideoEditInput["elements"],
+    shot_type: EXTRA as FalAiKlingVideoO3ProVideoToVideoEditInput["shot_type"],
+  },
+} as const;
+
+/**
+ * Shared by 2 endpoints with an identical surface: alibaba/happy-wan/extend-video,
+ * alibaba/happy-wan/prime/extend-video.
+ *
+ * The extras are typed from `AlibabaHappyWanExtendVideoInput`, so the value an editor
+ * offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_c3a4bc = {
+  classes: ["durationNumber", "resolutionEnum"],
+  keys: ["prompt", "video_url", "reference_image_urls", "reference_video_urls", "reference_audio_urls", "resolution", "duration", "audio", "enable_safety_checker"],
+  resolutions: ["480p", "720p", "1080p"],
+  resolutionWire: { "1080p": "1080p", "480p": "480p", "720p": "720p" },
+  roles: ["reference"],
+  roleWire: { reference: "reference_image_urls" },
+  videoWire: "video_url",
+  bounds: { duration: { min: 2, max: 45 } },
+  extras: {
+    reference_video_urls: EXTRA as AlibabaHappyWanExtendVideoInput["reference_video_urls"],
+    reference_audio_urls: EXTRA as AlibabaHappyWanExtendVideoInput["reference_audio_urls"],
+    audio: EXTRA as AlibabaHappyWanExtendVideoInput["audio"],
+    enable_safety_checker: EXTRA as AlibabaHappyWanExtendVideoInput["enable_safety_checker"],
+  },
+} as const;
+
+/**
+ * bytedance/seedance-2.0/text-to-video.
+ *
+ * The extras are typed from `BytedanceSeedance20TextToVideoInput`, so the value an editor
+ * offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_c40c2f = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "end_user_id"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  tiers: ["4k"],
+  tierWire: { "4k": "4k" },
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: ["480p", "720p", "1080p", "4k"],
+  resolutionWire: { "1080p": "1080p", "480p": "480p", "4k": "4k", "720p": "720p" },
+  roles: [],
+  extras: {
+    generate_audio: EXTRA as BytedanceSeedance20TextToVideoInput["generate_audio"],
+    bitrate_mode: EXTRA as BytedanceSeedance20TextToVideoInput["bitrate_mode"],
+    end_user_id: EXTRA as BytedanceSeedance20TextToVideoInput["end_user_id"],
+  },
+} as const;
+
+/**
+ * Shared by 2 endpoints with an identical surface:
+ * fal-ai/kling-video/v3/pro/image-to-video, fal-ai/kling-video/v3/standard/image-to-video.
+ *
+ * The extras are typed from `FalAiKlingVideoV3ProImageToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_c667b3 = {
+  classes: ["durationStringEnum"],
+  keys: ["prompt", "multi_prompt", "start_image_url", "duration", "generate_audio", "end_image_url", "elements", "shot_type", "negative_prompt", "cfg_scale"],
+  durations: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: [],
+  roles: ["first", "last"],
+  roleWire: { first: "start_image_url", last: "end_image_url" },
+  extras: {
+    multi_prompt: EXTRA as FalAiKlingVideoV3ProImageToVideoInput["multi_prompt"],
+    generate_audio: EXTRA as FalAiKlingVideoV3ProImageToVideoInput["generate_audio"],
+    elements: EXTRA as FalAiKlingVideoV3ProImageToVideoInput["elements"],
+    shot_type: EXTRA as FalAiKlingVideoV3ProImageToVideoInput["shot_type"],
+    cfg_scale: EXTRA as FalAiKlingVideoV3ProImageToVideoInput["cfg_scale"],
+  },
+} as const;
+
+/**
+ * fal-ai/kling-video/o1/video-to-video/edit.
+ *
+ * The extras are typed from `FalAiKlingVideoO1VideoToVideoEditInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_cd45ba = {
+  classes: ["fixedGeometry"],
+  keys: ["prompt", "video_url", "keep_audio", "image_urls", "elements"],
+  resolutions: [],
+  roles: ["reference"],
+  roleWire: { reference: "image_urls" },
+  videoWire: "video_url",
+  extras: {
+    keep_audio: EXTRA as FalAiKlingVideoO1VideoToVideoEditInput["keep_audio"],
+    elements: EXTRA as FalAiKlingVideoO1VideoToVideoEditInput["elements"],
+  },
+} as const;
+
+/**
+ * bytedance/seedance-2.5/flash/image-to-video.
+ *
+ * The extras are typed from `BytedanceSeedance25FlashImageToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_cd7bf7 = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "image_url", "end_image_url", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "output_format", "return_last_frame", "end_user_id"],
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "16": "16", "17": "17", "18": "18", "19": "19", "20": "20", "21": "21", "22": "22", "23": "23", "24": "24", "25": "25", "26": "26", "27": "27", "28": "28", "29": "29", "30": "30", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: ["480p", "720p"],
+  resolutionWire: { "480p": "480p", "720p": "720p" },
+  roles: ["first", "last"],
+  roleWire: { first: "image_url", last: "end_image_url" },
+  extras: {
+    generate_audio: EXTRA as BytedanceSeedance25FlashImageToVideoInput["generate_audio"],
+    bitrate_mode: EXTRA as BytedanceSeedance25FlashImageToVideoInput["bitrate_mode"],
+    codec: EXTRA as BytedanceSeedance25FlashImageToVideoInput["codec"],
+    output_format: EXTRA as BytedanceSeedance25FlashImageToVideoInput["output_format"],
+    return_last_frame: EXTRA as BytedanceSeedance25FlashImageToVideoInput["return_last_frame"],
+    end_user_id: EXTRA as BytedanceSeedance25FlashImageToVideoInput["end_user_id"],
+  },
+} as const;
+
+/**
  * fal-ai/wan/v2.2-a14b/image-to-video.
  *
  * The extras are typed from `FalAiWanV22A14bImageToVideoInput`, so the value an editor
  * offers here and the value `fal.video` validates are one declaration.
  */
-const ROW_ba5cc1 = {
+const ROW_d09406 = {
   classes: ["aspectRatioEnum", "resolutionEnum"],
   keys: ["image_url", "prompt", "num_frames", "frames_per_second", "negative_prompt", "seed", "resolution", "aspect_ratio", "num_inference_steps", "enable_safety_checker", "enable_output_safety_checker", "enable_prompt_expansion", "acceleration", "guidance_scale", "guidance_scale_2", "shift", "interpolator_model", "num_interpolated_frames", "adjust_fps_for_interpolation", "video_quality", "video_write_mode", "end_image_url"],
   ratios: ["16:9", "9:16", "1:1"],
@@ -1053,302 +1116,239 @@ const ROW_ba5cc1 = {
 } as const;
 
 /**
- * Shared by 2 endpoints with an identical surface:
- * alibaba/happy-wan/prime/reference-to-video, alibaba/happy-wan/reference-to-video.
+ * bytedance/seedance-2.0/image-to-video.
  *
- * The extras are typed from `AlibabaHappyWanPrimeReferenceToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
+ * The extras are typed from `BytedanceSeedance20ImageToVideoInput`, so the value an editor
+ * offers here and the value `fal.video` validates are one declaration.
  */
-const ROW_bfcbee = {
-  classes: ["aspectRatioEnum", "durationNumber", "resolutionEnum"],
-  keys: ["prompt", "reference_image_urls", "reference_video_urls", "reference_audio_urls", "resolution", "aspect_ratio", "duration", "audio", "enable_safety_checker"],
+const ROW_dceca4 = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "image_url", "end_image_url", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "end_user_id"],
   ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-  resolutions: ["480p", "720p", "1080p"],
-  resolutionWire: { "1080p": "1080p", "480p": "480p", "720p": "720p" },
-  roles: ["reference"],
-  roleWire: { reference: "reference_image_urls" },
-  videoWire: "reference_video_urls",
-  bounds: { duration: { min: 2, max: 45 } },
-  extras: {
-    reference_audio_urls: EXTRA as AlibabaHappyWanPrimeReferenceToVideoInput["reference_audio_urls"],
-    audio: EXTRA as AlibabaHappyWanPrimeReferenceToVideoInput["audio"],
-    enable_safety_checker: EXTRA as AlibabaHappyWanPrimeReferenceToVideoInput["enable_safety_checker"],
-  },
-} as const;
-
-/**
- * fal-ai/veo3.1/image-to-video.
- *
- * The extras are typed from `FalAiVeo31ImageToVideoInput`, so the value an editor offers
- * here and the value `fal.video` validates are one declaration.
- */
-const ROW_c3f3a3 = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "aspect_ratio", "duration", "negative_prompt", "resolution", "generate_audio", "seed", "auto_fix", "safety_tolerance", "image_url"],
-  ratios: ["16:9", "9:16"],
   tiers: ["4k"],
   tierWire: { "4k": "4k" },
-  durations: [4, 6, 8],
-  durationWire: { "4": "4s", "6": "6s", "8": "8s" },
-  resolutions: ["720p", "1080p", "4k"],
-  resolutionWire: { "1080p": "1080p", "4k": "4k", "720p": "720p" },
-  roles: ["first"],
-  roleWire: { first: "image_url" },
-  extras: {
-    generate_audio: EXTRA as FalAiVeo31ImageToVideoInput["generate_audio"],
-    auto_fix: EXTRA as FalAiVeo31ImageToVideoInput["auto_fix"],
-    safety_tolerance: EXTRA as FalAiVeo31ImageToVideoInput["safety_tolerance"],
-  },
-} as const;
-
-/**
- * lightricks/ltx-2.5/text-to-video/pro.
- *
- * The extras are typed from `LightricksLtx25TextToVideoProInput`, so the value an editor
- * offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_c9c544 = {
-  classes: ["aspectRatioEnum", "durationNumber", "resolutionEnum"],
-  keys: ["prompt", "duration", "resolution", "aspect_ratio", "fps", "generate_audio", "camera_motion"],
-  ratios: ["16:9", "9:16"],
-  durations: [6, 8, 10],
-  durationWire: { "10": 10, "6": 6, "8": 8 },
-  resolutions: ["720p", "1080p"],
-  resolutionWire: { "1080p": "1080p", "720p": "720p" },
-  roles: [],
-  extras: {
-    fps: EXTRA as LightricksLtx25TextToVideoProInput["fps"],
-    generate_audio: EXTRA as LightricksLtx25TextToVideoProInput["generate_audio"],
-    camera_motion: EXTRA as LightricksLtx25TextToVideoProInput["camera_motion"],
-  },
-} as const;
-
-/**
- * fal-ai/kling-video/v3/pro/motion-control.
- *
- * The extras are typed from `FalAiKlingVideoV3ProMotionControlInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_d0f391 = {
-  classes: ["fixedGeometry"],
-  keys: ["prompt", "image_url", "video_url", "keep_original_sound", "character_orientation", "elements"],
-  resolutions: [],
-  roles: ["first"],
-  roleWire: { first: "image_url" },
-  videoWire: "video_url",
-  extras: {
-    keep_original_sound: EXTRA as FalAiKlingVideoV3ProMotionControlInput["keep_original_sound"],
-    character_orientation: EXTRA as FalAiKlingVideoV3ProMotionControlInput["character_orientation"],
-    elements: EXTRA as FalAiKlingVideoV3ProMotionControlInput["elements"],
-  },
-} as const;
-
-/**
- * fal-ai/minimax/hailuo-2.3/pro/text-to-video.
- *
- * The extras are typed from `FalAiMinimaxHailuo23ProTextToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_d768f4 = {
-  classes: ["fixedGeometry"],
-  keys: ["prompt", "prompt_optimizer"],
-  resolutions: [],
-  roles: [],
-  extras: {
-    prompt_optimizer: EXTRA as FalAiMinimaxHailuo23ProTextToVideoInput["prompt_optimizer"],
-  },
-} as const;
-
-/**
- * minimax/h3/image-to-video.
- *
- * The extras are typed from `MinimaxH3ImageToVideoInput`, so the value an editor offers
- * here and the value `fal.video` validates are one declaration.
- */
-const ROW_d8d8ea = {
-  classes: ["durationNumber", "resolutionEnum"],
-  keys: ["prompt", "duration", "resolution", "seed", "enable_safety_checker", "sync_mode", "prompt_expansion_mode", "image_url", "end_image_url"],
-  tiers: ["2k", "4k"],
-  tierWire: { "2k": "2K", "4k": "4K" },
-  resolutions: ["480p", "4k"],
-  resolutionWire: { "480p": "480P", "4k": "4K" },
-  roles: ["first", "last"],
-  roleWire: { first: "image_url", last: "end_image_url" },
-  bounds: { duration: { min: 5, max: 15 } },
-  extras: {
-    enable_safety_checker: EXTRA as MinimaxH3ImageToVideoInput["enable_safety_checker"],
-    sync_mode: EXTRA as MinimaxH3ImageToVideoInput["sync_mode"],
-    prompt_expansion_mode: EXTRA as MinimaxH3ImageToVideoInput["prompt_expansion_mode"],
-  },
-} as const;
-
-/**
- * fal-ai/veo3.1/first-last-frame-to-video.
- *
- * The extras are typed from `FalAiVeo31FirstLastFrameToVideoInput`, so the value an editor
- * offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_e450e5 = {
-  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
-  keys: ["prompt", "aspect_ratio", "duration", "negative_prompt", "resolution", "generate_audio", "seed", "auto_fix", "safety_tolerance", "first_frame_url", "last_frame_url"],
-  ratios: ["16:9", "9:16"],
-  tiers: ["4k"],
-  tierWire: { "4k": "4k" },
-  durations: [4, 6, 8],
-  durationWire: { "4": "4s", "6": "6s", "8": "8s" },
-  resolutions: ["720p", "1080p", "4k"],
-  resolutionWire: { "1080p": "1080p", "4k": "4k", "720p": "720p" },
-  roles: ["first", "last"],
-  roleWire: { first: "first_frame_url", last: "last_frame_url" },
-  extras: {
-    generate_audio: EXTRA as FalAiVeo31FirstLastFrameToVideoInput["generate_audio"],
-    auto_fix: EXTRA as FalAiVeo31FirstLastFrameToVideoInput["auto_fix"],
-    safety_tolerance: EXTRA as FalAiVeo31FirstLastFrameToVideoInput["safety_tolerance"],
-  },
-} as const;
-
-/**
- * Shared by 2 endpoints with an identical surface: alibaba/happy-wan/extend-video,
- * alibaba/happy-wan/prime/extend-video.
- *
- * The extras are typed from `AlibabaHappyWanExtendVideoInput`, so the value an editor
- * offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_e55476 = {
-  classes: ["durationNumber", "resolutionEnum"],
-  keys: ["prompt", "video_url", "reference_image_urls", "reference_video_urls", "reference_audio_urls", "resolution", "duration", "audio", "enable_safety_checker"],
-  resolutions: ["480p", "720p", "1080p"],
-  resolutionWire: { "1080p": "1080p", "480p": "480p", "720p": "720p" },
-  roles: ["reference"],
-  roleWire: { reference: "reference_image_urls" },
-  videoWire: "video_url",
-  bounds: { duration: { min: 2, max: 45 } },
-  extras: {
-    reference_video_urls: EXTRA as AlibabaHappyWanExtendVideoInput["reference_video_urls"],
-    reference_audio_urls: EXTRA as AlibabaHappyWanExtendVideoInput["reference_audio_urls"],
-    audio: EXTRA as AlibabaHappyWanExtendVideoInput["audio"],
-    enable_safety_checker: EXTRA as AlibabaHappyWanExtendVideoInput["enable_safety_checker"],
-  },
-} as const;
-
-/**
- * fal-ai/wan/v2.7/text-to-video.
- *
- * The extras are typed from `FalAiWanV27TextToVideoInput`, so the value an editor offers
- * here and the value `fal.video` validates are one declaration.
- */
-const ROW_eb0baf = {
-  classes: ["aspectRatioEnum", "durationNumber", "resolutionEnum"],
-  keys: ["prompt", "audio_url", "aspect_ratio", "resolution", "duration", "negative_prompt", "enable_prompt_expansion", "seed", "enable_safety_checker"],
-  ratios: ["16:9", "9:16", "1:1", "4:3", "3:4"],
-  durations: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  durationWire: { "10": 10, "11": 11, "12": 12, "13": 13, "14": 14, "15": 15, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9 },
-  resolutions: ["720p", "1080p"],
-  resolutionWire: { "1080p": "1080p", "720p": "720p" },
-  roles: [],
-  extras: {
-    audio_url: EXTRA as FalAiWanV27TextToVideoInput["audio_url"],
-    enable_prompt_expansion: EXTRA as FalAiWanV27TextToVideoInput["enable_prompt_expansion"],
-    enable_safety_checker: EXTRA as FalAiWanV27TextToVideoInput["enable_safety_checker"],
-  },
-} as const;
-
-/**
- * fal-ai/minimax/hailuo-02/pro/image-to-video.
- *
- * The extras are typed from `FalAiMinimaxHailuo02ProImageToVideoInput`, so the value an
- * editor offers here and the value `fal.video` validates are one declaration.
- */
-const ROW_f025ff = {
-  classes: ["fixedGeometry"],
-  keys: ["prompt", "image_url", "prompt_optimizer", "end_image_url"],
-  resolutions: [],
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: ["480p", "720p", "1080p", "4k"],
+  resolutionWire: { "1080p": "1080p", "480p": "480p", "4k": "4k", "720p": "720p" },
   roles: ["first", "last"],
   roleWire: { first: "image_url", last: "end_image_url" },
   extras: {
-    prompt_optimizer: EXTRA as FalAiMinimaxHailuo02ProImageToVideoInput["prompt_optimizer"],
+    generate_audio: EXTRA as BytedanceSeedance20ImageToVideoInput["generate_audio"],
+    bitrate_mode: EXTRA as BytedanceSeedance20ImageToVideoInput["bitrate_mode"],
+    end_user_id: EXTRA as BytedanceSeedance20ImageToVideoInput["end_user_id"],
   },
 } as const;
 
 /**
- * fal-ai/kling-video/v2.5-turbo/pro/image-to-video.
+ * fal-ai/veo3.1/extend-video.
  *
- * The extras are typed from `FalAiKlingVideoV25TurboProImageToVideoInput`, so the value an
+ * The extras are typed from `FalAiVeo31ExtendVideoInput`, so the value an editor offers
+ * here and the value `fal.video` validates are one declaration.
+ */
+const ROW_de51ea = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "aspect_ratio", "duration", "negative_prompt", "resolution", "generate_audio", "seed", "auto_fix", "safety_tolerance", "video_url"],
+  ratios: ["16:9", "9:16"],
+  durations: [7],
+  durationWire: { "7": "7s" },
+  resolutions: ["720p"],
+  resolutionWire: { "720p": "720p" },
+  roles: [],
+  videoWire: "video_url",
+  extras: {
+    generate_audio: EXTRA as FalAiVeo31ExtendVideoInput["generate_audio"],
+    auto_fix: EXTRA as FalAiVeo31ExtendVideoInput["auto_fix"],
+    safety_tolerance: EXTRA as FalAiVeo31ExtendVideoInput["safety_tolerance"],
+  },
+} as const;
+
+/**
+ * bytedance/seedance-2.5/flash/text-to-video.
+ *
+ * The extras are typed from `BytedanceSeedance25FlashTextToVideoInput`, so the value an
  * editor offers here and the value `fal.video` validates are one declaration.
  */
-const ROW_f7ec6b = {
+const ROW_e5c1fa = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "output_format", "return_last_frame", "end_user_id"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "16": "16", "17": "17", "18": "18", "19": "19", "20": "20", "21": "21", "22": "22", "23": "23", "24": "24", "25": "25", "26": "26", "27": "27", "28": "28", "29": "29", "30": "30", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: ["480p", "720p"],
+  resolutionWire: { "480p": "480p", "720p": "720p" },
+  roles: [],
+  extras: {
+    generate_audio: EXTRA as BytedanceSeedance25FlashTextToVideoInput["generate_audio"],
+    bitrate_mode: EXTRA as BytedanceSeedance25FlashTextToVideoInput["bitrate_mode"],
+    codec: EXTRA as BytedanceSeedance25FlashTextToVideoInput["codec"],
+    output_format: EXTRA as BytedanceSeedance25FlashTextToVideoInput["output_format"],
+    return_last_frame: EXTRA as BytedanceSeedance25FlashTextToVideoInput["return_last_frame"],
+    end_user_id: EXTRA as BytedanceSeedance25FlashTextToVideoInput["end_user_id"],
+  },
+} as const;
+
+/**
+ * fal-ai/kling-video/v2.6/pro/image-to-video.
+ *
+ * The extras are typed from `FalAiKlingVideoV26ProImageToVideoInput`, so the value an
+ * editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_e82187 = {
   classes: ["durationStringEnum"],
-  keys: ["prompt", "image_url", "duration", "negative_prompt", "cfg_scale", "tail_image_url"],
+  keys: ["prompt", "start_image_url", "duration", "negative_prompt", "generate_audio", "voice_ids", "end_image_url"],
   durations: [5, 10],
   durationWire: { "10": "10", "5": "5" },
   resolutions: [],
   roles: ["first", "last"],
-  roleWire: { first: "image_url", last: "tail_image_url" },
+  roleWire: { first: "start_image_url", last: "end_image_url" },
   extras: {
-    cfg_scale: EXTRA as FalAiKlingVideoV25TurboProImageToVideoInput["cfg_scale"],
+    generate_audio: EXTRA as FalAiKlingVideoV26ProImageToVideoInput["generate_audio"],
+    voice_ids: EXTRA as FalAiKlingVideoV26ProImageToVideoInput["voice_ids"],
+  },
+} as const;
+
+/**
+ * Shared by 2 endpoints with an identical surface: bytedance/seedance-2.5/image-to-video,
+ * bytedance/seedance-2.5/us/image-to-video.
+ *
+ * The extras are typed from `BytedanceSeedance25ImageToVideoInput`, so the value an editor
+ * offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_ed0766 = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "image_url", "end_image_url", "resolution", "draft", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "output_format", "return_last_frame", "end_user_id"],
+  tiers: ["4k"],
+  tierWire: { "4k": "4k" },
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "16": "16", "17": "17", "18": "18", "19": "19", "20": "20", "21": "21", "22": "22", "23": "23", "24": "24", "25": "25", "26": "26", "27": "27", "28": "28", "29": "29", "30": "30", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: ["480p", "720p", "1080p", "4k"],
+  resolutionWire: { "1080p": "1080p", "480p": "480p", "4k": "4k", "720p": "720p" },
+  roles: ["first", "last"],
+  roleWire: { first: "image_url", last: "end_image_url" },
+  extras: {
+    draft: EXTRA as BytedanceSeedance25ImageToVideoInput["draft"],
+    generate_audio: EXTRA as BytedanceSeedance25ImageToVideoInput["generate_audio"],
+    bitrate_mode: EXTRA as BytedanceSeedance25ImageToVideoInput["bitrate_mode"],
+    codec: EXTRA as BytedanceSeedance25ImageToVideoInput["codec"],
+    output_format: EXTRA as BytedanceSeedance25ImageToVideoInput["output_format"],
+    return_last_frame: EXTRA as BytedanceSeedance25ImageToVideoInput["return_last_frame"],
+    end_user_id: EXTRA as BytedanceSeedance25ImageToVideoInput["end_user_id"],
+  },
+} as const;
+
+/**
+ * fal-ai/veo3.1/reference-to-video.
+ *
+ * The extras are typed from `FalAiVeo31ReferenceToVideoInput`, so the value an editor
+ * offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_f0bf88 = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "aspect_ratio", "duration", "resolution", "generate_audio", "auto_fix", "safety_tolerance", "image_urls"],
+  ratios: ["16:9", "9:16"],
+  tiers: ["4k"],
+  tierWire: { "4k": "4k" },
+  durations: [8],
+  durationWire: { "8": "8s" },
+  resolutions: ["720p", "1080p", "4k"],
+  resolutionWire: { "1080p": "1080p", "4k": "4k", "720p": "720p" },
+  roles: ["reference"],
+  roleWire: { reference: "image_urls" },
+  extras: {
+    generate_audio: EXTRA as FalAiVeo31ReferenceToVideoInput["generate_audio"],
+    auto_fix: EXTRA as FalAiVeo31ReferenceToVideoInput["auto_fix"],
+    safety_tolerance: EXTRA as FalAiVeo31ReferenceToVideoInput["safety_tolerance"],
+  },
+} as const;
+
+/**
+ * bytedance/seedance-2.0/fast/reference-to-video.
+ *
+ * The extras are typed from `BytedanceSeedance20FastReferenceToVideoInput`, so the value
+ * an editor offers here and the value `fal.video` validates are one declaration.
+ */
+const ROW_fc42cc = {
+  classes: ["aspectRatioEnum", "durationStringEnum", "resolutionEnum"],
+  keys: ["prompt", "image_urls", "video_urls", "audio_urls", "resolution", "duration", "aspect_ratio", "generate_audio", "bitrate_mode", "codec", "return_last_frame", "end_user_id"],
+  ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+  durations: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  durationWire: { "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9" },
+  resolutions: ["480p", "720p"],
+  resolutionWire: { "480p": "480p", "720p": "720p" },
+  roles: ["reference"],
+  roleWire: { reference: "image_urls" },
+  videoWire: "video_urls",
+  extras: {
+    audio_urls: EXTRA as BytedanceSeedance20FastReferenceToVideoInput["audio_urls"],
+    generate_audio: EXTRA as BytedanceSeedance20FastReferenceToVideoInput["generate_audio"],
+    bitrate_mode: EXTRA as BytedanceSeedance20FastReferenceToVideoInput["bitrate_mode"],
+    codec: EXTRA as BytedanceSeedance20FastReferenceToVideoInput["codec"],
+    return_last_frame: EXTRA as BytedanceSeedance20FastReferenceToVideoInput["return_last_frame"],
+    end_user_id: EXTRA as BytedanceSeedance20FastReferenceToVideoInput["end_user_id"],
   },
 } as const;
 
 export const FAL_VIDEO_PARAM_SHAPES = {
-  "alibaba/happy-wan/edit-video": ROW_395549,
-  "alibaba/happy-wan/extend-video": ROW_e55476,
-  "alibaba/happy-wan/image-to-video": ROW_3e4a96,
-  "alibaba/happy-wan/prime/edit-video": ROW_395549,
-  "alibaba/happy-wan/prime/extend-video": ROW_e55476,
-  "alibaba/happy-wan/prime/image-to-video": ROW_3e4a96,
-  "alibaba/happy-wan/prime/reference-to-video": ROW_bfcbee,
-  "alibaba/happy-wan/prime/text-to-video": ROW_4b1561,
-  "alibaba/happy-wan/reference-to-video": ROW_bfcbee,
-  "alibaba/happy-wan/text-to-video": ROW_4b1561,
-  "bytedance/seedance-2.0/fast/image-to-video": ROW_92a376,
-  "bytedance/seedance-2.0/fast/reference-to-video": ROW_317446,
-  "bytedance/seedance-2.0/fast/text-to-video": ROW_86e513,
-  "bytedance/seedance-2.0/image-to-video": ROW_2c170b,
-  "bytedance/seedance-2.0/mini/image-to-video": ROW_a92bc8,
-  "bytedance/seedance-2.0/mini/reference-to-video": ROW_7c3634,
-  "bytedance/seedance-2.0/mini/text-to-video": ROW_20c1dd,
-  "bytedance/seedance-2.0/text-to-video": ROW_8216e2,
-  "bytedance/seedance-2.0/us/image-to-video": ROW_a8824d,
-  "bytedance/seedance-2.0/us/reference-to-video": ROW_8ea52b,
-  "bytedance/seedance-2.0/us/text-to-video": ROW_91c224,
-  "bytedance/seedance-2.5/flash/image-to-video": ROW_b1c3e6,
-  "bytedance/seedance-2.5/flash/reference-to-video": ROW_a6e277,
-  "bytedance/seedance-2.5/flash/text-to-video": ROW_af72d9,
-  "bytedance/seedance-2.5/image-to-video": ROW_08b3bb,
-  "bytedance/seedance-2.5/reference-to-video": ROW_70eb6e,
-  "bytedance/seedance-2.5/text-to-video": ROW_8705c0,
-  "bytedance/seedance-2.5/us/image-to-video": ROW_08b3bb,
-  "bytedance/seedance-2.5/us/reference-to-video": ROW_70eb6e,
-  "bytedance/seedance-2.5/us/text-to-video": ROW_8705c0,
-  "fal-ai/kling-video/o1/video-to-video/edit": ROW_a8d7a5,
-  "fal-ai/kling-video/o3/pro/video-to-video/edit": ROW_acd737,
-  "fal-ai/kling-video/v2.5-turbo/pro/image-to-video": ROW_f7ec6b,
-  "fal-ai/kling-video/v2.5-turbo/pro/text-to-video": ROW_27477e,
-  "fal-ai/kling-video/v2.6/pro/image-to-video": ROW_a84ee7,
-  "fal-ai/kling-video/v2.6/pro/text-to-video": ROW_01d4e4,
-  "fal-ai/kling-video/v3/pro/image-to-video": ROW_0488be,
-  "fal-ai/kling-video/v3/pro/motion-control": ROW_d0f391,
-  "fal-ai/kling-video/v3/pro/text-to-video": ROW_030a77,
-  "fal-ai/kling-video/v3/standard/image-to-video": ROW_0488be,
-  "fal-ai/kling-video/v3/standard/text-to-video": ROW_030a77,
-  "fal-ai/lightx/relight": ROW_7ba555,
-  "fal-ai/minimax/hailuo-02/pro/image-to-video": ROW_f025ff,
-  "fal-ai/minimax/hailuo-2.3/pro/text-to-video": ROW_d768f4,
-  "fal-ai/pixverse/v6/text-to-video": ROW_551084,
-  "fal-ai/veo3.1": ROW_1574c2,
-  "fal-ai/veo3.1/extend-video": ROW_6582a4,
-  "fal-ai/veo3.1/fast": ROW_1574c2,
-  "fal-ai/veo3.1/first-last-frame-to-video": ROW_e450e5,
-  "fal-ai/veo3.1/image-to-video": ROW_c3f3a3,
-  "fal-ai/veo3.1/reference-to-video": ROW_5bd50e,
-  "fal-ai/wan/v2.2-a14b/image-to-video": ROW_ba5cc1,
-  "fal-ai/wan/v2.2-a14b/text-to-video": ROW_082d48,
-  "fal-ai/wan/v2.7/image-to-video": ROW_56fcd2,
-  "fal-ai/wan/v2.7/text-to-video": ROW_eb0baf,
+  "alibaba/happy-wan/edit-video": ROW_6f9ecf,
+  "alibaba/happy-wan/extend-video": ROW_c3a4bc,
+  "alibaba/happy-wan/image-to-video": ROW_63021d,
+  "alibaba/happy-wan/prime/edit-video": ROW_6f9ecf,
+  "alibaba/happy-wan/prime/extend-video": ROW_c3a4bc,
+  "alibaba/happy-wan/prime/image-to-video": ROW_63021d,
+  "alibaba/happy-wan/prime/reference-to-video": ROW_0563bf,
+  "alibaba/happy-wan/prime/text-to-video": ROW_61a338,
+  "alibaba/happy-wan/reference-to-video": ROW_0563bf,
+  "alibaba/happy-wan/text-to-video": ROW_61a338,
+  "bytedance/seedance-2.0/fast/image-to-video": ROW_2a94ea,
+  "bytedance/seedance-2.0/fast/reference-to-video": ROW_fc42cc,
+  "bytedance/seedance-2.0/fast/text-to-video": ROW_647945,
+  "bytedance/seedance-2.0/image-to-video": ROW_dceca4,
+  "bytedance/seedance-2.0/mini/image-to-video": ROW_53b48f,
+  "bytedance/seedance-2.0/mini/reference-to-video": ROW_c20a69,
+  "bytedance/seedance-2.0/mini/text-to-video": ROW_bccb40,
+  "bytedance/seedance-2.0/text-to-video": ROW_c40c2f,
+  "bytedance/seedance-2.0/us/image-to-video": ROW_55bd25,
+  "bytedance/seedance-2.0/us/reference-to-video": ROW_2d3c49,
+  "bytedance/seedance-2.0/us/text-to-video": ROW_3a91a6,
+  "bytedance/seedance-2.5/flash/image-to-video": ROW_cd7bf7,
+  "bytedance/seedance-2.5/flash/reference-to-video": ROW_b20e74,
+  "bytedance/seedance-2.5/flash/text-to-video": ROW_e5c1fa,
+  "bytedance/seedance-2.5/image-to-video": ROW_ed0766,
+  "bytedance/seedance-2.5/reference-to-video": ROW_9a93e1,
+  "bytedance/seedance-2.5/text-to-video": ROW_5344db,
+  "bytedance/seedance-2.5/us/image-to-video": ROW_ed0766,
+  "bytedance/seedance-2.5/us/reference-to-video": ROW_9a93e1,
+  "bytedance/seedance-2.5/us/text-to-video": ROW_5344db,
+  "fal-ai/kling-video/o1/video-to-video/edit": ROW_cd45ba,
+  "fal-ai/kling-video/o3/pro/video-to-video/edit": ROW_c2c89f,
+  "fal-ai/kling-video/v2.5-turbo/pro/image-to-video": ROW_55e6c8,
+  "fal-ai/kling-video/v2.5-turbo/pro/text-to-video": ROW_475f2f,
+  "fal-ai/kling-video/v2.6/pro/image-to-video": ROW_e82187,
+  "fal-ai/kling-video/v2.6/pro/text-to-video": ROW_880616,
+  "fal-ai/kling-video/v3/pro/image-to-video": ROW_c667b3,
+  "fal-ai/kling-video/v3/pro/motion-control": ROW_a97b1f,
+  "fal-ai/kling-video/v3/pro/text-to-video": ROW_961bdf,
+  "fal-ai/kling-video/v3/standard/image-to-video": ROW_c667b3,
+  "fal-ai/kling-video/v3/standard/text-to-video": ROW_961bdf,
+  "fal-ai/lightx/relight": ROW_5bb936,
+  "fal-ai/minimax/hailuo-02/pro/image-to-video": ROW_02abc9,
+  "fal-ai/minimax/hailuo-2.3/pro/text-to-video": ROW_460da4,
+  "fal-ai/pixverse/v6/text-to-video": ROW_2ee268,
+  "fal-ai/veo3.1": ROW_57127a,
+  "fal-ai/veo3.1/extend-video": ROW_de51ea,
+  "fal-ai/veo3.1/fast": ROW_57127a,
+  "fal-ai/veo3.1/first-last-frame-to-video": ROW_13d5d7,
+  "fal-ai/veo3.1/image-to-video": ROW_08202d,
+  "fal-ai/veo3.1/reference-to-video": ROW_f0bf88,
+  "fal-ai/wan/v2.2-a14b/image-to-video": ROW_d09406,
+  "fal-ai/wan/v2.2-a14b/text-to-video": ROW_537bf1,
+  "fal-ai/wan/v2.7/image-to-video": ROW_07a29a,
+  "fal-ai/wan/v2.7/text-to-video": ROW_bb1ad9,
   "google/gemini-omni-flash": ROW_b8747a,
-  "lightricks/ltx-2.5/text-to-video/pro": ROW_c9c544,
-  "minimax/h3/image-to-video": ROW_d8d8ea,
-  "minimax/h3/text-to-video": ROW_51ea5b,
+  "lightricks/ltx-2.5/text-to-video/pro": ROW_2bae61,
+  "minimax/h3/image-to-video": ROW_b3068d,
+  "minimax/h3/text-to-video": ROW_5ed01a,
   "xai/grok-imagine-video/text-to-video": ROW_b944e0,
 } as const satisfies Record<string, FalParamShape>;
 

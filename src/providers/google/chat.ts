@@ -43,6 +43,7 @@ import {
   GEMINI_IMAGE_CONFIG_VERTEX_ONLY_KEYS,
   GEMINI_IMAGE_GENERATION_DOCS_URL,
   GEMINI_IMAGE_MODEL_RULES,
+  GEMINI_IMAGE_REFERENCE_TYPES,
   GEMINI_IMAGE_SIZES,
   GEMINI_IMAGE_SIZE_ENUM_NAMES,
   GEMINI_IMAGE_TASKS,
@@ -704,7 +705,15 @@ function checkImageGeneration(
 
     const background = entry.value["background"];
     if (background != null) {
-      if (!(GEMINI_IMAGE_BACKGROUNDS as readonly string[]).includes(String(background))) {
+      if (rule.supportsBackgroundAndTask !== true) {
+        ctx.report({
+          code: "unsupported_capability",
+          path: [...entry.path, "background"],
+          model,
+          message: `\`background\` is supported only on models that declare native alpha transparency (such as "gemini-nano-banana-3"), not "${model}".`,
+          meta: { value: background, source: GENERATE_CONTENT_API_DOCS_URL },
+        });
+      } else if (!(GEMINI_IMAGE_BACKGROUNDS as readonly string[]).includes(String(background))) {
         ctx.report({
           code: "invalid_enum_value",
           path: [...entry.path, "background"],
@@ -717,7 +726,10 @@ function checkImageGeneration(
           },
         });
       } else if (background === "TRANSPARENT") {
-        const mimeType = entry.value["mimeType"];
+        const rfImage = (params.generationConfig?.responseFormat as Record<string, unknown> | undefined)?.["image"] as
+          | Record<string, unknown>
+          | undefined;
+        const mimeType = entry.value["mimeType"] ?? rfImage?.["mimeType"];
         if (mimeType === "image/jpeg" || mimeType === "IMAGE_JPEG") {
           ctx.report({
             code: "invalid_shape",
@@ -735,18 +747,109 @@ function checkImageGeneration(
     }
 
     const task = entry.value["task"];
-    if (task != null && !(GEMINI_IMAGE_TASKS as readonly string[]).includes(String(task))) {
-      ctx.report({
-        code: "invalid_enum_value",
-        path: [...entry.path, "task"],
-        model,
-        message: `\`task\` must be one of ${GEMINI_IMAGE_TASKS.join(", ")}; got ${JSON.stringify(task)}.`,
-        meta: {
-          value: task,
-          allowed: [...GEMINI_IMAGE_TASKS],
-          source: GENERATE_CONTENT_API_DOCS_URL,
-        },
-      });
+    if (task != null) {
+      if (rule.supportsBackgroundAndTask !== true) {
+        ctx.report({
+          code: "unsupported_capability",
+          path: [...entry.path, "task"],
+          model,
+          message: `\`task\` is supported only on models that declare explicit image tasks (such as "gemini-nano-banana-3"), not "${model}".`,
+          meta: { value: task, source: GENERATE_CONTENT_API_DOCS_URL },
+        });
+      } else if (!(GEMINI_IMAGE_TASKS as readonly string[]).includes(String(task))) {
+        ctx.report({
+          code: "invalid_enum_value",
+          path: [...entry.path, "task"],
+          model,
+          message: `\`task\` must be one of ${GEMINI_IMAGE_TASKS.join(", ")}; got ${JSON.stringify(task)}.`,
+          meta: {
+            value: task,
+            allowed: [...GEMINI_IMAGE_TASKS],
+            source: GENERATE_CONTENT_API_DOCS_URL,
+          },
+        });
+      } else if (task === "UPSCALE") {
+        const rfImage = (params.generationConfig?.responseFormat as Record<string, unknown> | undefined)?.["image"] as
+          | Record<string, unknown>
+          | undefined;
+        if (entry.value["aspectRatio"] != null || rfImage?.["aspectRatio"] != null) {
+          ctx.report({
+            code: "invalid_shape",
+            path: [...entry.path, "task"],
+            model,
+            message:
+              'Direct upsampling (`task: "UPSCALE"`) preserves each input image\'s aspect ratio; setting `aspectRatio` returns 400 INVALID_ARGUMENT.',
+            meta: { task, source: GEMINI_IMAGE_GENERATION_DOCS_URL },
+          });
+        }
+        for (let i = 0; i < params.contents.length; i++) {
+          const turn = params.contents[i]!;
+          if (turn.role !== undefined && turn.role !== "user") continue;
+          for (let j = 0; j < turn.parts.length; j++) {
+            const part = turn.parts[j]!;
+            if (typeof part.text === "string" && part.text.length > 0) {
+              ctx.report({
+                code: "invalid_shape",
+                path: ["contents", i, "parts", j, "text"],
+                model,
+                message:
+                  'Direct upsampling (`task: "UPSCALE"`) requires image-only input; including user text returns 400 INVALID_ARGUMENT.',
+                meta: { task, source: GEMINI_IMAGE_GENERATION_DOCS_URL },
+              });
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Validates `Part.imageMetadata.referenceType` enum values and the hard-mask
+ * requirement that `MASK` parts must be `image/png` (image/jpeg returns 400).
+ */
+function checkImageMetadata(
+  params: GenerateContentBody,
+  _info: ModelInfo | undefined,
+  ctx: PipelineContext,
+): void {
+  const model = params.model;
+  for (let i = 0; i < params.contents.length; i++) {
+    const turn = params.contents[i]!;
+    for (let j = 0; j < turn.parts.length; j++) {
+      const part = turn.parts[j]!;
+      const refType = part.imageMetadata?.referenceType;
+      if (refType == null) continue;
+      if (!(GEMINI_IMAGE_REFERENCE_TYPES as readonly string[]).includes(String(refType))) {
+        ctx.report({
+          code: "invalid_enum_value",
+          path: ["contents", i, "parts", j, "imageMetadata", "referenceType"],
+          model,
+          message: `\`imageMetadata.referenceType\` must be one of ${GEMINI_IMAGE_REFERENCE_TYPES.join(", ")}; got ${JSON.stringify(refType)}.`,
+          meta: {
+            value: refType,
+            allowed: [...GEMINI_IMAGE_REFERENCE_TYPES],
+            source: GENERATE_CONTENT_API_DOCS_URL,
+          },
+        });
+        continue;
+      }
+      if (refType === "MASK") {
+        const mimeType = part.inlineData?.mimeType ?? part.fileData?.mimeType;
+        if (mimeType !== undefined && mimeType.toLowerCase() !== "image/png") {
+          ctx.report({
+            code: "invalid_shape",
+            path: ["contents", i, "parts", j, "imageMetadata", "referenceType"],
+            model,
+            message: `Hard mask-based editing requires \`image/png\` for \`MASK\` parts; got ${JSON.stringify(mimeType)} (returns 400 INVALID_ARGUMENT).`,
+            meta: {
+              referenceType: refType,
+              mimeType,
+              source: GEMINI_IMAGE_GENERATION_DOCS_URL,
+            },
+          });
+        }
+      }
     }
   }
 }
@@ -1089,6 +1192,7 @@ const validator = createValidator<GenerateContentBody, unknown>({
     checkNeonConfig,
     checkResponseModalities,
     checkImageGeneration,
+    checkImageMetadata,
     checkSpeechGeneration,
     checkMedia,
     checkVertexOnlyFields,
@@ -1166,10 +1270,16 @@ type ImageSizeSpelling<S extends string> =
  * reports for it. A model not in the table keeps the wide config.
  */
 type ImageConfigOf<M extends string> = M extends keyof ImageRules
-  ? Omit<GoogleImageConfig, "aspectRatio" | "imageSize"> & {
+  ? Omit<GoogleImageConfig, "aspectRatio" | "imageSize" | "background" | "task"> & {
       aspectRatio?: AspectRatioSpelling<ImageRules[M]["aspectRatios"][number]>;
       imageSize?: ImageRules[M] extends { imageSizes: infer S extends readonly string[] }
         ? ImageSizeSpelling<S[number]>
+        : never;
+      background?: ImageRules[M] extends { supportsBackgroundAndTask: true }
+        ? GoogleImageConfig["background"]
+        : never;
+      task?: ImageRules[M] extends { supportsBackgroundAndTask: true }
+        ? GoogleImageConfig["task"]
         : never;
     }
   : GoogleImageConfig;

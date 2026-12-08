@@ -131,7 +131,7 @@ export const CREDIT_TABLES: Readonly<Record<string, Tripo3dCreditTable>> = {
   },
   "v3.1-20260211": H_SERIES,
   "v3.0-20250812": H_SERIES,
-  "v2.5-20250123": H_SERIES,
+  // `v2.5-20250123` retired on December 1, 2026 (400 / 2015) — omitted so retired requests carry no cost estimate.
   // `noTexP1:30 … stdTexP1:40` text, `noTexP1:40 … stdTexP1:50` image; the
   // texture tiers P2 "matches". P1 takes no other add-on (`quad` is a 400).
   "P1-20260311": {

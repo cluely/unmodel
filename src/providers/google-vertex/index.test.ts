@@ -379,8 +379,10 @@ describe("google-vertex gemini-nano-banana-2.1 sampling (Vertex model page, 2026
 });
 
 describe("google-vertex gemini-nano-banana-3 (Vertex model page, 2026-12-08)", () => {
+  const globalVertex = createGoogleVertex({ project: "my-project", location: "global" });
+
   test("validates clean, prices from the supplement row, and allows Google Search grounding", () => {
-    const priced = vertex.chat.safe({
+    const priced = globalVertex.chat.safe({
       model: "gemini-nano-banana-3",
       contents: textContents("hello world!"),
       generationConfig: {
@@ -395,7 +397,7 @@ describe("google-vertex gemini-nano-banana-3 (Vertex model page, 2026-12-08)", (
       expect(priced.estimate.costUSD).toBeCloseTo((7 * 1.5 + 100 * 30) / 1e6, 12);
     }
 
-    const grounded = vertex.chat.safe({
+    const grounded = globalVertex.chat.safe({
       model: "gemini-nano-banana-3",
       contents: textContents("hello world!"),
       tools: [{ googleSearch: { searchTypes: { imageSearch: {}, webSearch: {} } } }],
@@ -749,5 +751,42 @@ describe("google-vertex.chat toApi", () => {
     expect(() => gemini().toApi("openrouter")).toThrow(
       /crosses wire dialects \(gemini → openai-chat\)/,
     );
+  });
+});
+
+describe("google-vertex gemini-nano-banana-3 wire typing and global endpoint warning", () => {
+  test("VertexImageConfig accepts Vertex-only output fields and custom WxH imageSize at compile time and runtime", () => {
+    const globalVertex = createGoogleVertex({ project: "p", location: "global" });
+    const ok = globalVertex.chat.safe({
+      model: "gemini-nano-banana-3",
+      contents: textContents("a minimal logo"),
+      generationConfig: {
+        responseModalities: ["IMAGE"],
+        imageConfig: {
+          imageSize: "1536x768",
+          background: "TRANSPARENT",
+          outputMimeType: "image/png",
+          outputCompressionQuality: 90,
+          imageOutputOptions: { mimeType: "image/png" },
+          prominentPeople: "ALLOW_PROMINENT_PEOPLE",
+        },
+      },
+    });
+    expect(ok.ok).toBe(true);
+    if (ok.ok) expect(ok.warnings).toEqual([]);
+  });
+
+  test("regional location warns that gemini-nano-banana-3 serves exclusively on global", () => {
+    const regional = createGoogleVertex({ project: "p", location: "us-central1" });
+    const res = regional.chat.safe({
+      model: "gemini-nano-banana-3",
+      contents: textContents("a minimal logo"),
+      generationConfig: { responseModalities: ["IMAGE"] },
+    });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.warnings.map((w) => w.code)).toEqual(["unsupported_capability"]);
+      expect(res.warnings[0]?.message).toContain("global");
+    }
   });
 });

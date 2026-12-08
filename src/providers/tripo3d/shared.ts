@@ -408,19 +408,33 @@ export function checkGenerateParts(source: string) {
  * `texture_quality: "fast"` on any other texture version is a `1004` — "Any
  * other texture version returns `1004` rather than silently falling back to
  * `standard`" (/en/docs/generation-text-to-model/standard.md, read
- * 2026-11-12). `delight` on any other is ignored — "Only the `v3.5-20260815`
+ * 2026-12-08). `delight` on any other is ignored — "Only the `v3.5-20260815`
  * texture model reads this; older texture versions ignore it"
  * (/en/docs/generation-image-to-model/standard.md) — so that one is a warning.
  *
- * The trap is the default: omitting `texture_version` derives `v2.5-20250123`
- * from v2.5 geometry and `v3.0-20250812` from everything else, never v3.5, so
- * `fast` needs `texture_version` set explicitly. The check stands down when the
- * texture version is not one it can name — a value newer than
- * {@link TEXTURE_VERSIONS}, or an omitted one on a model this catalog does not
- * know — rather than refusing what a newer texture model may take.
+ * Since Tripo's 2026-11 texture default change, omitting `texture_version` or
+ * passing `v3.0-20250812` on any active geometry runs `v3.5-20260815` (with
+ * `delight=false` unless the caller sets `delight` explicitly), so both accept
+ * `texture_quality: "fast"` and read `delight`. Legacy `v2.5-20250123` was
+ * retired on December 1, 2026 (`400 / 2015`), so passing it explicitly warns
+ * `deprecated_model` and still triggers the `fast` / `delight` checks. The
+ * check stands down when the texture version is not one it can name — a value
+ * newer than {@link TEXTURE_VERSIONS}, or an omitted one on a model this
+ * catalog does not know — rather than refusing what a newer texture model may
+ * take.
  */
 export function checkTextureVersion(source: string) {
   return (params: GenerationParams, _info: unknown, ctx: PipelineContext): void => {
+    if (params.texture_version === "v2.5-20250123") {
+      ctx.report({
+        code: "deprecated_model",
+        path: ["texture_version"],
+        model: params.model,
+        message:
+          'Legacy `texture_version: "v2.5-20250123"` was retired by Tripo on December 1, 2026 and returns HTTP 400 (code 2015). Omit `texture_version` or use "v3.5-20260815".',
+        meta: { source, textureVersion: "v2.5-20250123" },
+      });
+    }
     if (params.texture_quality !== "fast" && params.delight === undefined) return;
     const version = effectiveTextureVersion(params);
     if (version === undefined || version === TEXTURE_V3_5) return;
@@ -485,12 +499,15 @@ export function checkUpscale(source: string) {
  * on a model outside {@link TRIPO3D_MODELS}.
  *
  * https://developers.tripo3d.ai/en/docs/changelog.md ("Texture default is
- * v3.5-20260815", 2026-11): omitting `texture_version` on any geometry other
- * than `v2.5-20250123` now runs `v3.5-20260815` (with `delight=false`).
+ * v3.5-20260815", 2026-11) and /en/docs/generation-text-to-model/standard.md
+ * (read 2026-12-08): omitting `texture_version` on any geometry other than
+ * `v2.5-20250123`, or passing `texture_version: "v3.0-20250812"`, runs as
+ * `v3.5-20260815` (with `delight=false` unless the caller sets `delight`).
  */
 function effectiveTextureVersion(params: GenerationParams): string | undefined {
   const explicit = params.texture_version;
   if (explicit !== undefined) {
+    if (explicit === "v3.0-20250812") return TEXTURE_V3_5;
     return (TEXTURE_VERSIONS as readonly string[]).includes(explicit) ? explicit : undefined;
   }
   if (!(TRIPO3D_MODELS as readonly string[]).includes(params.model)) return undefined;

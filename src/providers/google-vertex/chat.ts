@@ -12,7 +12,7 @@ import type { ModelInfo } from "../../core/catalog-types";
 import type { EndpointConstraints } from "../../core/constraint-types";
 import { computeCostUSD } from "../../core/cost";
 import { estimateToolDefinitionTokens, PER_MESSAGE_TOKEN_OVERHEAD } from "../../core/tokens";
-import { GEMINI_IMAGE_TOKENS } from "../google";
+import { GEMINI_IMAGE_TOKENS } from "../google/image-constraints";
 import { neonBillableInputTokens } from "../google/thinking-constraints";
 import type { GoogleContent, GoogleThinkingLevel, GoogleTool } from "../google/wire";
 import { models } from "../../catalog/google-vertex.gen";
@@ -31,7 +31,12 @@ import type { VertexGenerateContentBody } from "./wire";
 // only zod and the sibling Gemini wire leaf), so translation machinery can
 // reach the dialect without pulling in this validator. Re-exported here so
 // the module's public surface is unchanged.
-export type { VertexGenerateContentBody } from "./wire";
+export type {
+  VertexGenerateContentBody,
+  VertexGenerationConfig,
+  VertexImageConfig,
+  VertexImageOutputOptions,
+} from "./wire";
 
 // ---------------------------------------------------------------------------
 // SDK view — @google/genai with `vertexai: true` takes the same
@@ -835,6 +840,28 @@ export type GoogleVertexChat = {
  * models like Claude on Vertex use different endpoints/dialects).
  */
 export function createChat(config: GoogleVertexConfig): GoogleVertexChat {
+  function checkGlobalOnlyLocation(
+    params: VertexGenerateContentBody,
+    _info: ModelInfo | undefined,
+    ctx: PipelineContext,
+  ): void {
+    const id = stripModelPath(params.model);
+    if (id === "gemini-nano-banana-3" && config.location !== "global") {
+      ctx.report({
+        severity: "warning",
+        code: "unsupported_capability",
+        path: ["model"],
+        model: params.model,
+        message: `"${id}" serves exclusively on the Vertex AI "global" endpoint (configured location is "${config.location}").`,
+        meta: {
+          location: config.location,
+          requiredLocation: "global",
+          source: "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3",
+        },
+      });
+    }
+  }
+
   const validator = createValidator<VertexGenerateContentBody, unknown>({
     endpoint: "google-vertex.chat",
     schema: vertexGenerateContentSchema,
@@ -842,6 +869,7 @@ export function createChat(config: GoogleVertexConfig): GoogleVertexChat {
     catalog: chatModels,
     checks: [
       checkPartnerRoute,
+      checkGlobalOnlyLocation,
       checkCapabilities,
       checkMediaModalities,
       checkGemini4Thinking,

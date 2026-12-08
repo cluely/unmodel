@@ -522,10 +522,6 @@ export interface GoogleImageResponseFormat {
   aspectRatio?: GoogleImageAspectRatio | GoogleImageAspectRatioEnumName;
   /** Either documented spelling: "2K" or IMAGE_SIZE_TWO_K. */
   imageSize?: GoogleImageSize | GoogleImageSizeEnumName;
-  /** Background transparency mode (Nano Banana 3). */
-  background?: GoogleImageBackground;
-  /** Explicit image task (Nano Banana 3). */
-  task?: GoogleImageTask;
 }
 
 /**
@@ -688,16 +684,20 @@ const voiceConfigSchema = z.looseObject({
   voice: z.string().optional(),
 });
 
-/**
- * Shared by `generationConfig.imageConfig` and
- * `generationConfig.responseFormat.image` — the two first-party spellings of
- * the same image-generation knobs.
- */
+/** `generationConfig.imageConfig`. */
 const imageConfigSchema = z.looseObject({
   aspectRatio: z.string().optional(),
   imageSize: z.string().optional(),
   background: z.string().optional(),
   task: z.string().optional(),
+});
+
+/** `generationConfig.responseFormat.image` (REST reference: mimeType, delivery, aspectRatio, imageSize). */
+const imageResponseFormatSchema = z.looseObject({
+  mimeType: z.string().optional(),
+  delivery: z.string().optional(),
+  aspectRatio: z.string().optional(),
+  imageSize: z.string().optional(),
 });
 
 const generationConfigSchema = z.looseObject({
@@ -742,7 +742,7 @@ const generationConfigSchema = z.looseObject({
     .looseObject({
       text: z.looseObject({}).optional(),
       audio: z.looseObject({}).optional(),
-      image: imageConfigSchema.optional(),
+      image: imageResponseFormatSchema.optional(),
     })
     .optional(),
 });

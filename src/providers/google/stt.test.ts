@@ -5,7 +5,7 @@ import {
   stt,
   type GenerateSttBody,
 } from "./stt";
-import { checkStt } from "./check";
+import { checkStt } from "./index";
 import {
   GEMINI_AUDIO_FORMATS,
   GEMINI_AUDIO_MAX_DURATION_SECONDS,

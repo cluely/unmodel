@@ -229,6 +229,14 @@ function encodePart(
         "Gemini's per-part `videoMetadata` hint (clip offsets and frame rate) has no equivalent in the other dialects; the media itself is carried, the hint is not.",
     });
   }
+  if (part.imageMetadata !== undefined) {
+    warn({
+      code: "dropped_param",
+      path: [...path, "imageMetadata"],
+      message:
+        "Gemini's per-part `imageMetadata` (BASE_IMAGE / MASK role) has no equivalent in the other dialects; the image itself is carried, the mask role is not.",
+    });
+  }
   const detail = detailFromLevel(part.mediaResolution?.level, path, warn);
   if (part.text !== undefined) {
     if (part.thought === true) {

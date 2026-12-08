@@ -1099,8 +1099,9 @@ describe("the 2026-11 hand rows on google.chat", () => {
     expect(fn.message).toContain("does not support function calling");
   });
 
-  test("gemini-nano-banana-3 validates, prices, takes 1K/2K/4K/8K, background/task/imageMetadata, and rejects 512 and JPEG+TRANSPARENT", () => {
-    const result = expectOk(
+  test("gemini-nano-banana-3 validates masked edits, UPSCALE, 8K, checkChat pricing, interop warnings, and documented 400s", () => {
+    // 1. Valid hard-masked edit with 8K + TRANSPARENT + googleSearch.
+    const maskedEdit = expectOk(
       chat.safe({
         model: "gemini-nano-banana-3",
         contents: [
@@ -1125,16 +1126,125 @@ describe("the 2026-11 hand rows on google.chat", () => {
             aspectRatio: "1:8",
             imageSize: "8K",
             background: "TRANSPARENT",
-            task: "UPSCALE",
           },
         },
         tools: [{ googleSearch: {} }],
       }),
     );
-    expect(result.warnings.some((w) => w.code === "unknown_model")).toBe(false);
-    expect(result.estimate.costUSD).toBeGreaterThan(0);
+    expect(maskedEdit.warnings.some((w) => w.code === "unknown_model")).toBe(false);
+    expect(maskedEdit.estimate.costUSD).toBeGreaterThan(0);
 
-    // 8K is exclusive to gemini-nano-banana-3; 2.1 and 3.1-flash-image still reject it.
+    // .toSdk("ai-sdk") warns dropped_param when Part.imageMetadata cannot be represented.
+    const aiSdk = maskedEdit.params.toSdk("ai-sdk");
+    expect(aiSdk.warnings.filter((w) => w.code === "dropped_param").length).toBe(2);
+
+    // 2. Valid direct upsampling (image-only input, no aspectRatio).
+    const upscale = expectOk(
+      chat.safe({
+        model: "gemini-nano-banana-3",
+        contents: [
+          {
+            role: "user",
+            parts: [{ inlineData: { mimeType: "image/png", data: "iVBORw0KGgo=" } }],
+          },
+        ],
+        generationConfig: {
+          responseModalities: ["IMAGE"],
+          imageConfig: { task: "UPSCALE", imageSize: "4K" },
+        },
+      }),
+    );
+    expect(upscale.warnings).toEqual([]);
+
+    // UPSCALE + user text returns 400 INVALID_ARGUMENT.
+    const upscaleText = expectError(
+      chat.safe({
+        model: "gemini-nano-banana-3",
+        contents: [
+          {
+            role: "user",
+            parts: [
+              { inlineData: { mimeType: "image/png", data: "iVBORw0KGgo=" } },
+              { text: "Make it sharper" },
+            ],
+          },
+        ],
+        generationConfig: {
+          responseModalities: ["IMAGE"],
+          imageConfig: { task: "UPSCALE", imageSize: "4K" },
+        },
+      }),
+      "invalid_shape",
+    );
+    expect(upscaleText.path).toEqual(["contents", 0, "parts", 1, "text"]);
+
+    // UPSCALE + aspectRatio returns 400 INVALID_ARGUMENT.
+    const upscaleRatio = expectError(
+      chat.safe({
+        model: "gemini-nano-banana-3",
+        contents: [
+          {
+            role: "user",
+            parts: [{ inlineData: { mimeType: "image/png", data: "iVBORw0KGgo=" } }],
+          },
+        ],
+        generationConfig: {
+          responseModalities: ["IMAGE"],
+          imageConfig: { task: "UPSCALE", imageSize: "4K", aspectRatio: "16:9" },
+        },
+      }),
+      "invalid_shape",
+    );
+    expect(upscaleRatio.path).toEqual(["generationConfig", "imageConfig", "task"]);
+
+    // MASK part with image/jpeg returns 400 INVALID_ARGUMENT (must be image/png).
+    const jpegMask = expectError(
+      chat.safe({
+        model: "gemini-nano-banana-3",
+        contents: [
+          {
+            role: "user",
+            parts: [
+              {
+                inlineData: { mimeType: "image/png", data: "iVBORw0KGgo=" },
+                imageMetadata: { referenceType: "BASE_IMAGE" },
+              },
+              {
+                inlineData: { mimeType: "image/jpeg", data: "/9j/4AAQ" },
+                imageMetadata: { referenceType: "MASK" },
+              },
+              { text: "replace" },
+            ],
+          },
+        ],
+        generationConfig: { responseModalities: ["IMAGE"] },
+      }),
+      "invalid_shape",
+    );
+    expect(jpegMask.path).toEqual(["contents", 0, "parts", 1, "imageMetadata", "referenceType"]);
+
+    // Invalid imageMetadata.referenceType is refused.
+    const badRefType = expectError(
+      chat.safe({
+        model: "gemini-nano-banana-3",
+        contents: [
+          {
+            role: "user",
+            parts: [
+              {
+                inlineData: { mimeType: "image/png", data: "iVBORw0KGgo=" },
+                // @ts-expect-error — invalid referenceType
+                imageMetadata: { referenceType: "BOGUS" },
+              },
+            ],
+          },
+        ],
+      }),
+      "invalid_enum_value",
+    );
+    expect(badRefType.path).toEqual(["contents", 0, "parts", 0, "imageMetadata", "referenceType"]);
+
+    // 8K and background/task are exclusive to gemini-nano-banana-3; 2.1 refuses them.
     const eightKOn21 = expectError(
       chat.safe({
         model: "gemini-nano-banana-2.1",
@@ -1148,6 +1258,20 @@ describe("the 2026-11 hand rows on google.chat", () => {
       "invalid_enum_value",
     );
     expect(eightKOn21.path).toEqual(["generationConfig", "imageConfig", "imageSize"]);
+
+    const bgOn21 = expectError(
+      chat.safe({
+        model: "gemini-nano-banana-2.1",
+        contents: HELLO,
+        generationConfig: {
+          responseModalities: ["IMAGE"],
+          // @ts-expect-error — background/task are supported only on gemini-nano-banana-3.
+          imageConfig: { background: "TRANSPARENT", task: "UPSCALE" },
+        },
+      }),
+      "unsupported_capability",
+    );
+    expect(bgOn21.path).toEqual(["generationConfig", "imageConfig", "background"]);
 
     // 512 is not supported on gemini-nano-banana-3.
     const fiveTwelve = expectError(
@@ -1164,21 +1288,22 @@ describe("the 2026-11 hand rows on google.chat", () => {
     );
     expect(fiveTwelve.path).toEqual(["generationConfig", "imageConfig", "imageSize"]);
 
-    // TRANSPARENT + JPEG conflicts (400 INVALID_ARGUMENT per REST reference).
+    // TRANSPARENT (on imageConfig) + IMAGE_JPEG (on responseFormat.image) conflicts (400 INVALID_ARGUMENT).
     const conflict = expectError(
       chat.safe({
         model: "gemini-nano-banana-3",
         contents: HELLO,
         generationConfig: {
           responseModalities: ["IMAGE"],
+          imageConfig: { background: "TRANSPARENT" },
           responseFormat: {
-            image: { background: "TRANSPARENT", mimeType: "IMAGE_JPEG" },
+            image: { mimeType: "IMAGE_JPEG" },
           },
         },
       }),
       "invalid_shape",
     );
-    expect(conflict.path).toEqual(["generationConfig", "responseFormat", "image", "background"]);
+    expect(conflict.path).toEqual(["generationConfig", "imageConfig", "background"]);
 
     // Function calling is refused; googleSearch passed above.
     const fn = expectError(

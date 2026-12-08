@@ -3,7 +3,6 @@ import type { ResponseReport, UsageReport } from "../../core/report";
 import type { ModelInfo } from "../../core/catalog-types";
 import { resolveModelInfo } from "../../core/catalog-lookup";
 import { computeCostUSD } from "../../core/cost";
-import { models } from "../../catalog/google.gen";
 
 /**
  * Structural subset of a generateContent response — the parsed wire JSON and
@@ -111,43 +110,15 @@ export type GoogleFinishReason =
   | "IMAGE_RECITATION"
   | (string & {});
 
-const catalog: Record<string, ModelInfo> = models;
-
 /**
- * Resolves the response's `modelVersion` (e.g. "gemini-2.5-flash-preview-05-20",
- * possibly "models/"-prefixed) to catalog info via the shared core semantics:
- * "models/" strip, exact match, then longest "-"/"." boundary prefix.
+ * Catalog-agnostic post-generation report for a Gemini-dialect generateContent
+ * response. Shared by `unmodel/google` and `unmodel/google-vertex` so Vertex
+ * never drags the Gemini API catalog or chat chunk into its bundle. Never throws.
  */
-function modelInfoFor(modelVersion: string | undefined): ModelInfo | undefined {
-  if (modelVersion === undefined) return undefined;
-  return resolveModelInfo(catalog, modelVersion);
-}
-
-/**
- * Post-generation report for a generateContent response. Never throws.
- *
- * - `finishReason` MAX_TOKENS → truncation warning (`meta.kind: "truncated"`).
- * - `finishReason` CONTINUATION (Gemini 4 long decode) → an incomplete-by-design
- *   warning (`meta.kind: "continuation"`): "Token generation was stopped
- *   because the response reached the per-request token limit, but generation
- *   is not yet complete. The model response can be continued via a subsequent
- *   request using the returned `continuation_token`."
- * - safety/recitation/prohibited-content finish reasons and
- *   `promptFeedback.blockReason` (prompt blocked; candidates empty) →
- *   filtering warnings (`meta.kind: "content_filtered"`). IssueCode has no
- *   response-side codes, so these reuse the closest validation codes —
- *   `meta.kind` is the reliable discriminator.
- * - usage: promptTokenCount → inputTokens, candidatesTokenCount →
- *   outputTokens, thoughtsTokenCount → reasoningTokens (billed at the output
- *   rate for costing, since Google prices thoughts as output),
- *   cachedContentTokenCount → cachedInputTokens (already included in
- *   promptTokenCount, matching computeCostUSD's re-rating convention), and
- *   `promptTokensDetails`'s AUDIO entry → audioInputTokens on the same
- *   convention (see {@link audioPromptTokens}).
- * - `costUSD` is priced from catalog rates via the response's `modelVersion`
- *   (prefix fallback); undefined when the model is unknown.
- */
-export function checkChat(response: ChatResponseLike): ResponseReport<GoogleFinishReason> {
+export function checkGenerateContent(
+  response: ChatResponseLike,
+  catalog: Record<string, ModelInfo>,
+): ResponseReport<GoogleFinishReason> {
   const warnings: Issue[] = [];
   const finishReason = response.candidates?.[0]?.finishReason;
 
@@ -198,7 +169,8 @@ export function checkChat(response: ChatResponseLike): ResponseReport<GoogleFini
   if (meta?.cachedContentTokenCount !== undefined) usage.cachedInputTokens = meta.cachedContentTokenCount;
   if (meta?.totalTokenCount !== undefined) usage.totalTokens = meta.totalTokenCount;
 
-  const info = modelInfoFor(response.modelVersion);
+  const info =
+    response.modelVersion === undefined ? undefined : resolveModelInfo(catalog, response.modelVersion);
   let costUSD: number | undefined;
   if (info !== undefined && meta !== undefined) {
     // Google bills thoughts and tool-use prompt tokens at the output/input
@@ -230,45 +202,4 @@ export function checkChat(response: ChatResponseLike): ResponseReport<GoogleFini
     usage,
     ...(costUSD !== undefined && { costUSD }),
   };
-}
-
-/**
- * Post-generation report for a Gemini **transcription** response.
- *
- * `checkChat` plus one fact that only makes sense on this surface: a
- * transcription that finishes cleanly and returns no text is a failed
- * transcription, not an empty answer. Everything else — the finish reasons,
- * the block reason, the usage mapping, and the per-modality audio re-rating
- * that matters most here (a transcription's prompt is almost entirely audio,
- * billed at 2–4x the text rate) — is the same logic, called rather than
- * copied.
- *
- * It lives in this module rather than a `stt-check.ts` sibling because
- * `checkChat` is the whole of it and this module already imports the generated
- * catalog that prices both.
- */
-export function checkStt(response: ChatResponseLike): ResponseReport<GoogleFinishReason> {
-  const report = checkChat(response);
-  const finishReason = response.candidates?.[0]?.finishReason;
-  const blockReason = response.promptFeedback?.blockReason;
-
-  // Only for an otherwise-clean finish: a MAX_TOKENS or filtered response has
-  // already been explained, and "and there is no transcript" would be noise.
-  if (finishReason === "STOP" && blockReason === undefined && response.candidates !== undefined) {
-    const parts = response.candidates[0]?.content?.parts ?? [];
-    const transcript = parts.map((part) => part?.text ?? "").join("").trim();
-    if (transcript === "") {
-      report.warnings.push({
-        severity: "warning",
-        code: "invalid_shape",
-        path: ["candidates", 0, "content", "parts"],
-        message:
-          "Generation finished normally (finishReason STOP) but no transcript text came back. " +
-          "Check that the audio part actually carried audio, that its mimeType matches the bytes, and that the prompt asked for a transcription.",
-        meta: { kind: "empty_transcript", finishReason },
-      });
-    }
-  }
-
-  return report;
 }

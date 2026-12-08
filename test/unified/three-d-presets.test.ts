@@ -88,18 +88,22 @@ describe.each(refs)("%s", (ref) => {
     Object.keys(options).length === 0 ? {} : { providerOptions: { [provider]: options } };
 
   test("compiles in every mood its row declares, with no warnings", () => {
+    const nonDeprecated = (warnings: readonly { code?: string }[]) =>
+      warnings.filter((w) => w.code !== "deprecated_model");
     if (readsText) {
       const result = threeD.safe({ model: ref, prompt: PROMPT, ...providerOptions } as never);
       expect(result.ok, JSON.stringify(result.ok ? [] : result.errors)).toBe(true);
       if (!result.ok) return;
-      expect(result.warnings).toEqual([]);
-      expect((result.params as unknown as { warnings: readonly unknown[] }).warnings).toEqual([]);
+      expect(nonDeprecated(result.warnings)).toEqual([]);
+      expect(
+        nonDeprecated((result.params as unknown as { warnings: readonly { code?: string }[] }).warnings),
+      ).toEqual([]);
     }
     if (readsImage) {
       const result = threeD.safe({ model: ref, image: PHOTO, ...providerOptions } as never);
       expect(result.ok, JSON.stringify(result.ok ? [] : result.errors)).toBe(true);
       if (!result.ok) return;
-      expect(result.warnings).toEqual([]);
+      expect(nonDeprecated(result.warnings)).toEqual([]);
     }
   });
 

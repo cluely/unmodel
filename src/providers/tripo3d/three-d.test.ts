@@ -233,14 +233,57 @@ describe("texture_version, and the two parameters only v3.5 reads", () => {
     if (ok.ok) expect(ok.warnings).toEqual([]);
   });
 
-  test("`fast` with another documented texture version is refused", () => {
-    const bad = threeD.safe({
-      model: "v3.1-20260211",
+  test("`fast` with `texture_version: \"v3.0-20250812\"` passes (runs as v3.5-20260815) and `delight` emits no warning", () => {
+    const fast = threeD.safe({
+      model: "v3.5-20261108",
       prompt: PROMPT,
       texture_quality: "fast",
       texture_version: "v3.0-20250812",
     });
+    expect(fast.ok).toBe(true);
+    if (fast.ok) expect(fast.warnings).toEqual([]);
+
+    const delight = threeDFromImage.safe({
+      model: "v3.1-20260211",
+      input: PHOTO,
+      texture_version: "v3.0-20250812",
+      delight: true,
+    });
+    expect(delight.ok).toBe(true);
+    if (delight.ok) expect(delight.warnings).toEqual([]);
+  });
+
+  test("`fast` with retired `texture_version: \"v2.5-20250123\"` is refused and warns deprecated_model", () => {
+    const bad = threeD.safe({
+      model: "v3.1-20260211",
+      prompt: PROMPT,
+      texture_quality: "fast",
+      texture_version: "v2.5-20250123",
+    });
     expect(bad.ok).toBe(false);
+    if (!bad.ok) {
+      expect(bad.errors.some((i) => i.code === "unsupported_capability")).toBe(true);
+      expect(bad.warnings.some((i) => i.code === "deprecated_model")).toBe(true);
+    }
+  });
+
+  test("retired `v2.5-20250123` warns deprecated_model and carries no cost estimate", () => {
+    const retiredModel = threeD.safe({ model: "v2.5-20250123", prompt: PROMPT });
+    expect(retiredModel.ok).toBe(true);
+    if (retiredModel.ok) {
+      expect(retiredModel.warnings.map((w) => w.code)).toEqual(["deprecated_model"]);
+      expect(retiredModel.estimate?.costUSD).toBeUndefined();
+    }
+
+    const retiredTexture = threeD.safe({
+      model: "v3.1-20260211",
+      prompt: PROMPT,
+      texture_version: "v2.5-20250123",
+    });
+    expect(retiredTexture.ok).toBe(true);
+    if (retiredTexture.ok) {
+      expect(retiredTexture.warnings.map((w) => w.code)).toEqual(["deprecated_model"]);
+    }
   });
 
   test("`fast` stands down for a texture version newer than the documented three", () => {
@@ -268,7 +311,7 @@ describe("texture_version, and the two parameters only v3.5 reads", () => {
     });
     expect(read.ok).toBe(true);
     if (!read.ok) return;
-    expect(read.warnings).toEqual([]);
+    expect(read.warnings.filter((w) => w.code !== "deprecated_model")).toEqual([]);
   });
 
   test("all three sit outside the version gate: v2.5 and P1 take them", () => {
@@ -282,7 +325,7 @@ describe("texture_version, and the two parameters only v3.5 reads", () => {
       });
       expect(result.ok, model).toBe(true);
       if (!result.ok) continue;
-      expect(result.warnings, model).toEqual([]);
+      expect(result.warnings.filter((w) => w.code !== "deprecated_model"), model).toEqual([]);
     }
   });
 

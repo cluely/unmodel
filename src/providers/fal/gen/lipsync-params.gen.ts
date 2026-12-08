@@ -53,12 +53,29 @@ import type {
 const EXTRA: never = undefined as never;
 
 /**
+ * fal-ai/sync-lipsync/v2/pro.
+ *
+ * The extras are typed from `FalAiSyncLipsyncV2ProInput`, so the value an editor offers
+ * here and the value `fal.lipsync` validates are one declaration.
+ */
+const ROW_2810ad = {
+  classes: ["fixedGeometry"],
+  keys: ["video_url", "audio_url", "sync_mode"],
+  sources: ["video"],
+  sourceWire: "video_url",
+  audioWire: "audio_url",
+  extras: {
+    sync_mode: EXTRA as FalAiSyncLipsyncV2ProInput["sync_mode"],
+  },
+} as const;
+
+/**
  * fal-ai/sync-lipsync/v2.
  *
  * The extras are typed from `FalAiSyncLipsyncV2Input`, so the value an editor offers here
  * and the value `fal.lipsync` validates are one declaration.
  */
-const ROW_3ad0f5 = {
+const ROW_39d0be = {
   classes: ["fixedGeometry"],
   keys: ["model", "video_url", "audio_url", "sync_mode"],
   sources: ["video"],
@@ -76,7 +93,7 @@ const ROW_3ad0f5 = {
  * The extras are typed from `FalAiHeygenV3LipsyncPrecisionInput`, so the value an editor
  * offers here and the value `fal.lipsync` validates are one declaration.
  */
-const ROW_6e9e70 = {
+const ROW_8a90cc = {
   classes: ["fixedGeometry"],
   keys: ["video_url", "audio_url", "title", "enable_caption", "enable_dynamic_duration", "disable_music_track", "enable_speech_enhancement", "start_time", "end_time"],
   sources: ["video"],
@@ -107,47 +124,12 @@ const ROW_8f5ac0 = {
 } as const;
 
 /**
- * fal-ai/sync-lipsync/v3.
- *
- * The extras are typed from `FalAiSyncLipsyncV3Input`, so the value an editor offers here
- * and the value `fal.lipsync` validates are one declaration.
- */
-const ROW_b51e6c = {
-  classes: ["fixedGeometry"],
-  keys: ["video_url", "audio_url", "sync_mode", "options"],
-  sources: ["video"],
-  sourceWire: "video_url",
-  audioWire: "audio_url",
-  extras: {
-    sync_mode: EXTRA as FalAiSyncLipsyncV3Input["sync_mode"],
-    options: EXTRA as FalAiSyncLipsyncV3Input["options"],
-  },
-} as const;
-
-/**
- * fal-ai/sync-lipsync/v2/pro.
- *
- * The extras are typed from `FalAiSyncLipsyncV2ProInput`, so the value an editor offers
- * here and the value `fal.lipsync` validates are one declaration.
- */
-const ROW_d4d8dc = {
-  classes: ["fixedGeometry"],
-  keys: ["video_url", "audio_url", "sync_mode"],
-  sources: ["video"],
-  sourceWire: "video_url",
-  audioWire: "audio_url",
-  extras: {
-    sync_mode: EXTRA as FalAiSyncLipsyncV2ProInput["sync_mode"],
-  },
-} as const;
-
-/**
  * fal-ai/latentsync.
  *
  * The extras are typed from `FalAiLatentsyncInput`, so the value an editor offers here and
  * the value `fal.lipsync` validates are one declaration.
  */
-const ROW_e54319 = {
+const ROW_8f8b64 = {
   classes: ["fixedGeometry"],
   keys: ["video_url", "audio_url", "guidance_scale", "seed", "loop_mode"],
   sources: ["video"],
@@ -165,7 +147,7 @@ const ROW_e54319 = {
  * The extras are typed from `FalAiPixverseLipsyncInput`, so the value an editor offers
  * here and the value `fal.lipsync` validates are one declaration.
  */
-const ROW_f58ab0 = {
+const ROW_acda12 = {
   classes: ["fixedGeometry"],
   keys: ["video_url", "audio_url", "voice_id", "text"],
   sources: ["video"],
@@ -177,15 +159,33 @@ const ROW_f58ab0 = {
   },
 } as const;
 
+/**
+ * fal-ai/sync-lipsync/v3.
+ *
+ * The extras are typed from `FalAiSyncLipsyncV3Input`, so the value an editor offers here
+ * and the value `fal.lipsync` validates are one declaration.
+ */
+const ROW_d4ad83 = {
+  classes: ["fixedGeometry"],
+  keys: ["video_url", "audio_url", "sync_mode", "options"],
+  sources: ["video"],
+  sourceWire: "video_url",
+  audioWire: "audio_url",
+  extras: {
+    sync_mode: EXTRA as FalAiSyncLipsyncV3Input["sync_mode"],
+    options: EXTRA as FalAiSyncLipsyncV3Input["options"],
+  },
+} as const;
+
 export const FAL_LIPSYNC_PARAM_SHAPES = {
-  "fal-ai/heygen/v3/lipsync/precision": ROW_6e9e70,
-  "fal-ai/heygen/v3/lipsync/speed": ROW_6e9e70,
+  "fal-ai/heygen/v3/lipsync/precision": ROW_8a90cc,
+  "fal-ai/heygen/v3/lipsync/speed": ROW_8a90cc,
   "fal-ai/kling-video/lipsync/audio-to-video": ROW_8f5ac0,
-  "fal-ai/latentsync": ROW_e54319,
-  "fal-ai/pixverse/lipsync": ROW_f58ab0,
-  "fal-ai/sync-lipsync/v2": ROW_3ad0f5,
-  "fal-ai/sync-lipsync/v2/pro": ROW_d4d8dc,
-  "fal-ai/sync-lipsync/v3": ROW_b51e6c,
+  "fal-ai/latentsync": ROW_8f8b64,
+  "fal-ai/pixverse/lipsync": ROW_acda12,
+  "fal-ai/sync-lipsync/v2": ROW_39d0be,
+  "fal-ai/sync-lipsync/v2/pro": ROW_2810ad,
+  "fal-ai/sync-lipsync/v3": ROW_d4ad83,
   "veed/lipsync": ROW_8f5ac0,
   "veed/lipsync/v2": ROW_8f5ac0,
 } as const satisfies Record<string, FalParamShape>;

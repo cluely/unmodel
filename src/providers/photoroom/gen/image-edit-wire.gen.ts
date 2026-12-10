@@ -82,6 +82,12 @@ export interface PhotoroomEditFixedFields {
    */
   colorSpace?: "original" | "sRGB";
   /**
+   * Controls when the output image carries a C2PA Content Credential signed by Photoroom.
+   *
+   * Default `"auto"`.
+   */
+  "contentCredentials.mode"?: "auto" | "always";
+  /**
    * (DEPRECATED) Use `editWithAI.mode` instead.
    *
    * @deprecated '(DEPRECATED) Use `editWithAI.*` instead.' — the three `editWithAI` fields of the same name.

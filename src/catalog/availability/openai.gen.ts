@@ -72,8 +72,6 @@ export const availability = {
   "gpt-5-pro": {
     "azure": "gpt-5-pro",
     "openai": "gpt-5-pro",
-    "openrouter": "openai/gpt-5-pro",
-    "vercel": "openai/gpt-5-pro",
   },
   "gpt-5.1": {
     "azure": "gpt-5.1",
@@ -221,6 +219,11 @@ export const availability = {
   "gpt-6.2-sol-healthcare": {
     "openai": "gpt-6.2-sol-healthcare",
   },
+  "gpt-6.3-astra": {
+    "openai": "gpt-6.3-astra",
+    "openrouter": "openai/gpt-6.3-astra",
+    "vercel": { id: "openai/gpt-6.3-astra", narrows: { drops: ["audio"] } },
+  },
   "gpt-daybreak-blue-latest": {
     "openai": "gpt-daybreak-blue-latest",
   },
@@ -229,13 +232,9 @@ export const availability = {
   },
   "o3": {
     "openai": "o3",
-    "openrouter": "openai/o3",
-    "vercel": "openai/o3",
   },
   "o3-pro": {
     "openai": "o3-pro",
-    "openrouter": "openai/o3-pro",
-    "vercel": "openai/o3-pro",
   },
 } as const satisfies AvailabilityMap;
 

@@ -660,6 +660,21 @@ export const models = {
     limit: { context: 1048576, output: 524288 },
     cost: { input: 0.1, output: 0.5, cacheRead: 0.004 },
   },
+  "meta/muse-ember-1.1": {
+    id: "meta/muse-ember-1.1",
+    name: "Muse Ember 1.1",
+    family: "muse-ember",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-08",
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["text", "image", "video", "pdf", "audio"], output: ["text"] },
+    limit: { context: 1048576, output: 524288 },
+    cost: { input: 0, output: 0, cacheRead: 0 },
+  },
   "meta/muse-spark-1.1": {
     id: "meta/muse-spark-1.1",
     name: "Muse Spark 1.1",
@@ -1244,6 +1259,23 @@ export const models = {
     limit: { context: 1050000, output: 128000, input: 922000 },
     cost: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 },
   },
+  "openai/gpt-6.3-astra": {
+    id: "openai/gpt-6.3-astra",
+    name: "GPT-6.3 Astra",
+    family: "gpt-astra",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: false,
+    knowledge: "2026-05-18",
+    releaseDate: "2026-12-11",
+    lastUpdated: "2026-12-11",
+    modalities: { input: ["text", "image", "pdf", "audio"], output: ["text"] },
+    limit: { context: 1050000, output: 128000, input: 922000 },
+    cost: { input: 8, output: 40, cacheRead: 0.4, cacheWrite: 10 },
+  },
   "openai/o3": {
     id: "openai/o3",
     name: "o3",
@@ -1458,7 +1490,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type CloudflareAiGatewayModelId = keyof typeof models;
-export type CloudflareAiGatewayTextModelId = "alibaba/qwen3-max" | "alibaba/qwen3.5-397b-a17b" | "alibaba/qwen3.7-max" | "alibaba/qwen3.7-plus" | "alibaba/qwen3.8-max" | "anthropic/claude-fable-5" | "anthropic/claude-fable-5.1" | "anthropic/claude-fable-5.2" | "anthropic/claude-haiku-4.5" | "anthropic/claude-haiku-5.5" | "anthropic/claude-opus-4.5" | "anthropic/claude-opus-4.6" | "anthropic/claude-opus-4.7" | "anthropic/claude-opus-4.8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5.5" | "anthropic/claude-sonnet-4.5" | "anthropic/claude-sonnet-4.6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5.5" | "deepseek-ai/deepseek-v4.1-flash-1017" | "deepseek/deepseek-v4-pro" | "fireworks/ember-1" | "google/gemini-2.5-flash" | "google/gemini-2.5-flash-lite" | "google/gemini-2.5-pro" | "google/gemini-3-flash" | "google/gemini-3.1-flash-lite" | "google/gemini-3.1-pro" | "google/gemini-3.5-flash" | "google/gemini-3.5-flash-lite" | "google/gemini-3.6-flash" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "google/gemini-4-argon" | "google/gemini-4-carbon" | "google/gemini-4-hydrogen" | "google/gemini-4-neon" | "meta/muse-ember-1.0" | "meta/muse-spark-1.1" | "meta/muse-spark-1.2" | "meta/muse-spark-1.3" | "meta/muse-spark-open" | "meta/muse-wonder-1.0" | "minimax/m3.1-flash" | "minimax/m4" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "moonshotai/kimi-k3.1-pro-highspeed" | "openai/gpt-4.1" | "openai/gpt-4.1-mini" | "openai/gpt-4.1-nano" | "openai/gpt-4o" | "openai/gpt-4o-mini" | "openai/gpt-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5.1" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.4-pro" | "openai/gpt-5.5" | "openai/gpt-5.5-pro" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "openai/o3" | "openai/o3-mini" | "openai/o4-mini" | "particle/particle-1" | "reflection-ai/beam-1.0-501b-a23b" | "xai/grok-4.20-0309-non-reasoning" | "xai/grok-4.20-0309-reasoning" | "xai/grok-4.3" | "xai/grok-4.5" | "xai/grok-4.6" | "xai/grok-4.7" | "xiaomi/mimo-v2.6-pro" | "z-ai/glm-5.3";
+export type CloudflareAiGatewayTextModelId = "alibaba/qwen3-max" | "alibaba/qwen3.5-397b-a17b" | "alibaba/qwen3.7-max" | "alibaba/qwen3.7-plus" | "alibaba/qwen3.8-max" | "anthropic/claude-fable-5" | "anthropic/claude-fable-5.1" | "anthropic/claude-fable-5.2" | "anthropic/claude-haiku-4.5" | "anthropic/claude-haiku-5.5" | "anthropic/claude-opus-4.5" | "anthropic/claude-opus-4.6" | "anthropic/claude-opus-4.7" | "anthropic/claude-opus-4.8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5.5" | "anthropic/claude-sonnet-4.5" | "anthropic/claude-sonnet-4.6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5.5" | "deepseek-ai/deepseek-v4.1-flash-1017" | "deepseek/deepseek-v4-pro" | "fireworks/ember-1" | "google/gemini-2.5-flash" | "google/gemini-2.5-flash-lite" | "google/gemini-2.5-pro" | "google/gemini-3-flash" | "google/gemini-3.1-flash-lite" | "google/gemini-3.1-pro" | "google/gemini-3.5-flash" | "google/gemini-3.5-flash-lite" | "google/gemini-3.6-flash" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "google/gemini-4-argon" | "google/gemini-4-carbon" | "google/gemini-4-hydrogen" | "google/gemini-4-neon" | "meta/muse-ember-1.0" | "meta/muse-ember-1.1" | "meta/muse-spark-1.1" | "meta/muse-spark-1.2" | "meta/muse-spark-1.3" | "meta/muse-spark-open" | "meta/muse-wonder-1.0" | "minimax/m3.1-flash" | "minimax/m4" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "moonshotai/kimi-k3.1-pro-highspeed" | "openai/gpt-4.1" | "openai/gpt-4.1-mini" | "openai/gpt-4.1-nano" | "openai/gpt-4o" | "openai/gpt-4o-mini" | "openai/gpt-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5.1" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.4-pro" | "openai/gpt-5.5" | "openai/gpt-5.5-pro" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "openai/gpt-6.3-astra" | "openai/o3" | "openai/o3-mini" | "openai/o4-mini" | "particle/particle-1" | "reflection-ai/beam-1.0-501b-a23b" | "xai/grok-4.20-0309-non-reasoning" | "xai/grok-4.20-0309-reasoning" | "xai/grok-4.3" | "xai/grok-4.5" | "xai/grok-4.6" | "xai/grok-4.7" | "xiaomi/mimo-v2.6-pro" | "z-ai/glm-5.3";
 export type CloudflareAiGatewayImageModelId = never;
 export type CloudflareAiGatewayAudioModelId = never;
 export type CloudflareAiGatewayVideoModelId = never;

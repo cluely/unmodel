@@ -59,6 +59,22 @@ export const models = {
     limit: { context: 1000000, output: 384000 },
     cost: { input: 0.2, output: 0.6, cacheRead: 0.01 },
   },
+  "ergo-1.0": {
+    id: "ergo-1.0",
+    name: "Ergo 1.0",
+    family: "ergo",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    temperature: false,
+    openWeights: true,
+    knowledge: "2026-05",
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 1.1, output: 3.25, cacheRead: 0.035 },
+  },
   "gemma-4-26b-a4b-it": {
     id: "gemma-4-26b-a4b-it",
     name: "Gemma 4 26B A4B IT",
@@ -106,6 +122,19 @@ export const models = {
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
     cost: { input: 0.16332, output: 0.5444, cacheRead: 0.031575 },
+  },
+  "glm-5.3-flash-economy": {
+    id: "glm-5.3-flash-economy",
+    name: "GLM 5.3 Flash (Economy)",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    openWeights: false,
+    releaseDate: "1970-01-01",
+    lastUpdated: "2026-12-11",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.065, output: 0.21, cacheRead: 0.0125 },
   },
   "glm-5.4": {
     id: "glm-5.4",
@@ -171,6 +200,19 @@ export const models = {
     limit: { context: 1000000, output: 262144 },
     cost: { input: 2.2, output: 11, cacheRead: 0.22 },
   },
+  "kimi-k3.1-pro-economy": {
+    id: "kimi-k3.1-pro-economy",
+    name: "Kimi K3.1 Pro (Economy)",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    openWeights: false,
+    releaseDate: "1970-01-01",
+    lastUpdated: "2026-12-11",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 1.5, output: 7.5, cacheRead: 0.15 },
+  },
   "minimax-m3": {
     id: "minimax-m3",
     name: "MiniMax-M3",
@@ -226,7 +268,7 @@ export const models = {
     lastUpdated: "2026-11-04",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
-    cost: { input: 1.52432, output: 4.79072, cacheRead: 0.283088 },
+    cost: { input: 1.7, output: 5, cacheRead: 0.16 },
   },
   "prism-flash": {
     id: "prism-flash",
@@ -338,7 +380,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type HyperModelId = keyof typeof models;
-export type HyperTextModelId = "deepseek-v4-pro-0813" | "deepseek-v4.1-flash-1017" | "deepseek-v4.1-flash-1017-economy" | "gemma-4-26b-a4b-it" | "glm-5.3" | "glm-5.3-flash" | "glm-5.4" | "gpt-oss-120b" | "kimi-k3" | "kimi-k3.1-pro" | "minimax-m3" | "muse-spark-open" | "prism" | "prism-core" | "prism-flash" | "qwen3.8-2.4t-a95b" | "qwen3.8-27b" | "qwen3.8-flash" | "qwen3.8-max" | "qwen4-35b-a3b" | "qwen4-max";
+export type HyperTextModelId = "deepseek-v4-pro-0813" | "deepseek-v4.1-flash-1017" | "deepseek-v4.1-flash-1017-economy" | "ergo-1.0" | "gemma-4-26b-a4b-it" | "glm-5.3" | "glm-5.3-flash" | "glm-5.3-flash-economy" | "glm-5.4" | "gpt-oss-120b" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-economy" | "minimax-m3" | "muse-spark-open" | "prism" | "prism-core" | "prism-flash" | "qwen3.8-2.4t-a95b" | "qwen3.8-27b" | "qwen3.8-flash" | "qwen3.8-max" | "qwen4-35b-a3b" | "qwen4-max";
 export type HyperImageModelId = never;
 export type HyperAudioModelId = never;
 export type HyperVideoModelId = never;

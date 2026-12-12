@@ -27,7 +27,7 @@ export const models = {
     lastUpdated: "2024-12-06",
     status: "deprecated",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 128000, output: 128000 },
+    limit: { context: 128000, output: 4000 },
     cost: { input: 0.72, output: 0.72 },
   },
   "meta.llama-4-maverick-17b-128e-instruct-fp8": {
@@ -43,7 +43,7 @@ export const models = {
     releaseDate: "2025-04-05",
     lastUpdated: "2025-04-05",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 512000, output: 16384 },
+    limit: { context: 512000, output: 4000 },
     cost: { input: 0.72, output: 0.72 },
   },
   "meta.llama-4-scout-17b-16e-instruct": {
@@ -59,7 +59,7 @@ export const models = {
     releaseDate: "2025-04-05",
     lastUpdated: "2025-04-05",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 192000, output: 16384 },
+    limit: { context: 192000, output: 4000 },
     cost: { input: 0.72, output: 0.72 },
   },
   "openai.gpt-oss-120b": {

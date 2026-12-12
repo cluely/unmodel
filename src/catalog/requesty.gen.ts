@@ -1542,8 +1542,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
     cost: { input: 1.2, output: 4.2, cacheRead: 0.26 },
@@ -1558,8 +1558,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     status: "deprecated",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
@@ -2542,6 +2542,23 @@ export const models = {
     limit: { context: 1050000, output: 128000, input: 922000 },
     cost: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 },
   },
+  "gpt-6.3-astra": {
+    id: "gpt-6.3-astra",
+    name: "GPT-6.3 Astra",
+    family: "gpt-astra",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: false,
+    knowledge: "2026-05-18",
+    releaseDate: "2026-12-11",
+    lastUpdated: "2026-12-11",
+    modalities: { input: ["text", "image", "pdf", "audio"], output: ["text"] },
+    limit: { context: 1050000, output: 128000, input: 922000 },
+    cost: { input: 8, output: 40, cacheRead: 0.4, cacheWrite: 10 },
+  },
   "grok-4.2-beta": {
     id: "grok-4.2-beta",
     name: "Grok 4.20 (Reasoning)",
@@ -2666,6 +2683,7 @@ export const models = {
     structuredOutput: false,
     temperature: true,
     openWeights: true,
+    knowledge: "2026-04",
     releaseDate: "2026-07-15",
     lastUpdated: "2026-07-15",
     modalities: { input: ["text", "image", "audio"], output: ["text"] },
@@ -2682,6 +2700,7 @@ export const models = {
     structuredOutput: false,
     temperature: true,
     openWeights: true,
+    knowledge: "2026-04",
     releaseDate: "2026-07-15",
     lastUpdated: "2026-07-15",
     modalities: { input: ["text", "image", "audio"], output: ["text"] },
@@ -3551,7 +3570,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type RequestyModelId = keyof typeof models;
-export type RequestyTextModelId = "claude-fable-5" | "claude-fable-5.1" | "claude-fable-5.1@eu" | "claude-fable-5.2" | "claude-fable-5@eu" | "claude-haiku-4-5" | "claude-haiku-4-5@eu" | "claude-haiku-4-5@us" | "claude-haiku-5-5" | "claude-haiku-5-5@apac" | "claude-haiku-5-5@eu" | "claude-haiku-5-5@us" | "claude-opus-4-5" | "claude-opus-4-5@eu" | "claude-opus-4-5@us" | "claude-opus-4-6" | "claude-opus-4-6@eu" | "claude-opus-4-7" | "claude-opus-4-7@eu" | "claude-opus-4-8" | "claude-opus-4-8@apac" | "claude-opus-4-8@eu" | "claude-opus-5" | "claude-opus-5-5" | "claude-opus-5-5@apac" | "claude-opus-5-5@eu" | "claude-opus-5-5@us" | "claude-opus-5@apac" | "claude-opus-5@eu" | "claude-opus-5@us" | "claude-sonnet-4-5" | "claude-sonnet-4-5@eu" | "claude-sonnet-4-5@us" | "claude-sonnet-4-6" | "claude-sonnet-4-6@eu" | "claude-sonnet-4-6@us" | "claude-sonnet-5" | "claude-sonnet-5-5" | "claude-sonnet-5-5@apac" | "claude-sonnet-5-5@eu" | "claude-sonnet-5-5@us" | "claude-sonnet-5@apac" | "claude-sonnet-5@eu" | "claude-sonnet-5@us" | "deepseek-v4-flash" | "deepseek-v4-flash-0731" | "deepseek-v4-flash-0731@eu" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "deepseek-v4-pro-0813@eu" | "deepseek-v4-pro@eu" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "deepseek-v4.1-flash-1017@eu" | "deepseek-v4.1-flash@eu" | "devstral-latest" | "devstral-latest@eu" | "ergo-1.0" | "ergo-1.0@us" | "fugu-ultra" | "gemini-2.5-flash-lite@eu" | "gemini-2.5-flash@eu" | "gemini-2.5-pro@eu" | "gemini-3-pro-image" | "gemini-3.1-flash-image" | "gemini-3.1-flash-lite" | "gemini-3.1-flash-lite@eu" | "gemini-3.1-pro-preview" | "gemini-3.5-flash" | "gemini-3.5-flash-lite" | "gemini-3.5-flash-lite@eu" | "gemini-3.5-flash@eu" | "gemini-3.6-flash" | "gemini-3.7-flash" | "gemini-3.7-flash@eu" | "gemini-3.8-flash" | "gemini-3.8-flash@eu" | "gemini-4-argon" | "gemini-4-argon@eu" | "gemini-4-carbon" | "gemini-4-carbon@eu" | "gemini-4-hydrogen" | "gemini-4-hydrogen@eu" | "gemini-4-hydrogen@us" | "gemini-4-neon" | "gemini-4-neon@eu" | "gemini-4-neon@us" | "gemma-4-26b-a4b-it" | "gemma-4-31b-it" | "glm-5.1" | "glm-5.2" | "glm-5.2@eu" | "glm-5.3" | "glm-5.3-flash" | "glm-5.3-flash@apac" | "glm-5.3-flash@eu" | "glm-5.3@apac" | "glm-5.3@eu" | "glm-5.3@us" | "glm-5.4" | "glm-5.4@eu" | "gpt-4.1-mini@eu" | "gpt-4.1-nano@eu" | "gpt-4.1@eu" | "gpt-4o-mini@eu" | "gpt-5-mini@eu" | "gpt-5-nano@eu" | "gpt-5.1@eu" | "gpt-5.3-codex" | "gpt-5.4" | "gpt-5.4-mini" | "gpt-5.4-nano" | "gpt-5.4-pro" | "gpt-5.4@eu" | "gpt-5.4@us" | "gpt-5.5" | "gpt-5.5-pro" | "gpt-5.5@eu" | "gpt-5.5@us" | "gpt-5.6-luna" | "gpt-5.6-luna@eu" | "gpt-5.6-luna@us" | "gpt-5.6-sol" | "gpt-5.6-sol@apac" | "gpt-5.6-sol@eu" | "gpt-5.6-sol@us" | "gpt-5.6-terra" | "gpt-5.6-terra@eu" | "gpt-5.6-terra@us" | "gpt-5@eu" | "gpt-6-astra" | "gpt-6-astra@us" | "gpt-6-luna" | "gpt-6-luna@eu" | "gpt-6-luna@us" | "gpt-6-sol" | "gpt-6-sol@eu" | "gpt-6-sol@us" | "gpt-6.1-sol" | "gpt-6.1-sol@eu" | "gpt-6.1-sol@us" | "gpt-6.1-terra" | "gpt-6.1-terra@eu" | "gpt-6.1-terra@us" | "gpt-6.2-astra" | "gpt-6.2-astra@eu" | "gpt-6.2-astra@us" | "gpt-6.2-sol" | "gpt-6.2-sol@eu" | "gpt-6.2-sol@us" | "grok-4.2-beta" | "grok-4.3" | "grok-4.5" | "grok-4.6" | "grok-4.7" | "hy4" | "hy4-flash" | "inkling" | "inkling-256k" | "kimi-k2.5@eu" | "kimi-k2.6" | "kimi-k2.6@eu" | "kimi-k2.7-code" | "kimi-k2.7-code@eu" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-highspeed" | "kimi-k3.1-pro-highspeed@us" | "kimi-k3.1-pro@eu" | "kimi-k3@apac" | "kimi-k3@eu" | "kimi-k3@us" | "mimo-v2.5" | "mimo-v2.5-pro" | "mimo-v2.6-flash" | "mimo-v2.6-pro" | "minimax-m3" | "minimax-m3.1-flash" | "minimax-m3.1-flash@eu" | "minimax-m3@eu" | "mistral-large-4" | "mistral-large-4@eu" | "mistral-medium-latest" | "mistral-medium-latest@eu" | "mistral-small-2603" | "mistral-small-2603@eu" | "muse-spark-1.3" | "muse-spark-open" | "muse-wonder-1.0" | "nemotron-3-nano-omni-30b-a3b-reasoning" | "nemotron-3-ultra-550b-a55b" | "nemotron-3-ultra-nvfp4" | "nemotron-3.5-lightning-30b-a3b" | "nemotron-lightning-3.5-30b-a3b" | "nvidia-nemotron-3-super-120b-a12b" | "nvidia-nemotron-3-ultra" | "qwen3.5-27b" | "qwen3.5-2b" | "qwen3.5-35b-a3b" | "qwen3.6-plus" | "qwen3.7-max" | "qwen3.7-plus" | "qwen3.8-2.4T-A95B" | "qwen3.8-2.4T-A95B@eu" | "qwen3.8-flash" | "qwen3.8-flash-next" | "qwen3.8-flash-next@eu" | "qwen3.8-max" | "qwen4-max" | "seed-2.0-code" | "seed-2.0-pro" | "step-5-preview";
+export type RequestyTextModelId = "claude-fable-5" | "claude-fable-5.1" | "claude-fable-5.1@eu" | "claude-fable-5.2" | "claude-fable-5@eu" | "claude-haiku-4-5" | "claude-haiku-4-5@eu" | "claude-haiku-4-5@us" | "claude-haiku-5-5" | "claude-haiku-5-5@apac" | "claude-haiku-5-5@eu" | "claude-haiku-5-5@us" | "claude-opus-4-5" | "claude-opus-4-5@eu" | "claude-opus-4-5@us" | "claude-opus-4-6" | "claude-opus-4-6@eu" | "claude-opus-4-7" | "claude-opus-4-7@eu" | "claude-opus-4-8" | "claude-opus-4-8@apac" | "claude-opus-4-8@eu" | "claude-opus-5" | "claude-opus-5-5" | "claude-opus-5-5@apac" | "claude-opus-5-5@eu" | "claude-opus-5-5@us" | "claude-opus-5@apac" | "claude-opus-5@eu" | "claude-opus-5@us" | "claude-sonnet-4-5" | "claude-sonnet-4-5@eu" | "claude-sonnet-4-5@us" | "claude-sonnet-4-6" | "claude-sonnet-4-6@eu" | "claude-sonnet-4-6@us" | "claude-sonnet-5" | "claude-sonnet-5-5" | "claude-sonnet-5-5@apac" | "claude-sonnet-5-5@eu" | "claude-sonnet-5-5@us" | "claude-sonnet-5@apac" | "claude-sonnet-5@eu" | "claude-sonnet-5@us" | "deepseek-v4-flash" | "deepseek-v4-flash-0731" | "deepseek-v4-flash-0731@eu" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "deepseek-v4-pro-0813@eu" | "deepseek-v4-pro@eu" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "deepseek-v4.1-flash-1017@eu" | "deepseek-v4.1-flash@eu" | "devstral-latest" | "devstral-latest@eu" | "ergo-1.0" | "ergo-1.0@us" | "fugu-ultra" | "gemini-2.5-flash-lite@eu" | "gemini-2.5-flash@eu" | "gemini-2.5-pro@eu" | "gemini-3-pro-image" | "gemini-3.1-flash-image" | "gemini-3.1-flash-lite" | "gemini-3.1-flash-lite@eu" | "gemini-3.1-pro-preview" | "gemini-3.5-flash" | "gemini-3.5-flash-lite" | "gemini-3.5-flash-lite@eu" | "gemini-3.5-flash@eu" | "gemini-3.6-flash" | "gemini-3.7-flash" | "gemini-3.7-flash@eu" | "gemini-3.8-flash" | "gemini-3.8-flash@eu" | "gemini-4-argon" | "gemini-4-argon@eu" | "gemini-4-carbon" | "gemini-4-carbon@eu" | "gemini-4-hydrogen" | "gemini-4-hydrogen@eu" | "gemini-4-hydrogen@us" | "gemini-4-neon" | "gemini-4-neon@eu" | "gemini-4-neon@us" | "gemma-4-26b-a4b-it" | "gemma-4-31b-it" | "glm-5.1" | "glm-5.2" | "glm-5.2@eu" | "glm-5.3" | "glm-5.3-flash" | "glm-5.3-flash@apac" | "glm-5.3-flash@eu" | "glm-5.3@apac" | "glm-5.3@eu" | "glm-5.3@us" | "glm-5.4" | "glm-5.4@eu" | "gpt-4.1-mini@eu" | "gpt-4.1-nano@eu" | "gpt-4.1@eu" | "gpt-4o-mini@eu" | "gpt-5-mini@eu" | "gpt-5-nano@eu" | "gpt-5.1@eu" | "gpt-5.3-codex" | "gpt-5.4" | "gpt-5.4-mini" | "gpt-5.4-nano" | "gpt-5.4-pro" | "gpt-5.4@eu" | "gpt-5.4@us" | "gpt-5.5" | "gpt-5.5-pro" | "gpt-5.5@eu" | "gpt-5.5@us" | "gpt-5.6-luna" | "gpt-5.6-luna@eu" | "gpt-5.6-luna@us" | "gpt-5.6-sol" | "gpt-5.6-sol@apac" | "gpt-5.6-sol@eu" | "gpt-5.6-sol@us" | "gpt-5.6-terra" | "gpt-5.6-terra@eu" | "gpt-5.6-terra@us" | "gpt-5@eu" | "gpt-6-astra" | "gpt-6-astra@us" | "gpt-6-luna" | "gpt-6-luna@eu" | "gpt-6-luna@us" | "gpt-6-sol" | "gpt-6-sol@eu" | "gpt-6-sol@us" | "gpt-6.1-sol" | "gpt-6.1-sol@eu" | "gpt-6.1-sol@us" | "gpt-6.1-terra" | "gpt-6.1-terra@eu" | "gpt-6.1-terra@us" | "gpt-6.2-astra" | "gpt-6.2-astra@eu" | "gpt-6.2-astra@us" | "gpt-6.2-sol" | "gpt-6.2-sol@eu" | "gpt-6.2-sol@us" | "gpt-6.3-astra" | "grok-4.2-beta" | "grok-4.3" | "grok-4.5" | "grok-4.6" | "grok-4.7" | "hy4" | "hy4-flash" | "inkling" | "inkling-256k" | "kimi-k2.5@eu" | "kimi-k2.6" | "kimi-k2.6@eu" | "kimi-k2.7-code" | "kimi-k2.7-code@eu" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-highspeed" | "kimi-k3.1-pro-highspeed@us" | "kimi-k3.1-pro@eu" | "kimi-k3@apac" | "kimi-k3@eu" | "kimi-k3@us" | "mimo-v2.5" | "mimo-v2.5-pro" | "mimo-v2.6-flash" | "mimo-v2.6-pro" | "minimax-m3" | "minimax-m3.1-flash" | "minimax-m3.1-flash@eu" | "minimax-m3@eu" | "mistral-large-4" | "mistral-large-4@eu" | "mistral-medium-latest" | "mistral-medium-latest@eu" | "mistral-small-2603" | "mistral-small-2603@eu" | "muse-spark-1.3" | "muse-spark-open" | "muse-wonder-1.0" | "nemotron-3-nano-omni-30b-a3b-reasoning" | "nemotron-3-ultra-550b-a55b" | "nemotron-3-ultra-nvfp4" | "nemotron-3.5-lightning-30b-a3b" | "nemotron-lightning-3.5-30b-a3b" | "nvidia-nemotron-3-super-120b-a12b" | "nvidia-nemotron-3-ultra" | "qwen3.5-27b" | "qwen3.5-2b" | "qwen3.5-35b-a3b" | "qwen3.6-plus" | "qwen3.7-max" | "qwen3.7-plus" | "qwen3.8-2.4T-A95B" | "qwen3.8-2.4T-A95B@eu" | "qwen3.8-flash" | "qwen3.8-flash-next" | "qwen3.8-flash-next@eu" | "qwen3.8-max" | "qwen4-max" | "seed-2.0-code" | "seed-2.0-pro" | "step-5-preview";
 export type RequestyImageModelId = "gemini-3-pro-image" | "gemini-3.1-flash-image";
 export type RequestyAudioModelId = never;
 export type RequestyVideoModelId = never;

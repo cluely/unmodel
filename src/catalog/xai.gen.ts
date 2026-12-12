@@ -6,7 +6,7 @@ import type { ModelInfo, ProviderInfo } from "../core/catalog-types";
 
 export const provider = {
   id: "xai",
-  name: "xAI",
+  name: "SpaceXSI",
   env: ["XAI_API_KEY"],
   doc: "https://docs.x.ai/docs/models",
 } as const satisfies ProviderInfo;
@@ -152,7 +152,7 @@ export const models = {
     releaseDate: "2026-01-28",
     lastUpdated: "2026-01-28",
     modalities: { input: ["text", "image", "video"], output: ["video"] },
-    limit: { context: 1024, output: 0 },
+    limit: { context: 0, output: 0 },
   },
   "grok-imagine-video-1.5": {
     id: "grok-imagine-video-1.5",

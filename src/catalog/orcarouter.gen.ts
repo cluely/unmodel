@@ -645,6 +645,23 @@ export const models = {
     limit: { context: 1048576, output: 65536 },
     cost: { input: 4, output: 20, cacheRead: 0.2 },
   },
+  "google/gemini-4-hydrogen": {
+    id: "google/gemini-4-hydrogen",
+    name: "Gemini 4 Hydrogen",
+    family: "gemini",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: false,
+    knowledge: "2026-03",
+    releaseDate: "2026-11-12",
+    lastUpdated: "2026-11-12",
+    modalities: { input: ["text", "image", "video", "audio", "pdf"], output: ["text"] },
+    limit: { context: 1048576, output: 65536 },
+    cost: { input: 1.5, output: 7.5, cacheRead: 0.075, cacheWrite: 0.08333 },
+  },
   "google/gemini-flash-latest": {
     id: "google/gemini-flash-latest",
     name: "Gemini Flash Latest",
@@ -2072,6 +2089,7 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
+    knowledge: "2026-09",
     releaseDate: "2026-11-20",
     lastUpdated: "2026-11-20",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -2215,8 +2233,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
@@ -2288,7 +2306,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type OrcarouterModelId = keyof typeof models;
-export type OrcarouterTextModelId = "amazon/ergo-1.0" | "anthropic/claude-fable-5" | "anthropic/claude-fable-5.1" | "anthropic/claude-fable-5.2" | "anthropic/claude-haiku-4.5" | "anthropic/claude-opus-4.5" | "anthropic/claude-opus-4.6" | "anthropic/claude-opus-4.7" | "anthropic/claude-opus-4.8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5.5" | "anthropic/claude-sonnet-4.6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5.5" | "deepseek/deepseek-chat" | "deepseek/deepseek-reasoner" | "deepseek/deepseek-v4-flash" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-flash-free" | "deepseek/deepseek-v4-flash-vision-exp" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-1017" | "google/gemini-2.5-flash" | "google/gemini-2.5-flash-lite" | "google/gemini-2.5-pro" | "google/gemini-3-flash-preview" | "google/gemini-3.1-flash-lite" | "google/gemini-3.1-flash-lite-preview" | "google/gemini-3.1-pro-preview" | "google/gemini-3.1-pro-preview-customtools" | "google/gemini-3.5-flash" | "google/gemini-3.5-flash-lite" | "google/gemini-3.6-flash" | "google/gemini-3.8-flash" | "google/gemini-4-argon" | "google/gemini-4-carbon" | "google/gemini-flash-latest" | "google/gemini-flash-lite-latest" | "google/gemini-robotics-er-1.6-preview" | "google/gemma-4-26b-a4b-it" | "google/gemma-4-31b-it" | "grok/grok-4.3" | "grok/grok-4.5" | "grok/grok-4.6" | "grok/grok-4.7" | "kimi/kimi-k2.6" | "kimi/kimi-k2.7-code" | "kimi/kimi-k3" | "kimi/kimi-k3.1-pro" | "meta/muse-spark-1.1" | "meta/muse-spark-1.2" | "minimax/minimax-m2.5" | "minimax/minimax-m2.5-highspeed" | "minimax/minimax-m2.7" | "minimax/minimax-m2.7-highspeed" | "minimax/minimax-m3" | "minimax/minimax-m3.1-flash" | "minimax/minimax-m4" | "openai/gpt-3.5-turbo" | "openai/gpt-4" | "openai/gpt-4-turbo" | "openai/gpt-4.1" | "openai/gpt-4.1-mini" | "openai/gpt-4.1-nano" | "openai/gpt-4o" | "openai/gpt-4o-2024-05-13" | "openai/gpt-4o-2024-08-06" | "openai/gpt-4o-2024-11-20" | "openai/gpt-4o-mini" | "openai/gpt-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5-pro" | "openai/gpt-5.1" | "openai/gpt-5.2" | "openai/gpt-5.2-pro" | "openai/gpt-5.3-codex" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.4-pro" | "openai/gpt-5.5" | "openai/gpt-5.5-pro" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "orcarouter/auto" | "orcarouter/free" | "orcarouter/fusion" | "orcarouter/fusion-flash" | "orcarouter/fusion-mini" | "qwen/qwen3-max" | "qwen/qwen3-vl-235b-a22b-instruct" | "qwen/qwen3-vl-235b-a22b-thinking" | "qwen/qwen3-vl-8b-instruct" | "qwen/qwen3.5-122b-a10b" | "qwen/qwen3.5-27b" | "qwen/qwen3.5-35b-a3b" | "qwen/qwen3.5-397b-a17b" | "qwen/qwen3.5-flash" | "qwen/qwen3.5-plus" | "qwen/qwen3.6-35b-a3b" | "qwen/qwen3.6-flash" | "qwen/qwen3.6-plus" | "qwen/qwen3.7-flash" | "qwen/qwen3.7-max" | "qwen/qwen3.7-plus" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-flash" | "qwen/qwen3.8-max" | "qwen/qwen3.8-max-0902" | "qwen/qwen4-max" | "tencent/hy3" | "tencent/hy3-free" | "tencent/hy4" | "tencent/hy4-flash" | "thinkingmachines/inkling-2-mini" | "xiaomi/mimo-v2.6-flash" | "xiaomi/mimo-v2.6-pro" | "z-ai/glm-4.5" | "z-ai/glm-4.5-air" | "z-ai/glm-4.6" | "z-ai/glm-4.7" | "z-ai/glm-5" | "z-ai/glm-5.1" | "z-ai/glm-5.2" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash" | "z-ai/glm-5.3-flash-free" | "z-ai/glm-5.4";
+export type OrcarouterTextModelId = "amazon/ergo-1.0" | "anthropic/claude-fable-5" | "anthropic/claude-fable-5.1" | "anthropic/claude-fable-5.2" | "anthropic/claude-haiku-4.5" | "anthropic/claude-opus-4.5" | "anthropic/claude-opus-4.6" | "anthropic/claude-opus-4.7" | "anthropic/claude-opus-4.8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5.5" | "anthropic/claude-sonnet-4.6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5.5" | "deepseek/deepseek-chat" | "deepseek/deepseek-reasoner" | "deepseek/deepseek-v4-flash" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-flash-free" | "deepseek/deepseek-v4-flash-vision-exp" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-1017" | "google/gemini-2.5-flash" | "google/gemini-2.5-flash-lite" | "google/gemini-2.5-pro" | "google/gemini-3-flash-preview" | "google/gemini-3.1-flash-lite" | "google/gemini-3.1-flash-lite-preview" | "google/gemini-3.1-pro-preview" | "google/gemini-3.1-pro-preview-customtools" | "google/gemini-3.5-flash" | "google/gemini-3.5-flash-lite" | "google/gemini-3.6-flash" | "google/gemini-3.8-flash" | "google/gemini-4-argon" | "google/gemini-4-carbon" | "google/gemini-4-hydrogen" | "google/gemini-flash-latest" | "google/gemini-flash-lite-latest" | "google/gemini-robotics-er-1.6-preview" | "google/gemma-4-26b-a4b-it" | "google/gemma-4-31b-it" | "grok/grok-4.3" | "grok/grok-4.5" | "grok/grok-4.6" | "grok/grok-4.7" | "kimi/kimi-k2.6" | "kimi/kimi-k2.7-code" | "kimi/kimi-k3" | "kimi/kimi-k3.1-pro" | "meta/muse-spark-1.1" | "meta/muse-spark-1.2" | "minimax/minimax-m2.5" | "minimax/minimax-m2.5-highspeed" | "minimax/minimax-m2.7" | "minimax/minimax-m2.7-highspeed" | "minimax/minimax-m3" | "minimax/minimax-m3.1-flash" | "minimax/minimax-m4" | "openai/gpt-3.5-turbo" | "openai/gpt-4" | "openai/gpt-4-turbo" | "openai/gpt-4.1" | "openai/gpt-4.1-mini" | "openai/gpt-4.1-nano" | "openai/gpt-4o" | "openai/gpt-4o-2024-05-13" | "openai/gpt-4o-2024-08-06" | "openai/gpt-4o-2024-11-20" | "openai/gpt-4o-mini" | "openai/gpt-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5-pro" | "openai/gpt-5.1" | "openai/gpt-5.2" | "openai/gpt-5.2-pro" | "openai/gpt-5.3-codex" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.4-pro" | "openai/gpt-5.5" | "openai/gpt-5.5-pro" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "orcarouter/auto" | "orcarouter/free" | "orcarouter/fusion" | "orcarouter/fusion-flash" | "orcarouter/fusion-mini" | "qwen/qwen3-max" | "qwen/qwen3-vl-235b-a22b-instruct" | "qwen/qwen3-vl-235b-a22b-thinking" | "qwen/qwen3-vl-8b-instruct" | "qwen/qwen3.5-122b-a10b" | "qwen/qwen3.5-27b" | "qwen/qwen3.5-35b-a3b" | "qwen/qwen3.5-397b-a17b" | "qwen/qwen3.5-flash" | "qwen/qwen3.5-plus" | "qwen/qwen3.6-35b-a3b" | "qwen/qwen3.6-flash" | "qwen/qwen3.6-plus" | "qwen/qwen3.7-flash" | "qwen/qwen3.7-max" | "qwen/qwen3.7-plus" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-flash" | "qwen/qwen3.8-max" | "qwen/qwen3.8-max-0902" | "qwen/qwen4-max" | "tencent/hy3" | "tencent/hy3-free" | "tencent/hy4" | "tencent/hy4-flash" | "thinkingmachines/inkling-2-mini" | "xiaomi/mimo-v2.6-flash" | "xiaomi/mimo-v2.6-pro" | "z-ai/glm-4.5" | "z-ai/glm-4.5-air" | "z-ai/glm-4.6" | "z-ai/glm-4.7" | "z-ai/glm-5" | "z-ai/glm-5.1" | "z-ai/glm-5.2" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash" | "z-ai/glm-5.3-flash-free" | "z-ai/glm-5.4";
 export type OrcarouterImageModelId = never;
 export type OrcarouterAudioModelId = never;
 export type OrcarouterVideoModelId = never;

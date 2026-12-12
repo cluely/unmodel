@@ -131,6 +131,23 @@ export const models = {
     limit: { context: 1000000, output: 384000 },
     cost: { input: 0.15, output: 0.6, cacheRead: 0.003 },
   },
+  "deepseek-v4.1-flash-fast": {
+    id: "deepseek-v4.1-flash-fast",
+    name: "DeepSeek V4.1 Flash Fast",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-12",
+    lastUpdated: "2026-12-12",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 384000 },
+    cost: { input: 0.3, output: 1.2, cacheRead: 0.006 },
+  },
   "gemini-4-argon": {
     id: "gemini-4-argon",
     name: "Gemini 4 Argon",
@@ -176,8 +193,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     status: "deprecated",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
@@ -610,6 +627,22 @@ export const models = {
     limit: { context: 1000000, output: 262144 },
     cost: { input: 0.8, output: 3.1, cacheRead: 0.05 },
   },
+  "muse-ember-1.1-free": {
+    id: "muse-ember-1.1-free",
+    name: "Muse Ember 1.1 Free",
+    family: "muse-ember-free",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-09",
+    lastUpdated: "2026-12-09",
+    modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
+    limit: { context: 1048576, output: 270000 },
+    cost: { input: 0, output: 0, cacheRead: 0 },
+  },
   "muse-spark-1.2-contributor": {
     id: "muse-spark-1.2-contributor",
     name: "Muse Spark 1.2 Contributor",
@@ -726,9 +759,11 @@ export const models = {
     attachment: true,
     reasoning: true,
     toolCall: true,
+    structuredOutput: true,
+    temperature: true,
     openWeights: false,
-    releaseDate: "2026-11-30",
-    lastUpdated: "2026-11-30",
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1000000, output: 65536, input: 1000000 },
     cost: { input: 1, output: 2.7, cacheRead: 0.1 },
@@ -787,7 +822,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type OpencodeGoModelId = keyof typeof models;
-export type OpencodeGoTextModelId = "beam-contributor" | "beam-free" | "cat-jam-free" | "claude-haiku-5-5" | "crouton-alpha-free" | "deepseek-v4-pro" | "deepseek-v4.1-flash" | "gemini-4-argon" | "gemini-4-argon-contributor" | "glm-5.2" | "glm-5.3" | "glm-5.3-flash" | "glm-5.4" | "gpt-5.6-luna" | "gpt-6-luna" | "grok-4.7" | "hungerg-free" | "hy3" | "hy4" | "hy4-flash" | "hy4-preview" | "iceman-contributor-free" | "kimi-k3" | "kimi-k3.1-pro" | "longcat-2.0" | "longcat-2.5" | "longcat-2.5-free" | "longcat-2.5-preview-free" | "mimo-v2.5" | "mimo-v2.5-pro" | "mimo-v2.6-flash" | "mimo-v2.6-pro" | "minimax-m2.7" | "minimax-m3" | "minimax-m3.1-flash" | "minimax-m3.1-flash-free" | "minimax-m4" | "muse-spark-1.2-contributor" | "muse-spark-1.3-contributor" | "qwen3.7-plus" | "qwen3.8-flash" | "qwen3.8-max" | "qwen4-max" | "space-bunny" | "step-5" | "step-5-preview" | "step-5-preview-free" | "subq-savant-1.4-free";
+export type OpencodeGoTextModelId = "beam-contributor" | "beam-free" | "cat-jam-free" | "claude-haiku-5-5" | "crouton-alpha-free" | "deepseek-v4-pro" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-fast" | "gemini-4-argon" | "gemini-4-argon-contributor" | "glm-5.2" | "glm-5.3" | "glm-5.3-flash" | "glm-5.4" | "gpt-5.6-luna" | "gpt-6-luna" | "grok-4.7" | "hungerg-free" | "hy3" | "hy4" | "hy4-flash" | "hy4-preview" | "iceman-contributor-free" | "kimi-k3" | "kimi-k3.1-pro" | "longcat-2.0" | "longcat-2.5" | "longcat-2.5-free" | "longcat-2.5-preview-free" | "mimo-v2.5" | "mimo-v2.5-pro" | "mimo-v2.6-flash" | "mimo-v2.6-pro" | "minimax-m2.7" | "minimax-m3" | "minimax-m3.1-flash" | "minimax-m3.1-flash-free" | "minimax-m4" | "muse-ember-1.1-free" | "muse-spark-1.2-contributor" | "muse-spark-1.3-contributor" | "qwen3.7-plus" | "qwen3.8-flash" | "qwen3.8-max" | "qwen4-max" | "space-bunny" | "step-5" | "step-5-preview" | "step-5-preview-free" | "subq-savant-1.4-free";
 export type OpencodeGoImageModelId = never;
 export type OpencodeGoAudioModelId = never;
 export type OpencodeGoVideoModelId = never;

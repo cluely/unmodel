@@ -39,7 +39,7 @@ export const availability = {
   "moonshotai/kimi-k3.1-pro": {
     "alibaba": { id: "kimi-k3.1-pro", narrows: { drops: ["video"] } },
     "azure": { id: "kimi-k3.1-pro", narrows: { drops: ["video"] } },
-    "baseten": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
+    "baseten": "moonshotai/Kimi-K3.1-Pro",
     "deepinfra": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
     "huggingface": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
     "moonshotai": "kimi-k3.1-pro",
@@ -107,6 +107,14 @@ export const availability = {
     "nvidia": "stepfun-ai/step-5-preview",
     "stepfun": { id: "step-5-preview", narrows: { context: 1000000 } },
     "vercel": { id: "stepfun/step-5-preview", narrows: { context: 1000000 } },
+  },
+  "thinkingmachines/inkling-2-mini": {
+    "deepinfra": "thinkingmachines/Inkling-2-Mini",
+    "fireworks-ai": "accounts/fireworks/models/inkling-2-mini",
+    "huggingface": "thinkingmachines/Inkling-2-Mini",
+    "nvidia": "thinkingmachines/inkling-2-mini",
+    "openrouter": "thinkingmachines/inkling-2-mini",
+    "vercel": "thinkingmachines/inkling-2-mini",
   },
   "thinkingmachines/inkling-2-small": {
     "cloudflare-workers-ai": "@cf/thinkingmachines/inkling-2-small",

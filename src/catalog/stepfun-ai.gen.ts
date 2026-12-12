@@ -54,7 +54,7 @@ export const models = {
     toolCall: true,
     structuredOutput: true,
     temperature: true,
-    openWeights: true,
+    openWeights: false,
     knowledge: "2025-01",
     releaseDate: "2026-04-02",
     lastUpdated: "2026-04-02",

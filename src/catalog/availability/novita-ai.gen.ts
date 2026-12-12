@@ -66,7 +66,6 @@ export const availability = {
     "novita-ai": "deepseek/deepseek-v4-pro-0813",
     "openrouter": "deepseek/deepseek-v4-pro-0813",
     "siliconflow": { id: "deepseek-ai/DeepSeek-V4-Pro-0813", narrows: { context: 1000000 } },
-    "togetherai": "deepseek-ai/DeepSeek-V4-Pro-0813",
     "vercel": "deepseek/deepseek-v4-pro-0813",
   },
   "deepseek/deepseek-v4.1-flash": {
@@ -221,7 +220,7 @@ export const availability = {
   },
   "moonshotai/kimi-k3": {
     "alibaba": { id: "kimi-k3", narrows: { drops: ["video"] } },
-    "baseten": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
+    "baseten": "moonshotai/Kimi-K3",
     "deepinfra": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
     "fireworks-ai": { id: "accounts/fireworks/models/kimi-k3", narrows: { drops: ["video"] } },
     "huggingface": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
@@ -236,7 +235,7 @@ export const availability = {
   "moonshotai/kimi-k3.1-pro": {
     "alibaba": { id: "kimi-k3.1-pro", narrows: { drops: ["video"] } },
     "azure": { id: "kimi-k3.1-pro", narrows: { drops: ["video"] } },
-    "baseten": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
+    "baseten": "moonshotai/Kimi-K3.1-Pro",
     "deepinfra": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
     "huggingface": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
     "moonshotai": "kimi-k3.1-pro",
@@ -379,6 +378,7 @@ export const availability = {
   },
   "qwen/qwen4-35b-a3b": {
     "alibaba": "qwen4-35b-a3b",
+    "deepinfra": "Qwen/Qwen4-35B-A3B",
     "huggingface": { id: "Qwen/Qwen4-35B-A3B", narrows: { drops: ["video"] } },
     "novita-ai": "qwen/qwen4-35b-a3b",
     "openrouter": "qwen/qwen4-35b-a3b",
@@ -414,7 +414,6 @@ export const availability = {
   },
   "tencent/hy3": {
     "novita-ai": "tencent/hy3",
-    "openrouter": "tencent/hy3",
     "siliconflow": "tencent/Hy3",
     "vercel": "tencent/hy3",
   },
@@ -434,7 +433,6 @@ export const availability = {
   },
   "tencent/hy4-preview": {
     "novita-ai": "tencent/hy4-preview",
-    "openrouter": "tencent/hy4-preview",
   },
   "xiaomimimo/mimo-v2.6-flash": {
     "deepinfra": "XiaomiMiMo/MiMo-V2.6-Flash",
@@ -519,7 +517,7 @@ export const availability = {
     "zhipuai": { id: "glm-5.3", narrows: { context: 1000000 } },
   },
   "zai-org/glm-5.3-flash": {
-    "baseten": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["video"] } },
+    "baseten": "zai-org/GLM-5.3-Flash",
     "deepinfra": "zai-org/GLM-5.3-Flash",
     "friendli": "zai-org/GLM-5.3-Flash",
     "huggingface": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["video"] } },

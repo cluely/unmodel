@@ -505,23 +505,6 @@ export const models = {
     limit: { context: 262144, output: 209715 },
     cost: { input: 0.5, output: 1.5 },
   },
-  "mistralai/mistral-nemo": {
-    id: "mistralai/mistral-nemo",
-    name: "Mistral Nemo",
-    family: "mistral-nemo",
-    attachment: false,
-    reasoning: false,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2024-07",
-    releaseDate: "2024-07-18",
-    lastUpdated: "2024-07-18",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 131072, output: 16384 },
-    cost: { input: 0.165, output: 0.17 },
-  },
   "mistralai/mistral-small-2603": {
     id: "mistralai/mistral-small-2603",
     name: "Mistral Small 4",
@@ -538,23 +521,6 @@ export const models = {
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 209715 },
     cost: { input: 0.165, output: 0.66 },
-  },
-  "mistralai/mixtral-8x22b-instruct": {
-    id: "mistralai/mixtral-8x22b-instruct",
-    name: "Mixtral 8x22B Instruct",
-    family: "mixtral",
-    attachment: false,
-    reasoning: false,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2024-01-31",
-    releaseDate: "2024-04-17",
-    lastUpdated: "2024-04-17",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 65536, output: 52428 },
-    cost: { input: 2.2, output: 6.6 },
   },
   "moonshotai/kimi-k3": {
     id: "moonshotai/kimi-k3",
@@ -1220,6 +1186,7 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
+    knowledge: "2026-09",
     releaseDate: "2026-11-05",
     lastUpdated: "2026-11-12",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -1236,6 +1203,7 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
+    knowledge: "2026-09",
     releaseDate: "2026-11-05",
     lastUpdated: "2026-11-12",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -1286,8 +1254,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
     cost: { input: 1.54, output: 4.84 },
@@ -1327,7 +1295,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type PrimeModelId = keyof typeof models;
-export type PrimeTextModelId = "anthropic/claude-fable-5" | "anthropic/claude-fable-5.1" | "anthropic/claude-fable-5.2" | "anthropic/claude-opus-4.6" | "anthropic/claude-opus-4.7" | "anthropic/claude-opus-4.8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5.5" | "anthropic/claude-sonnet-4.6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5.5" | "deepseek/deepseek-v4-flash" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4.1-flash-1017" | "google/gemini-3-flash-preview" | "google/gemini-3.1-pro-preview" | "google/gemini-3.5-flash" | "google/gemini-3.6-flash" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "google/gemini-4-argon" | "google/gemini-4-carbon" | "google/gemini-4-hydrogen" | "google/gemini-4-neon" | "google/gemma-3-27b-it" | "meta-llama/llama-3.3-70b-instruct" | "meta/muse-spark-open" | "mistralai/mistral-large-2512" | "mistralai/mistral-nemo" | "mistralai/mistral-small-2603" | "mistralai/mixtral-8x22b-instruct" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "openai/gpt-4.1" | "openai/gpt-4.1-mini" | "openai/gpt-4.1-nano" | "openai/gpt-4o" | "openai/gpt-4o-mini" | "openai/gpt-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5.1" | "openai/gpt-5.2" | "openai/gpt-5.3-codex" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.4-pro" | "openai/gpt-5.5" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-luna-pro" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-sol-pro" | "openai/gpt-5.6-terra" | "openai/gpt-5.6-terra-pro" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-sol-pro" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "openai/gpt-oss-120b" | "openai/gpt-oss-20b" | "qwen/qwen3-30b-a3b-instruct-2507" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-27b-fast" | "qwen/qwen4-35b-a3b" | "qwen/qwen4-35b-a3b-fast" | "ricursiveai/ripple-65b-preview" | "thinkingmachines/inkling-2-small" | "thinkingmachines/inkling-2-small-fast" | "x-ai/grok-4.6" | "x-ai/grok-4.7" | "z-ai/glm-5.2" | "z-ai/glm-5.3" | "z-ai/glm-5.4";
+export type PrimeTextModelId = "anthropic/claude-fable-5" | "anthropic/claude-fable-5.1" | "anthropic/claude-fable-5.2" | "anthropic/claude-opus-4.6" | "anthropic/claude-opus-4.7" | "anthropic/claude-opus-4.8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5.5" | "anthropic/claude-sonnet-4.6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5.5" | "deepseek/deepseek-v4-flash" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4.1-flash-1017" | "google/gemini-3-flash-preview" | "google/gemini-3.1-pro-preview" | "google/gemini-3.5-flash" | "google/gemini-3.6-flash" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "google/gemini-4-argon" | "google/gemini-4-carbon" | "google/gemini-4-hydrogen" | "google/gemini-4-neon" | "google/gemma-3-27b-it" | "meta-llama/llama-3.3-70b-instruct" | "meta/muse-spark-open" | "mistralai/mistral-large-2512" | "mistralai/mistral-small-2603" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "openai/gpt-4.1" | "openai/gpt-4.1-mini" | "openai/gpt-4.1-nano" | "openai/gpt-4o" | "openai/gpt-4o-mini" | "openai/gpt-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5.1" | "openai/gpt-5.2" | "openai/gpt-5.3-codex" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.4-pro" | "openai/gpt-5.5" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-luna-pro" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-sol-pro" | "openai/gpt-5.6-terra" | "openai/gpt-5.6-terra-pro" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-sol-pro" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "openai/gpt-oss-120b" | "openai/gpt-oss-20b" | "qwen/qwen3-30b-a3b-instruct-2507" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-27b-fast" | "qwen/qwen4-35b-a3b" | "qwen/qwen4-35b-a3b-fast" | "ricursiveai/ripple-65b-preview" | "thinkingmachines/inkling-2-small" | "thinkingmachines/inkling-2-small-fast" | "x-ai/grok-4.6" | "x-ai/grok-4.7" | "z-ai/glm-5.2" | "z-ai/glm-5.3" | "z-ai/glm-5.4";
 export type PrimeImageModelId = never;
 export type PrimeAudioModelId = never;
 export type PrimeVideoModelId = never;

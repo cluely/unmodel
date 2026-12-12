@@ -931,6 +931,7 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
+    knowledge: "2026-09",
     releaseDate: "2026-11-20",
     lastUpdated: "2026-11-20",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -1648,6 +1649,23 @@ export const models = {
     limit: { context: 1050000, output: 128000 },
     cost: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 },
   },
+  "openai-gpt-63-astra": {
+    id: "openai-gpt-63-astra",
+    name: "GPT-6.3 Astra",
+    family: "gpt-astra",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: false,
+    knowledge: "2026-05-18",
+    releaseDate: "2026-12-11",
+    lastUpdated: "2026-12-11",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1050000, output: 128000, input: 922000 },
+    cost: { input: 8, output: 40, cacheRead: 0.4, cacheWrite: 10 },
+  },
   "openai-gpt-oss-120b": {
     id: "openai-gpt-oss-120b",
     name: "OpenAI GPT OSS 120B",
@@ -2034,8 +2052,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: false,
-    releaseDate: "2026-03-16",
-    lastUpdated: "2026-03-16",
+    releaseDate: "2026-03-15",
+    lastUpdated: "2026-03-15",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 200000, output: 32768 },
     cost: { input: 1.2, output: 4, cacheRead: 0.24 },
@@ -2050,8 +2068,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: false,
-    releaseDate: "2026-04-01",
-    lastUpdated: "2026-04-01",
+    releaseDate: "2026-04-02",
+    lastUpdated: "2026-04-02",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 200000, output: 32768 },
     cost: { input: 1.5, output: 5, cacheRead: 0.3 },
@@ -2100,8 +2118,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
@@ -2109,7 +2127,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type VeniceModelId = keyof typeof models;
-export type VeniceTextModelId = "abliteration-abliterated-model-large-flash" | "abliteration-abliterated-model-large-v2" | "aion-labs-aion-3-0" | "aion-labs-aion-3-0-mini" | "aion-labs-aion-3-5" | "aion-labs-aion-3-5-mini" | "amazon-ergo-1-0" | "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-opus-5-5-fast" | "claude-opus-5-fast" | "claude-sonnet-4-6" | "claude-sonnet-5" | "claude-sonnet-5-5" | "deepseek-v3.2" | "deepseek-v4-1-flash" | "deepseek-v4-1-flash-1017" | "deepseek-v4-1-flash-1017-ultrafast" | "deepseek-v4-1-flash-1017-uncensored" | "deepseek-v4-1-flash-uncensored" | "deepseek-v4-flash" | "deepseek-v4-flash-0731" | "deepseek-v4-flash-0731-fast" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "gemini-3-1-pro-preview" | "gemini-3-5-flash" | "gemini-3-5-flash-lite" | "gemini-3-6-flash" | "gemini-3-7-flash" | "gemini-3-8-flash" | "gemini-3-flash-preview" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-hydrogen" | "gemini-4-neon" | "glm-5-3-flash-uncensored" | "google-gemma-3-27b-it" | "google-gemma-4-26b-a4b-it" | "google-gemma-4-31b-it" | "grok-4-20" | "grok-4-20-multi-agent" | "grok-4-3" | "grok-4-5" | "grok-4-6" | "grok-4-7" | "hy4" | "inkling-2-mini" | "kimi-k2-6" | "kimi-k3" | "kimi-k3-1-pro" | "kimi-k3-1-pro-highspeed" | "kimi-k3-fast-api" | "llama-3.2-3b" | "llama-3.3-70b" | "minimax-m3-1-flash" | "minimax-m3-preview" | "minimax-m4" | "mistral-small-3-2-24b-instruct" | "muse-spark-open" | "muse-wonder" | "nvidia-nemotron-3-5-lightning-30b-a3b" | "nvidia-nemotron-3-5-super-vl-120b-a12b" | "nvidia-nemotron-3-ultra-550b-a55b" | "olafangensan-glm-4.7-flash-heretic" | "openai-gpt-4o-2024-11-20" | "openai-gpt-4o-mini-2024-07-18" | "openai-gpt-52" | "openai-gpt-53-codex" | "openai-gpt-54" | "openai-gpt-54-mini" | "openai-gpt-54-pro" | "openai-gpt-55" | "openai-gpt-55-pro" | "openai-gpt-56-luna" | "openai-gpt-56-luna-pro" | "openai-gpt-56-sol" | "openai-gpt-56-sol-pro" | "openai-gpt-56-terra" | "openai-gpt-56-terra-pro" | "openai-gpt-6-astra" | "openai-gpt-6-astra-pro" | "openai-gpt-6-luna" | "openai-gpt-6-sol" | "openai-gpt-61-sol" | "openai-gpt-61-sol-ultrafast" | "openai-gpt-61-terra" | "openai-gpt-62-astra" | "openai-gpt-62-astra-pro" | "openai-gpt-62-sol" | "openai-gpt-62-sol-pro" | "openai-gpt-oss-120b" | "qwen-3-6-plus" | "qwen-3-7-max" | "qwen-3-7-plus" | "qwen-3-8-2-4t-a95b" | "qwen-3-8-27b" | "qwen-3-8-flash" | "qwen-3-8-max" | "qwen-4-35b-a3b" | "qwen-4-max" | "qwen3-235b-a22b-instruct-2507" | "qwen3-5-35b-a3b" | "qwen3-5-397b-a17b" | "qwen3-6-27b" | "qwen3-6-35b-a3b" | "qwen3-coder-480b-a35b-instruct-turbo" | "qwen3-next-80b" | "qwen3-vl-235b-a22b" | "seed-2-1-turbo" | "venice-uncensored-1-2" | "venice-uncensored-role-play" | "xiaomi-mimo-v2-6-flash" | "z-ai-glm-5-3" | "z-ai-glm-5-3-flash" | "z-ai-glm-5-turbo" | "z-ai-glm-5v-turbo" | "zai-org-glm-4.6" | "zai-org-glm-4.7" | "zai-org-glm-5-2";
+export type VeniceTextModelId = "abliteration-abliterated-model-large-flash" | "abliteration-abliterated-model-large-v2" | "aion-labs-aion-3-0" | "aion-labs-aion-3-0-mini" | "aion-labs-aion-3-5" | "aion-labs-aion-3-5-mini" | "amazon-ergo-1-0" | "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-opus-5-5-fast" | "claude-opus-5-fast" | "claude-sonnet-4-6" | "claude-sonnet-5" | "claude-sonnet-5-5" | "deepseek-v3.2" | "deepseek-v4-1-flash" | "deepseek-v4-1-flash-1017" | "deepseek-v4-1-flash-1017-ultrafast" | "deepseek-v4-1-flash-1017-uncensored" | "deepseek-v4-1-flash-uncensored" | "deepseek-v4-flash" | "deepseek-v4-flash-0731" | "deepseek-v4-flash-0731-fast" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "gemini-3-1-pro-preview" | "gemini-3-5-flash" | "gemini-3-5-flash-lite" | "gemini-3-6-flash" | "gemini-3-7-flash" | "gemini-3-8-flash" | "gemini-3-flash-preview" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-hydrogen" | "gemini-4-neon" | "glm-5-3-flash-uncensored" | "google-gemma-3-27b-it" | "google-gemma-4-26b-a4b-it" | "google-gemma-4-31b-it" | "grok-4-20" | "grok-4-20-multi-agent" | "grok-4-3" | "grok-4-5" | "grok-4-6" | "grok-4-7" | "hy4" | "inkling-2-mini" | "kimi-k2-6" | "kimi-k3" | "kimi-k3-1-pro" | "kimi-k3-1-pro-highspeed" | "kimi-k3-fast-api" | "llama-3.2-3b" | "llama-3.3-70b" | "minimax-m3-1-flash" | "minimax-m3-preview" | "minimax-m4" | "mistral-small-3-2-24b-instruct" | "muse-spark-open" | "muse-wonder" | "nvidia-nemotron-3-5-lightning-30b-a3b" | "nvidia-nemotron-3-5-super-vl-120b-a12b" | "nvidia-nemotron-3-ultra-550b-a55b" | "olafangensan-glm-4.7-flash-heretic" | "openai-gpt-4o-2024-11-20" | "openai-gpt-4o-mini-2024-07-18" | "openai-gpt-52" | "openai-gpt-53-codex" | "openai-gpt-54" | "openai-gpt-54-mini" | "openai-gpt-54-pro" | "openai-gpt-55" | "openai-gpt-55-pro" | "openai-gpt-56-luna" | "openai-gpt-56-luna-pro" | "openai-gpt-56-sol" | "openai-gpt-56-sol-pro" | "openai-gpt-56-terra" | "openai-gpt-56-terra-pro" | "openai-gpt-6-astra" | "openai-gpt-6-astra-pro" | "openai-gpt-6-luna" | "openai-gpt-6-sol" | "openai-gpt-61-sol" | "openai-gpt-61-sol-ultrafast" | "openai-gpt-61-terra" | "openai-gpt-62-astra" | "openai-gpt-62-astra-pro" | "openai-gpt-62-sol" | "openai-gpt-62-sol-pro" | "openai-gpt-63-astra" | "openai-gpt-oss-120b" | "qwen-3-6-plus" | "qwen-3-7-max" | "qwen-3-7-plus" | "qwen-3-8-2-4t-a95b" | "qwen-3-8-27b" | "qwen-3-8-flash" | "qwen-3-8-max" | "qwen-4-35b-a3b" | "qwen-4-max" | "qwen3-235b-a22b-instruct-2507" | "qwen3-5-35b-a3b" | "qwen3-5-397b-a17b" | "qwen3-6-27b" | "qwen3-6-35b-a3b" | "qwen3-coder-480b-a35b-instruct-turbo" | "qwen3-next-80b" | "qwen3-vl-235b-a22b" | "seed-2-1-turbo" | "venice-uncensored-1-2" | "venice-uncensored-role-play" | "xiaomi-mimo-v2-6-flash" | "z-ai-glm-5-3" | "z-ai-glm-5-3-flash" | "z-ai-glm-5-turbo" | "z-ai-glm-5v-turbo" | "zai-org-glm-4.6" | "zai-org-glm-4.7" | "zai-org-glm-5-2";
 export type VeniceImageModelId = never;
 export type VeniceAudioModelId = never;
 export type VeniceVideoModelId = never;

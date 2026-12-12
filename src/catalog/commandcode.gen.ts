@@ -841,6 +841,22 @@ export const models = {
     limit: { context: 1000000, output: 131072 },
     cost: { input: 0.3, output: 1.2, cacheRead: 0.006 },
   },
+  "meta/muse-ember-1.1": {
+    id: "meta/muse-ember-1.1",
+    name: "Muse Ember 1.1",
+    family: "muse-ember",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-08",
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["text", "image", "video", "pdf", "audio"], output: ["text"] },
+    limit: { context: 1048576, output: 524288 },
+    cost: { input: 0.07, output: 0.35, cacheRead: 0.002 },
+  },
   "meta/muse-spark-1.1": {
     id: "meta/muse-spark-1.1",
     name: "Muse Spark 1.1",
@@ -1244,6 +1260,7 @@ export const models = {
     toolCall: true,
     temperature: true,
     openWeights: true,
+    knowledge: "2026-04",
     releaseDate: "2026-07-15",
     lastUpdated: "2026-07-15",
     modalities: { input: ["text", "image", "audio"], output: ["text"] },
@@ -1259,6 +1276,7 @@ export const models = {
     toolCall: true,
     temperature: true,
     openWeights: true,
+    knowledge: "2026-04",
     releaseDate: "2026-07-30",
     lastUpdated: "2026-07-30",
     modalities: { input: ["text", "image", "audio"], output: ["text"] },
@@ -1417,8 +1435,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
@@ -1433,8 +1451,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 3, output: 10.25, cacheRead: 0.5 },
@@ -1458,7 +1476,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type CommandcodeModelId = keyof typeof models;
-export type CommandcodeTextModelId = "MiniMaxAI/MiniMax-M2.5" | "MiniMaxAI/MiniMax-M2.7" | "MiniMaxAI/MiniMax-M3" | "Qwen/Qwen3.6-Plus" | "Qwen/Qwen3.7-Flash" | "Qwen/Qwen3.7-Max" | "Qwen/Qwen3.7-Plus" | "Qwen/Qwen3.8-27B" | "Qwen/Qwen3.8-Flash" | "Qwen/Qwen3.8-Max" | "Qwen/Qwen3.8-Max-0902" | "Qwen/Qwen3.8-Max-Prime" | "Qwen/Qwen3.8-Omni-Flash" | "claude-fable-5" | "claude-fable-5-1" | "claude-haiku-4-5-20251001" | "claude-haiku-5-5" | "claude-opus-4-7" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-4-6" | "claude-sonnet-5" | "claude-sonnet-5-5" | "deepseek/deepseek-v4-flash" | "deepseek/deepseek-v4-flash-fast" | "deepseek/deepseek-v4-flash-vision-exp" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-fast" | "google/gemini-3.1-flash-lite" | "google/gemini-3.5-flash" | "google/gemini-3.5-flash-lite" | "google/gemini-3.6-flash" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "google/gemini-4-argon" | "gpt-5.3-codex" | "gpt-5.4" | "gpt-5.4-mini" | "gpt-5.5" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "inclusionai/ling-3.1-flash" | "meituan/LongCat-2.0" | "meta/muse-spark-1.1" | "meta/muse-spark-1.2" | "meta/muse-spark-1.2-contributor" | "meta/muse-spark-1.3" | "meta/muse-spark-1.3-contributor" | "meta/muse-spark-open" | "meta/muse-wonder-1.0" | "minimax/minimax-m3.1-flash" | "mistral/mistral-large-4" | "moonshotai/Kimi-K2.5" | "moonshotai/Kimi-K2.6" | "moonshotai/Kimi-K2.7-Code" | "moonshotai/Kimi-K2.7-Code-Highspeed" | "moonshotai/Kimi-K3" | "moonshotai/Kimi-K3.1-Pro" | "nvidia/nemotron-3-ultra-550b-a55b" | "nvidia/nemotron-3.5-super-vl" | "ornith/ornith-1.5-122b" | "sakana/fugu-ultra" | "stealth/glyph-cluster:free" | "stepfun/Step-3.5-Flash" | "stepfun/Step-3.7-Flash" | "stepfun/Step-5-Preview" | "tencent/hy3-paid" | "tencent/hy4-preview" | "thinkingmachines/inkling" | "thinkingmachines/inkling-small" | "xai/grok-4.5" | "xai/grok-4.6" | "xai/grok-4.7" | "xiaomi/mimo-v2.6-flash" | "xiaomi/mimo-v2.6-pro" | "xiaomi/mimo-v2.6-pro-ultraspeed" | "z-ai/glm-5.3-flash" | "z-ai/glm-5.3-flashx" | "zai-org/GLM-5" | "zai-org/GLM-5.2" | "zai-org/GLM-5.2-Fast" | "zai-org/GLM-5.3";
+export type CommandcodeTextModelId = "MiniMaxAI/MiniMax-M2.5" | "MiniMaxAI/MiniMax-M2.7" | "MiniMaxAI/MiniMax-M3" | "Qwen/Qwen3.6-Plus" | "Qwen/Qwen3.7-Flash" | "Qwen/Qwen3.7-Max" | "Qwen/Qwen3.7-Plus" | "Qwen/Qwen3.8-27B" | "Qwen/Qwen3.8-Flash" | "Qwen/Qwen3.8-Max" | "Qwen/Qwen3.8-Max-0902" | "Qwen/Qwen3.8-Max-Prime" | "Qwen/Qwen3.8-Omni-Flash" | "claude-fable-5" | "claude-fable-5-1" | "claude-haiku-4-5-20251001" | "claude-haiku-5-5" | "claude-opus-4-7" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-4-6" | "claude-sonnet-5" | "claude-sonnet-5-5" | "deepseek/deepseek-v4-flash" | "deepseek/deepseek-v4-flash-fast" | "deepseek/deepseek-v4-flash-vision-exp" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-fast" | "google/gemini-3.1-flash-lite" | "google/gemini-3.5-flash" | "google/gemini-3.5-flash-lite" | "google/gemini-3.6-flash" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "google/gemini-4-argon" | "gpt-5.3-codex" | "gpt-5.4" | "gpt-5.4-mini" | "gpt-5.5" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "inclusionai/ling-3.1-flash" | "meituan/LongCat-2.0" | "meta/muse-ember-1.1" | "meta/muse-spark-1.1" | "meta/muse-spark-1.2" | "meta/muse-spark-1.2-contributor" | "meta/muse-spark-1.3" | "meta/muse-spark-1.3-contributor" | "meta/muse-spark-open" | "meta/muse-wonder-1.0" | "minimax/minimax-m3.1-flash" | "mistral/mistral-large-4" | "moonshotai/Kimi-K2.5" | "moonshotai/Kimi-K2.6" | "moonshotai/Kimi-K2.7-Code" | "moonshotai/Kimi-K2.7-Code-Highspeed" | "moonshotai/Kimi-K3" | "moonshotai/Kimi-K3.1-Pro" | "nvidia/nemotron-3-ultra-550b-a55b" | "nvidia/nemotron-3.5-super-vl" | "ornith/ornith-1.5-122b" | "sakana/fugu-ultra" | "stealth/glyph-cluster:free" | "stepfun/Step-3.5-Flash" | "stepfun/Step-3.7-Flash" | "stepfun/Step-5-Preview" | "tencent/hy3-paid" | "tencent/hy4-preview" | "thinkingmachines/inkling" | "thinkingmachines/inkling-small" | "xai/grok-4.5" | "xai/grok-4.6" | "xai/grok-4.7" | "xiaomi/mimo-v2.6-flash" | "xiaomi/mimo-v2.6-pro" | "xiaomi/mimo-v2.6-pro-ultraspeed" | "z-ai/glm-5.3-flash" | "z-ai/glm-5.3-flashx" | "zai-org/GLM-5" | "zai-org/GLM-5.2" | "zai-org/GLM-5.2-Fast" | "zai-org/GLM-5.3";
 export type CommandcodeImageModelId = never;
 export type CommandcodeAudioModelId = never;
 export type CommandcodeVideoModelId = never;

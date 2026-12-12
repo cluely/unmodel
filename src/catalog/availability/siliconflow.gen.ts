@@ -198,7 +198,6 @@ export const availability = {
     "novita-ai": "deepseek/deepseek-v4-pro-0813",
     "openrouter": "deepseek/deepseek-v4-pro-0813",
     "siliconflow": "deepseek-ai/DeepSeek-V4-Pro-0813",
-    "togetherai": "deepseek-ai/DeepSeek-V4-Pro-0813",
     "vercel": "deepseek/deepseek-v4-pro-0813",
   },
   "google/gemma-4-12B-it": {
@@ -277,7 +276,6 @@ export const availability = {
   },
   "tencent/Hy3": {
     "novita-ai": "tencent/hy3",
-    "openrouter": "tencent/hy3",
     "siliconflow": "tencent/Hy3",
     "vercel": "tencent/hy3",
   },

@@ -13,23 +13,6 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
-  "deepseek-ai/DeepSeek-V4-Flash-0731": {
-    id: "deepseek-ai/DeepSeek-V4-Flash-0731",
-    name: "DeepSeek V4 Flash 0731",
-    family: "deepseek-flash",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2025-05",
-    releaseDate: "2026-07-31",
-    lastUpdated: "2026-07-31",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1048576, output: 1048576 },
-    cost: { input: 0.13, output: 0.495, cacheRead: 0.027, cacheWrite: 0 },
-  },
   "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
     id: "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     name: "DeepSeek V4.1 Flash 1017",
@@ -45,7 +28,7 @@ export const models = {
     lastUpdated: "2026-10-17",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 1048576 },
-    cost: { input: 0.2, output: 0.8, cacheRead: 0.006, cacheWrite: 0 },
+    cost: { input: 0.18, output: 0.8, cacheRead: 0.006, cacheWrite: 0 },
   },
   "moonshotai/Kimi-K2.6": {
     id: "moonshotai/Kimi-K2.6",
@@ -62,7 +45,7 @@ export const models = {
     lastUpdated: "2026-04-20",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
-    cost: { input: 1.026, output: 4.56, cacheRead: 0.16, cacheWrite: 0 },
+    cost: { input: 0.9975, output: 4.2, cacheRead: 0.16, cacheWrite: 0 },
   },
   "moonshotai/Kimi-K2.7-Code": {
     id: "moonshotai/Kimi-K2.7-Code",
@@ -95,7 +78,7 @@ export const models = {
     lastUpdated: "2026-08-14",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 1048576 },
-    cost: { input: 1, output: 2.82, cacheRead: 0.0953, cacheWrite: 0 },
+    cost: { input: 0.8, output: 2.47, cacheRead: 0.0903, cacheWrite: 0 },
   },
   "zai-org/GLM-5.3-Flash": {
     id: "zai-org/GLM-5.3-Flash",
@@ -111,12 +94,12 @@ export const models = {
     lastUpdated: "2026-08-26",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 1048576 },
-    cost: { input: 0.15, output: 0.5, cacheRead: 0.045, cacheWrite: 0 },
+    cost: { input: 0.12, output: 0.5, cacheRead: 0.04, cacheWrite: 0 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type InceptronModelId = keyof typeof models;
-export type InceptronTextModelId = "deepseek-ai/DeepSeek-V4-Flash-0731" | "deepseek-ai/DeepSeek-V4.1-Flash-1017" | "moonshotai/Kimi-K2.6" | "moonshotai/Kimi-K2.7-Code" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash";
+export type InceptronTextModelId = "deepseek-ai/DeepSeek-V4.1-Flash-1017" | "moonshotai/Kimi-K2.6" | "moonshotai/Kimi-K2.7-Code" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash";
 export type InceptronImageModelId = never;
 export type InceptronAudioModelId = never;
 export type InceptronVideoModelId = never;

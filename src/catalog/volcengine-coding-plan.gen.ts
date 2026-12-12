@@ -27,7 +27,7 @@ export const models = {
     releaseDate: "2026-07-31",
     lastUpdated: "2026-07-31",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "deepseek-v4-pro": {
@@ -43,7 +43,7 @@ export const models = {
     releaseDate: "2026-08-13",
     lastUpdated: "2026-08-22",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "deepseek-v4.1-flash": {
@@ -60,7 +60,7 @@ export const models = {
     releaseDate: "2026-09-10",
     lastUpdated: "2026-09-10",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "deepseek-v4.1-flash-economy": {
@@ -77,7 +77,7 @@ export const models = {
     releaseDate: "2026-09-10",
     lastUpdated: "2026-09-10",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "doubao-seed-2.0-mini": {
@@ -173,7 +173,7 @@ export const models = {
     releaseDate: "2026-08-26",
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1000000, output: 131072 },
+    limit: { context: 1048576, output: 131072, input: 1048576 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "glm-5.4": {
@@ -189,7 +189,7 @@ export const models = {
     releaseDate: "2026-11-23",
     lastUpdated: "2026-11-23",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1000000, output: 131072 },
+    limit: { context: 1048576, output: 131072, input: 1048576 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "kimi-k2.8-preview": {

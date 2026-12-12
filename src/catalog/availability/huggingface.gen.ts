@@ -226,6 +226,7 @@ export const availability = {
   },
   "Qwen/Qwen4-35B-A3B": {
     "alibaba": { id: "qwen4-35b-a3b", narrows: { context: 1000000 } },
+    "deepinfra": "Qwen/Qwen4-35B-A3B",
     "huggingface": "Qwen/Qwen4-35B-A3B",
     "novita-ai": { id: "qwen/qwen4-35b-a3b", narrows: { context: 1000000 } },
     "openrouter": "qwen/qwen4-35b-a3b",
@@ -323,7 +324,6 @@ export const availability = {
     "novita-ai": "deepseek/deepseek-v4-pro-0813",
     "openrouter": "deepseek/deepseek-v4-pro-0813",
     "siliconflow": { id: "deepseek-ai/DeepSeek-V4-Pro-0813", narrows: { context: 1000000 } },
-    "togetherai": "deepseek-ai/DeepSeek-V4-Pro-0813",
     "vercel": "deepseek/deepseek-v4-pro-0813",
   },
   "deepseek-ai/DeepSeek-V4.1-Flash": {
@@ -454,6 +454,7 @@ export const availability = {
     "deepinfra": "meta-llama/Llama-Guard-4-12B",
     "huggingface": "meta-llama/Llama-Guard-4-12B",
     "openrouter": "meta-llama/llama-guard-4-12b",
+    "vercel": "meta/llama-guard-4-12b",
   },
   "meta-models/Muse-Glimmer-30B": {
     "deepinfra": "meta-models/Muse-Glimmer-30B",
@@ -555,7 +556,6 @@ export const availability = {
     "nebius": "openai/gpt-oss-120b",
     "openrouter": "openai/gpt-oss-120b",
     "scaleway": { id: "gpt-oss-120b", narrows: { context: 128000 } },
-    "togetherai": "openai/gpt-oss-120b",
     "vercel": "openai/gpt-oss-120b",
   },
   "openai/gpt-oss-20b": {
@@ -595,13 +595,13 @@ export const availability = {
   "thinkingmachines/Inkling": {
     "huggingface": "thinkingmachines/Inkling",
     "openrouter": "thinkingmachines/inkling",
-    "togetherai": { id: "thinkingmachines/Inkling", narrows: { context: 524288 } },
     "vercel": { id: "thinkingmachines/inkling", narrows: { context: 256000 } },
   },
   "thinkingmachines/Inkling-2-Mini": {
     "deepinfra": "thinkingmachines/Inkling-2-Mini",
     "fireworks-ai": "accounts/fireworks/models/inkling-2-mini",
     "huggingface": "thinkingmachines/Inkling-2-Mini",
+    "nvidia": { id: "thinkingmachines/inkling-2-mini", narrows: { drops: ["image"] } },
     "openrouter": "thinkingmachines/inkling-2-mini",
     "vercel": "thinkingmachines/inkling-2-mini",
   },

@@ -88,7 +88,7 @@ export const models = {
     releaseDate: "2024-05-14",
     lastUpdated: "2024-08-26",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 128000, output: 8192 },
+    limit: { context: 8192, output: 8192 },
     cost: { input: 0, output: 0 },
   },
   "minimaxai/minimax-m3.1-flash": {
@@ -456,6 +456,23 @@ export const models = {
     limit: { context: 1048576, output: 1048576, input: 1048576 },
     cost: { input: 0, output: 0 },
   },
+  "thinkingmachines/inkling-2-mini": {
+    id: "thinkingmachines/inkling-2-mini",
+    name: "Inkling 2 Mini",
+    family: "inkling-mini",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2026-09",
+    releaseDate: "2026-11-20",
+    lastUpdated: "2026-11-20",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1048576, output: 65536 },
+    cost: { input: 0, output: 0 },
+  },
   "thinkingmachines/inkling-2-small": {
     id: "thinkingmachines/inkling-2-small",
     name: "Inkling 2 Small",
@@ -466,6 +483,7 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
+    knowledge: "2026-09",
     releaseDate: "2026-11-05",
     lastUpdated: "2026-11-12",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -491,7 +509,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type NvidiaModelId = keyof typeof models;
-export type NvidiaTextModelId = "google/google-paligemma" | "minimaxai/minimax-m3.1-flash" | "mistralai/mistral-large-4-1t-a52b" | "moonshotai/kimi-k3.1-pro" | "nvidia/active-speaker-detection" | "nvidia/bevformer" | "nvidia/ising-calibration-1.5-31b" | "nvidia/llama-3.1-nemotron-safety-guard-8b-v3" | "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning" | "nvidia/nemotron-3-ultra-550b-a55b" | "nvidia/nemotron-3.5-bolt-e4b" | "nvidia/nemotron-3.5-content-safety" | "nvidia/nemotron-3.5-lightning-30b-a3b" | "nvidia/nemotron-3.5-super-vl-120b-a12b" | "nvidia/riva-translate-4b-instruct-v2" | "nvidia/sparsedrive" | "nvidia/streampetr" | "nvidia/synthetic-video-detector" | "openai/whisper-large-v3" | "poolside/laguna-xs-2.1" | "stepfun-ai/step-5-preview" | "thinkingmachines/inkling-2-small" | "z-ai/glm-5.3-flash";
+export type NvidiaTextModelId = "google/google-paligemma" | "minimaxai/minimax-m3.1-flash" | "mistralai/mistral-large-4-1t-a52b" | "moonshotai/kimi-k3.1-pro" | "nvidia/active-speaker-detection" | "nvidia/bevformer" | "nvidia/ising-calibration-1.5-31b" | "nvidia/llama-3.1-nemotron-safety-guard-8b-v3" | "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning" | "nvidia/nemotron-3-ultra-550b-a55b" | "nvidia/nemotron-3.5-bolt-e4b" | "nvidia/nemotron-3.5-content-safety" | "nvidia/nemotron-3.5-lightning-30b-a3b" | "nvidia/nemotron-3.5-super-vl-120b-a12b" | "nvidia/riva-translate-4b-instruct-v2" | "nvidia/sparsedrive" | "nvidia/streampetr" | "nvidia/synthetic-video-detector" | "openai/whisper-large-v3" | "poolside/laguna-xs-2.1" | "stepfun-ai/step-5-preview" | "thinkingmachines/inkling-2-mini" | "thinkingmachines/inkling-2-small" | "z-ai/glm-5.3-flash";
 export type NvidiaImageModelId = "black-forest-labs/flux.1-dev" | "black-forest-labs/flux_1-kontext-dev" | "black-forest-labs/flux_1-schnell" | "black-forest-labs/flux_2-klein-4b" | "qwen/qwen-image" | "qwen/qwen-image-edit";
 export type NvidiaAudioModelId = "nvidia/magpie-tts-zeroshot" | "nvidia/studiovoice";
 export type NvidiaVideoModelId = never;

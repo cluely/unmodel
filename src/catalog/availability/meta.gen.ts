@@ -22,6 +22,11 @@ export const availability = {
   "muse-ember-1.0": {
     "meta": "muse-ember-1.0",
   },
+  "muse-ember-1.1": {
+    "meta": "muse-ember-1.1",
+    "openrouter": "meta/muse-ember-1.1:free",
+    "vercel": { id: "meta/muse-ember-1.1", narrows: { drops: ["video", "audio"] } },
+  },
   "muse-spark-1.1": {
     "meta": "muse-spark-1.1",
     "openrouter": { id: "meta/muse-spark-1.1", narrows: { drops: ["audio"] } },

@@ -267,7 +267,7 @@ export const models = {
     lastUpdated: "2026-09-28",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 2, output: 10, cacheRead: 0.2, cacheWrite: 2.5 },
+    cost: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 },
   },
   "arcee-trinity-large-thinking": {
     id: "arcee-trinity-large-thinking",
@@ -527,8 +527,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.21 },
@@ -579,6 +579,22 @@ export const models = {
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 8192, output: 1024 },
     cost: { input: 0.09, output: 0 },
+  },
+  "inkling-2-small": {
+    id: "inkling-2-small",
+    name: "Inkling 2 Small",
+    family: "inkling-small",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2026-09",
+    releaseDate: "2026-11-05",
+    lastUpdated: "2026-11-12",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.3, output: 1, cacheRead: 0.03 },
   },
   "kimi-k2.6": {
     id: "kimi-k2.6",
@@ -1408,7 +1424,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type DigitaloceanModelId = keyof typeof models;
-export type DigitaloceanTextModelId = "all-mini-lm-l6-v2" | "anthropic-claude-4.5-sonnet" | "anthropic-claude-4.6-sonnet" | "anthropic-claude-5-sonnet" | "anthropic-claude-5.5-haiku" | "anthropic-claude-fable-5" | "anthropic-claude-fable-5.1" | "anthropic-claude-fable-5.2" | "anthropic-claude-haiku-4.5" | "anthropic-claude-opus-4.5" | "anthropic-claude-opus-4.6" | "anthropic-claude-opus-4.7" | "anthropic-claude-opus-4.8" | "anthropic-claude-opus-5" | "anthropic-claude-opus-5.5" | "anthropic-claude-sonnet-5.5" | "arcee-trinity-large-thinking" | "bge-m3" | "bge-reranker-v2-m3" | "deepseek-3.2" | "deepseek-4-flash" | "deepseek-v4-flash-0731" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "e5-large-v2" | "gemma-4-31B-it" | "glm-5.2" | "glm-5.3" | "glm-5.3-flash" | "gte-large-en-v1.5" | "kimi-k2.6" | "kimi-k3" | "kimi-k3.1-pro" | "llama-4-maverick" | "mimo-v2.5-pro" | "minimax-m2.5" | "minimax-m3.1-flash" | "mistral-3-14B" | "multi-qa-mpnet-base-dot-v1" | "nemotron-3-nano-omni" | "nemotron-3-ultra-550b" | "nemotron-3.5-super-vl" | "nemotron-nano-12b-v2-vl" | "openai-gpt-4.1" | "openai-gpt-4o" | "openai-gpt-4o-mini" | "openai-gpt-5" | "openai-gpt-5-mini" | "openai-gpt-5-nano" | "openai-gpt-5.2" | "openai-gpt-5.2-pro" | "openai-gpt-5.3-codex" | "openai-gpt-5.4" | "openai-gpt-5.4-mini" | "openai-gpt-5.4-nano" | "openai-gpt-5.4-pro" | "openai-gpt-5.5" | "openai-gpt-5.6-luna" | "openai-gpt-5.6-sol" | "openai-gpt-5.6-terra" | "openai-gpt-6-1-sol" | "openai-gpt-6-astra" | "openai-gpt-6-luna" | "openai-gpt-6-sol" | "openai-gpt-6.1-terra" | "openai-gpt-6.2-astra" | "openai-gpt-6.2-sol" | "openai-gpt-image-2" | "openai-gpt-oss-120b" | "openai-gpt-oss-20b" | "openai-o1" | "openai-o3" | "openai-o3-mini" | "qwen3-embedding-0.6b" | "qwen3.5-397b-a17b" | "qwen3.8-max" | "reflection-beam";
+export type DigitaloceanTextModelId = "all-mini-lm-l6-v2" | "anthropic-claude-4.5-sonnet" | "anthropic-claude-4.6-sonnet" | "anthropic-claude-5-sonnet" | "anthropic-claude-5.5-haiku" | "anthropic-claude-fable-5" | "anthropic-claude-fable-5.1" | "anthropic-claude-fable-5.2" | "anthropic-claude-haiku-4.5" | "anthropic-claude-opus-4.5" | "anthropic-claude-opus-4.6" | "anthropic-claude-opus-4.7" | "anthropic-claude-opus-4.8" | "anthropic-claude-opus-5" | "anthropic-claude-opus-5.5" | "anthropic-claude-sonnet-5.5" | "arcee-trinity-large-thinking" | "bge-m3" | "bge-reranker-v2-m3" | "deepseek-3.2" | "deepseek-4-flash" | "deepseek-v4-flash-0731" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "e5-large-v2" | "gemma-4-31B-it" | "glm-5.2" | "glm-5.3" | "glm-5.3-flash" | "gte-large-en-v1.5" | "inkling-2-small" | "kimi-k2.6" | "kimi-k3" | "kimi-k3.1-pro" | "llama-4-maverick" | "mimo-v2.5-pro" | "minimax-m2.5" | "minimax-m3.1-flash" | "mistral-3-14B" | "multi-qa-mpnet-base-dot-v1" | "nemotron-3-nano-omni" | "nemotron-3-ultra-550b" | "nemotron-3.5-super-vl" | "nemotron-nano-12b-v2-vl" | "openai-gpt-4.1" | "openai-gpt-4o" | "openai-gpt-4o-mini" | "openai-gpt-5" | "openai-gpt-5-mini" | "openai-gpt-5-nano" | "openai-gpt-5.2" | "openai-gpt-5.2-pro" | "openai-gpt-5.3-codex" | "openai-gpt-5.4" | "openai-gpt-5.4-mini" | "openai-gpt-5.4-nano" | "openai-gpt-5.4-pro" | "openai-gpt-5.5" | "openai-gpt-5.6-luna" | "openai-gpt-5.6-sol" | "openai-gpt-5.6-terra" | "openai-gpt-6-1-sol" | "openai-gpt-6-astra" | "openai-gpt-6-luna" | "openai-gpt-6-sol" | "openai-gpt-6.1-terra" | "openai-gpt-6.2-astra" | "openai-gpt-6.2-sol" | "openai-gpt-image-2" | "openai-gpt-oss-120b" | "openai-gpt-oss-20b" | "openai-o1" | "openai-o3" | "openai-o3-mini" | "qwen3-embedding-0.6b" | "qwen3.5-397b-a17b" | "qwen3.8-max" | "reflection-beam";
 export type DigitaloceanImageModelId = "fal-ai/fast-sdxl" | "fal-ai/flux/schnell" | "openai-gpt-image-1" | "openai-gpt-image-2" | "stable-diffusion-3.5-large";
 export type DigitaloceanAudioModelId = "fal-ai/elevenlabs/tts/multilingual-v2" | "fal-ai/stable-audio-25/text-to-audio" | "qwen3-tts-voicedesign";
 export type DigitaloceanVideoModelId = "wan2-2-t2v-a14b";

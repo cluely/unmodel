@@ -314,6 +314,22 @@ export const models = {
     limit: { context: 262144, output: 64000 },
     cost: { input: 0.2, output: 0.5, cacheRead: 0.05 },
   },
+  "qwen/qwen4-35b-a3b": {
+    id: "qwen/qwen4-35b-a3b",
+    name: "Qwen4 35B-A3B",
+    family: "qwen",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-12-04",
+    lastUpdated: "2026-12-04",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1048576, output: 64000 },
+    cost: { input: 0.06, output: 0.36, cacheRead: 0.003 },
+  },
   "z-ai/glm-5": {
     id: "z-ai/glm-5",
     name: "GLM-5",
@@ -340,8 +356,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: false,
-    releaseDate: "2026-03-16",
-    lastUpdated: "2026-03-16",
+    releaseDate: "2026-03-15",
+    lastUpdated: "2026-03-15",
     status: "deprecated",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 202752, output: 131072 },
@@ -374,8 +390,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
     cost: { input: 1.5, output: 4.5, cacheRead: 0.375 },
@@ -421,8 +437,8 @@ export const models = {
     toolCall: true,
     temperature: true,
     openWeights: false,
-    releaseDate: "2026-04-01",
-    lastUpdated: "2026-04-01",
+    releaseDate: "2026-04-02",
+    lastUpdated: "2026-04-02",
     status: "deprecated",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
     limit: { context: 202752, output: 131072 },
@@ -431,7 +447,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type TensorxModelId = keyof typeof models;
-export type TensorxTextModelId = "deepseek/deepseek-r1-0528" | "deepseek/deepseek-v3.2" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "minimax/minimax-m2.5" | "minimax/minimax-m3" | "moonshotai/kimi-k2.5" | "moonshotai/kimi-k2.6" | "moonshotai/kimi-k2.7-code" | "moonshotai/kimi-k3" | "qwen/qwen3-235b-a22b-2507" | "qwen/qwen3.5-122b-a10b" | "qwen/qwen3.5-9b" | "qwen/qwen3.8-2.4t-a95b" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-flash-next" | "z-ai/glm-5" | "z-ai/glm-5-turbo" | "z-ai/glm-5.1" | "z-ai/glm-5.2" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash" | "z-ai/glm-5v-turbo";
+export type TensorxTextModelId = "deepseek/deepseek-r1-0528" | "deepseek/deepseek-v3.2" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "minimax/minimax-m2.5" | "minimax/minimax-m3" | "moonshotai/kimi-k2.5" | "moonshotai/kimi-k2.6" | "moonshotai/kimi-k2.7-code" | "moonshotai/kimi-k3" | "qwen/qwen3-235b-a22b-2507" | "qwen/qwen3.5-122b-a10b" | "qwen/qwen3.5-9b" | "qwen/qwen3.8-2.4t-a95b" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-flash-next" | "qwen/qwen4-35b-a3b" | "z-ai/glm-5" | "z-ai/glm-5-turbo" | "z-ai/glm-5.1" | "z-ai/glm-5.2" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash" | "z-ai/glm-5v-turbo";
 export type TensorxImageModelId = never;
 export type TensorxAudioModelId = never;
 export type TensorxVideoModelId = never;

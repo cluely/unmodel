@@ -203,24 +203,6 @@ export const models = {
     limit: { context: 1000000, output: 128000 },
     cost: { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 },
   },
-  "claude-sonnet-4-5": {
-    id: "claude-sonnet-4-5",
-    name: "Claude Sonnet 4.5",
-    family: "claude-sonnet",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: false,
-    knowledge: "2025-01-31",
-    releaseDate: "2025-11-18",
-    lastUpdated: "2025-11-18",
-    status: "deprecated",
-    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
-    limit: { context: 200000, output: 64000 },
-    cost: { input: 3, output: 15, cacheRead: 0.3, cacheWrite: 3.75 },
-  },
   "claude-sonnet-4-6": {
     id: "claude-sonnet-4-6",
     name: "Claude Sonnet 4.6",
@@ -1498,40 +1480,6 @@ export const models = {
     limit: { context: 128000, output: 8192 },
     cost: { input: 0.2, output: 0.78 },
   },
-  "ministral-3b": {
-    id: "ministral-3b",
-    name: "Ministral 3B",
-    family: "ministral",
-    attachment: false,
-    reasoning: false,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2024-03",
-    releaseDate: "2024-10-22",
-    lastUpdated: "2024-10-22",
-    status: "deprecated",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 128000, output: 8192 },
-    cost: { input: 0.04, output: 0.04 },
-  },
-  "mistral-medium-2505": {
-    id: "mistral-medium-2505",
-    name: "Mistral Medium 3",
-    family: "mistral-medium",
-    attachment: true,
-    reasoning: false,
-    toolCall: true,
-    temperature: true,
-    openWeights: false,
-    knowledge: "2025-05",
-    releaseDate: "2025-05-07",
-    lastUpdated: "2025-05-07",
-    status: "deprecated",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 128000, output: 128000 },
-    cost: { input: 0.4, output: 2 },
-  },
   "mistral-small-2503": {
     id: "mistral-small-2503",
     name: "Mistral Small 3.1",
@@ -1693,7 +1641,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type AzureCognitiveServicesModelId = keyof typeof models;
-export type AzureCognitiveServicesTextModelId = "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-4-5" | "claude-sonnet-4-6" | "claude-sonnet-5" | "claude-sonnet-5-5" | "codestral-2501" | "cohere-command-a" | "cohere-embed-v-4-0" | "cohere-embed-v3-english" | "cohere-embed-v3-multilingual" | "deepseek-v3.2" | "deepseek-v3.2-speciale" | "deepseek-v4-flash" | "deepseek-v4-pro" | "deepseek-v4.1-flash" | "fw-deepseek-v4.1-flash" | "fw-glm-5.3" | "fw-glm-5.3-flash" | "fw-kimi-k3" | "fw-kimi-k3.1-pro" | "fw-nemotron-3-ultra-nvfp4" | "fw-nemotron-lightning-3.5-30b-a3b" | "gpt-3.5-turbo-0125" | "gpt-3.5-turbo-1106" | "gpt-3.5-turbo-instruct" | "gpt-4-turbo" | "gpt-4-turbo-vision" | "gpt-4.1" | "gpt-4.1-mini" | "gpt-4.1-nano" | "gpt-4o" | "gpt-4o-mini" | "gpt-5" | "gpt-5-codex" | "gpt-5-mini" | "gpt-5-nano" | "gpt-5-pro" | "gpt-5.1" | "gpt-5.1-codex" | "gpt-5.1-codex-max" | "gpt-5.1-codex-mini" | "gpt-5.2" | "gpt-5.2-codex" | "gpt-5.3-codex" | "gpt-5.4" | "gpt-5.4-mini" | "gpt-5.4-nano" | "gpt-5.4-pro" | "gpt-5.5" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-sol" | "gpt-chat-latest" | "gpt-image-1.5" | "gpt-oss-120b" | "grok-4-1-fast-non-reasoning" | "grok-4-1-fast-reasoning" | "grok-4-20-non-reasoning" | "grok-4-20-reasoning" | "grok-4.6" | "grok-4.7" | "kimi-k2.5" | "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k3.1-pro" | "llama-3.3-70b-instruct" | "llama-4-maverick-17b-128e-instruct-fp8" | "llama-4-scout-17b-16e-instruct" | "ministral-3b" | "mistral-medium-2505" | "mistral-small-2503" | "model-router" | "phi-4" | "phi-4-mini" | "phi-4-mini-reasoning" | "phi-4-multimodal" | "phi-4-reasoning" | "text-embedding-3-large" | "text-embedding-3-small" | "text-embedding-ada-002";
+export type AzureCognitiveServicesTextModelId = "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-5" | "claude-opus-4-6" | "claude-opus-4-7" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-4-6" | "claude-sonnet-5" | "claude-sonnet-5-5" | "codestral-2501" | "cohere-command-a" | "cohere-embed-v-4-0" | "cohere-embed-v3-english" | "cohere-embed-v3-multilingual" | "deepseek-v3.2" | "deepseek-v3.2-speciale" | "deepseek-v4-flash" | "deepseek-v4-pro" | "deepseek-v4.1-flash" | "fw-deepseek-v4.1-flash" | "fw-glm-5.3" | "fw-glm-5.3-flash" | "fw-kimi-k3" | "fw-kimi-k3.1-pro" | "fw-nemotron-3-ultra-nvfp4" | "fw-nemotron-lightning-3.5-30b-a3b" | "gpt-3.5-turbo-0125" | "gpt-3.5-turbo-1106" | "gpt-3.5-turbo-instruct" | "gpt-4-turbo" | "gpt-4-turbo-vision" | "gpt-4.1" | "gpt-4.1-mini" | "gpt-4.1-nano" | "gpt-4o" | "gpt-4o-mini" | "gpt-5" | "gpt-5-codex" | "gpt-5-mini" | "gpt-5-nano" | "gpt-5-pro" | "gpt-5.1" | "gpt-5.1-codex" | "gpt-5.1-codex-max" | "gpt-5.1-codex-mini" | "gpt-5.2" | "gpt-5.2-codex" | "gpt-5.3-codex" | "gpt-5.4" | "gpt-5.4-mini" | "gpt-5.4-nano" | "gpt-5.4-pro" | "gpt-5.5" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-sol" | "gpt-chat-latest" | "gpt-image-1.5" | "gpt-oss-120b" | "grok-4-1-fast-non-reasoning" | "grok-4-1-fast-reasoning" | "grok-4-20-non-reasoning" | "grok-4-20-reasoning" | "grok-4.6" | "grok-4.7" | "kimi-k2.5" | "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k3.1-pro" | "llama-3.3-70b-instruct" | "llama-4-maverick-17b-128e-instruct-fp8" | "llama-4-scout-17b-16e-instruct" | "mistral-small-2503" | "model-router" | "phi-4" | "phi-4-mini" | "phi-4-mini-reasoning" | "phi-4-multimodal" | "phi-4-reasoning" | "text-embedding-3-large" | "text-embedding-3-small" | "text-embedding-ada-002";
 export type AzureCognitiveServicesImageModelId = "gpt-image-1-mini" | "gpt-image-1.5" | "gpt-image-2" | "gpt-image-2.5-flare" | "gpt-image-2.5-sunburst";
 export type AzureCognitiveServicesAudioModelId = never;
 export type AzureCognitiveServicesVideoModelId = never;

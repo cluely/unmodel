@@ -62,7 +62,7 @@ export const availability = {
     "zhipuai": { id: "glm-5.3", narrows: { context: 1000000 } },
   },
   "zai-org/GLM-5.3-Flash": {
-    "baseten": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["video"] } },
+    "baseten": "zai-org/GLM-5.3-Flash",
     "deepinfra": "zai-org/GLM-5.3-Flash",
     "friendli": "zai-org/GLM-5.3-Flash",
     "huggingface": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["video"] } },

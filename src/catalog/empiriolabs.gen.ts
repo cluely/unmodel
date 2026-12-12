@@ -45,7 +45,7 @@ export const models = {
     lastUpdated: "2026-07-31",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 393216 },
-    cost: { input: 0.435, output: 1.3, cacheRead: 0.044 },
+    cost: { input: 0.44, output: 1.32, cacheRead: 0.044 },
   },
   "deepseek-v4-pro": {
     id: "deepseek-v4-pro",
@@ -62,7 +62,7 @@ export const models = {
     lastUpdated: "2026-04-24",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 393216 },
-    cost: { input: 1.7, output: 3.4, cacheRead: 0.165 },
+    cost: { input: 1.74, output: 3.48, cacheRead: 0.165 },
   },
   "deepseek-v4-pro-0813": {
     id: "deepseek-v4-pro-0813",
@@ -110,7 +110,7 @@ export const models = {
     lastUpdated: "2026-06-15",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
-    cost: { input: 5.25, output: 31.5, cacheRead: 0.55 },
+    cost: { input: 5, output: 30, cacheRead: 0.5 },
   },
   "fugu-ultra-v1-1": {
     id: "fugu-ultra-v1-1",
@@ -254,8 +254,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
     cost: { input: 1.4, output: 4.4, cacheRead: 1.4 },
@@ -323,7 +323,7 @@ export const models = {
     lastUpdated: "2026-04-20",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 262144, output: 16000 },
-    cost: { input: 0.93, output: 3.9, cacheRead: 0.18 },
+    cost: { input: 0.95, output: 4, cacheRead: 0.19 },
   },
   "kimi-k2-7-code": {
     id: "kimi-k2-7-code",
@@ -502,7 +502,23 @@ export const models = {
     lastUpdated: "2026-03-16",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 65536 },
-    cost: { input: 0.15, output: 0.6, cacheRead: 0.15 },
+    cost: { input: 0.188, output: 0.75, cacheRead: 0.188 },
+  },
+  "muse-ember-1-1": {
+    id: "muse-ember-1-1",
+    name: "Muse Ember 1.1",
+    family: "muse-ember",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-08",
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["text", "image", "video", "audio"], output: ["text"] },
+    limit: { context: 1048576, output: 524288 },
+    cost: { input: 0.09, output: 0.44, cacheRead: 0.003 },
   },
   "muse-glimmer-30b": {
     id: "muse-glimmer-30b",
@@ -1065,7 +1081,7 @@ export const models = {
     toolCall: true,
     structuredOutput: false,
     temperature: true,
-    openWeights: true,
+    openWeights: false,
     knowledge: "2025-01",
     releaseDate: "2026-04-02",
     lastUpdated: "2026-04-02",
@@ -1125,7 +1141,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type EmpiriolabsModelId = keyof typeof models;
-export type EmpiriolabsTextModelId = "deepseek-v4-1-flash-1017" | "deepseek-v4-flash-0731" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "fugu-max" | "fugu-ultra-v1-0" | "fugu-ultra-v1-1" | "fugu-ultra-v2-0" | "gemma-4-26b-a4b" | "glm-4-5-flash" | "glm-4-6v-flash" | "glm-4-7-flash" | "glm-4-7-flashx" | "glm-5-1" | "glm-5-2" | "glm-5-3" | "glm-5-3-flash" | "glm-5-4" | "kimi-k2-6" | "kimi-k2-7-code" | "kimi-k2-7-code-highspeed" | "kimi-k3" | "kimi-k3-1-pro" | "mimo-v2-6-flash" | "mimo-v2-6-pro" | "mimo-v2-6-pro-ultraspeed" | "minimax-m3" | "minimax-m3-1-flash" | "minimax-m4" | "mistral-small-4" | "muse-glimmer-30b" | "muse-spark-1-1" | "muse-spark-1-2" | "muse-spark-1-3" | "qwen3-5-122b-a10b" | "qwen3-5-27b" | "qwen3-5-35b-a3b" | "qwen3-5-397b-a17b" | "qwen3-5-4b" | "qwen3-5-9b" | "qwen3-5-flash" | "qwen3-5-omni-flash" | "qwen3-5-omni-plus" | "qwen3-5-plus" | "qwen3-6-27b" | "qwen3-6-35b-a3b" | "qwen3-6-flash" | "qwen3-6-plus" | "qwen3-7-flash" | "qwen3-7-max" | "qwen3-7-plus" | "qwen3-8-27b" | "qwen3-8-flash" | "qwen3-8-max" | "qwen3-8-max-0902" | "qwen3-8-omni-flash" | "qwen4-35b-a3b" | "qwen4-max" | "seed-2-0-code" | "seed-2-0-lite" | "seed-2-0-mini" | "seed-2-0-pro" | "seed-2-1-turbo" | "step-3-5-flash" | "step-3-5-flash-2603" | "step-3-7-flash" | "step-5" | "step-5-preview";
+export type EmpiriolabsTextModelId = "deepseek-v4-1-flash-1017" | "deepseek-v4-flash-0731" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "fugu-max" | "fugu-ultra-v1-0" | "fugu-ultra-v1-1" | "fugu-ultra-v2-0" | "gemma-4-26b-a4b" | "glm-4-5-flash" | "glm-4-6v-flash" | "glm-4-7-flash" | "glm-4-7-flashx" | "glm-5-1" | "glm-5-2" | "glm-5-3" | "glm-5-3-flash" | "glm-5-4" | "kimi-k2-6" | "kimi-k2-7-code" | "kimi-k2-7-code-highspeed" | "kimi-k3" | "kimi-k3-1-pro" | "mimo-v2-6-flash" | "mimo-v2-6-pro" | "mimo-v2-6-pro-ultraspeed" | "minimax-m3" | "minimax-m3-1-flash" | "minimax-m4" | "mistral-small-4" | "muse-ember-1-1" | "muse-glimmer-30b" | "muse-spark-1-1" | "muse-spark-1-2" | "muse-spark-1-3" | "qwen3-5-122b-a10b" | "qwen3-5-27b" | "qwen3-5-35b-a3b" | "qwen3-5-397b-a17b" | "qwen3-5-4b" | "qwen3-5-9b" | "qwen3-5-flash" | "qwen3-5-omni-flash" | "qwen3-5-omni-plus" | "qwen3-5-plus" | "qwen3-6-27b" | "qwen3-6-35b-a3b" | "qwen3-6-flash" | "qwen3-6-plus" | "qwen3-7-flash" | "qwen3-7-max" | "qwen3-7-plus" | "qwen3-8-27b" | "qwen3-8-flash" | "qwen3-8-max" | "qwen3-8-max-0902" | "qwen3-8-omni-flash" | "qwen4-35b-a3b" | "qwen4-max" | "seed-2-0-code" | "seed-2-0-lite" | "seed-2-0-mini" | "seed-2-0-pro" | "seed-2-1-turbo" | "step-3-5-flash" | "step-3-5-flash-2603" | "step-3-7-flash" | "step-5" | "step-5-preview";
 export type EmpiriolabsImageModelId = never;
 export type EmpiriolabsAudioModelId = "qwen3-5-omni-flash" | "qwen3-5-omni-plus";
 export type EmpiriolabsVideoModelId = never;

@@ -184,6 +184,21 @@ export const models = {
     limit: { context: 1048576, output: 262144 },
     cost: { input: 0.075031, output: 0.225093, cacheRead: 0.015006 },
   },
+  "antdigital/ling-3.2-air": {
+    id: "antdigital/ling-3.2-air",
+    name: "Ling 3.2 Air",
+    family: "ling-air",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-11-24",
+    lastUpdated: "2026-11-24",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 262144 },
+    cost: { input: 0.299153, output: 0.897458, cacheRead: 0.059831 },
+  },
   "deepseek-v4-flash-0731": {
     id: "deepseek-v4-flash-0731",
     name: "DeepSeek V4 Flash 0731",
@@ -276,8 +291,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
     cost: { input: 1.1, output: 3.851, cacheRead: 0.275, cacheWrite: 0 },
@@ -313,6 +328,22 @@ export const models = {
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 2.395461, output: 8.384113 },
+  },
+  "glm-5.4": {
+    id: "glm-5.4",
+    name: "GLM-5.4",
+    family: "glm",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-11-23",
+    lastUpdated: "2026-11-23",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 1.19672, output: 4.188521, cacheRead: 0.29918 },
   },
   "kimi-k2.5": {
     id: "kimi-k2.5",
@@ -1168,7 +1199,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type AlibabaCnModelId = keyof typeof models;
-export type AlibabaCnTextModelId = "MiniMax-M2.5" | "MiniMax/MiniMax-M2.1" | "MiniMax/MiniMax-M2.7" | "MiniMax/MiniMax-M3" | "MiniMax/MiniMax-M3.1-Flash" | "MiniMax/MiniMax-M4" | "ZHIPU/GLM-5.3" | "ZHIPU/GLM-5.3-Flash" | "ZHIPU/GLM-5.3-FlashX" | "ZHIPU/GLM-5.4" | "antdigital/Ling-3.1-flash" | "deepseek-v4-flash-0731" | "deepseek-v4-pro" | "deepseek-v4.1-flash" | "glm-5" | "glm-5.1" | "glm-5.2" | "glm-5.3" | "glm-5.3-prime" | "kimi-k2.5" | "kimi-k2.6" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-prime" | "kimi/kimi-k3" | "kimi/kimi-k3.1-pro" | "kimi/kimi-k3.1-pro-highspeed" | "qwen-deep-research" | "qwen-doc-turbo" | "qwen-flash" | "qwen-long" | "qwen-max" | "qwen-mt-plus" | "qwen-plus" | "qwen-plus-character" | "qwen-vl-ocr" | "qwen3-asr-flash" | "qwen3-coder-flash" | "qwen3-omni-flash" | "qwen3-vl-plus" | "qwen3.5-122b-a10b" | "qwen3.5-27b" | "qwen3.5-35b-a3b" | "qwen3.5-397b-a17b" | "qwen3.5-flash" | "qwen3.5-omni-flash" | "qwen3.5-omni-plus" | "qwen3.5-plus" | "qwen3.6-27b" | "qwen3.6-35b-a3b" | "qwen3.6-flash" | "qwen3.6-plus" | "qwen3.7-flash" | "qwen3.7-max" | "qwen3.7-plus" | "qwen3.8-flash" | "qwen3.8-max" | "qwen3.8-omni-flash" | "qwen4-35b-a3b" | "qwen4-max" | "siliconflow/deepseek-r1-0528" | "siliconflow/deepseek-v3-0324" | "siliconflow/deepseek-v3.1-terminus" | "siliconflow/deepseek-v3.2" | "stepfun/step-3.7-flash" | "stepfun/step-5" | "tongyi-intent-detect-v3" | "vanchin/deepseek-v4-pro" | "vanchin/deepseek-v4-pro-0813" | "vanchin/deepseek-v4.1-flash" | "xiaomi/mimo-v2.6-pro-ultraspeed";
+export type AlibabaCnTextModelId = "MiniMax-M2.5" | "MiniMax/MiniMax-M2.1" | "MiniMax/MiniMax-M2.7" | "MiniMax/MiniMax-M3" | "MiniMax/MiniMax-M3.1-Flash" | "MiniMax/MiniMax-M4" | "ZHIPU/GLM-5.3" | "ZHIPU/GLM-5.3-Flash" | "ZHIPU/GLM-5.3-FlashX" | "ZHIPU/GLM-5.4" | "antdigital/Ling-3.1-flash" | "antdigital/ling-3.2-air" | "deepseek-v4-flash-0731" | "deepseek-v4-pro" | "deepseek-v4.1-flash" | "glm-5" | "glm-5.1" | "glm-5.2" | "glm-5.3" | "glm-5.3-prime" | "glm-5.4" | "kimi-k2.5" | "kimi-k2.6" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-prime" | "kimi/kimi-k3" | "kimi/kimi-k3.1-pro" | "kimi/kimi-k3.1-pro-highspeed" | "qwen-deep-research" | "qwen-doc-turbo" | "qwen-flash" | "qwen-long" | "qwen-max" | "qwen-mt-plus" | "qwen-plus" | "qwen-plus-character" | "qwen-vl-ocr" | "qwen3-asr-flash" | "qwen3-coder-flash" | "qwen3-omni-flash" | "qwen3-vl-plus" | "qwen3.5-122b-a10b" | "qwen3.5-27b" | "qwen3.5-35b-a3b" | "qwen3.5-397b-a17b" | "qwen3.5-flash" | "qwen3.5-omni-flash" | "qwen3.5-omni-plus" | "qwen3.5-plus" | "qwen3.6-27b" | "qwen3.6-35b-a3b" | "qwen3.6-flash" | "qwen3.6-plus" | "qwen3.7-flash" | "qwen3.7-max" | "qwen3.7-plus" | "qwen3.8-flash" | "qwen3.8-max" | "qwen3.8-omni-flash" | "qwen4-35b-a3b" | "qwen4-max" | "siliconflow/deepseek-r1-0528" | "siliconflow/deepseek-v3-0324" | "siliconflow/deepseek-v3.1-terminus" | "siliconflow/deepseek-v3.2" | "stepfun/step-3.7-flash" | "stepfun/step-5" | "tongyi-intent-detect-v3" | "vanchin/deepseek-v4-pro" | "vanchin/deepseek-v4-pro-0813" | "vanchin/deepseek-v4.1-flash" | "xiaomi/mimo-v2.6-pro-ultraspeed";
 export type AlibabaCnImageModelId = never;
 export type AlibabaCnAudioModelId = "qwen3-omni-flash" | "qwen3.5-omni-flash" | "qwen3.5-omni-plus";
 export type AlibabaCnVideoModelId = never;

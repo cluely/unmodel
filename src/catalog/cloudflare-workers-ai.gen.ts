@@ -44,6 +44,22 @@ export const models = {
     limit: { context: 65536, output: 65536 },
     cost: { input: 0.1, output: 0 },
   },
+  "@cf/cloudflare/clef-2": {
+    id: "@cf/cloudflare/clef-2",
+    name: "Clef 2",
+    family: "clef",
+    attachment: true,
+    reasoning: false,
+    toolCall: false,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-12-10",
+    lastUpdated: "2026-12-10",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 65536, output: 65536 },
+    cost: { input: 0.24, output: 0 },
+  },
   "@cf/daily-co/phonellm-mini-alpha-2": {
     id: "@cf/daily-co/phonellm-mini-alpha-2",
     name: "PhoneLLM Mini Alpha 2",
@@ -262,15 +278,16 @@ export const models = {
   "@cf/thinkingmachines/inkling-2-small": {
     id: "@cf/thinkingmachines/inkling-2-small",
     name: "Inkling 2 Small",
-    family: "inkling",
+    family: "inkling-small",
     attachment: true,
     reasoning: true,
     toolCall: true,
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-11-09",
-    lastUpdated: "2026-11-09",
+    knowledge: "2026-09",
+    releaseDate: "2026-11-05",
+    lastUpdated: "2026-11-12",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 1048576 },
     cost: { input: 0.3, output: 1, cacheRead: 0.1 },
@@ -311,7 +328,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type CloudflareWorkersAiModelId = keyof typeof models;
-export type CloudflareWorkersAiTextModelId = "@cf/aisingapore/gemma-sea-lion-v4-27b-it" | "@cf/cloudflare/clairic-flash" | "@cf/daily-co/phonellm-mini-alpha-2" | "@cf/deepseek-ai/deepseek-v4.1-flash-1017" | "@cf/google/gemma-4-26b-a4b-it" | "@cf/ibm-granite/granite-4.0-h-micro" | "@cf/meta/llama-3.2-11b-vision-instruct" | "@cf/meta/llama-3.3-70b-instruct-fp8-fast" | "@cf/meta/llama-4-scout-17b-16e-instruct" | "@cf/meta/llama-guard-3-8b" | "@cf/mistralai/mistral-small-3.1-24b-instruct" | "@cf/openai/gpt-oss-120b" | "@cf/openai/gpt-oss-20b" | "@cf/qwen/qwen2.5-coder-32b-instruct" | "@cf/qwen/qwen3.8-27b" | "@cf/thinkingmachines/inkling-2-small" | "@cf/zai-org/glm-4.7-flash" | "@cf/zai-org/glm-5.3";
+export type CloudflareWorkersAiTextModelId = "@cf/aisingapore/gemma-sea-lion-v4-27b-it" | "@cf/cloudflare/clairic-flash" | "@cf/cloudflare/clef-2" | "@cf/daily-co/phonellm-mini-alpha-2" | "@cf/deepseek-ai/deepseek-v4.1-flash-1017" | "@cf/google/gemma-4-26b-a4b-it" | "@cf/ibm-granite/granite-4.0-h-micro" | "@cf/meta/llama-3.2-11b-vision-instruct" | "@cf/meta/llama-3.3-70b-instruct-fp8-fast" | "@cf/meta/llama-4-scout-17b-16e-instruct" | "@cf/meta/llama-guard-3-8b" | "@cf/mistralai/mistral-small-3.1-24b-instruct" | "@cf/openai/gpt-oss-120b" | "@cf/openai/gpt-oss-20b" | "@cf/qwen/qwen2.5-coder-32b-instruct" | "@cf/qwen/qwen3.8-27b" | "@cf/thinkingmachines/inkling-2-small" | "@cf/zai-org/glm-4.7-flash" | "@cf/zai-org/glm-5.3";
 export type CloudflareWorkersAiImageModelId = never;
 export type CloudflareWorkersAiAudioModelId = never;
 export type CloudflareWorkersAiVideoModelId = never;

@@ -620,6 +620,23 @@ export const models = {
     limit: { context: 1050000, output: 128000, input: 922000 },
     cost: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 },
   },
+  "gpt-6.3-astra": {
+    id: "gpt-6.3-astra",
+    name: "GPT-6.3 Astra",
+    family: "gpt-astra",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: false,
+    knowledge: "2026-05-18",
+    releaseDate: "2026-12-11",
+    lastUpdated: "2026-12-11",
+    modalities: { input: ["text", "image", "pdf", "audio"], output: ["text"] },
+    limit: { context: 1050000, output: 128000, input: 922000 },
+    cost: { input: 8, output: 40, cacheRead: 0.4, cacheWrite: 10, inputAudio: 8 },
+  },
   "gpt-daybreak-blue-latest": {
     id: "gpt-daybreak-blue-latest",
     name: "Daybreak Blue",
@@ -758,7 +775,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type OpenaiModelId = keyof typeof models;
-export type OpenaiTextModelId = "gpt-4.1" | "gpt-4.1-mini" | "gpt-4o" | "gpt-4o-2024-08-06" | "gpt-4o-2024-11-20" | "gpt-4o-mini" | "gpt-5" | "gpt-5-mini" | "gpt-5-nano" | "gpt-5-pro" | "gpt-5.1" | "gpt-5.2" | "gpt-5.2-pro" | "gpt-5.3-codex" | "gpt-5.4" | "gpt-5.4-mini" | "gpt-5.4-nano" | "gpt-5.4-pro" | "gpt-5.5" | "gpt-5.5-pro" | "gpt-5.6" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-astra-healthcare" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-sol-healthcare" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-astra-healthcare" | "gpt-6.2-sol" | "gpt-6.2-sol-healthcare" | "gpt-daybreak-blue-latest" | "gpt-daybreak-red-latest" | "o3" | "o3-pro" | "text-embedding-3-large" | "text-embedding-3-small" | "text-embedding-ada-002";
+export type OpenaiTextModelId = "gpt-4.1" | "gpt-4.1-mini" | "gpt-4o" | "gpt-4o-2024-08-06" | "gpt-4o-2024-11-20" | "gpt-4o-mini" | "gpt-5" | "gpt-5-mini" | "gpt-5-nano" | "gpt-5-pro" | "gpt-5.1" | "gpt-5.2" | "gpt-5.2-pro" | "gpt-5.3-codex" | "gpt-5.4" | "gpt-5.4-mini" | "gpt-5.4-nano" | "gpt-5.4-pro" | "gpt-5.5" | "gpt-5.5-pro" | "gpt-5.6" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-astra-healthcare" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-sol-healthcare" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-astra-healthcare" | "gpt-6.2-sol" | "gpt-6.2-sol-healthcare" | "gpt-6.3-astra" | "gpt-daybreak-blue-latest" | "gpt-daybreak-red-latest" | "o3" | "o3-pro" | "text-embedding-3-large" | "text-embedding-3-small" | "text-embedding-ada-002";
 export type OpenaiImageModelId = "gpt-image-2";
 export type OpenaiAudioModelId = never;
 export type OpenaiVideoModelId = never;

@@ -729,7 +729,7 @@ export const models = {
     lastUpdated: "2026-07-21",
     modalities: { input: ["text", "image", "video", "audio", "pdf"], output: ["text"] },
     limit: { context: 1048576, output: 65536 },
-    cost: { input: 1.5, output: 7.5, cacheRead: 0.15 },
+    cost: { input: 0.75, output: 3.75, cacheRead: 0.075 },
   },
   "google/gemini-3.7-flash": {
     id: "google/gemini-3.7-flash",
@@ -1169,23 +1169,6 @@ export const models = {
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 128000, output: 16384 },
     cost: { input: 0.1587, output: 0.17986, cacheRead: 0.1587 },
-  },
-  "mistralai/mistral-saba": {
-    id: "mistralai/mistral-saba",
-    name: "Saba",
-    family: "mistral",
-    attachment: true,
-    reasoning: false,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: false,
-    knowledge: "2024-09-30",
-    releaseDate: "2025-02-17",
-    lastUpdated: "2025-02-17",
-    modalities: { input: ["text", "pdf"], output: ["text"] },
-    limit: { context: 32768, output: 26214 },
-    cost: { input: 0.2116, output: 0.6348, cacheRead: 0.02116 },
   },
   "mistralai/mistral-small-24b-instruct-2501": {
     id: "mistralai/mistral-small-24b-instruct-2501",
@@ -2186,21 +2169,6 @@ export const models = {
     limit: { context: 262144, output: 131072 },
     cost: { input: 0.2116, output: 0.8464, cacheRead: 0.0529 },
   },
-  "tencent/hy4-preview": {
-    id: "tencent/hy4-preview",
-    name: "Hy4 preview",
-    family: "hy",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-08-28",
-    lastUpdated: "2026-08-28",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1048576, output: 64000, input: 983040 },
-    cost: { input: 0.882372, output: 2.646058, cacheRead: 0.044436 },
-  },
   "thedrummer/cydonia-24b-v4.1": {
     id: "thedrummer/cydonia-24b-v4.1",
     name: "Cydonia 24B V4.1",
@@ -2261,6 +2229,7 @@ export const models = {
     toolCall: true,
     temperature: true,
     openWeights: true,
+    knowledge: "2026-04",
     releaseDate: "2026-07-15",
     lastUpdated: "2026-07-15",
     modalities: { input: ["text", "image", "audio"], output: ["text"] },
@@ -2276,6 +2245,7 @@ export const models = {
     toolCall: true,
     temperature: true,
     openWeights: true,
+    knowledge: "2026-04",
     releaseDate: "2026-07-30",
     lastUpdated: "2026-07-30",
     modalities: { input: ["text", "image", "audio"], output: ["text"] },
@@ -2421,8 +2391,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: false,
-    releaseDate: "2026-03-16",
-    lastUpdated: "2026-03-16",
+    releaseDate: "2026-03-15",
+    lastUpdated: "2026-03-15",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 262144, output: 131072 },
     cost: { input: 1.2, output: 4, cacheRead: 0.24 },
@@ -2452,8 +2422,8 @@ export const models = {
     toolCall: true,
     temperature: true,
     openWeights: false,
-    releaseDate: "2026-04-01",
-    lastUpdated: "2026-04-01",
+    releaseDate: "2026-04-02",
+    lastUpdated: "2026-04-02",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
     limit: { context: 202752, output: 131072 },
     cost: { input: 1.2, output: 4, cacheRead: 0.24 },
@@ -2468,8 +2438,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 0.31, output: 2.4, cacheRead: 0.075 },
@@ -2493,7 +2463,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type AimlapiModelId = keyof typeof models;
-export type AimlapiTextModelId = "aion-labs/aion-rp-llama-3.1-8b" | "alibaba/qwen-max" | "alibaba/qwen-plus" | "alibaba/qwen3-next-80b-a3b-instruct" | "alibaba/qwen3.8-2.4t-a95b" | "alibaba/qwen3.8-27b" | "alibaba/qwen3.8-flash" | "alibaba/qwen3.8-max" | "alibaba/qwen3.8-max-prime" | "amazon/nova-lite-v1" | "amazon/nova-micro-v1" | "amazon/nova-pro-v1" | "anthropic/claude-fable-5" | "anthropic/claude-fable-5.1" | "anthropic/claude-haiku-4.5" | "anthropic/claude-haiku-5.5" | "anthropic/claude-opus-4.5" | "anthropic/claude-opus-4.7" | "anthropic/claude-opus-4.8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5.5" | "anthropic/claude-sonnet-4.5" | "anthropic/claude-sonnet-4.6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5.5" | "bytedance-seed/seed-2.0-lite" | "bytedance-seed/seed-2.0-mini" | "cognitivecomputations/dolphin-mistral-24b-venice-edition" | "cohere/command-a" | "cohere/command-r-08-2024" | "cohere/command-r-plus-08-2024" | "cohere/command-r7b-12-2024" | "deepseek/deepseek-chat" | "deepseek/deepseek-chat-v3-0324" | "deepseek/deepseek-v4-flash" | "deepseek/deepseek-v4-flash-vision-exp" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "google/gemini-3-8-flash" | "google/gemini-3.1-flash-lite-preview" | "google/gemini-3.1-pro-preview" | "google/gemini-3.1-pro-preview-customtools" | "google/gemini-3.6-flash" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "google/gemini-flash-latest" | "google/gemma-2-27b-it" | "google/gemma-3-12b-it" | "google/gemma-3-27b-it" | "google/gemma-3-4b-it" | "google/gemma-4-26b-a4b-it" | "google/gemma-4-31b-it" | "gryphe/mythomax-l2-13b" | "inference-net/schematron-v2-small" | "inference-net/schematron-v2-turbo" | "mancer/weaver" | "meta-llama/Llama-3.3-70B-Instruct-Turbo" | "meta/muse-glimmer-30b" | "meta/muse-spark-1.1" | "meta/muse-spark-1.2" | "meta/muse-spark-1.3" | "mistralai/codestral-2508" | "mistralai/devstral-2512" | "mistralai/ministral-14b-2512" | "mistralai/ministral-3b-2512" | "mistralai/ministral-8b-2512" | "mistralai/mistral-large" | "mistralai/mistral-large-2407" | "mistralai/mistral-medium-3-5" | "mistralai/mistral-nemo" | "mistralai/mistral-saba" | "mistralai/mistral-small-24b-instruct-2501" | "mistralai/mistral-small-2603" | "mistralai/mistral-small-3.1-24b-instruct" | "mistralai/mistral-small-3.2-24b-instruct" | "mistralai/voxtral-small-24b-2507" | "moonshot/kimi-k3" | "morph/morph-v3-fast" | "morph/morph-v3-large" | "openai/gpt-4.1" | "openai/gpt-4.1-mini" | "openai/gpt-4o" | "openai/gpt-4o-2024-05-13" | "openai/gpt-4o-2024-08-06" | "openai/gpt-4o-2024-11-20" | "openai/gpt-4o-mini" | "openai/gpt-5" | "openai/gpt-5-1" | "openai/gpt-5-2" | "openai/gpt-5-4" | "openai/gpt-5-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5-pro" | "openai/gpt-5.1-codex-max" | "openai/gpt-5.2-pro" | "openai/gpt-5.3-codex" | "openai/gpt-5.4-image-2" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.4-pro" | "openai/gpt-5.5-pro" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-luna-pro" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-sol-pro" | "openai/gpt-5.6-terra" | "openai/gpt-5.6-terra-pro" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-terra" | "openai/gpt-oss-120b" | "openai/gpt-oss-20b" | "openai/gpt-oss-safeguard-20b" | "openai/o3-pro" | "perceptron/perceptron-mk1.5" | "perplexity/sonar" | "perplexity/sonar-pro" | "rekaai/reka-edge" | "relace/relace-apply-3" | "relace/relace-search" | "sakana/fugu-max" | "sakana/fugu-ultra" | "sakana/fugu-ultra-v2" | "sao10k/l3-lunaris-8b" | "tencent/hy-mt2-1.8b" | "tencent/hy-mt2-30b-a3b" | "tencent/hy-mt2-7b" | "tencent/hy3" | "tencent/hy4-preview" | "thedrummer/cydonia-24b-v4.1" | "thedrummer/skyfall-36b-v2" | "thedrummer/unslopnemo-12b" | "thinkingmachines/inkling" | "thinkingmachines/inkling-small" | "unbiased/pareto" | "upstage/solar-pro4" | "x-ai/grok-4-20-0309-non-reasoning" | "x-ai/grok-4-fast-non-reasoning" | "xiaomi/mimo-v2.5" | "z-ai/glm-4.5v" | "z-ai/glm-4.6v" | "z-ai/glm-4.7-flash" | "z-ai/glm-5-turbo" | "z-ai/glm-5.3-flash" | "z-ai/glm-5v-turbo" | "zhipu/glm-5.2" | "zhipu/glm-5.3";
+export type AimlapiTextModelId = "aion-labs/aion-rp-llama-3.1-8b" | "alibaba/qwen-max" | "alibaba/qwen-plus" | "alibaba/qwen3-next-80b-a3b-instruct" | "alibaba/qwen3.8-2.4t-a95b" | "alibaba/qwen3.8-27b" | "alibaba/qwen3.8-flash" | "alibaba/qwen3.8-max" | "alibaba/qwen3.8-max-prime" | "amazon/nova-lite-v1" | "amazon/nova-micro-v1" | "amazon/nova-pro-v1" | "anthropic/claude-fable-5" | "anthropic/claude-fable-5.1" | "anthropic/claude-haiku-4.5" | "anthropic/claude-haiku-5.5" | "anthropic/claude-opus-4.5" | "anthropic/claude-opus-4.7" | "anthropic/claude-opus-4.8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5.5" | "anthropic/claude-sonnet-4.5" | "anthropic/claude-sonnet-4.6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5.5" | "bytedance-seed/seed-2.0-lite" | "bytedance-seed/seed-2.0-mini" | "cognitivecomputations/dolphin-mistral-24b-venice-edition" | "cohere/command-a" | "cohere/command-r-08-2024" | "cohere/command-r-plus-08-2024" | "cohere/command-r7b-12-2024" | "deepseek/deepseek-chat" | "deepseek/deepseek-chat-v3-0324" | "deepseek/deepseek-v4-flash" | "deepseek/deepseek-v4-flash-vision-exp" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "google/gemini-3-8-flash" | "google/gemini-3.1-flash-lite-preview" | "google/gemini-3.1-pro-preview" | "google/gemini-3.1-pro-preview-customtools" | "google/gemini-3.6-flash" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "google/gemini-flash-latest" | "google/gemma-2-27b-it" | "google/gemma-3-12b-it" | "google/gemma-3-27b-it" | "google/gemma-3-4b-it" | "google/gemma-4-26b-a4b-it" | "google/gemma-4-31b-it" | "gryphe/mythomax-l2-13b" | "inference-net/schematron-v2-small" | "inference-net/schematron-v2-turbo" | "mancer/weaver" | "meta-llama/Llama-3.3-70B-Instruct-Turbo" | "meta/muse-glimmer-30b" | "meta/muse-spark-1.1" | "meta/muse-spark-1.2" | "meta/muse-spark-1.3" | "mistralai/codestral-2508" | "mistralai/devstral-2512" | "mistralai/ministral-14b-2512" | "mistralai/ministral-3b-2512" | "mistralai/ministral-8b-2512" | "mistralai/mistral-large" | "mistralai/mistral-large-2407" | "mistralai/mistral-medium-3-5" | "mistralai/mistral-nemo" | "mistralai/mistral-small-24b-instruct-2501" | "mistralai/mistral-small-2603" | "mistralai/mistral-small-3.1-24b-instruct" | "mistralai/mistral-small-3.2-24b-instruct" | "mistralai/voxtral-small-24b-2507" | "moonshot/kimi-k3" | "morph/morph-v3-fast" | "morph/morph-v3-large" | "openai/gpt-4.1" | "openai/gpt-4.1-mini" | "openai/gpt-4o" | "openai/gpt-4o-2024-05-13" | "openai/gpt-4o-2024-08-06" | "openai/gpt-4o-2024-11-20" | "openai/gpt-4o-mini" | "openai/gpt-5" | "openai/gpt-5-1" | "openai/gpt-5-2" | "openai/gpt-5-4" | "openai/gpt-5-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5-pro" | "openai/gpt-5.1-codex-max" | "openai/gpt-5.2-pro" | "openai/gpt-5.3-codex" | "openai/gpt-5.4-image-2" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.4-pro" | "openai/gpt-5.5-pro" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-luna-pro" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-sol-pro" | "openai/gpt-5.6-terra" | "openai/gpt-5.6-terra-pro" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-terra" | "openai/gpt-oss-120b" | "openai/gpt-oss-20b" | "openai/gpt-oss-safeguard-20b" | "openai/o3-pro" | "perceptron/perceptron-mk1.5" | "perplexity/sonar" | "perplexity/sonar-pro" | "rekaai/reka-edge" | "relace/relace-apply-3" | "relace/relace-search" | "sakana/fugu-max" | "sakana/fugu-ultra" | "sakana/fugu-ultra-v2" | "sao10k/l3-lunaris-8b" | "tencent/hy-mt2-1.8b" | "tencent/hy-mt2-30b-a3b" | "tencent/hy-mt2-7b" | "tencent/hy3" | "thedrummer/cydonia-24b-v4.1" | "thedrummer/skyfall-36b-v2" | "thedrummer/unslopnemo-12b" | "thinkingmachines/inkling" | "thinkingmachines/inkling-small" | "unbiased/pareto" | "upstage/solar-pro4" | "x-ai/grok-4-20-0309-non-reasoning" | "x-ai/grok-4-fast-non-reasoning" | "xiaomi/mimo-v2.5" | "z-ai/glm-4.5v" | "z-ai/glm-4.6v" | "z-ai/glm-4.7-flash" | "z-ai/glm-5-turbo" | "z-ai/glm-5.3-flash" | "z-ai/glm-5v-turbo" | "zhipu/glm-5.2" | "zhipu/glm-5.3";
 export type AimlapiImageModelId = "openai/gpt-5.4-image-2";
 export type AimlapiAudioModelId = never;
 export type AimlapiVideoModelId = never;

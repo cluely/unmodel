@@ -69,7 +69,6 @@ export const availability = {
     "novita-ai": "deepseek/deepseek-v4-pro-0813",
     "openrouter": "deepseek/deepseek-v4-pro-0813",
     "siliconflow": { id: "deepseek-ai/DeepSeek-V4-Pro-0813", narrows: { context: 1000000 } },
-    "togetherai": "deepseek-ai/DeepSeek-V4-Pro-0813",
     "vercel": "deepseek/deepseek-v4-pro-0813",
   },
   "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
@@ -97,7 +96,7 @@ export const availability = {
     "openrouter": "google/gemma-3-27b-it",
   },
   "meta-models/muse-spark-open": {
-    "baseten": { id: "meta-models/muse-spark-open", narrows: { drops: ["video"] } },
+    "baseten": "meta-models/muse-spark-open",
     "fireworks-ai": { id: "accounts/fireworks/models/muse-spark-open", narrows: { drops: ["video"] } },
     "nebius": "meta-models/muse-spark-open",
     "openrouter": "meta/muse-spark-open",
@@ -161,7 +160,6 @@ export const availability = {
     "nebius": "openai/gpt-oss-120b",
     "openrouter": "openai/gpt-oss-120b",
     "scaleway": { id: "gpt-oss-120b", narrows: { context: 128000 } },
-    "togetherai": "openai/gpt-oss-120b",
     "vercel": "openai/gpt-oss-120b",
   },
   "reflection/beam": {

@@ -80,6 +80,23 @@ export const models = {
     limit: { context: 1000000, output: 384000 },
     cost: { input: 0.15, output: 0.6, cacheRead: 0.003 },
   },
+  "deepseek-v4.1-flash-economy": {
+    id: "deepseek-v4.1-flash-economy",
+    name: "DeepSeek V4.1 Flash Economy",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-09-10",
+    lastUpdated: "2026-09-10",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 384000 },
+    cost: { input: 0.119661, output: 0.478644, cacheRead: 0.002393 },
+  },
   "deepseek/deepseek-flash": {
     id: "deepseek/deepseek-flash",
     name: "DeepSeek V4.1 Flash 1017",
@@ -123,8 +140,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
@@ -317,6 +334,7 @@ export const models = {
     knowledge: "2025-01",
     releaseDate: "2026-04-20",
     lastUpdated: "2026-04-20",
+    status: "deprecated",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
     cost: { input: 0.858, output: 3.566, cacheRead: 0.145 },
@@ -334,6 +352,7 @@ export const models = {
     knowledge: "2025-01",
     releaseDate: "2026-06-12",
     lastUpdated: "2026-06-12",
+    status: "deprecated",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
     cost: { input: 0.95, output: 4, cacheRead: 0.19 },
@@ -351,6 +370,7 @@ export const models = {
     knowledge: "2025-01",
     releaseDate: "2026-06-12",
     lastUpdated: "2026-06-12",
+    status: "deprecated",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
     cost: { input: 1.9, output: 8, cacheRead: 0.38 },
@@ -541,6 +561,7 @@ export const models = {
     openWeights: true,
     releaseDate: "2026-09-16",
     lastUpdated: "2026-09-20",
+    status: "deprecated",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1000000, output: 65536, input: 1000000 },
     cost: { input: 1, output: 2.7, cacheRead: 0.05 },
@@ -548,7 +569,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type TencentTokenhubModelId = keyof typeof models;
-export type TencentTokenhubTextModelId = "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "deepseek/deepseek-flash" | "deepseek/deepseek-v4-pro" | "glm-5.2" | "glm-5.3" | "glm-5.3-flash" | "glm-5.3-flashx" | "glm-5.4" | "hy-mt3-lite" | "hy-mt3-plus" | "hy-mt3-pro" | "hy3" | "hy4" | "hy4-flash" | "hy4-preview" | "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k2.7-code-highspeed" | "kimi-k2.8-preview" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-highspeed" | "mimo-v2.5-pro" | "mimo-v2.6-flash" | "mimo-v2.6-pro" | "minimax-m3" | "minimax-m3.1-flash" | "minimax-m4" | "step-5" | "step-5-preview";
+export type TencentTokenhubTextModelId = "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "deepseek-v4.1-flash-economy" | "deepseek/deepseek-flash" | "deepseek/deepseek-v4-pro" | "glm-5.2" | "glm-5.3" | "glm-5.3-flash" | "glm-5.3-flashx" | "glm-5.4" | "hy-mt3-lite" | "hy-mt3-plus" | "hy-mt3-pro" | "hy3" | "hy4" | "hy4-flash" | "hy4-preview" | "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k2.7-code-highspeed" | "kimi-k2.8-preview" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-highspeed" | "mimo-v2.5-pro" | "mimo-v2.6-flash" | "mimo-v2.6-pro" | "minimax-m3" | "minimax-m3.1-flash" | "minimax-m4" | "step-5" | "step-5-preview";
 export type TencentTokenhubImageModelId = never;
 export type TencentTokenhubAudioModelId = never;
 export type TencentTokenhubVideoModelId = never;

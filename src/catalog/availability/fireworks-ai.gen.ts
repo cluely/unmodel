@@ -47,6 +47,7 @@ export const availability = {
     "deepinfra": "thinkingmachines/Inkling-2-Mini",
     "fireworks-ai": "accounts/fireworks/models/inkling-2-mini",
     "huggingface": "thinkingmachines/Inkling-2-Mini",
+    "nvidia": { id: "thinkingmachines/inkling-2-mini", narrows: { drops: ["image"] } },
     "openrouter": "thinkingmachines/inkling-2-mini",
     "vercel": "thinkingmachines/inkling-2-mini",
   },
@@ -130,6 +131,9 @@ export const availability = {
   "accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex": {
     "fireworks-ai": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex",
   },
+  "accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex-spot",
+  },
   "accounts/fireworks/routers/deepseek-v4p1-flash-1017-spot": {
     "fireworks-ai": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-spot",
   },
@@ -139,11 +143,20 @@ export const availability = {
   "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us": {
     "fireworks-ai": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us",
   },
+  "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us-spot",
+  },
   "accounts/fireworks/routers/deepseek-v4p1-flash-spot": {
     "fireworks-ai": "accounts/fireworks/routers/deepseek-v4p1-flash-spot",
   },
   "accounts/fireworks/routers/deepseek-v4p1-flash-us": {
     "fireworks-ai": "accounts/fireworks/routers/deepseek-v4p1-flash-us",
+  },
+  "accounts/fireworks/routers/deepseek-v4p1-flash-us-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/deepseek-v4p1-flash-us-spot",
+  },
+  "accounts/fireworks/routers/ember-1-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/ember-1-spot",
   },
   "accounts/fireworks/routers/glm-5p3-fast": {
     "fireworks-ai": "accounts/fireworks/routers/glm-5p3-fast",
@@ -151,17 +164,32 @@ export const availability = {
   "accounts/fireworks/routers/glm-5p3-flash-flex": {
     "fireworks-ai": "accounts/fireworks/routers/glm-5p3-flash-flex",
   },
+  "accounts/fireworks/routers/glm-5p3-flash-flex-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/glm-5p3-flash-flex-spot",
+  },
+  "accounts/fireworks/routers/glm-5p3-flash-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/glm-5p3-flash-spot",
+  },
   "accounts/fireworks/routers/glm-5p3-flash-us": {
     "fireworks-ai": "accounts/fireworks/routers/glm-5p3-flash-us",
   },
+  "accounts/fireworks/routers/glm-5p3-flash-us-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/glm-5p3-flash-us-spot",
+  },
   "accounts/fireworks/routers/glm-5p3-flex": {
     "fireworks-ai": "accounts/fireworks/routers/glm-5p3-flex",
+  },
+  "accounts/fireworks/routers/glm-5p3-flex-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/glm-5p3-flex-spot",
   },
   "accounts/fireworks/routers/glm-5p3-spot": {
     "fireworks-ai": "accounts/fireworks/routers/glm-5p3-spot",
   },
   "accounts/fireworks/routers/glm-5p3-us": {
     "fireworks-ai": "accounts/fireworks/routers/glm-5p3-us",
+  },
+  "accounts/fireworks/routers/glm-5p3-us-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/glm-5p3-us-spot",
   },
   "accounts/fireworks/routers/glm-fast-latest": {
     "fireworks-ai": "accounts/fireworks/routers/glm-fast-latest",
@@ -173,6 +201,12 @@ export const availability = {
   "accounts/fireworks/routers/glm-latest": {
     "fireworks-ai": "accounts/fireworks/routers/glm-latest",
     "openrouter": "~z-ai/glm-latest",
+  },
+  "accounts/fireworks/routers/hy4-flash-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/hy4-flash-spot",
+  },
+  "accounts/fireworks/routers/inkling-2-mini-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/inkling-2-mini-spot",
   },
   "accounts/fireworks/routers/kimi-fast-latest": {
     "fireworks-ai": "accounts/fireworks/routers/kimi-fast-latest",
@@ -187,11 +221,20 @@ export const availability = {
   "accounts/fireworks/routers/kimi-k3-us": {
     "fireworks-ai": "accounts/fireworks/routers/kimi-k3-us",
   },
+  "accounts/fireworks/routers/kimi-k3-us-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/kimi-k3-us-spot",
+  },
+  "accounts/fireworks/routers/kimi-k3p1-pro-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/kimi-k3p1-pro-spot",
+  },
   "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast": {
     "fireworks-ai": "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
   },
   "accounts/fireworks/routers/kimi-k3p1-pro-us": {
     "fireworks-ai": "accounts/fireworks/routers/kimi-k3p1-pro-us",
+  },
+  "accounts/fireworks/routers/kimi-k3p1-pro-us-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/kimi-k3p1-pro-us-spot",
   },
   "accounts/fireworks/routers/kimi-latest": {
     "fireworks-ai": "accounts/fireworks/routers/kimi-latest",
@@ -200,8 +243,20 @@ export const availability = {
   "accounts/fireworks/routers/minimax-latest": {
     "fireworks-ai": "accounts/fireworks/routers/minimax-latest",
   },
+  "accounts/fireworks/routers/muse-spark-open-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/muse-spark-open-spot",
+  },
+  "accounts/fireworks/routers/nemotron-3-ultra-nvfp4-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/nemotron-3-ultra-nvfp4-spot",
+  },
+  "accounts/fireworks/routers/nemotron-lightning-3p5-30b-a3b-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/nemotron-lightning-3p5-30b-a3b-spot",
+  },
   "accounts/fireworks/routers/qwen-max-latest": {
     "fireworks-ai": "accounts/fireworks/routers/qwen-max-latest",
+  },
+  "accounts/fireworks/routers/qwen4-max-spot": {
+    "fireworks-ai": "accounts/fireworks/routers/qwen4-max-spot",
   },
 } as const satisfies AvailabilityMap;
 

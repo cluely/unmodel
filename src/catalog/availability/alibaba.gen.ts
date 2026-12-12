@@ -313,6 +313,7 @@ export const availability = {
   },
   "qwen4-35b-a3b": {
     "alibaba": "qwen4-35b-a3b",
+    "deepinfra": "Qwen/Qwen4-35B-A3B",
     "huggingface": { id: "Qwen/Qwen4-35B-A3B", narrows: { drops: ["video"] } },
     "novita-ai": "qwen/qwen4-35b-a3b",
     "openrouter": "qwen/qwen4-35b-a3b",

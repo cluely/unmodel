@@ -29,6 +29,22 @@ export const models = {
     limit: { context: 1048576, output: 524288 },
     cost: { input: 0.1, output: 0.5, cacheRead: 0.004 },
   },
+  "muse-ember-1.1": {
+    id: "muse-ember-1.1",
+    name: "Muse Ember 1.1",
+    family: "muse-ember",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-08",
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["text", "image", "video", "pdf", "audio"], output: ["text"] },
+    limit: { context: 1048576, output: 524288 },
+    cost: { input: 0.07, output: 0.35, cacheRead: 0.002 },
+  },
   "muse-spark-1.1": {
     id: "muse-spark-1.1",
     name: "Muse Spark 1.1",
@@ -129,7 +145,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type MetaModelId = keyof typeof models;
-export type MetaTextModelId = "muse-ember-1.0" | "muse-spark-1.1" | "muse-spark-1.2" | "muse-spark-1.2-contributor" | "muse-spark-1.3" | "muse-spark-1.3-contributor" | "muse-wonder-1.0";
+export type MetaTextModelId = "muse-ember-1.0" | "muse-ember-1.1" | "muse-spark-1.1" | "muse-spark-1.2" | "muse-spark-1.2-contributor" | "muse-spark-1.3" | "muse-spark-1.3-contributor" | "muse-wonder-1.0";
 export type MetaImageModelId = never;
 export type MetaAudioModelId = never;
 export type MetaVideoModelId = never;

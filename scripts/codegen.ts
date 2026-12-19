@@ -68,6 +68,8 @@ const rawLongContextTierSchema = z.object({
   cache_write: z.number(),
 });
 
+const singleContextTier = z.tuple([rawLongContextTierSchema]);
+
 const rawModelSchema = z.looseObject({
   id: z.string(),
   name: z.string(),
@@ -165,10 +167,15 @@ function renderCost(model: RawModel, providerId: string): string | undefined {
     : providerId === "openrouter" && model.id.startsWith("openai/")
       ? model.id.slice("openai/".length)
       : undefined;
-  if (openaiId === "gpt-6.2-astra" || openaiId === "gpt-6.2-sol") {
-    // OpenAI's model pages and OpenRouter's endpoint pricing apply the higher
-    // rates to the whole request above 272K input tokens.
-    const [tier] = z.tuple([rawLongContextTierSchema]).parse(cost["tiers"]);
+  // OpenAI and OpenRouter require a single tier for GPT-6.2. Kunavo's
+  // pricing.json publishes optional whole-request tiers at different input
+  // counts. Keep only a complete, single context tier that ModelCost can express.
+  const tier = openaiId === "gpt-6.2-astra" || openaiId === "gpt-6.2-sol"
+    ? singleContextTier.parse(cost["tiers"])[0]
+    : providerId === "kunavo"
+      ? singleContextTier.safeParse(cost["tiers"]).data?.[0]
+      : undefined;
+  if (tier) {
     fields.push(
       `longContext: { aboveInputTokens: ${tier.tier.size}, rates: { input: ${num(tier.input)}, output: ${num(tier.output)}, cacheRead: ${num(tier.cache_read)}, cacheWrite: ${num(tier.cache_write)} } }`,
     );

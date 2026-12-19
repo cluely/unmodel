@@ -1,7 +1,8 @@
 import { chatModels as revanaChatModels } from "../src/providers/revana/gen/models-chat.gen";
 import { describe, expect, test } from "bun:test";
 import { generate, sortKeysDeep } from "./codegen";
-import { catalog } from "../src/catalog/index";
+import { catalog, getModel } from "../src/catalog/index";
+import { computeCostUSD } from "../src/core/cost";
 import { chatProfiles } from "../src/catalog/chat-profiles.gen";
 import type { ChatModelProfile } from "../src/catalog/chat-profiles.gen";
 
@@ -120,6 +121,18 @@ describe("codegen", () => {
     expect(index).toContain('import { catalogTyped } from "./typed.gen";');
     expect(index).toContain("export const catalog: Record<ProviderId, ProviderCatalog> = catalogTyped;");
     expect(index).not.toContain('import * as acmeGen from "./acme.gen";');
+  });
+
+  test("Kunavo uses the published input threshold for the entire request, including cache writes", () => {
+    const haiku = getModel("kunavo", "claude-haiku-5-5")?.cost;
+    const sol = getModel("kunavo", "gpt-6-2-sol")?.cost;
+    expect(computeCostUSD(haiku, { inputTokens: 100_000, outputTokens: 1_000 })).toBeCloseTo(0.00735, 10);
+    expect(computeCostUSD(haiku, {
+      inputTokens: 100_000, cachedInputTokens: 50_000, cacheWriteTokens: 1, outputTokens: 1_000,
+    })).toBeCloseTo(0.0210004375, 10);
+    expect(computeCostUSD(sol, { inputTokens: 272_000, outputTokens: 1_000 })).toBeCloseTo(0.2216, 10);
+    expect(computeCostUSD(sol, { inputTokens: 272_001, outputTokens: 1_000 })).toBeCloseTo(0.4412016, 10);
+    expect(getModel("kunavo", "claude-sonnet-5")?.cost?.longContext).toBeUndefined();
   });
 
   test("typed.gen keeps the literals the index throws away", () => {

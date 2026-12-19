@@ -96,6 +96,23 @@ export const models = {
     limit: { context: 1048576, output: 384000 },
     cost: { input: 0.15, output: 0.6, cacheRead: 0.003 },
   },
+  "deepseek-v4.1-flash:1214": {
+    id: "deepseek-v4.1-flash:1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: false,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 384000 },
+    cost: { input: 0.15, output: 0.6, cacheRead: 0.003 },
+  },
   "ergo": {
     id: "ergo",
     name: "Ergo 1.0",
@@ -140,8 +157,8 @@ export const models = {
     structuredOutput: false,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 976000, output: 131072 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
@@ -254,6 +271,7 @@ export const models = {
     structuredOutput: false,
     temperature: true,
     openWeights: true,
+    knowledge: "2026-09",
     releaseDate: "2026-11-05",
     lastUpdated: "2026-11-12",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -511,7 +529,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type OllamaCloudModelId = keyof typeof models;
-export type OllamaCloudTextModelId = "beam" | "deepseek-v4-pro" | "deepseek-v4-pro:0813" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash:1017" | "ergo" | "gemma4:31b" | "glm-5.2" | "glm-5.3" | "glm-5.3-flash" | "glm-5.4" | "gpt-oss:120b" | "gpt-oss:20b" | "hy4" | "inkling-2-small" | "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k3" | "kimi-k3.1-pro" | "mimo-v2.6-flash" | "mimo-v2.6-pro" | "minimax-m2.7" | "minimax-m3" | "minimax-m3.1-flash" | "mistral-large-3:675b" | "mistral-large-4" | "muse-spark-open" | "nemotron-3-nano:30b" | "nemotron-3-super" | "nemotron-3-ultra";
+export type OllamaCloudTextModelId = "beam" | "deepseek-v4-pro" | "deepseek-v4-pro:0813" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash:1017" | "deepseek-v4.1-flash:1214" | "ergo" | "gemma4:31b" | "glm-5.2" | "glm-5.3" | "glm-5.3-flash" | "glm-5.4" | "gpt-oss:120b" | "gpt-oss:20b" | "hy4" | "inkling-2-small" | "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k3" | "kimi-k3.1-pro" | "mimo-v2.6-flash" | "mimo-v2.6-pro" | "minimax-m2.7" | "minimax-m3" | "minimax-m3.1-flash" | "mistral-large-3:675b" | "mistral-large-4" | "muse-spark-open" | "nemotron-3-nano:30b" | "nemotron-3-super" | "nemotron-3-ultra";
 export type OllamaCloudImageModelId = never;
 export type OllamaCloudAudioModelId = never;
 export type OllamaCloudVideoModelId = never;

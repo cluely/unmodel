@@ -25,6 +25,7 @@ export const models = {
     knowledge: "2025-05",
     releaseDate: "2026-07-31",
     lastUpdated: "2026-07-31",
+    status: "deprecated",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 384000 },
     cost: { input: 0.14, output: 0.28, cacheRead: 0.07 },
@@ -58,6 +59,23 @@ export const models = {
     knowledge: "2025-05",
     releaseDate: "2026-10-17",
     lastUpdated: "2026-10-17",
+    status: "deprecated",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 384000 },
+    cost: { input: 0.3, output: 1.2, cacheRead: 0.006 },
+  },
+  "deepseek-v4.1-flash-1214": {
+    id: "deepseek-v4.1-flash-1214",
+    name: "DeepSeek-V4.1-Flash-1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 384000 },
     cost: { input: 0.3, output: 1.2, cacheRead: 0.006 },
@@ -205,7 +223,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type KimchiModelId = keyof typeof models;
-export type KimchiTextModelId = "deepseek-v4-flash-0731" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "ergo-1.0" | "gemma-4-31b" | "glm-5.3" | "glm-5.3-flash" | "kimi-k3" | "kimi-k3.1-pro" | "minimax-m3" | "minimax-m3.1-flash" | "muse-spark-open-fp4";
+export type KimchiTextModelId = "deepseek-v4-flash-0731" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "deepseek-v4.1-flash-1214" | "ergo-1.0" | "gemma-4-31b" | "glm-5.3" | "glm-5.3-flash" | "kimi-k3" | "kimi-k3.1-pro" | "minimax-m3" | "minimax-m3.1-flash" | "muse-spark-open-fp4";
 export type KimchiImageModelId = never;
 export type KimchiAudioModelId = never;
 export type KimchiVideoModelId = never;

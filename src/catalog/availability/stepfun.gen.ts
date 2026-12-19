@@ -53,6 +53,9 @@ export const availability = {
   "stepaudio-2.5-chat": {
     "stepfun": "stepaudio-2.5-chat",
   },
+  "stepaudio-3-chat": {
+    "stepfun": "stepaudio-3-chat",
+  },
 } as const satisfies AvailabilityMap;
 
 export type StepfunAvailability = typeof availability;

@@ -69,10 +69,10 @@ export const availability = {
     "novita-ai": "deepseek/deepseek-v4-pro-0813",
     "openrouter": "deepseek/deepseek-v4-pro-0813",
     "siliconflow": { id: "deepseek-ai/DeepSeek-V4-Pro-0813", narrows: { context: 1000000 } },
-    "togetherai": "deepseek-ai/DeepSeek-V4-Pro-0813",
     "vercel": "deepseek/deepseek-v4-pro-0813",
   },
   "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+    "azure": { id: "deepseek-v4.1-flash-1017", narrows: { context: 1000000, drops: ["image"] } },
     "baseten": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "cloudflare-workers-ai": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
     "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -97,7 +97,7 @@ export const availability = {
     "openrouter": "google/gemma-3-27b-it",
   },
   "meta-models/muse-spark-open": {
-    "baseten": { id: "meta-models/muse-spark-open", narrows: { drops: ["video"] } },
+    "baseten": "meta-models/muse-spark-open",
     "fireworks-ai": { id: "accounts/fireworks/models/muse-spark-open", narrows: { drops: ["video"] } },
     "nebius": "meta-models/muse-spark-open",
     "openrouter": "meta/muse-spark-open",
@@ -161,13 +161,13 @@ export const availability = {
     "nebius": "openai/gpt-oss-120b",
     "openrouter": "openai/gpt-oss-120b",
     "scaleway": { id: "gpt-oss-120b", narrows: { context: 128000 } },
-    "togetherai": "openai/gpt-oss-120b",
     "vercel": "openai/gpt-oss-120b",
   },
   "reflection/beam": {
     "nebius": "reflection/beam",
   },
   "thinkingmachines/Inkling-2-Small": {
+    "cerebras": { id: "inkling-2-small", narrows: { context: 262144 } },
     "cloudflare-workers-ai": "@cf/thinkingmachines/inkling-2-small",
     "deepinfra": "thinkingmachines/Inkling-2-Small",
     "fireworks-ai": "accounts/fireworks/models/inkling-2-small",
@@ -231,6 +231,7 @@ export const availability = {
     "baseten": "zai-org/GLM-5.4",
     "friendli": "zai-org/GLM-5.4",
     "nebius": "zai-org/GLM-5.4",
+    "novita-ai": "zai-org/glm-5.4",
     "openrouter": "z-ai/glm-5.4",
     "vercel": "zai/glm-5.4",
     "zhipuai": { id: "glm-5.4", narrows: { context: 1000000 } },

@@ -21,6 +21,7 @@ import type { AvailabilityMap } from "../../core/translate/availability-types";
 export const availability = {
   "deepseek-v4-flash-0731": {
     "alibaba": "deepseek-v4-flash-0731",
+    "azure": "deepseek-v4-flash-0731",
     "baseten": "deepseek-ai/DeepSeek-V4-Flash-0731",
     "deepinfra": "deepseek-ai/DeepSeek-V4-Flash-0731",
     "huggingface": "deepseek-ai/DeepSeek-V4-Flash-0731",
@@ -31,6 +32,7 @@ export const availability = {
     "vercel": "deepseek/deepseek-v4-flash-0731",
   },
   "deepseek-v4.1-flash-1017": {
+    "azure": { id: "deepseek-v4.1-flash-1017", narrows: { drops: ["image"] } },
     "baseten": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "cloudflare-workers-ai": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
     "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -100,7 +102,6 @@ export const availability = {
     "nebius": "openai/gpt-oss-120b",
     "openrouter": "openai/gpt-oss-120b",
     "scaleway": "gpt-oss-120b",
-    "togetherai": "openai/gpt-oss-120b",
     "vercel": "openai/gpt-oss-120b",
   },
   "llama-3.3-70b-instruct": {

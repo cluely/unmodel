@@ -364,6 +364,38 @@ export const models = {
     limit: { context: 1048576, output: 128000 },
     cost: { input: 1.2, output: 4.8, cacheRead: 0.024 },
   },
+  "deepseek-v4.1-flash-1214": {
+    id: "deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 128000 },
+    cost: { input: 0.15, output: 0.6, cacheRead: 0.003 },
+  },
+  "deepseek-v4.1-flash-1214-fast": {
+    id: "deepseek-v4.1-flash-1214-fast",
+    name: "DeepSeek V4.1 Flash 1214 Fast",
+    family: "deepseek-flash",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1048576, output: 128000 },
+    cost: { input: 0.5, output: 2, cacheRead: 0.01 },
+  },
   "deepseek-v4.1-flash:free": {
     id: "deepseek-v4.1-flash:free",
     name: "DeepSeek V4.1 Flash (Free)",
@@ -531,8 +563,8 @@ export const models = {
     toolCall: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.28, cacheWrite: 0 },
@@ -987,6 +1019,7 @@ export const models = {
     toolCall: true,
     temperature: true,
     openWeights: true,
+    knowledge: "2026-09",
     releaseDate: "2026-11-05",
     lastUpdated: "2026-11-12",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -1436,7 +1469,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type TokenharborModelId = keyof typeof models;
-export type TokenharborTextModelId = "claude-fable-5" | "claude-fable-5.1" | "claude-fable-5.2" | "claude-fable-5.2-fast" | "claude-haiku-5.5" | "claude-opus-4.8" | "claude-opus-5" | "claude-opus-5-fast" | "claude-opus-5.5" | "claude-opus-5.5-fast" | "claude-sonnet-4.6" | "claude-sonnet-5" | "claude-sonnet-5.5" | "deepseek-r1-0528" | "deepseek-v3.2" | "deepseek-v4-flash" | "deepseek-v4-flash:free" | "deepseek-v4-pro" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "deepseek-v4.1-flash-1017-fast" | "deepseek-v4.1-flash-1017-ultrafast" | "deepseek-v4.1-flash:free" | "gemini-3.6-flash" | "gemini-3.7-flash" | "gemini-3.8-flash" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-hydrogen" | "gemini-4-neon" | "gemini-4-neon-fast" | "glm-5.1" | "glm-5.2" | "glm-5.3" | "glm-5.3-fast" | "glm-5.3-flash" | "glm-5.3-flashx" | "glm-5.3-flashx-legal" | "gpt-5.6-luna" | "gpt-5.6-luna-fast" | "gpt-5.6-sol" | "gpt-5.6-sol-fast" | "gpt-5.6-terra" | "gpt-5.6-terra-fast" | "gpt-6-astra" | "gpt-6-astra-fast" | "gpt-6-luna" | "gpt-6-luna-fast" | "gpt-6-sol" | "gpt-6-sol-fast" | "gpt-6.1-sol" | "gpt-6.1-sol-fast" | "gpt-6.1-terra" | "gpt-6.1-terra-fast" | "gpt-6.2-astra" | "gpt-6.2-astra-fast" | "gpt-6.2-sol" | "gpt-6.2-sol-fast" | "grok-4.5" | "grok-4.6" | "grok-4.7" | "inkling-2-small" | "kimi-k2.6" | "kimi-k3" | "kimi-k3-fast" | "kimi-k3.1-pro" | "ling-3.1-flash" | "ling-3.1-flash-1019" | "mimo-v2.5" | "mimo-v2.5-pro" | "mimo-v2.5:free" | "mimo-v2.6-flash" | "mimo-v2.6-flash:free" | "mimo-v2.6-pro" | "minimax-m3.1-flash" | "mistral-large-2512" | "mistral-large-4" | "muse-ember" | "muse-spark-1-3" | "muse-spark-1.1" | "muse-spark-1.2" | "muse-wonder-1.0" | "qwen3.5-27b" | "qwen3.6-27b" | "qwen3.6-flash" | "qwen3.7-flash" | "qwen3.7-max" | "qwen3.8-27b" | "qwen3.8-flash" | "qwen3.8-max" | "qwen4-max";
+export type TokenharborTextModelId = "claude-fable-5" | "claude-fable-5.1" | "claude-fable-5.2" | "claude-fable-5.2-fast" | "claude-haiku-5.5" | "claude-opus-4.8" | "claude-opus-5" | "claude-opus-5-fast" | "claude-opus-5.5" | "claude-opus-5.5-fast" | "claude-sonnet-4.6" | "claude-sonnet-5" | "claude-sonnet-5.5" | "deepseek-r1-0528" | "deepseek-v3.2" | "deepseek-v4-flash" | "deepseek-v4-flash:free" | "deepseek-v4-pro" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "deepseek-v4.1-flash-1017-fast" | "deepseek-v4.1-flash-1017-ultrafast" | "deepseek-v4.1-flash-1214" | "deepseek-v4.1-flash-1214-fast" | "deepseek-v4.1-flash:free" | "gemini-3.6-flash" | "gemini-3.7-flash" | "gemini-3.8-flash" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-hydrogen" | "gemini-4-neon" | "gemini-4-neon-fast" | "glm-5.1" | "glm-5.2" | "glm-5.3" | "glm-5.3-fast" | "glm-5.3-flash" | "glm-5.3-flashx" | "glm-5.3-flashx-legal" | "gpt-5.6-luna" | "gpt-5.6-luna-fast" | "gpt-5.6-sol" | "gpt-5.6-sol-fast" | "gpt-5.6-terra" | "gpt-5.6-terra-fast" | "gpt-6-astra" | "gpt-6-astra-fast" | "gpt-6-luna" | "gpt-6-luna-fast" | "gpt-6-sol" | "gpt-6-sol-fast" | "gpt-6.1-sol" | "gpt-6.1-sol-fast" | "gpt-6.1-terra" | "gpt-6.1-terra-fast" | "gpt-6.2-astra" | "gpt-6.2-astra-fast" | "gpt-6.2-sol" | "gpt-6.2-sol-fast" | "grok-4.5" | "grok-4.6" | "grok-4.7" | "inkling-2-small" | "kimi-k2.6" | "kimi-k3" | "kimi-k3-fast" | "kimi-k3.1-pro" | "ling-3.1-flash" | "ling-3.1-flash-1019" | "mimo-v2.5" | "mimo-v2.5-pro" | "mimo-v2.5:free" | "mimo-v2.6-flash" | "mimo-v2.6-flash:free" | "mimo-v2.6-pro" | "minimax-m3.1-flash" | "mistral-large-2512" | "mistral-large-4" | "muse-ember" | "muse-spark-1-3" | "muse-spark-1.1" | "muse-spark-1.2" | "muse-wonder-1.0" | "qwen3.5-27b" | "qwen3.6-27b" | "qwen3.6-flash" | "qwen3.7-flash" | "qwen3.7-max" | "qwen3.8-27b" | "qwen3.8-flash" | "qwen3.8-max" | "qwen4-max";
 export type TokenharborImageModelId = never;
 export type TokenharborAudioModelId = never;
 export type TokenharborVideoModelId = never;

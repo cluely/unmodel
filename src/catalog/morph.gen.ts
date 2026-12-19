@@ -62,6 +62,23 @@ export const models = {
     limit: { context: 1048576, output: 1048576 },
     cost: { input: 0.12, output: 0.8, cacheRead: 0.008 },
   },
+  "morph-dsv41flash-1214": {
+    id: "morph-dsv41flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 1048576 },
+    cost: { input: 0.12, output: 0.8, cacheRead: 0.008 },
+  },
   "morph-dsv4flash": {
     id: "morph-dsv4flash",
     name: "DeepSeek V4 Flash 0731",
@@ -106,8 +123,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 1048576 },
     cost: { input: 1.68, output: 5.28, cacheRead: 0.312 },
@@ -241,7 +258,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type MorphModelId = keyof typeof models;
-export type MorphTextModelId = "auto" | "morph-dsv41flash" | "morph-dsv41flash-1017" | "morph-dsv4flash" | "morph-ergo" | "morph-glm52-744b" | "morph-glm53-744b" | "morph-glm53flash" | "morph-kimik3" | "morph-kimik3-fast" | "morph-kimik31" | "morph-qwen4-35b-a3b" | "morph-v3-fast" | "morph-v3-large";
+export type MorphTextModelId = "auto" | "morph-dsv41flash" | "morph-dsv41flash-1017" | "morph-dsv41flash-1214" | "morph-dsv4flash" | "morph-ergo" | "morph-glm52-744b" | "morph-glm53-744b" | "morph-glm53flash" | "morph-kimik3" | "morph-kimik3-fast" | "morph-kimik31" | "morph-qwen4-35b-a3b" | "morph-v3-fast" | "morph-v3-large";
 export type MorphImageModelId = never;
 export type MorphAudioModelId = never;
 export type MorphVideoModelId = never;

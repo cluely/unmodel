@@ -30,6 +30,22 @@ export const models = {
     limit: { context: 262144, output: 262144 },
     cost: { input: 0.08, output: 0.33, cacheRead: 0.021 },
   },
+  "Qwen/Qwen4-35B-A3B": {
+    id: "Qwen/Qwen4-35B-A3B",
+    name: "Qwen4 35B-A3B",
+    family: "qwen",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-12-04",
+    lastUpdated: "2026-12-04",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1048576, output: 65536 },
+    cost: { input: 0.065, output: 0.389, cacheRead: 0.012 },
+  },
   "zai-org/GLM-5.3": {
     id: "zai-org/GLM-5.3",
     name: "GLM-5.3",
@@ -65,7 +81,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type HetznerModelId = keyof typeof models;
-export type HetznerTextModelId = "Aleph-Alpha/Kolibri-1" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash";
+export type HetznerTextModelId = "Aleph-Alpha/Kolibri-1" | "Qwen/Qwen4-35B-A3B" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash";
 export type HetznerImageModelId = never;
 export type HetznerAudioModelId = never;
 export type HetznerVideoModelId = never;

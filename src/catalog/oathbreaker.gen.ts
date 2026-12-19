@@ -25,9 +25,26 @@ export const models = {
     openWeights: false,
     knowledge: "2025-05",
     releaseDate: "2026-11-16",
-    lastUpdated: "2026-11-16",
+    lastUpdated: "2026-12-18",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 65536, output: 32768 },
+    limit: { context: 524288, output: 32768 },
+    cost: { input: 0.4, output: 1.2, cacheRead: 0.05 },
+  },
+  "oathbreaker-deepseek-v4.1-flash-1214": {
+    id: "oathbreaker-deepseek-v4.1-flash-1214",
+    name: "Oathbreaker DeepSeek V4.1 Flash 1214 Abliterated",
+    family: "deepseek-flash",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: false,
+    temperature: true,
+    openWeights: false,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 524288, output: 32768 },
     cost: { input: 0.4, output: 1.2, cacheRead: 0.05 },
   },
   "oathbreaker-deepseek-v4.1-flash-fast": {
@@ -44,7 +61,7 @@ export const models = {
     releaseDate: "2026-11-16",
     lastUpdated: "2026-11-16",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 65536, output: 32768 },
+    limit: { context: 524288, output: 32768 },
     cost: { input: 0.5, output: 1.5, cacheRead: 0.05 },
   },
   "oathbreaker-glm-5.3": {
@@ -60,7 +77,7 @@ export const models = {
     releaseDate: "2026-11-09",
     lastUpdated: "2026-11-09",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 131072, output: 32768 },
+    limit: { context: 1048576, output: 32768 },
     cost: { input: 3, output: 4, cacheRead: 0.3 },
   },
   "oathbreaker-glm-5.3-flash": {
@@ -76,7 +93,7 @@ export const models = {
     releaseDate: "2026-11-12",
     lastUpdated: "2026-11-12",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 131072, output: 32768 },
+    limit: { context: 1048576, output: 32768 },
     cost: { input: 0.4, output: 1.2, cacheRead: 0.05 },
   },
   "oathbreaker-kimi-k3.1-pro": {
@@ -93,12 +110,28 @@ export const models = {
     lastUpdated: "2026-11-17",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 524288, output: 24576 },
-    cost: { input: 4.5, output: 9, cacheRead: 0.45 },
+    cost: { input: 4.5, output: 7, cacheRead: 0.45 },
+  },
+  "oathbreaker-qwen4-35b-a3b": {
+    id: "oathbreaker-qwen4-35b-a3b",
+    name: "Oathbreaker Qwen4 35B-A3B Abliterated",
+    family: "qwen",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: false,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-05",
+    lastUpdated: "2026-12-05",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 524288, output: 24576 },
+    cost: { input: 0.16, output: 0.48, cacheRead: 0.02 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type OathbreakerModelId = keyof typeof models;
-export type OathbreakerTextModelId = "oathbreaker-deepseek-v4.1-flash" | "oathbreaker-deepseek-v4.1-flash-fast" | "oathbreaker-glm-5.3" | "oathbreaker-glm-5.3-flash" | "oathbreaker-kimi-k3.1-pro";
+export type OathbreakerTextModelId = "oathbreaker-deepseek-v4.1-flash" | "oathbreaker-deepseek-v4.1-flash-1214" | "oathbreaker-deepseek-v4.1-flash-fast" | "oathbreaker-glm-5.3" | "oathbreaker-glm-5.3-flash" | "oathbreaker-kimi-k3.1-pro" | "oathbreaker-qwen4-35b-a3b";
 export type OathbreakerImageModelId = never;
 export type OathbreakerAudioModelId = never;
 export type OathbreakerVideoModelId = never;

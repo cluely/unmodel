@@ -13,6 +13,22 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "DeepSeek-Flash": {
+    id: "DeepSeek-Flash",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 393216 },
+    cost: { input: 0.1498, output: 0.5993, cacheRead: 0.003 },
+  },
   "MiniMax-M2": {
     id: "MiniMax-M2",
     name: "MiniMax-M2",
@@ -117,7 +133,7 @@ export const models = {
     reasoning: true,
     toolCall: true,
     structuredOutput: false,
-    temperature: true,
+    temperature: false,
     openWeights: true,
     releaseDate: "2026-06-01",
     lastUpdated: "2026-06-25",
@@ -133,7 +149,7 @@ export const models = {
     reasoning: true,
     toolCall: true,
     structuredOutput: false,
-    temperature: true,
+    temperature: false,
     openWeights: true,
     releaseDate: "2026-10-19",
     lastUpdated: "2026-10-19",
@@ -153,14 +169,30 @@ export const models = {
     openWeights: false,
     releaseDate: "2026-12-03",
     lastUpdated: "2026-12-03",
-    modalities: { input: ["text", "image"], output: ["text"] },
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1000000, output: 262144 },
     cost: { input: 0.7491, output: 2.9963, cacheRead: 0.0449 },
+  },
+  "MiniMax-M4-Highspeed": {
+    id: "MiniMax-M4-Highspeed",
+    name: "MiniMax-M4-Highspeed",
+    family: "minimax-m",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: false,
+    temperature: false,
+    openWeights: false,
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1000000, output: 262144 },
+    cost: { input: 1.4981, output: 5.9925, cacheRead: 0.0899 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type MinimaxCnModelId = keyof typeof models;
-export type MinimaxCnTextModelId = "MiniMax-M2" | "MiniMax-M2.1" | "MiniMax-M2.5" | "MiniMax-M2.5-highspeed" | "MiniMax-M2.7" | "MiniMax-M2.7-highspeed" | "MiniMax-M3" | "MiniMax-M3.1-Flash" | "MiniMax-M4";
+export type MinimaxCnTextModelId = "DeepSeek-Flash" | "MiniMax-M2" | "MiniMax-M2.1" | "MiniMax-M2.5" | "MiniMax-M2.5-highspeed" | "MiniMax-M2.7" | "MiniMax-M2.7-highspeed" | "MiniMax-M3" | "MiniMax-M3.1-Flash" | "MiniMax-M4" | "MiniMax-M4-Highspeed";
 export type MinimaxCnImageModelId = never;
 export type MinimaxCnAudioModelId = never;
 export type MinimaxCnVideoModelId = never;

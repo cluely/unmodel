@@ -97,6 +97,22 @@ export const models = {
     limit: { context: 262144, output: 32768 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
+  "Hy4-flash": {
+    id: "Hy4-flash",
+    name: "Hy4 flash",
+    family: "hy-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-11-16",
+    lastUpdated: "2026-11-16",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048320, output: 65536, input: 983040 },
+    cost: { input: 0, output: 0, cacheRead: 0 },
+  },
   "MiMo-V2.6-Flash": {
     id: "MiMo-V2.6-Flash",
     name: "MiMo-V2.6-Flash",
@@ -192,10 +208,26 @@ export const models = {
     limit: { context: 262144, output: 131072 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
+  "Qwen4-35B-A3B": {
+    id: "Qwen4-35B-A3B",
+    name: "Qwen4 35B-A3B",
+    family: "qwen",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-12-04",
+    lastUpdated: "2026-12-04",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 262144 },
+    cost: { input: 0, output: 0, cacheRead: 0 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type AmdModelId = keyof typeof models;
-export type AmdTextModelId = "DeepSeek-V4-Flash" | "DeepSeek-V4-Flash-Vision-Exp" | "DeepSeek-V4.1-Flash" | "GLM-5.3-Flash" | "Gemma-4-31B-IT" | "MiMo-V2.6-Flash" | "MiniCPM-V-4.7-1B" | "MiniCPM-V-4.7-35B-A3B" | "MiniCPM5-2B" | "Qwen3.8-27B" | "Qwen3.8-Flash-Next";
+export type AmdTextModelId = "DeepSeek-V4-Flash" | "DeepSeek-V4-Flash-Vision-Exp" | "DeepSeek-V4.1-Flash" | "GLM-5.3-Flash" | "Gemma-4-31B-IT" | "Hy4-flash" | "MiMo-V2.6-Flash" | "MiniCPM-V-4.7-1B" | "MiniCPM-V-4.7-35B-A3B" | "MiniCPM5-2B" | "Qwen3.8-27B" | "Qwen3.8-Flash-Next" | "Qwen4-35B-A3B";
 export type AmdImageModelId = never;
 export type AmdAudioModelId = never;
 export type AmdVideoModelId = never;

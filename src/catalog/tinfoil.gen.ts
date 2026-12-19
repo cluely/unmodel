@@ -31,6 +31,23 @@ export const models = {
     limit: { context: 1048576, output: 384000 },
     cost: { input: 0.6, output: 1.45, cacheRead: 0.01 },
   },
+  "deepseek-v4-1-flash-1214": {
+    id: "deepseek-v4-1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 384000 },
+    cost: { input: 0.6, output: 1.45, cacheRead: 0.01 },
+  },
   "gemma4-31b": {
     id: "gemma4-31b",
     name: "Gemma 4 31B IT",
@@ -108,6 +125,7 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
+    knowledge: "2026-09",
     releaseDate: "2026-11-05",
     lastUpdated: "2026-11-12",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -164,7 +182,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type TinfoilModelId = keyof typeof models;
-export type TinfoilTextModelId = "deepseek-v4-1-flash" | "gemma4-31b" | "glm-5-3" | "gpt-oss-120b" | "gpt-oss-safeguard-120b" | "inkling-2-small" | "kimi-k3-1-pro" | "llama3-3-70b" | "nomic-embed-text";
+export type TinfoilTextModelId = "deepseek-v4-1-flash" | "deepseek-v4-1-flash-1214" | "gemma4-31b" | "glm-5-3" | "gpt-oss-120b" | "gpt-oss-safeguard-120b" | "inkling-2-small" | "kimi-k3-1-pro" | "llama3-3-70b" | "nomic-embed-text";
 export type TinfoilImageModelId = never;
 export type TinfoilAudioModelId = never;
 export type TinfoilVideoModelId = never;

@@ -874,6 +874,23 @@ export const models = {
     limit: { context: 1050000, output: 128000, input: 922000 },
     cost: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 },
   },
+  "openai/gpt-6.3-astra": {
+    id: "openai/gpt-6.3-astra",
+    name: "GPT-6.3 Astra",
+    family: "gpt-astra",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: false,
+    knowledge: "2026-05-18",
+    releaseDate: "2026-12-11",
+    lastUpdated: "2026-12-11",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1050000, output: 128000, input: 922000 },
+    cost: { input: 8, output: 40, cacheRead: 0.4, cacheWrite: 10 },
+  },
   "qwen/qwen3.6-flash": {
     id: "qwen/qwen3.6-flash",
     name: "Qwen3.6 Flash",
@@ -1220,8 +1237,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: false,
-    releaseDate: "2026-03-16",
-    lastUpdated: "2026-03-16",
+    releaseDate: "2026-03-15",
+    lastUpdated: "2026-03-15",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 200000, output: 128000 },
     cost: { input: 0.9, output: 3.7, cacheRead: 0.18, cacheWrite: 0.9 },
@@ -1252,8 +1269,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
     cost: { input: 1.2, output: 4.4, cacheRead: 0.3, cacheWrite: 1.2 },
@@ -1309,7 +1326,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type CrossmodelModelId = keyof typeof models;
-export type CrossmodelTextModelId = "anthropic/claude-fable-5" | "anthropic/claude-fable-5-1" | "anthropic/claude-fable-5-2" | "anthropic/claude-haiku-4-5" | "anthropic/claude-haiku-5-5" | "anthropic/claude-opus-4-7" | "anthropic/claude-opus-4-8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5-5" | "anthropic/claude-sonnet-4-6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5-5" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4.1-flash" | "gemini/gemini-2.5-flash" | "gemini/gemini-2.5-flash-lite" | "gemini/gemini-2.5-pro" | "gemini/gemini-3-flash-preview" | "gemini/gemini-3.1-pro-preview" | "gemini/gemini-3.5-flash" | "gemini/gemini-3.5-flash-lite" | "gemini/gemini-3.6-flash" | "gemini/gemini-3.7-flash" | "gemini/gemini-3.8-flash" | "gemini/gemini-4-argon" | "gemini/gemini-4-carbon" | "gemini/gemini-4-hydrogen" | "gemini/gemini-4-neon" | "minimax/minimax-m2.7" | "minimax/minimax-m3" | "minimax/minimax-m4" | "moonshot/kimi-k2.6" | "moonshot/kimi-k2.7-code" | "moonshot/kimi-k3" | "moonshot/kimi-k3.1-pro" | "openai/gpt-4o-mini" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.5" | "openai/gpt-5.5-pro" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "qwen/qwen3.6-flash" | "qwen/qwen3.6-plus" | "qwen/qwen3.7-flash" | "qwen/qwen3.7-max" | "qwen/qwen3.7-plus" | "qwen/qwen3.8-flash" | "qwen/qwen3.8-max" | "qwen/qwen3.8-omni-flash" | "qwen/qwen4-max" | "tencent/hy3" | "tencent/hy4" | "tencent/hy4-flash" | "x-ai/grok-4.3" | "x-ai/grok-4.5" | "x-ai/grok-4.6" | "x-ai/grok-4.7" | "x-ai/grok-build-0.1" | "xiaomi/mimo-v2.6-flash" | "xiaomi/mimo-v2.6-pro" | "z-ai/glm-4.7" | "z-ai/glm-5" | "z-ai/glm-5-turbo" | "z-ai/glm-5.1" | "z-ai/glm-5.2" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash" | "z-ai/glm-5.4";
+export type CrossmodelTextModelId = "anthropic/claude-fable-5" | "anthropic/claude-fable-5-1" | "anthropic/claude-fable-5-2" | "anthropic/claude-haiku-4-5" | "anthropic/claude-haiku-5-5" | "anthropic/claude-opus-4-7" | "anthropic/claude-opus-4-8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5-5" | "anthropic/claude-sonnet-4-6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5-5" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4.1-flash" | "gemini/gemini-2.5-flash" | "gemini/gemini-2.5-flash-lite" | "gemini/gemini-2.5-pro" | "gemini/gemini-3-flash-preview" | "gemini/gemini-3.1-pro-preview" | "gemini/gemini-3.5-flash" | "gemini/gemini-3.5-flash-lite" | "gemini/gemini-3.6-flash" | "gemini/gemini-3.7-flash" | "gemini/gemini-3.8-flash" | "gemini/gemini-4-argon" | "gemini/gemini-4-carbon" | "gemini/gemini-4-hydrogen" | "gemini/gemini-4-neon" | "minimax/minimax-m2.7" | "minimax/minimax-m3" | "minimax/minimax-m4" | "moonshot/kimi-k2.6" | "moonshot/kimi-k2.7-code" | "moonshot/kimi-k3" | "moonshot/kimi-k3.1-pro" | "openai/gpt-4o-mini" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.5" | "openai/gpt-5.5-pro" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "openai/gpt-6.3-astra" | "qwen/qwen3.6-flash" | "qwen/qwen3.6-plus" | "qwen/qwen3.7-flash" | "qwen/qwen3.7-max" | "qwen/qwen3.7-plus" | "qwen/qwen3.8-flash" | "qwen/qwen3.8-max" | "qwen/qwen3.8-omni-flash" | "qwen/qwen4-max" | "tencent/hy3" | "tencent/hy4" | "tencent/hy4-flash" | "x-ai/grok-4.3" | "x-ai/grok-4.5" | "x-ai/grok-4.6" | "x-ai/grok-4.7" | "x-ai/grok-build-0.1" | "xiaomi/mimo-v2.6-flash" | "xiaomi/mimo-v2.6-pro" | "z-ai/glm-4.7" | "z-ai/glm-5" | "z-ai/glm-5-turbo" | "z-ai/glm-5.1" | "z-ai/glm-5.2" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash" | "z-ai/glm-5.4";
 export type CrossmodelImageModelId = never;
 export type CrossmodelAudioModelId = never;
 export type CrossmodelVideoModelId = never;

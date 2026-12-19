@@ -22,6 +22,11 @@ export const availability = {
   "muse-ember-1.0": {
     "meta": "muse-ember-1.0",
   },
+  "muse-ember-1.1": {
+    "meta": "muse-ember-1.1",
+    "openrouter": "meta/muse-ember-1.1",
+    "vercel": { id: "meta/muse-ember-1.1", narrows: { drops: ["video", "audio"] } },
+  },
   "muse-spark-1.1": {
     "meta": "muse-spark-1.1",
     "openrouter": { id: "meta/muse-spark-1.1", narrows: { drops: ["audio"] } },
@@ -32,20 +37,10 @@ export const availability = {
     "openrouter": { id: "meta/muse-spark-1.2", narrows: { drops: ["audio"] } },
     "vercel": { id: "meta/muse-spark-1.2", narrows: { drops: ["video", "audio"] } },
   },
-  "muse-spark-1.2-contributor": {
-    "meta": "muse-spark-1.2-contributor",
-    "openrouter": { id: "meta/muse-spark-1.2-contributor", narrows: { drops: ["audio"] } },
-    "vercel": { id: "meta/muse-spark-1.2-contributor", narrows: { drops: ["video", "audio"] } },
-  },
   "muse-spark-1.3": {
     "meta": "muse-spark-1.3",
     "openrouter": { id: "meta/muse-spark-1.3", narrows: { drops: ["audio"] } },
     "vercel": { id: "meta/muse-spark-1.3", narrows: { drops: ["video", "audio"] } },
-  },
-  "muse-spark-1.3-contributor": {
-    "meta": "muse-spark-1.3-contributor",
-    "openrouter": { id: "meta/muse-spark-1.3-contributor", narrows: { drops: ["audio"] } },
-    "vercel": { id: "meta/muse-spark-1.3-contributor", narrows: { drops: ["video", "audio"] } },
   },
   "muse-wonder-1.0": {
     "meta": "muse-wonder-1.0",

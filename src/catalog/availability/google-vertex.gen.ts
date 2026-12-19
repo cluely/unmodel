@@ -20,6 +20,7 @@ import type { AvailabilityMap } from "../../core/translate/availability-types";
  */
 export const availability = {
   "deepseek-ai/deepseek-v4.1-flash-1017-maas": {
+    "azure": { id: "deepseek-v4.1-flash-1017", narrows: { drops: ["image"] } },
     "baseten": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "cloudflare-workers-ai": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
     "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -34,7 +35,7 @@ export const availability = {
     "vercel": "deepseek/deepseek-v4.1-flash-1017",
   },
   "deepseek-ai/deepseek-v4.1-flash-maas": {
-    "azure": "deepseek-v4.1-flash",
+    "azure": { id: "deepseek-v4.1-flash", narrows: { drops: ["image"] } },
     "baseten": "deepseek-ai/DeepSeek-V4.1-Flash",
     "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash",
     "google-vertex": { id: "deepseek-ai/deepseek-v4.1-flash-maas", endpoint: "google-vertex.chatMaas" },
@@ -47,8 +48,8 @@ export const availability = {
   "gemini-2.5-flash-image": {
     "google": { id: "gemini-2.5-flash-image", narrows: { drops: ["pdf"] } },
     "google-vertex": "gemini-2.5-flash-image",
-    "openrouter": { id: "google/gemini-2.5-flash-image", narrows: { context: 32768, drops: ["pdf"] } },
-    "vercel": { id: "google/gemini-2.5-flash-image", narrows: { context: 32768, drops: ["pdf"] } },
+    "openrouter": { id: "google/gemini-2.5-flash-image", narrows: { drops: ["pdf"] } },
+    "vercel": { id: "google/gemini-2.5-flash-image", narrows: { drops: ["pdf"] } },
   },
   "gemini-3-flash-preview": {
     "google": "gemini-3-flash-preview",
@@ -178,7 +179,6 @@ export const availability = {
     "nebius": "openai/gpt-oss-120b",
     "openrouter": "openai/gpt-oss-120b",
     "scaleway": { id: "gpt-oss-120b", narrows: { context: 128000 } },
-    "togetherai": "openai/gpt-oss-120b",
     "vercel": "openai/gpt-oss-120b",
   },
   "xai/grok-4.20-non-reasoning": {
@@ -191,6 +191,7 @@ export const availability = {
   },
   "xai/grok-4.3": {
     "amazon-bedrock": "xai.grok-4.3",
+    "azure": { id: "grok-4.3", narrows: { drops: ["image"] } },
     "google-vertex": { id: "xai/grok-4.3", endpoint: "google-vertex.chatMaas" },
     "openrouter": "x-ai/grok-4.3",
     "vercel": "spacexai/grok-4.3",

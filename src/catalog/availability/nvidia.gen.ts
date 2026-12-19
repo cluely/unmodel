@@ -32,14 +32,10 @@ export const availability = {
     "togetherai": "MiniMaxAI/MiniMax-M3.1-Flash",
     "vercel": { id: "minimax/minimax-m3.1-flash", narrows: { drops: ["video"] } },
   },
-  "mistralai/mistral-large-4-1t-a52b": {
-    "huggingface": "mistralai/Mistral-Large-4-1T-A52B",
-    "nvidia": "mistralai/mistral-large-4-1t-a52b",
-  },
   "moonshotai/kimi-k3.1-pro": {
     "alibaba": { id: "kimi-k3.1-pro", narrows: { drops: ["video"] } },
     "azure": { id: "kimi-k3.1-pro", narrows: { drops: ["video"] } },
-    "baseten": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
+    "baseten": "moonshotai/Kimi-K3.1-Pro",
     "deepinfra": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
     "huggingface": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
     "moonshotai": "kimi-k3.1-pro",
@@ -74,9 +70,6 @@ export const availability = {
   "nvidia/nemotron-3.5-bolt-e4b": {
     "nvidia": "nvidia/nemotron-3.5-bolt-e4b",
   },
-  "nvidia/nemotron-3.5-content-safety": {
-    "nvidia": "nvidia/nemotron-3.5-content-safety",
-  },
   "nvidia/nemotron-3.5-lightning-30b-a3b": {
     "nvidia": "nvidia/nemotron-3.5-lightning-30b-a3b",
   },
@@ -102,13 +95,31 @@ export const availability = {
   "poolside/laguna-xs-2.1": {
     "nvidia": "poolside/laguna-xs-2.1",
   },
+  "qwen/qwen4-35b-a3b": {
+    "alibaba": { id: "qwen4-35b-a3b", narrows: { context: 1000000 } },
+    "deepinfra": "Qwen/Qwen4-35B-A3B",
+    "huggingface": "Qwen/Qwen4-35B-A3B",
+    "novita-ai": { id: "qwen/qwen4-35b-a3b", narrows: { context: 1000000 } },
+    "nvidia": "qwen/qwen4-35b-a3b",
+    "openrouter": "qwen/qwen4-35b-a3b",
+    "vercel": "alibaba/qwen4-35b-a3b",
+  },
   "stepfun-ai/step-5-preview": {
     "novita-ai": { id: "stepfun/step-5-preview", narrows: { context: 1000000 } },
     "nvidia": "stepfun-ai/step-5-preview",
     "stepfun": { id: "step-5-preview", narrows: { context: 1000000 } },
     "vercel": { id: "stepfun/step-5-preview", narrows: { context: 1000000 } },
   },
+  "thinkingmachines/inkling-2-mini": {
+    "deepinfra": "thinkingmachines/Inkling-2-Mini",
+    "fireworks-ai": "accounts/fireworks/models/inkling-2-mini",
+    "huggingface": "thinkingmachines/Inkling-2-Mini",
+    "nvidia": "thinkingmachines/inkling-2-mini",
+    "openrouter": "thinkingmachines/inkling-2-mini",
+    "vercel": "thinkingmachines/inkling-2-mini",
+  },
   "thinkingmachines/inkling-2-small": {
+    "cerebras": { id: "inkling-2-small", narrows: { context: 262144 } },
     "cloudflare-workers-ai": "@cf/thinkingmachines/inkling-2-small",
     "deepinfra": "thinkingmachines/Inkling-2-Small",
     "fireworks-ai": "accounts/fireworks/models/inkling-2-small",

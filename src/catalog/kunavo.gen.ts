@@ -91,7 +91,7 @@ export const models = {
     lastUpdated: "2026-10-07",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 0.07, output: 0.35, cacheRead: 0.007, cacheWrite: 0.0875 },
+    cost: { input: 0.07, output: 0.35, cacheRead: 0.007, cacheWrite: 0.0875, longContext: { aboveInputTokens: 100000, rates: { input: 0.35, output: 1.75, cacheRead: 0.035, cacheWrite: 0.4375 } } },
   },
   "claude-opus-4-6": {
     id: "claude-opus-4-6",
@@ -235,7 +235,7 @@ export const models = {
     lastUpdated: "2026-04-23",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 2, output: 12, cacheRead: 0.2, cacheWrite: 2 },
+    cost: { input: 2, output: 12, cacheRead: 0.2, cacheWrite: 2, longContext: { aboveInputTokens: 272000, rates: { input: 4, output: 18, cacheRead: 0.4, cacheWrite: 4 } } },
   },
   "gpt-5-6-sol": {
     id: "gpt-5-6-sol",
@@ -251,7 +251,7 @@ export const models = {
     lastUpdated: "2026-07-09",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 2, output: 12, cacheRead: 0.2, cacheWrite: 2.5 },
+    cost: { input: 2, output: 12, cacheRead: 0.2, cacheWrite: 2.5, longContext: { aboveInputTokens: 272000, rates: { input: 4, output: 18, cacheRead: 0.4, cacheWrite: 5 } } },
   },
   "gpt-5-6-terra": {
     id: "gpt-5-6-terra",
@@ -267,7 +267,7 @@ export const models = {
     lastUpdated: "2026-07-09",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 0.7, output: 4.2, cacheRead: 0.07, cacheWrite: 0.875 },
+    cost: { input: 0.7, output: 4.2, cacheRead: 0.07, cacheWrite: 0.875, longContext: { aboveInputTokens: 272000, rates: { input: 1.4, output: 6.3, cacheRead: 0.14, cacheWrite: 1.75 } } },
   },
   "gpt-6-1-sol": {
     id: "gpt-6-1-sol",
@@ -283,7 +283,7 @@ export const models = {
     lastUpdated: "2026-09-29",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 0.8, output: 4, cacheRead: 0.04, cacheWrite: 1 },
+    cost: { input: 0.8, output: 4, cacheRead: 0.04, cacheWrite: 1, longContext: { aboveInputTokens: 272000, rates: { input: 1.6, output: 6, cacheRead: 0.08, cacheWrite: 2 } } },
   },
   "gpt-6-1-terra": {
     id: "gpt-6-1-terra",
@@ -299,7 +299,7 @@ export const models = {
     lastUpdated: "2026-10-26",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 0.4, output: 2, cacheRead: 0.02, cacheWrite: 0.5 },
+    cost: { input: 0.4, output: 2, cacheRead: 0.02, cacheWrite: 0.5, longContext: { aboveInputTokens: 272000, rates: { input: 0.8, output: 3, cacheRead: 0.04, cacheWrite: 1 } } },
   },
   "gpt-6-2-astra": {
     id: "gpt-6-2-astra",
@@ -315,7 +315,7 @@ export const models = {
     lastUpdated: "2026-11-17",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 3.2, output: 16, cacheRead: 0.16, cacheWrite: 4 },
+    cost: { input: 3.2, output: 16, cacheRead: 0.16, cacheWrite: 4, longContext: { aboveInputTokens: 272000, rates: { input: 6.4, output: 24, cacheRead: 0.32, cacheWrite: 8 } } },
   },
   "gpt-6-2-sol": {
     id: "gpt-6-2-sol",
@@ -331,7 +331,7 @@ export const models = {
     lastUpdated: "2026-11-17",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 0.8, output: 4, cacheRead: 0.04, cacheWrite: 1 },
+    cost: { input: 0.8, output: 4, cacheRead: 0.04, cacheWrite: 1, longContext: { aboveInputTokens: 272000, rates: { input: 1.6, output: 6, cacheRead: 0.08, cacheWrite: 2 } } },
   },
   "gpt-6-astra": {
     id: "gpt-6-astra",
@@ -347,7 +347,7 @@ export const models = {
     lastUpdated: "2026-09-04",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 4, output: 20, cacheRead: 0.4, cacheWrite: 5 },
+    cost: { input: 4, output: 20, cacheRead: 0.4, cacheWrite: 5, longContext: { aboveInputTokens: 272000, rates: { input: 8, output: 30, cacheRead: 0.8, cacheWrite: 10 } } },
   },
   "gpt-6-luna": {
     id: "gpt-6-luna",
@@ -363,7 +363,7 @@ export const models = {
     lastUpdated: "2026-09-22",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 0.04, output: 0.2, cacheRead: 0.004, cacheWrite: 0.05 },
+    cost: { input: 0.04, output: 0.2, cacheRead: 0.004, cacheWrite: 0.05, longContext: { aboveInputTokens: 272000, rates: { input: 0.08, output: 0.3, cacheRead: 0.008, cacheWrite: 0.1 } } },
   },
   "gpt-6-sol": {
     id: "gpt-6-sol",
@@ -379,7 +379,7 @@ export const models = {
     lastUpdated: "2026-09-22",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 0.8, output: 4, cacheRead: 0.08, cacheWrite: 1 },
+    cost: { input: 0.8, output: 4, cacheRead: 0.08, cacheWrite: 1, longContext: { aboveInputTokens: 272000, rates: { input: 1.6, output: 6, cacheRead: 0.16, cacheWrite: 2 } } },
   },
 } as const satisfies Record<string, ModelInfo>;
 

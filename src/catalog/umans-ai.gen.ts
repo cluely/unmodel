@@ -82,6 +82,23 @@ export const models = {
     limit: { context: 1048576, output: 393215 },
     cost: { input: 0.15, output: 0.6, cacheRead: 0.028 },
   },
+  "umans-ergo": {
+    id: "umans-ergo",
+    name: "Ergo 1.0",
+    family: "ergo",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: true,
+    knowledge: "2026-05",
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1048576, output: 131071 },
+    cost: { input: 1, output: 3, cacheRead: 0.03, cacheWrite: 1.25 },
+  },
   "umans-flash": {
     id: "umans-flash",
     name: "Umans Flash",
@@ -168,7 +185,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type UmansAiModelId = keyof typeof models;
-export type UmansAiTextModelId = "umans-coder" | "umans-deepseek-v4-flash-0731" | "umans-deepseek-v4.1-flash" | "umans-deepseek-v4.1-flash-1017" | "umans-flash" | "umans-glm-5.3" | "umans-glm-5.3-flash" | "umans-kimi-k3" | "umans-kimi-k3.1-pro";
+export type UmansAiTextModelId = "umans-coder" | "umans-deepseek-v4-flash-0731" | "umans-deepseek-v4.1-flash" | "umans-deepseek-v4.1-flash-1017" | "umans-ergo" | "umans-flash" | "umans-glm-5.3" | "umans-glm-5.3-flash" | "umans-kimi-k3" | "umans-kimi-k3.1-pro";
 export type UmansAiImageModelId = never;
 export type UmansAiAudioModelId = never;
 export type UmansAiVideoModelId = never;

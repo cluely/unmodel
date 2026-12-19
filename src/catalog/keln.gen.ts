@@ -13,6 +13,22 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "amazon-fmr/ergo": {
+    id: "amazon-fmr/ergo",
+    name: "Ergo 1.0",
+    family: "ergo",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    temperature: false,
+    openWeights: true,
+    knowledge: "2026-05",
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 1, output: 3, cacheRead: 0.036 },
+  },
   "deepseek-ai/deepseek-v4-pro-0813": {
     id: "deepseek-ai/deepseek-v4-pro-0813",
     name: "DeepSeek V4 Pro 0813",
@@ -27,22 +43,6 @@ export const models = {
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 384000 },
     cost: { input: 1.32, output: 3.96, cacheRead: 0.15 },
-  },
-  "deepseek-ai/deepseek-v4.1-flash": {
-    id: "deepseek-ai/deepseek-v4.1-flash",
-    name: "DeepSeek V4.1 Flash",
-    family: "deepseek-flash",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2025-05",
-    releaseDate: "2026-09-10",
-    lastUpdated: "2026-09-10",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 1048576, output: 384000 },
-    cost: { input: 0.3, output: 1.2, cacheRead: 0.03 },
   },
   "deepseek-ai/deepseek-v4.1-flash-1017": {
     id: "deepseek-ai/deepseek-v4.1-flash-1017",
@@ -59,6 +59,22 @@ export const models = {
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 384000 },
     cost: { input: 0.3, output: 1.2, cacheRead: 0.01 },
+  },
+  "deepseek-ai/deepseek-v4.1-flash-1214": {
+    id: "deepseek-ai/deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 384000 },
+    cost: { input: 0.15, output: 0.6, cacheRead: 0.007 },
   },
   "google/gemma-4-31b-it": {
     id: "google/gemma-4-31b-it",
@@ -138,50 +154,20 @@ export const models = {
     limit: { context: 131072, output: 131072 },
     cost: { input: 0.15, output: 0.6, cacheRead: 0.1 },
   },
-  "qwen/qwen3.8-27b": {
-    id: "qwen/qwen3.8-27b",
-    name: "Qwen3.8 27B",
+  "qwen/qwen4-35b-a3b": {
+    id: "qwen/qwen4-35b-a3b",
+    name: "Qwen4 35B-A3B",
     family: "qwen",
     attachment: true,
     reasoning: true,
     toolCall: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-08-14",
-    lastUpdated: "2026-08-14",
+    releaseDate: "2026-12-04",
+    lastUpdated: "2026-12-04",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 262144, output: 131072 },
-    cost: { input: 0.5, output: 3.2, cacheRead: 0.15 },
-  },
-  "zai-org/glm-5.2": {
-    id: "zai-org/glm-5.2",
-    name: "GLM-5.2",
-    family: "glm",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1048576, output: 131072 },
-    cost: { input: 1.4, output: 4.4, cacheRead: 0.28 },
-  },
-  "zai-org/glm-5.3": {
-    id: "zai-org/glm-5.3",
-    name: "GLM-5.3",
-    family: "glm",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-08-14",
-    lastUpdated: "2026-08-14",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1048576, output: 131072 },
-    cost: { input: 1.4, output: 4.4, cacheRead: 0.29 },
+    limit: { context: 1048576, output: 262144 },
+    cost: { input: 0.06, output: 0.36, cacheRead: 0.0036 },
   },
   "zai-org/glm-5.3-flash": {
     id: "zai-org/glm-5.3-flash",
@@ -216,7 +202,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type KelnModelId = keyof typeof models;
-export type KelnTextModelId = "deepseek-ai/deepseek-v4-pro-0813" | "deepseek-ai/deepseek-v4.1-flash" | "deepseek-ai/deepseek-v4.1-flash-1017" | "google/gemma-4-31b-it" | "minimaxai/minimax-m3.1-flash" | "moonshotai/kimi-k3.1-pro" | "nvidia/nemotron-3-ultra-550b-a55b" | "openai/gpt-oss-120b" | "qwen/qwen3.8-27b" | "zai-org/glm-5.2" | "zai-org/glm-5.3" | "zai-org/glm-5.3-flash" | "zai-org/glm-5.4";
+export type KelnTextModelId = "amazon-fmr/ergo" | "deepseek-ai/deepseek-v4-pro-0813" | "deepseek-ai/deepseek-v4.1-flash-1017" | "deepseek-ai/deepseek-v4.1-flash-1214" | "google/gemma-4-31b-it" | "minimaxai/minimax-m3.1-flash" | "moonshotai/kimi-k3.1-pro" | "nvidia/nemotron-3-ultra-550b-a55b" | "openai/gpt-oss-120b" | "qwen/qwen4-35b-a3b" | "zai-org/glm-5.3-flash" | "zai-org/glm-5.4";
 export type KelnImageModelId = never;
 export type KelnAudioModelId = never;
 export type KelnVideoModelId = never;

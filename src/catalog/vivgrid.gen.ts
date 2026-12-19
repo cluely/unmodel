@@ -550,6 +550,22 @@ export const models = {
     limit: { context: 1000000, output: 128000 },
     cost: { input: 3, output: 15, cacheRead: 0.3 },
   },
+  "muse-ember-1.1": {
+    id: "muse-ember-1.1",
+    name: "Muse Ember 1.1",
+    family: "muse-ember",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-08",
+    lastUpdated: "2026-12-08",
+    modalities: { input: ["text", "image", "video", "pdf", "audio"], output: ["text"] },
+    limit: { context: 1048576, output: 524288 },
+    cost: { input: 0.077, output: 0.385, cacheRead: 0.0022 },
+  },
   "viv-fast": {
     id: "viv-fast",
     name: "Viv Fast",
@@ -570,7 +586,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type VivgridModelId = keyof typeof models;
-export type VivgridTextModelId = "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-5-5" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-5" | "claude-sonnet-5-5" | "deepseek-v4-flash" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "deepseek-v4.1-flash" | "gemini-3.7-flash" | "gemini-3.8-flash" | "gemini-4-carbon" | "gemini-4-hydrogen" | "gemini-4-neon" | "glm-5.3" | "glm-5.3-flash" | "glm-5.4" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-sol" | "hy4-flash" | "kimi-k3" | "viv-fast";
+export type VivgridTextModelId = "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-5-5" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-5" | "claude-sonnet-5-5" | "deepseek-v4-flash" | "deepseek-v4-pro" | "deepseek-v4-pro-0813" | "deepseek-v4.1-flash" | "gemini-3.7-flash" | "gemini-3.8-flash" | "gemini-4-carbon" | "gemini-4-hydrogen" | "gemini-4-neon" | "glm-5.3" | "glm-5.3-flash" | "glm-5.4" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-sol" | "hy4-flash" | "kimi-k3" | "muse-ember-1.1" | "viv-fast";
 export type VivgridImageModelId = never;
 export type VivgridAudioModelId = never;
 export type VivgridVideoModelId = never;

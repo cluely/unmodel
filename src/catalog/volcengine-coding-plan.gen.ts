@@ -27,7 +27,7 @@ export const models = {
     releaseDate: "2026-07-31",
     lastUpdated: "2026-07-31",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "deepseek-v4-pro": {
@@ -43,12 +43,12 @@ export const models = {
     releaseDate: "2026-08-13",
     lastUpdated: "2026-08-22",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "deepseek-v4.1-flash": {
     id: "deepseek-v4.1-flash",
-    name: "DeepSeek V4.1 Flash",
+    name: "DeepSeek V4.1 Flash 1214",
     family: "deepseek-flash",
     attachment: true,
     reasoning: true,
@@ -57,10 +57,27 @@ export const models = {
     temperature: true,
     openWeights: true,
     knowledge: "2025-05",
-    releaseDate: "2026-09-10",
-    lastUpdated: "2026-09-10",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
+    cost: { input: 0, output: 0, cacheRead: 0 },
+  },
+  "deepseek-v4.1-flash-1214": {
+    id: "deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "deepseek-v4.1-flash-economy": {
@@ -77,7 +94,7 @@ export const models = {
     releaseDate: "2026-09-10",
     lastUpdated: "2026-09-10",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "doubao-seed-2.0-mini": {
@@ -139,7 +156,7 @@ export const models = {
     temperature: true,
     openWeights: false,
     releaseDate: "2026-06-23",
-    lastUpdated: "2026-06-23",
+    lastUpdated: "2026-12-16",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1048576, output: 262144 },
     cost: { input: 0, output: 0, cacheRead: 0 },
@@ -173,7 +190,7 @@ export const models = {
     releaseDate: "2026-08-26",
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1000000, output: 131072 },
+    limit: { context: 1048576, output: 131072, input: 1048576 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "glm-5.4": {
@@ -189,7 +206,7 @@ export const models = {
     releaseDate: "2026-11-23",
     lastUpdated: "2026-11-23",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1000000, output: 131072 },
+    limit: { context: 1048576, output: 131072, input: 1048576 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "kimi-k2.8-preview": {
@@ -204,23 +221,7 @@ export const models = {
     openWeights: false,
     releaseDate: "2026-09-11",
     lastUpdated: "2026-09-11",
-    modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1048576, output: 131072 },
-    cost: { input: 0, output: 0, cacheRead: 0 },
-  },
-  "kimi-k3": {
-    id: "kimi-k3",
-    name: "Kimi K3",
-    family: "kimi",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: false,
-    openWeights: true,
-    releaseDate: "2026-07-16",
-    lastUpdated: "2026-07-16",
-    status: "deprecated",
+    status: "beta",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
     cost: { input: 0, output: 0, cacheRead: 0 },
@@ -244,7 +245,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type VolcengineCodingPlanModelId = keyof typeof models;
-export type VolcengineCodingPlanTextModelId = "deepseek-v4-flash" | "deepseek-v4-pro" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-economy" | "doubao-seed-2.0-mini" | "doubao-seed-2.1-lite" | "doubao-seed-2.1-pro" | "doubao-seed-evolving" | "glm-5.3" | "glm-5.3-flash" | "glm-5.4" | "kimi-k2.8-preview" | "kimi-k3" | "kimi-k3.1-pro";
+export type VolcengineCodingPlanTextModelId = "deepseek-v4-flash" | "deepseek-v4-pro" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1214" | "deepseek-v4.1-flash-economy" | "doubao-seed-2.0-mini" | "doubao-seed-2.1-lite" | "doubao-seed-2.1-pro" | "doubao-seed-evolving" | "glm-5.3" | "glm-5.3-flash" | "glm-5.4" | "kimi-k2.8-preview" | "kimi-k3.1-pro";
 export type VolcengineCodingPlanImageModelId = never;
 export type VolcengineCodingPlanAudioModelId = never;
 export type VolcengineCodingPlanVideoModelId = never;

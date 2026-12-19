@@ -190,6 +190,23 @@ export const models = {
     limit: { context: 1048576, output: 393216 },
     cost: { input: 0.3, output: 1.2, cacheRead: 0.006 },
   },
+  "deepseek/deepseek-v4.1-flash-1214": {
+    id: "deepseek/deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 393216 },
+    cost: { input: 0.3, output: 1.2, cacheRead: 0.006 },
+  },
   "google/gemma-3-12b-it": {
     id: "google/gemma-3-12b-it",
     name: "Gemma 3 12B IT",
@@ -1158,8 +1175,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
@@ -1212,10 +1229,26 @@ export const models = {
     limit: { context: 1048576, output: 131072 },
     cost: { input: 0.37, output: 1.25, cacheRead: 0.075 },
   },
+  "zai-org/glm-5.4": {
+    id: "zai-org/glm-5.4",
+    name: "GLM-5.4",
+    family: "glm",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-11-23",
+    lastUpdated: "2026-11-23",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type NovitaAiModelId = keyof typeof models;
-export type NovitaAiTextModelId = "baai/bge-m3" | "baichuan/baichuan-m2-32b" | "baidu/cobuddy" | "deepseek/deepseek-r1-0528" | "deepseek/deepseek-r1-0528-qwen3-8b" | "deepseek/deepseek-r1-turbo" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-1017" | "google/gemma-3-12b-it" | "gryphe/mythomax-l2-13b" | "inclusionai/ling-3.0-flash" | "inclusionai/ling-3.0-flash-fin" | "inclusionai/ling-3.0-flash-sante" | "inclusionai/ling-3.0-flash-vl" | "inclusionai/ling-3.1-flash" | "meta-llama/llama-3.1-8b-instruct" | "meta-llama/llama-4-scout-17b-16e-instruct" | "microsoft/wizardlm-2-8x22b" | "mindai/macaron-v1-tall" | "mindai/macaron-v1-venti" | "minimax/minimax-m2.5" | "minimax/minimax-m2.7" | "minimax/minimax-m2.7-highspeed" | "minimax/minimax-m3" | "minimax/minimax-m3.1-flash" | "moonshotai/kimi-k2-0905" | "moonshotai/kimi-k2-instruct" | "moonshotai/kimi-k2-thinking" | "moonshotai/kimi-k2.6" | "moonshotai/kimi-k2.7-code" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "moonshotai/kimi-k3.1-pro-highspeed" | "nousresearch/hermes-2-pro-llama-3-8b" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "paddlepaddle/paddleocr-vl" | "qwen/qwen-mt-plus" | "qwen/qwen3-embedding-8b" | "qwen/qwen3-vl-30b-a3b-instruct" | "qwen/qwen3-vl-plus" | "qwen/qwen3.5-122b-a10b" | "qwen/qwen3.5-27b" | "qwen/qwen3.5-35b-a3b" | "qwen/qwen3.5-397b-a17b" | "qwen/qwen3.6-35b-a3b" | "qwen/qwen3.7-max" | "qwen/qwen3.8-2.4t-a95b" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-flash" | "qwen/qwen3.8-max" | "qwen/qwen4-35b-a3b" | "qwen/qwen4-max" | "stepfun/step-3.7-flash" | "stepfun/step-5" | "stepfun/step-5-preview" | "tencent/hy3" | "tencent/hy4" | "tencent/hy4-flash" | "tencent/hy4-preview" | "xiaomimimo/mimo-v2.6-flash" | "xiaomimimo/mimo-v2.6-pro" | "zai-org/glm-4.5-air" | "zai-org/glm-4.6" | "zai-org/glm-4.7" | "zai-org/glm-5" | "zai-org/glm-5.1" | "zai-org/glm-5.2" | "zai-org/glm-5.3" | "zai-org/glm-5.3-flash" | "zai-org/glm-5.3-flashX";
+export type NovitaAiTextModelId = "baai/bge-m3" | "baichuan/baichuan-m2-32b" | "baidu/cobuddy" | "deepseek/deepseek-r1-0528" | "deepseek/deepseek-r1-0528-qwen3-8b" | "deepseek/deepseek-r1-turbo" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-1017" | "deepseek/deepseek-v4.1-flash-1214" | "google/gemma-3-12b-it" | "gryphe/mythomax-l2-13b" | "inclusionai/ling-3.0-flash" | "inclusionai/ling-3.0-flash-fin" | "inclusionai/ling-3.0-flash-sante" | "inclusionai/ling-3.0-flash-vl" | "inclusionai/ling-3.1-flash" | "meta-llama/llama-3.1-8b-instruct" | "meta-llama/llama-4-scout-17b-16e-instruct" | "microsoft/wizardlm-2-8x22b" | "mindai/macaron-v1-tall" | "mindai/macaron-v1-venti" | "minimax/minimax-m2.5" | "minimax/minimax-m2.7" | "minimax/minimax-m2.7-highspeed" | "minimax/minimax-m3" | "minimax/minimax-m3.1-flash" | "moonshotai/kimi-k2-0905" | "moonshotai/kimi-k2-instruct" | "moonshotai/kimi-k2-thinking" | "moonshotai/kimi-k2.6" | "moonshotai/kimi-k2.7-code" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "moonshotai/kimi-k3.1-pro-highspeed" | "nousresearch/hermes-2-pro-llama-3-8b" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "paddlepaddle/paddleocr-vl" | "qwen/qwen-mt-plus" | "qwen/qwen3-embedding-8b" | "qwen/qwen3-vl-30b-a3b-instruct" | "qwen/qwen3-vl-plus" | "qwen/qwen3.5-122b-a10b" | "qwen/qwen3.5-27b" | "qwen/qwen3.5-35b-a3b" | "qwen/qwen3.5-397b-a17b" | "qwen/qwen3.6-35b-a3b" | "qwen/qwen3.7-max" | "qwen/qwen3.8-2.4t-a95b" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-flash" | "qwen/qwen3.8-max" | "qwen/qwen4-35b-a3b" | "qwen/qwen4-max" | "stepfun/step-3.7-flash" | "stepfun/step-5" | "stepfun/step-5-preview" | "tencent/hy3" | "tencent/hy4" | "tencent/hy4-flash" | "tencent/hy4-preview" | "xiaomimimo/mimo-v2.6-flash" | "xiaomimimo/mimo-v2.6-pro" | "zai-org/glm-4.5-air" | "zai-org/glm-4.6" | "zai-org/glm-4.7" | "zai-org/glm-5" | "zai-org/glm-5.1" | "zai-org/glm-5.2" | "zai-org/glm-5.3" | "zai-org/glm-5.3-flash" | "zai-org/glm-5.3-flashX" | "zai-org/glm-5.4";
 export type NovitaAiImageModelId = never;
 export type NovitaAiAudioModelId = never;
 export type NovitaAiVideoModelId = never;

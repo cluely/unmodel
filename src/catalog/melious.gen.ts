@@ -13,6 +13,24 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "amazon-ergo": {
+    id: "amazon-ergo",
+    name: "Ergo 1.0",
+    family: "ergo",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: true,
+    knowledge: "2026-05",
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
+    status: "beta",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 1.008902, output: 3.00524, cacheRead: 0.032199 },
+  },
   "deepseek-v4-flash-0731": {
     id: "deepseek-v4-flash-0731",
     name: "DeepSeek V4 Flash 0731",
@@ -63,6 +81,23 @@ export const models = {
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 384000 },
     cost: { input: 0.3345, output: 1.338, cacheRead: 0.03345 },
+  },
+  "deepseek-v4.1-flash-1214": {
+    id: "deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 384000 },
+    cost: { input: 0.32199, output: 1.28796, cacheRead: 0.032199 },
   },
   "glm-5.3": {
     id: "glm-5.3",
@@ -130,10 +165,27 @@ export const models = {
     limit: { context: 262144, output: 262144 },
     cost: { input: 0.61325, output: 3.28925, cacheRead: 0.16725 },
   },
+  "kimi-k3.1-pro": {
+    id: "kimi-k3.1-pro",
+    name: "Kimi K3.1 Pro",
+    family: "kimi-pro",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: true,
+    releaseDate: "2026-10-23",
+    lastUpdated: "2026-10-23",
+    status: "beta",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 1048576 },
+    cost: { input: 1.93194, output: 9.6597, cacheRead: 0.193194 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type MeliousModelId = keyof typeof models;
-export type MeliousTextModelId = "deepseek-v4-flash-0731" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "glm-5.3" | "glm-5.3-flash" | "kimi-k2.6" | "kimi-k2.7-code";
+export type MeliousTextModelId = "amazon-ergo" | "deepseek-v4-flash-0731" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "deepseek-v4.1-flash-1214" | "glm-5.3" | "glm-5.3-flash" | "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k3.1-pro";
 export type MeliousImageModelId = never;
 export type MeliousAudioModelId = never;
 export type MeliousVideoModelId = never;

@@ -454,6 +454,23 @@ export const models = {
     limit: { context: 1000000, output: 384000 },
     cost: { input: 0.3, output: 1.2, cacheRead: 0.006 },
   },
+  "deepseek/deepseek-v4.1-flash-1214": {
+    id: "deepseek/deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 384000 },
+    cost: { input: 0.3, output: 1.2, cacheRead: 0.006 },
+  },
   "google/gemini-2.5-flash": {
     id: "google/gemini-2.5-flash",
     name: "Gemini 2.5 Flash",
@@ -717,7 +734,7 @@ export const models = {
     openWeights: false,
     releaseDate: "2026-12-03",
     lastUpdated: "2026-12-03",
-    modalities: { input: ["text", "image"], output: ["text"] },
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1000000, output: 262144 },
     cost: { input: 0.8, output: 3.1, cacheRead: 0.05 },
   },
@@ -801,7 +818,7 @@ export const models = {
     lastUpdated: "2026-10-23",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 1048576 },
-    cost: { input: 2, output: 11, cacheRead: 0.2 },
+    cost: { input: 2, output: 10, cacheRead: 0.2 },
   },
   "openai/gpt-4o": {
     id: "openai/gpt-4o",
@@ -1090,7 +1107,7 @@ export const models = {
     lastUpdated: "2026-09-22",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 0.085, output: 0.425, cacheRead: 0.0085, cacheWrite: 0.1063 },
+    cost: { input: 0.105, output: 0.525, cacheRead: 0.0105, cacheWrite: 0.1312 },
   },
   "openai/gpt-6-sol": {
     id: "openai/gpt-6-sol",
@@ -1107,7 +1124,7 @@ export const models = {
     lastUpdated: "2026-09-22",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 1.7, output: 8.5, cacheRead: 0.17, cacheWrite: 2.125 },
+    cost: { input: 2.1, output: 10.5, cacheRead: 0.21, cacheWrite: 2.625 },
   },
   "openai/gpt-6.1-sol": {
     id: "openai/gpt-6.1-sol",
@@ -1124,7 +1141,7 @@ export const models = {
     lastUpdated: "2026-09-29",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 1.7, output: 8.5, cacheRead: 0.085, cacheWrite: 2.125 },
+    cost: { input: 2.1, output: 10.5, cacheRead: 0.105, cacheWrite: 2.625 },
   },
   "openai/gpt-6.1-terra": {
     id: "openai/gpt-6.1-terra",
@@ -1141,7 +1158,7 @@ export const models = {
     lastUpdated: "2026-10-26",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 0.85, output: 4.25, cacheRead: 0.0425, cacheWrite: 1.0625 },
+    cost: { input: 1.05, output: 5.25, cacheRead: 0.0525, cacheWrite: 1.3125 },
   },
   "openai/gpt-6.2-astra": {
     id: "openai/gpt-6.2-astra",
@@ -1176,6 +1193,23 @@ export const models = {
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
     cost: { input: 1.7, output: 8.5, cacheRead: 0.085, cacheWrite: 2.125 },
+  },
+  "openai/gpt-6.3-astra": {
+    id: "openai/gpt-6.3-astra",
+    name: "GPT-6.3 Astra",
+    family: "gpt-astra",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: false,
+    knowledge: "2026-05-18",
+    releaseDate: "2026-12-11",
+    lastUpdated: "2026-12-11",
+    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
+    limit: { context: 1050000, output: 128000, input: 922000 },
+    cost: { input: 8.4, output: 42, cacheRead: 0.42, cacheWrite: 10.5 },
   },
   "qwen/qwen-flash": {
     id: "qwen/qwen-flash",
@@ -1446,7 +1480,7 @@ export const models = {
     temperature: true,
     openWeights: false,
     releaseDate: "2026-06-23",
-    lastUpdated: "2026-06-23",
+    lastUpdated: "2026-12-16",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1048576, output: 262144 },
     cost: { input: 0.884, output: 4.42, cacheRead: 0.177, cacheWrite: 0.0025 },
@@ -1590,8 +1624,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: false,
-    releaseDate: "2026-03-16",
-    lastUpdated: "2026-03-16",
+    releaseDate: "2026-03-15",
+    lastUpdated: "2026-03-15",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 202752, output: 131072 },
     cost: { input: 1.2, output: 4, cacheRead: 0.24 },
@@ -1622,8 +1656,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
@@ -1701,8 +1735,8 @@ export const models = {
     toolCall: true,
     temperature: true,
     openWeights: false,
-    releaseDate: "2026-04-01",
-    lastUpdated: "2026-04-01",
+    releaseDate: "2026-04-02",
+    lastUpdated: "2026-04-02",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
     limit: { context: 202752, output: 131072 },
     cost: { input: 1.2, output: 4, cacheRead: 0.24 },
@@ -1710,7 +1744,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type OfoxModelId = keyof typeof models;
-export type OfoxTextModelId = "anthropic/claude-fable-5" | "anthropic/claude-fable-5.1" | "anthropic/claude-fable-5.2" | "anthropic/claude-haiku-5.5" | "anthropic/claude-opus-4.7" | "anthropic/claude-opus-4.8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5.5" | "anthropic/claude-sonnet-4.6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5.5" | "bailian/qwen-flash" | "bailian/qwen-plus" | "bailian/qwen3.5-flash" | "bailian/qwen3.6-flash" | "bailian/qwen3.7-max" | "bailian/qwen3.7-plus" | "bailian/qwen3.8-27b" | "bailian/qwen3.8-flash" | "bailian/qwen3.8-max" | "bailian/qwen3.8-max-0902" | "deepseek/deepseek-v4-flash-0423" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-pro-0423" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-1017" | "google/gemini-2.5-flash" | "google/gemini-2.5-flash-lite" | "google/gemini-2.5-pro" | "google/gemini-3-flash-preview" | "google/gemini-3.1-flash-lite" | "google/gemini-3.1-pro-preview" | "google/gemini-3.5-flash" | "google/gemini-3.5-flash-lite" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "google/gemini-4-argon" | "google/gemini-4-hydrogen" | "minimax/minimax-m2.5" | "minimax/minimax-m2.7" | "minimax/minimax-m3" | "minimax/minimax-m4" | "moonshotai/kimi-k2.6" | "moonshotai/kimi-k2.7-code" | "moonshotai/kimi-k2.7-code-highspeed" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "openai/gpt-4o" | "openai/gpt-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5.1" | "openai/gpt-5.2" | "openai/gpt-5.3-codex" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.4-pro" | "openai/gpt-5.5" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "qwen/qwen-flash" | "qwen/qwen-plus" | "qwen/qwen3.5-flash" | "qwen/qwen3.6-flash" | "qwen/qwen3.7-max" | "qwen/qwen3.7-plus" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-flash" | "qwen/qwen3.8-max" | "qwen/qwen3.8-max-0902" | "qwen/qwen4-max" | "volcengine/doubao-seed-2.0-code" | "volcengine/doubao-seed-2.0-pro" | "volcengine/doubao-seed-2.1-pro" | "volcengine/doubao-seed-2.1-turbo" | "volcengine/doubao-seed-character" | "volcengine/doubao-seed-evolving" | "x-ai/grok-4.1-fast" | "x-ai/grok-4.3" | "x-ai/grok-4.5" | "x-ai/grok-4.6" | "x-ai/grok-4.7" | "z-ai/glm-4.7" | "z-ai/glm-4.7-flashx" | "z-ai/glm-5" | "z-ai/glm-5-turbo" | "z-ai/glm-5.1" | "z-ai/glm-5.2" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash" | "z-ai/glm-5.3-flashx" | "z-ai/glm-5.4" | "z-ai/glm-5v-turbo";
+export type OfoxTextModelId = "anthropic/claude-fable-5" | "anthropic/claude-fable-5.1" | "anthropic/claude-fable-5.2" | "anthropic/claude-haiku-5.5" | "anthropic/claude-opus-4.7" | "anthropic/claude-opus-4.8" | "anthropic/claude-opus-5" | "anthropic/claude-opus-5.5" | "anthropic/claude-sonnet-4.6" | "anthropic/claude-sonnet-5" | "anthropic/claude-sonnet-5.5" | "bailian/qwen-flash" | "bailian/qwen-plus" | "bailian/qwen3.5-flash" | "bailian/qwen3.6-flash" | "bailian/qwen3.7-max" | "bailian/qwen3.7-plus" | "bailian/qwen3.8-27b" | "bailian/qwen3.8-flash" | "bailian/qwen3.8-max" | "bailian/qwen3.8-max-0902" | "deepseek/deepseek-v4-flash-0423" | "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4-pro-0423" | "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-1017" | "deepseek/deepseek-v4.1-flash-1214" | "google/gemini-2.5-flash" | "google/gemini-2.5-flash-lite" | "google/gemini-2.5-pro" | "google/gemini-3-flash-preview" | "google/gemini-3.1-flash-lite" | "google/gemini-3.1-pro-preview" | "google/gemini-3.5-flash" | "google/gemini-3.5-flash-lite" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "google/gemini-4-argon" | "google/gemini-4-hydrogen" | "minimax/minimax-m2.5" | "minimax/minimax-m2.7" | "minimax/minimax-m3" | "minimax/minimax-m4" | "moonshotai/kimi-k2.6" | "moonshotai/kimi-k2.7-code" | "moonshotai/kimi-k2.7-code-highspeed" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "openai/gpt-4o" | "openai/gpt-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5.1" | "openai/gpt-5.2" | "openai/gpt-5.3-codex" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.4-pro" | "openai/gpt-5.5" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra" | "openai/gpt-6-luna" | "openai/gpt-6-sol" | "openai/gpt-6.1-sol" | "openai/gpt-6.1-terra" | "openai/gpt-6.2-astra" | "openai/gpt-6.2-sol" | "openai/gpt-6.3-astra" | "qwen/qwen-flash" | "qwen/qwen-plus" | "qwen/qwen3.5-flash" | "qwen/qwen3.6-flash" | "qwen/qwen3.7-max" | "qwen/qwen3.7-plus" | "qwen/qwen3.8-27b" | "qwen/qwen3.8-flash" | "qwen/qwen3.8-max" | "qwen/qwen3.8-max-0902" | "qwen/qwen4-max" | "volcengine/doubao-seed-2.0-code" | "volcengine/doubao-seed-2.0-pro" | "volcengine/doubao-seed-2.1-pro" | "volcengine/doubao-seed-2.1-turbo" | "volcengine/doubao-seed-character" | "volcengine/doubao-seed-evolving" | "x-ai/grok-4.1-fast" | "x-ai/grok-4.3" | "x-ai/grok-4.5" | "x-ai/grok-4.6" | "x-ai/grok-4.7" | "z-ai/glm-4.7" | "z-ai/glm-4.7-flashx" | "z-ai/glm-5" | "z-ai/glm-5-turbo" | "z-ai/glm-5.1" | "z-ai/glm-5.2" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash" | "z-ai/glm-5.3-flashx" | "z-ai/glm-5.4" | "z-ai/glm-5v-turbo";
 export type OfoxImageModelId = never;
 export type OfoxAudioModelId = never;
 export type OfoxVideoModelId = never;

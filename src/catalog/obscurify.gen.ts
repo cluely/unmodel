@@ -74,7 +74,7 @@ export const models = {
     lastUpdated: "2026-08-22",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 384000 },
-    cost: { input: 0.7722, output: 2.925, cacheRead: 0.0468 },
+    cost: { input: 1.521, output: 3.042, cacheRead: 0.117 },
   },
   "google/gemini-3.8-flash": {
     id: "google/gemini-3.8-flash",
@@ -120,7 +120,7 @@ export const models = {
     lastUpdated: "2026-10-19",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1000000, output: 524288 },
-    cost: { input: 0.1755, output: 0.702, cacheRead: 0.01755 },
+    cost: { input: 0.143, output: 0.624, cacheRead: 0.0143 },
   },
   "moonshotai/kimi-k2-0905": {
     id: "moonshotai/kimi-k2-0905",
@@ -213,7 +213,7 @@ export const models = {
     lastUpdated: "2026-09-21",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 500000, output: 500000 },
-    cost: { input: 2.34, output: 7.02, cacheRead: 0.585 },
+    cost: { input: 2.6, output: 7.8, cacheRead: 0.65 },
   },
   "z-ai/glm-5.3": {
     id: "z-ai/glm-5.3",
@@ -243,7 +243,7 @@ export const models = {
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
-    cost: { input: 0.117, output: 0.351 },
+    cost: { input: 0.0845, output: 0.312 },
   },
 } as const satisfies Record<string, ModelInfo>;
 

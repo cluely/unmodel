@@ -47,6 +47,23 @@ export const models = {
     limit: { context: 1048576, output: 384000 },
     cost: { input: 0.26595745, output: 1.11702128, cacheRead: 0.00531915 },
   },
+  "deepseekv4.1-flash-1214": {
+    id: "deepseekv4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 384000 },
+    cost: { input: 0.14893617, output: 0.58510638, cacheRead: 0.00265957 },
+  },
   "gemma4": {
     id: "gemma4",
     name: "Gemma 4 31B IT",
@@ -96,6 +113,22 @@ export const models = {
     limit: { context: 1048576, output: 131072 },
     cost: { input: 0.14361702, output: 0.4787234, cacheRead: 0.02659574 },
   },
+  "qwen38-27b": {
+    id: "qwen38-27b",
+    name: "Qwen3.8 27B",
+    family: "qwen",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-08-14",
+    lastUpdated: "2026-08-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 262144, output: 262144 },
+    cost: { input: 0.19148936, output: 2.44680851, cacheRead: 0.05319149 },
+  },
   "sarvam-105b": {
     id: "sarvam-105b",
     name: "Sarvam-105B",
@@ -131,7 +164,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type SarvamModelId = keyof typeof models;
-export type SarvamTextModelId = "deepseekv4.1-flash-1017" | "deepseekv4.1-flash-1017-interactive" | "gemma4" | "glm5.3" | "glm5.3-flash" | "sarvam-105b" | "sarvam-105b-conversations";
+export type SarvamTextModelId = "deepseekv4.1-flash-1017" | "deepseekv4.1-flash-1017-interactive" | "deepseekv4.1-flash-1214" | "gemma4" | "glm5.3" | "glm5.3-flash" | "qwen38-27b" | "sarvam-105b" | "sarvam-105b-conversations";
 export type SarvamImageModelId = never;
 export type SarvamAudioModelId = never;
 export type SarvamVideoModelId = never;

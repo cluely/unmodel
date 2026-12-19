@@ -27,6 +27,7 @@ export const availability = {
     "mistral": "codestral-latest",
   },
   "deepseek-v4-1-flash-1017": {
+    "azure": { id: "deepseek-v4.1-flash-1017", narrows: { context: 1000000, drops: ["image"] } },
     "baseten": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "cloudflare-workers-ai": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
     "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -60,6 +61,16 @@ export const availability = {
   },
   "ministral-8b-latest": {
     "mistral": "ministral-8b-latest",
+  },
+  "mistral-5-flash": {
+    "mistral": "mistral-5-flash",
+    "openrouter": { id: "mistralai/mistral-5-flash", narrows: { drops: ["pdf"] } },
+    "vercel": "mistral/mistral-5-flash",
+  },
+  "mistral-5-nano": {
+    "mistral": "mistral-5-nano",
+    "openrouter": { id: "mistralai/mistral-5-nano", narrows: { drops: ["pdf"] } },
+    "vercel": "mistral/mistral-5-nano",
   },
   "mistral-large-2512": {
     "mistral": "mistral-large-2512",

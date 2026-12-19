@@ -135,7 +135,6 @@ export const availability = {
     "deepinfra": "Qwen/Qwen3.7-Max",
     "novita-ai": "qwen/qwen3.7-max",
     "openrouter": "qwen/qwen3.7-max",
-    "togetherai": "Qwen/Qwen3.7-Max",
     "vercel": "alibaba/qwen3.7-max",
   },
   "Qwen/Qwen3.8-27B": {
@@ -154,7 +153,6 @@ export const availability = {
     "deepinfra": "Qwen/Qwen3.8-Flash",
     "novita-ai": "qwen/qwen3.8-flash",
     "openrouter": "qwen/qwen3.8-flash",
-    "togetherai": "Qwen/Qwen3.8-Flash",
     "vercel": { id: "alibaba/qwen3.8-flash", narrows: { context: 991000, drops: ["video"] } },
   },
   "Qwen/Qwen3.8-Max": {
@@ -163,25 +161,27 @@ export const availability = {
     "novita-ai": { id: "qwen/qwen3.8-max", narrows: { drops: ["pdf"] } },
     "vercel": { id: "alibaba/qwen3.8-max", narrows: { drops: ["video", "pdf"] } },
   },
+  "Qwen/Qwen4-35B-A3B": {
+    "alibaba": { id: "qwen4-35b-a3b", narrows: { context: 1000000 } },
+    "deepinfra": "Qwen/Qwen4-35B-A3B",
+    "huggingface": { id: "Qwen/Qwen4-35B-A3B", narrows: { drops: ["video"] } },
+    "novita-ai": { id: "qwen/qwen4-35b-a3b", narrows: { context: 1000000 } },
+    "nvidia": { id: "qwen/qwen4-35b-a3b", narrows: { drops: ["video"] } },
+    "openrouter": "qwen/qwen4-35b-a3b",
+    "vercel": { id: "alibaba/qwen4-35b-a3b", narrows: { drops: ["video"] } },
+  },
   "Qwen/Qwen4-Max": {
     "alibaba": "qwen4-max",
     "deepinfra": "Qwen/Qwen4-Max",
     "fireworks-ai": { id: "accounts/fireworks/models/qwen4-max", narrows: { context: 262144, drops: ["video"] } },
     "novita-ai": "qwen/qwen4-max",
     "openrouter": "qwen/qwen4-max",
-    "togetherai": "Qwen/Qwen4-Max",
     "vercel": { id: "alibaba/qwen4-max", narrows: { drops: ["video"] } },
   },
   "RadixArk/DaisyRose-27B": {
     "deepinfra": "RadixArk/DaisyRose-27B",
     "huggingface": "RadixArk/DaisyRose-27B",
     "openrouter": "radixark/daisyrose-27b",
-  },
-  "Sao10K/L3-8B-Lunaris-v1-Turbo": {
-    "deepinfra": "Sao10K/L3-8B-Lunaris-v1-Turbo",
-  },
-  "Sao10K/L3.1-70B-Euryale-v2.2": {
-    "deepinfra": "Sao10K/L3.1-70B-Euryale-v2.2",
   },
   "XiaomiMiMo/MiMo-V2.6-Flash": {
     "deepinfra": "XiaomiMiMo/MiMo-V2.6-Flash",
@@ -220,7 +220,7 @@ export const availability = {
   "deepseek-ai/DeepSeek-V3.2": {
     "azure": { id: "deepseek-v3.2", narrows: { context: 128000 } },
     "deepinfra": "deepseek-ai/DeepSeek-V3.2",
-    "huggingface": "deepseek-ai/DeepSeek-V3.2",
+    "huggingface": { id: "deepseek-ai/DeepSeek-V3.2", narrows: { context: 131072 } },
     "openrouter": "deepseek/deepseek-v3.2",
     "vercel": { id: "deepseek/deepseek-v3.2", narrows: { context: 128000 } },
   },
@@ -235,6 +235,7 @@ export const availability = {
   },
   "deepseek-ai/DeepSeek-V4-Flash-0731": {
     "alibaba": { id: "deepseek-v4-flash-0731", narrows: { context: 1000000 } },
+    "azure": { id: "deepseek-v4-flash-0731", narrows: { context: 1000000 } },
     "baseten": "deepseek-ai/DeepSeek-V4-Flash-0731",
     "deepinfra": "deepseek-ai/DeepSeek-V4-Flash-0731",
     "huggingface": "deepseek-ai/DeepSeek-V4-Flash-0731",
@@ -270,11 +271,10 @@ export const availability = {
     "novita-ai": "deepseek/deepseek-v4-pro-0813",
     "openrouter": "deepseek/deepseek-v4-pro-0813",
     "siliconflow": { id: "deepseek-ai/DeepSeek-V4-Pro-0813", narrows: { context: 1000000 } },
-    "togetherai": "deepseek-ai/DeepSeek-V4-Pro-0813",
     "vercel": "deepseek/deepseek-v4-pro-0813",
   },
   "deepseek-ai/DeepSeek-V4.1-Flash": {
-    "azure": { id: "deepseek-v4.1-flash", narrows: { context: 1000000 } },
+    "azure": { id: "deepseek-v4.1-flash", narrows: { context: 1000000, drops: ["image"] } },
     "baseten": "deepseek-ai/DeepSeek-V4.1-Flash",
     "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash",
     "google-vertex": { id: "deepseek-ai/deepseek-v4.1-flash-maas", endpoint: "google-vertex.chatMaas", narrows: { context: 1000000 } },
@@ -285,6 +285,7 @@ export const availability = {
     "vercel": "deepseek/deepseek-v4.1-flash",
   },
   "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+    "azure": { id: "deepseek-v4.1-flash-1017", narrows: { context: 1000000, drops: ["image"] } },
     "baseten": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "cloudflare-workers-ai": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
     "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -297,6 +298,17 @@ export const availability = {
     "scaleway": { id: "deepseek-v4.1-flash-1017", narrows: { context: 256000 } },
     "togetherai": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "vercel": "deepseek/deepseek-v4.1-flash-1017",
+  },
+  "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+    "alibaba": { id: "deepseek-v4.1-flash-1214", narrows: { context: 1000000 } },
+    "baseten": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "cloudflare-workers-ai": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "huggingface": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "novita-ai": "deepseek/deepseek-v4.1-flash-1214",
+    "openrouter": "deepseek/deepseek-v4.1-flash-1214",
+    "togetherai": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "vercel": "deepseek/deepseek-v4.1-flash-1214",
   },
   "google/gemma-3-12b-it": {
     "amazon-bedrock": "google.gemma-3-12b-it",
@@ -336,18 +348,13 @@ export const availability = {
     "huggingface": { id: "google/gemma-4-31B-it", narrows: { drops: ["video"] } },
     "openrouter": "google/gemma-4-31b-it",
     "siliconflow": { id: "google/gemma-4-31B-it", narrows: { drops: ["video"] } },
-    "vercel": { id: "google/gemma-4-31b-it", narrows: { drops: ["video"] } },
+    "vercel": { id: "google/gemma-4-31b-it", narrows: { context: 256000, drops: ["video"] } },
   },
   "google/gemma-4-31B-it-Ultra": {
     "deepinfra": "google/gemma-4-31B-it-Ultra",
   },
   "google/gemma-4-31B-it-turbo": {
     "deepinfra": "google/gemma-4-31B-it-turbo",
-  },
-  "ibm-granite/granite-4.2-8b": {
-    "deepinfra": "ibm-granite/granite-4.2-8b",
-    "huggingface": "ibm-granite/granite-4.2-8b",
-    "openrouter": "ibm-granite/granite-4.2-8b",
   },
   "inclusionAI/Ling-3.0-flash": {
     "deepinfra": "inclusionAI/Ling-3.0-flash",
@@ -360,7 +367,6 @@ export const availability = {
     "deepinfra": "inclusionAI/Ling-3.0-flash-VL",
     "huggingface": { id: "inclusionAI/Ling-3.0-flash-VL", narrows: { drops: ["video"] } },
     "novita-ai": "inclusionai/ling-3.0-flash-vl",
-    "openrouter": "inclusionai/ling-3.0-flash-vl",
     "vercel": { id: "inclusionai/ling-3.0-flash-vl", narrows: { drops: ["video"] } },
   },
   "inclusionAI/Ling-3.2-flash": {
@@ -382,6 +388,7 @@ export const availability = {
     "deepinfra": "meta-llama/Llama-Guard-4-12B",
     "huggingface": "meta-llama/Llama-Guard-4-12B",
     "openrouter": "meta-llama/llama-guard-4-12b",
+    "vercel": "meta/llama-guard-4-12b",
   },
   "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo": {
     "deepinfra": "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo",
@@ -471,7 +478,6 @@ export const availability = {
     "nebius": "openai/gpt-oss-120b",
     "openrouter": "openai/gpt-oss-120b",
     "scaleway": { id: "gpt-oss-120b", narrows: { context: 128000 } },
-    "togetherai": "openai/gpt-oss-120b",
     "vercel": "openai/gpt-oss-120b",
   },
   "openai/gpt-oss-120b-Ultra": {
@@ -504,10 +510,12 @@ export const availability = {
     "deepinfra": "thinkingmachines/Inkling-2-Mini",
     "fireworks-ai": "accounts/fireworks/models/inkling-2-mini",
     "huggingface": "thinkingmachines/Inkling-2-Mini",
+    "nvidia": { id: "thinkingmachines/inkling-2-mini", narrows: { drops: ["image"] } },
     "openrouter": "thinkingmachines/inkling-2-mini",
     "vercel": "thinkingmachines/inkling-2-mini",
   },
   "thinkingmachines/Inkling-2-Small": {
+    "cerebras": { id: "inkling-2-small", narrows: { context: 262144 } },
     "cloudflare-workers-ai": "@cf/thinkingmachines/inkling-2-small",
     "deepinfra": "thinkingmachines/Inkling-2-Small",
     "fireworks-ai": "accounts/fireworks/models/inkling-2-small",
@@ -575,7 +583,7 @@ export const availability = {
     "zhipuai": { id: "glm-5.3", narrows: { context: 1000000 } },
   },
   "zai-org/GLM-5.3-Flash": {
-    "baseten": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["video", "pdf"] } },
+    "baseten": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["pdf"] } },
     "deepinfra": "zai-org/GLM-5.3-Flash",
     "friendli": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["pdf"] } },
     "huggingface": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["video", "pdf"] } },

@@ -64,6 +64,23 @@ export const models = {
     limit: { context: 1048576, output: 65536, input: 983040 },
     cost: { input: 0.06, output: 0.24, cacheRead: 0.006 },
   },
+  "deepseek-v4.1-flash-1214": {
+    id: "deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 65536, input: 983040 },
+    cost: { input: 0.06, output: 0.24, cacheRead: 0.006 },
+  },
   "ergo-1.0": {
     id: "ergo-1.0",
     name: "Ergo 1.0",
@@ -91,8 +108,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 262144, output: 32768, input: 229376 },
     cost: { input: 0.68, output: 1.5, cacheRead: 0.18 },
@@ -181,7 +198,7 @@ export const models = {
     id: "qwen3.8-27b",
     name: "Qwen3.8 27B",
     family: "qwen",
-    attachment: false,
+    attachment: true,
     reasoning: true,
     toolCall: true,
     structuredOutput: true,
@@ -189,7 +206,7 @@ export const models = {
     openWeights: true,
     releaseDate: "2026-08-14",
     lastUpdated: "2026-08-14",
-    modalities: { input: ["text"], output: ["text"] },
+    modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1001536, output: 65536, input: 936000 },
     cost: { input: 0.045, output: 0.32, cacheRead: 0.015 },
   },
@@ -212,7 +229,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type EngyModelId = keyof typeof models;
-export type EngyTextModelId = "deepseek-v4-flash-0731" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "ergo-1.0" | "glm-5.2" | "glm-5.3" | "glm-5.3-flash" | "kimi-k3" | "kimi-k3.1-pro" | "qwen3.6-35b-a3b" | "qwen3.8-27b" | "qwen4-35b-a3b";
+export type EngyTextModelId = "deepseek-v4-flash-0731" | "deepseek-v4.1-flash" | "deepseek-v4.1-flash-1017" | "deepseek-v4.1-flash-1214" | "ergo-1.0" | "glm-5.2" | "glm-5.3" | "glm-5.3-flash" | "kimi-k3" | "kimi-k3.1-pro" | "qwen3.6-35b-a3b" | "qwen3.8-27b" | "qwen4-35b-a3b";
 export type EngyImageModelId = never;
 export type EngyAudioModelId = never;
 export type EngyVideoModelId = never;

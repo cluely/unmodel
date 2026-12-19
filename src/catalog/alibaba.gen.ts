@@ -23,8 +23,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
@@ -62,6 +62,23 @@ export const models = {
     limit: { context: 1000000, output: 393216 },
     cost: { input: 0.44, output: 1.32, cacheRead: 0.044 },
   },
+  "deepseek-v4.1-flash-1214": {
+    id: "deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 393216 },
+    cost: { input: 0.3, output: 1.2, cacheRead: 0.006 },
+  },
   "glm-5.2": {
     id: "glm-5.2",
     name: "GLM-5.2",
@@ -72,11 +89,28 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.28, cacheWrite: 0 },
+  },
+  "glm-5.2-fast-preview": {
+    id: "glm-5.2-fast-preview",
+    name: "GLM-5.2 Fast Preview",
+    family: "glm",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
+    status: "beta",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 1000000, output: 131072 },
+    cost: { input: 2.8, output: 8.8, cacheRead: 0.56 },
   },
   "glm-5.3-prime": {
     id: "glm-5.3-prime",
@@ -809,7 +843,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type AlibabaModelId = keyof typeof models;
-export type AlibabaTextModelId = "ZHIPU/GLM-5.2" | "ZHIPU/GLM-5.3" | "deepseek-v4-flash-0731" | "glm-5.2" | "glm-5.3-prime" | "glm-5.4" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-prime" | "kimi/kimi-k3" | "mindlab/macaron-v1-tall" | "mindlab/macaron-v1.1-coding-venti" | "mindlab/macaron-v1.1-venti" | "mindlab/macaron-v1.1-venti-pro" | "qwen-flash" | "qwen-flash-character" | "qwen-max" | "qwen-mt-flash" | "qwen-mt-lite" | "qwen-mt-plus" | "qwen-plus" | "qwen-plus-character" | "qwen-plus-character-ja" | "qwen-vl-ocr" | "qwen3-asr-flash" | "qwen3-coder-flash" | "qwen3-omni-flash" | "qwen3-vl-30b-a3b" | "qwen3-vl-plus" | "qwen3.5-122b-a10b" | "qwen3.5-27b" | "qwen3.5-35b-a3b" | "qwen3.5-397b-a17b" | "qwen3.5-flash" | "qwen3.5-omni-flash" | "qwen3.5-omni-plus" | "qwen3.5-plus" | "qwen3.6-27b" | "qwen3.6-35b-a3b" | "qwen3.6-flash" | "qwen3.6-plus" | "qwen3.7-flash" | "qwen3.7-max" | "qwen3.7-plus" | "qwen3.8-flash" | "qwen3.8-max" | "qwen3.8-omni-flash" | "qwen4-35b-a3b" | "qwen4-max";
+export type AlibabaTextModelId = "ZHIPU/GLM-5.2" | "ZHIPU/GLM-5.3" | "deepseek-v4-flash-0731" | "deepseek-v4.1-flash-1214" | "glm-5.2" | "glm-5.2-fast-preview" | "glm-5.3-prime" | "glm-5.4" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-prime" | "kimi/kimi-k3" | "mindlab/macaron-v1-tall" | "mindlab/macaron-v1.1-coding-venti" | "mindlab/macaron-v1.1-venti" | "mindlab/macaron-v1.1-venti-pro" | "qwen-flash" | "qwen-flash-character" | "qwen-max" | "qwen-mt-flash" | "qwen-mt-lite" | "qwen-mt-plus" | "qwen-plus" | "qwen-plus-character" | "qwen-plus-character-ja" | "qwen-vl-ocr" | "qwen3-asr-flash" | "qwen3-coder-flash" | "qwen3-omni-flash" | "qwen3-vl-30b-a3b" | "qwen3-vl-plus" | "qwen3.5-122b-a10b" | "qwen3.5-27b" | "qwen3.5-35b-a3b" | "qwen3.5-397b-a17b" | "qwen3.5-flash" | "qwen3.5-omni-flash" | "qwen3.5-omni-plus" | "qwen3.5-plus" | "qwen3.6-27b" | "qwen3.6-35b-a3b" | "qwen3.6-flash" | "qwen3.6-plus" | "qwen3.7-flash" | "qwen3.7-max" | "qwen3.7-plus" | "qwen3.8-flash" | "qwen3.8-max" | "qwen3.8-omni-flash" | "qwen4-35b-a3b" | "qwen4-max";
 export type AlibabaImageModelId = never;
 export type AlibabaAudioModelId = "qwen3-omni-flash" | "qwen3.5-omni-flash" | "qwen3.5-omni-plus";
 export type AlibabaVideoModelId = never;

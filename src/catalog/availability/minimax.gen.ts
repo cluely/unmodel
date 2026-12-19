@@ -19,6 +19,10 @@ import type { AvailabilityMap } from "../../core/translate/availability-types";
  * warn without loading the target provider's catalog.
  */
 export const availability = {
+  "DeepSeek-Flash": {
+    "deepseek": "deepseek-flash",
+    "minimax": "DeepSeek-Flash",
+  },
   "MiniMax-M2": {
     "amazon-bedrock": { id: "minimax.minimax-m2", narrows: { context: 204608 } },
     "minimax": "MiniMax-M2",
@@ -72,9 +76,13 @@ export const availability = {
     "vercel": { id: "minimax/minimax-m3.1-flash", narrows: { drops: ["video"] } },
   },
   "MiniMax-M4": {
+    "fireworks-ai": { id: "accounts/fireworks/models/minimax-m4", narrows: { drops: ["video"] } },
     "minimax": "MiniMax-M4",
     "openrouter": "minimax/minimax-m4",
-    "vercel": "minimax/minimax-m4",
+    "vercel": { id: "minimax/minimax-m4", narrows: { drops: ["video"] } },
+  },
+  "MiniMax-M4-Highspeed": {
+    "minimax": "MiniMax-M4-Highspeed",
   },
 } as const satisfies AvailabilityMap;
 

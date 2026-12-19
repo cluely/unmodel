@@ -13,6 +13,23 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "hf:Amazon-FMR/Ergo": {
+    id: "hf:Amazon-FMR/Ergo",
+    name: "Amazon Ergo",
+    family: "ergo",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2026-05",
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 524288, output: 65536 },
+    cost: { input: 1, output: 3, cacheRead: 0.03 },
+  },
   "hf:Qwen/Qwen3.8-27B": {
     id: "hf:Qwen/Qwen3.8-27B",
     name: "Qwen3.8 27B",
@@ -129,7 +146,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type SyntheticModelId = keyof typeof models;
-export type SyntheticTextModelId = "hf:Qwen/Qwen3.8-27B" | "hf:deepseek-ai/DeepSeek-V4.1-Flash-1017" | "hf:moonshotai/Kimi-K3.1-Pro" | "hf:openai/gpt-oss-120b" | "hf:zai-org/GLM-4.7-Flash" | "hf:zai-org/GLM-5.3" | "hf:zai-org/GLM-5.3-Flash";
+export type SyntheticTextModelId = "hf:Amazon-FMR/Ergo" | "hf:Qwen/Qwen3.8-27B" | "hf:deepseek-ai/DeepSeek-V4.1-Flash-1017" | "hf:moonshotai/Kimi-K3.1-Pro" | "hf:openai/gpt-oss-120b" | "hf:zai-org/GLM-4.7-Flash" | "hf:zai-org/GLM-5.3" | "hf:zai-org/GLM-5.3-Flash";
 export type SyntheticImageModelId = never;
 export type SyntheticAudioModelId = never;
 export type SyntheticVideoModelId = never;

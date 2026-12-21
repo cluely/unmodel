@@ -22,6 +22,7 @@ export const PHOTOROOM_EDIT_FIELDS = {
   "beautify.onSubjectMismatch": { t: "string", enum: ["ignore", "error"] },
   "beautify.seed": { t: "number" },
   colorSpace: { t: "string", enum: ["original", "sRGB"], def: "sRGB" },
+  "contentCredentials.mode": { t: "string", enum: ["auto", "always"], def: "auto" },
   "describeAnyChange.mode": { t: "string", enum: ["ai.auto"], deprecated: true },
   "describeAnyChange.prompt": { t: "string", minLen: 1, deprecated: true },
   "describeAnyChange.seed": { t: "number", deprecated: true },

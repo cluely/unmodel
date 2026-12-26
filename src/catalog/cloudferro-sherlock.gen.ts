@@ -13,23 +13,6 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
-  "MiniMaxAI/MiniMax-M2.5": {
-    id: "MiniMaxAI/MiniMax-M2.5",
-    name: "MiniMax-M2.5",
-    family: "minimax-m",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2026-01",
-    releaseDate: "2026-02-12",
-    lastUpdated: "2026-02-12",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 196000, output: 16000, input: 180000 },
-    cost: { input: 0.3, output: 1.2 },
-  },
   "meta-llama/Llama-3.3-70B-Instruct": {
     id: "meta-llama/Llama-3.3-70B-Instruct",
     name: "Llama 3.3 70B Instruct",
@@ -98,7 +81,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type CloudferroSherlockModelId = keyof typeof models;
-export type CloudferroSherlockTextModelId = "MiniMaxAI/MiniMax-M2.5" | "meta-llama/Llama-3.3-70B-Instruct" | "openai/gpt-oss-120b" | "speakleash/Bielik-11B-v3.0-Instruct" | "zai-org/GLM-5.3";
+export type CloudferroSherlockTextModelId = "meta-llama/Llama-3.3-70B-Instruct" | "openai/gpt-oss-120b" | "speakleash/Bielik-11B-v3.0-Instruct" | "zai-org/GLM-5.3";
 export type CloudferroSherlockImageModelId = never;
 export type CloudferroSherlockAudioModelId = never;
 export type CloudferroSherlockVideoModelId = never;

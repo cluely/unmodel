@@ -77,7 +77,7 @@ export const models = {
     releaseDate: "2026-10-06",
     lastUpdated: "2026-10-06",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 200000, output: 200000 },
+    limit: { context: 200000, output: 32768 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "MiniCPM-V-4.7-35B-A3B": {
@@ -93,7 +93,7 @@ export const models = {
     releaseDate: "2026-10-07",
     lastUpdated: "2026-10-07",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 262144, output: 262144 },
+    limit: { context: 262144, output: 32768 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
   "MiniCPM5-2B": {
@@ -128,10 +128,26 @@ export const models = {
     limit: { context: 262144, output: 131072 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
+  "Qwen4-35B-A3B": {
+    id: "Qwen4-35B-A3B",
+    name: "Qwen4 35B-A3B",
+    family: "qwen",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-12-04",
+    lastUpdated: "2026-12-04",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 262144 },
+    cost: { input: 0, output: 0, cacheRead: 0 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type AmdTokenlabModelId = keyof typeof models;
-export type AmdTokenlabTextModelId = "DeepSeek-V4-Flash" | "DeepSeek-V4.1-Flash" | "Gemma-4-31B-IT" | "MiniCPM-V-4.7-1B" | "MiniCPM-V-4.7-35B-A3B" | "MiniCPM5-2B" | "Qwen3.8-27B";
+export type AmdTokenlabTextModelId = "DeepSeek-V4-Flash" | "DeepSeek-V4.1-Flash" | "Gemma-4-31B-IT" | "MiniCPM-V-4.7-1B" | "MiniCPM-V-4.7-35B-A3B" | "MiniCPM5-2B" | "Qwen3.8-27B" | "Qwen4-35B-A3B";
 export type AmdTokenlabImageModelId = never;
 export type AmdTokenlabAudioModelId = never;
 export type AmdTokenlabVideoModelId = never;

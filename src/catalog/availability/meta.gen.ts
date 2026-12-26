@@ -22,6 +22,12 @@ export const availability = {
   "muse-ember-1.0": {
     "meta": "muse-ember-1.0",
   },
+  "muse-ember-1.1": {
+    "azure": { id: "muse-ember-1.1", narrows: { drops: ["video", "pdf", "audio"] } },
+    "meta": "muse-ember-1.1",
+    "openrouter": "meta/muse-ember-1.1",
+    "vercel": { id: "meta/muse-ember-1.1", narrows: { drops: ["video", "audio"] } },
+  },
   "muse-spark-1.1": {
     "meta": "muse-spark-1.1",
     "openrouter": { id: "meta/muse-spark-1.1", narrows: { drops: ["audio"] } },
@@ -32,22 +38,14 @@ export const availability = {
     "openrouter": { id: "meta/muse-spark-1.2", narrows: { drops: ["audio"] } },
     "vercel": { id: "meta/muse-spark-1.2", narrows: { drops: ["video", "audio"] } },
   },
-  "muse-spark-1.2-contributor": {
-    "meta": "muse-spark-1.2-contributor",
-    "openrouter": { id: "meta/muse-spark-1.2-contributor", narrows: { drops: ["audio"] } },
-    "vercel": { id: "meta/muse-spark-1.2-contributor", narrows: { drops: ["video", "audio"] } },
-  },
   "muse-spark-1.3": {
+    "azure": { id: "muse-spark-1.3", narrows: { drops: ["video", "pdf", "audio"] } },
     "meta": "muse-spark-1.3",
     "openrouter": { id: "meta/muse-spark-1.3", narrows: { drops: ["audio"] } },
     "vercel": { id: "meta/muse-spark-1.3", narrows: { drops: ["video", "audio"] } },
   },
-  "muse-spark-1.3-contributor": {
-    "meta": "muse-spark-1.3-contributor",
-    "openrouter": { id: "meta/muse-spark-1.3-contributor", narrows: { drops: ["audio"] } },
-    "vercel": { id: "meta/muse-spark-1.3-contributor", narrows: { drops: ["video", "audio"] } },
-  },
   "muse-wonder-1.0": {
+    "azure": { id: "muse-wonder-1.0", narrows: { drops: ["video", "pdf", "audio"] } },
     "meta": "muse-wonder-1.0",
     "vercel": { id: "meta/muse-wonder-1.0", narrows: { drops: ["video", "audio"] } },
   },

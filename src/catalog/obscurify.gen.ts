@@ -43,7 +43,7 @@ export const models = {
     lastUpdated: "2026-09-28",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 2.34, output: 11.7, cacheRead: 0.117, cacheWrite: 2.925 },
+    cost: { input: 2.6, output: 13, cacheRead: 0.13, cacheWrite: 3.25 },
   },
   "deepseek/deepseek-v4-flash": {
     id: "deepseek/deepseek-v4-flash",
@@ -74,7 +74,7 @@ export const models = {
     lastUpdated: "2026-08-22",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 384000 },
-    cost: { input: 0.7722, output: 2.925, cacheRead: 0.0468 },
+    cost: { input: 1.521, output: 3.042, cacheRead: 0.117 },
   },
   "google/gemini-3.8-flash": {
     id: "google/gemini-3.8-flash",
@@ -85,11 +85,12 @@ export const models = {
     toolCall: true,
     temperature: true,
     openWeights: false,
+    knowledge: "2026-03",
     releaseDate: "2026-09-02",
     lastUpdated: "2026-09-02",
     modalities: { input: ["text", "image", "video", "audio", "pdf"], output: ["text"] },
     limit: { context: 1048576, output: 65536 },
-    cost: { input: 0.8775, output: 4.3875, cacheRead: 0.08775 },
+    cost: { input: 0.975, output: 4.875, cacheRead: 0.0975 },
   },
   "meta-llama/llama-3.3-70b-instruct": {
     id: "meta-llama/llama-3.3-70b-instruct",
@@ -105,7 +106,7 @@ export const models = {
     lastUpdated: "2024-12-06",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 128000, output: 128000 },
-    cost: { input: 0.117, output: 0.3744 },
+    cost: { input: 0.767, output: 1.027 },
   },
   "minimax/minimax-m3.1-flash": {
     id: "minimax/minimax-m3.1-flash",
@@ -120,7 +121,7 @@ export const models = {
     lastUpdated: "2026-10-19",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1000000, output: 524288 },
-    cost: { input: 0.1755, output: 0.702, cacheRead: 0.01755 },
+    cost: { input: 0.143, output: 0.624, cacheRead: 0.0143 },
   },
   "moonshotai/kimi-k2-0905": {
     id: "moonshotai/kimi-k2-0905",
@@ -151,7 +152,7 @@ export const models = {
     lastUpdated: "2026-04-23",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 5.85, output: 35.1, cacheRead: 0.585 },
+    cost: { input: 6.5, output: 39, cacheRead: 0.65 },
   },
   "openai/gpt-6-luna": {
     id: "openai/gpt-6-luna",
@@ -182,7 +183,7 @@ export const models = {
     lastUpdated: "2025-07-22",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 262000, output: 65536 },
-    cost: { input: 0.351, output: 1.17 },
+    cost: { input: 0.39, output: 1.3 },
   },
   "qwen/qwen3.8-27b": {
     id: "qwen/qwen3.8-27b",
@@ -197,7 +198,7 @@ export const models = {
     lastUpdated: "2026-08-14",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 262144, output: 131072 },
-    cost: { input: 0.1755, output: 0.819, cacheRead: 0.0468 },
+    cost: { input: 0.26, output: 1.82, cacheRead: 0.195 },
   },
   "x-ai/grok-4.7": {
     id: "x-ai/grok-4.7",
@@ -243,7 +244,7 @@ export const models = {
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
-    cost: { input: 0.117, output: 0.351 },
+    cost: { input: 0.0845, output: 0.312 },
   },
 } as const satisfies Record<string, ModelInfo>;
 

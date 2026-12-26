@@ -28,7 +28,7 @@ export const models = {
     lastUpdated: "2026-12-03",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 524288, output: 131072 },
-    cost: { input: 0.1, output: 0.4, cacheRead: 0.01 },
+    cost: { input: 0.03, output: 0.12, cacheRead: 0.003 },
   },
   "solar-mini4": {
     id: "solar-mini4",

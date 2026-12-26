@@ -39,6 +39,7 @@ export const availability = {
   },
   "deepseek/deepseek-v4-flash-0731": {
     "alibaba": { id: "deepseek-v4-flash-0731", narrows: { context: 1000000 } },
+    "azure": { id: "deepseek-v4-flash-0731", narrows: { context: 1000000 } },
     "baseten": "deepseek-ai/DeepSeek-V4-Flash-0731",
     "deepinfra": "deepseek-ai/DeepSeek-V4-Flash-0731",
     "huggingface": "deepseek-ai/DeepSeek-V4-Flash-0731",
@@ -66,21 +67,22 @@ export const availability = {
     "novita-ai": "deepseek/deepseek-v4-pro-0813",
     "openrouter": "deepseek/deepseek-v4-pro-0813",
     "siliconflow": { id: "deepseek-ai/DeepSeek-V4-Pro-0813", narrows: { context: 1000000 } },
-    "togetherai": "deepseek-ai/DeepSeek-V4-Pro-0813",
     "vercel": "deepseek/deepseek-v4-pro-0813",
   },
   "deepseek/deepseek-v4.1-flash": {
-    "azure": { id: "deepseek-v4.1-flash", narrows: { context: 1000000 } },
+    "azure": { id: "deepseek-v4.1-flash", narrows: { context: 1000000, drops: ["image"] } },
     "baseten": "deepseek-ai/DeepSeek-V4.1-Flash",
     "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash",
     "google-vertex": { id: "deepseek-ai/deepseek-v4.1-flash-maas", endpoint: "google-vertex.chatMaas", narrows: { context: 1000000 } },
     "huggingface": "deepseek-ai/DeepSeek-V4.1-Flash",
     "novita-ai": "deepseek/deepseek-v4.1-flash",
     "openrouter": "deepseek/deepseek-v4.1-flash",
+    "stepfun": { id: "deepseek-v4.1-flash", narrows: { context: 1000000 } },
     "togetherai": "deepseek-ai/DeepSeek-V4.1-Flash",
     "vercel": "deepseek/deepseek-v4.1-flash",
   },
   "deepseek/deepseek-v4.1-flash-1017": {
+    "azure": { id: "deepseek-v4.1-flash-1017", narrows: { context: 1000000, drops: ["image"] } },
     "baseten": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "cloudflare-workers-ai": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
     "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -90,9 +92,20 @@ export const availability = {
     "nebius": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "novita-ai": "deepseek/deepseek-v4.1-flash-1017",
     "openrouter": "deepseek/deepseek-v4.1-flash-1017",
-    "scaleway": { id: "deepseek-v4.1-flash-1017", narrows: { context: 256000 } },
     "togetherai": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "vercel": "deepseek/deepseek-v4.1-flash-1017",
+  },
+  "deepseek/deepseek-v4.1-flash-1214": {
+    "alibaba": { id: "deepseek-v4.1-flash-1214", narrows: { context: 1000000 } },
+    "baseten": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "cloudflare-workers-ai": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "huggingface": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "novita-ai": "deepseek/deepseek-v4.1-flash-1214",
+    "openrouter": "deepseek/deepseek-v4.1-flash-1214",
+    "scaleway": { id: "deepseek-v4.1-flash-1214", narrows: { context: 256000 } },
+    "togetherai": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "vercel": "deepseek/deepseek-v4.1-flash-1214",
   },
   "google/gemma-3-12b-it": {
     "amazon-bedrock": "google.gemma-3-12b-it",
@@ -107,10 +120,7 @@ export const availability = {
     "openrouter": "gryphe/mythomax-l2-13b",
   },
   "inclusionai/ling-3.0-flash": {
-    "deepinfra": { id: "inclusionAI/Ling-3.0-flash", narrows: { context: 131072 } },
-    "huggingface": { id: "inclusionAI/Ling-3.0-flash", narrows: { context: 131072 } },
     "novita-ai": "inclusionai/ling-3.0-flash",
-    "openrouter": "inclusionai/ling-3.0-flash",
     "vercel": { id: "inclusionai/ling-3.0-flash", narrows: { context: 256000 } },
   },
   "inclusionai/ling-3.0-flash-fin": {
@@ -122,10 +132,7 @@ export const availability = {
     "vercel": { id: "inclusionai/ling-3.0-flash-sante", narrows: { context: 256000 } },
   },
   "inclusionai/ling-3.0-flash-vl": {
-    "deepinfra": { id: "inclusionAI/Ling-3.0-flash-VL", narrows: { context: 131072 } },
-    "huggingface": { id: "inclusionAI/Ling-3.0-flash-VL", narrows: { context: 131072, drops: ["video"] } },
     "novita-ai": "inclusionai/ling-3.0-flash-vl",
-    "openrouter": { id: "inclusionai/ling-3.0-flash-vl", narrows: { context: 131072 } },
     "vercel": { id: "inclusionai/ling-3.0-flash-vl", narrows: { context: 256000, drops: ["video"] } },
   },
   "inclusionai/ling-3.1-flash": {
@@ -164,7 +171,6 @@ export const availability = {
     "minimax": "MiniMax-M2.7",
     "novita-ai": "minimax/minimax-m2.7",
     "openrouter": { id: "minimax/minimax-m2.7", narrows: { context: 196608 } },
-    "vercel": "minimax/minimax-m2.7",
   },
   "minimax/minimax-m2.7-highspeed": {
     "minimax": "MiniMax-M2.7-highspeed",
@@ -172,7 +178,7 @@ export const availability = {
   },
   "minimax/minimax-m3": {
     "deepinfra": { id: "MiniMaxAI/MiniMax-M3", narrows: { context: 524288 } },
-    "fireworks-ai": { id: "accounts/fireworks/models/minimax-m3", narrows: { context: 512000, drops: ["image", "video"] } },
+    "fireworks-ai": { id: "accounts/fireworks/models/minimax-m3", narrows: { context: 512000 } },
     "huggingface": { id: "MiniMaxAI/MiniMax-M3", narrows: { drops: ["video"] } },
     "minimax": "MiniMax-M3",
     "nebius": { id: "MiniMaxAI/MiniMax-M3", narrows: { drops: ["image", "video"] } },
@@ -208,7 +214,7 @@ export const availability = {
     "moonshotai": "kimi-k2.6",
     "novita-ai": "moonshotai/kimi-k2.6",
     "openrouter": { id: "moonshotai/kimi-k2.6", narrows: { drops: ["video"] } },
-    "vercel": { id: "moonshotai/kimi-k2.6", narrows: { context: 262000, drops: ["video"] } },
+    "vercel": { id: "moonshotai/kimi-k2.6", narrows: { drops: ["video"] } },
   },
   "moonshotai/kimi-k2.7-code": {
     "azure": { id: "kimi-k2.7-code", narrows: { drops: ["video"] } },
@@ -217,11 +223,10 @@ export const availability = {
     "novita-ai": "moonshotai/kimi-k2.7-code",
     "openrouter": { id: "moonshotai/kimi-k2.7-code", narrows: { drops: ["video"] } },
     "siliconflow": { id: "moonshotai/Kimi-K2.7-Code", narrows: { drops: ["video"] } },
-    "vercel": { id: "moonshotai/kimi-k2.7-code", narrows: { context: 256000, drops: ["video"] } },
   },
   "moonshotai/kimi-k3": {
     "alibaba": { id: "kimi-k3", narrows: { drops: ["video"] } },
-    "baseten": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
+    "baseten": "moonshotai/Kimi-K3",
     "deepinfra": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
     "fireworks-ai": { id: "accounts/fireworks/models/kimi-k3", narrows: { drops: ["video"] } },
     "huggingface": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
@@ -236,7 +241,7 @@ export const availability = {
   "moonshotai/kimi-k3.1-pro": {
     "alibaba": { id: "kimi-k3.1-pro", narrows: { drops: ["video"] } },
     "azure": { id: "kimi-k3.1-pro", narrows: { drops: ["video"] } },
-    "baseten": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
+    "baseten": "moonshotai/Kimi-K3.1-Pro",
     "deepinfra": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
     "huggingface": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
     "moonshotai": "kimi-k3.1-pro",
@@ -342,7 +347,6 @@ export const availability = {
     "deepinfra": { id: "Qwen/Qwen3.7-Max", narrows: { context: 256000 } },
     "novita-ai": "qwen/qwen3.7-max",
     "openrouter": "qwen/qwen3.7-max",
-    "togetherai": "Qwen/Qwen3.7-Max",
     "vercel": { id: "alibaba/qwen3.7-max", narrows: { context: 991000 } },
   },
   "qwen/qwen3.8-2.4t-a95b": {
@@ -356,7 +360,7 @@ export const availability = {
     "cloudflare-workers-ai": { id: "@cf/qwen/qwen3.8-27b", narrows: { context: 262144, drops: ["video"] } },
     "deepinfra": { id: "Qwen/Qwen3.8-27B", narrows: { context: 262144 } },
     "groq": { id: "qwen/qwen3.8-27b", narrows: { context: 131072, drops: ["video"] } },
-    "huggingface": { id: "Qwen/Qwen3.8-27B", narrows: { drops: ["video"] } },
+    "huggingface": { id: "Qwen/Qwen3.8-27B", narrows: { context: 262144, drops: ["video"] } },
     "nebius": { id: "Qwen/Qwen3.8-27B", narrows: { drops: ["video"] } },
     "novita-ai": "qwen/qwen3.8-27b",
     "openrouter": "qwen/qwen3.8-27b",
@@ -368,7 +372,6 @@ export const availability = {
     "deepinfra": "Qwen/Qwen3.8-Flash",
     "novita-ai": "qwen/qwen3.8-flash",
     "openrouter": "qwen/qwen3.8-flash",
-    "togetherai": "Qwen/Qwen3.8-Flash",
     "vercel": { id: "alibaba/qwen3.8-flash", narrows: { context: 991000, drops: ["video"] } },
   },
   "qwen/qwen3.8-max": {
@@ -379,18 +382,19 @@ export const availability = {
   },
   "qwen/qwen4-35b-a3b": {
     "alibaba": "qwen4-35b-a3b",
+    "deepinfra": "Qwen/Qwen4-35B-A3B",
     "huggingface": { id: "Qwen/Qwen4-35B-A3B", narrows: { drops: ["video"] } },
     "novita-ai": "qwen/qwen4-35b-a3b",
+    "nvidia": { id: "qwen/qwen4-35b-a3b", narrows: { drops: ["video"] } },
     "openrouter": "qwen/qwen4-35b-a3b",
     "vercel": { id: "alibaba/qwen4-35b-a3b", narrows: { drops: ["video"] } },
   },
   "qwen/qwen4-max": {
     "alibaba": "qwen4-max",
     "deepinfra": "Qwen/Qwen4-Max",
-    "fireworks-ai": { id: "accounts/fireworks/models/qwen4-max", narrows: { context: 262144, drops: ["video"] } },
+    "fireworks-ai": { id: "accounts/fireworks/models/qwen4-max", narrows: { drops: ["video"] } },
     "novita-ai": "qwen/qwen4-max",
     "openrouter": "qwen/qwen4-max",
-    "togetherai": "Qwen/Qwen4-Max",
     "vercel": { id: "alibaba/qwen4-max", narrows: { drops: ["video"] } },
   },
   "stepfun/step-3.7-flash": {
@@ -414,7 +418,6 @@ export const availability = {
   },
   "tencent/hy3": {
     "novita-ai": "tencent/hy3",
-    "openrouter": "tencent/hy3",
     "siliconflow": "tencent/Hy3",
     "vercel": "tencent/hy3",
   },
@@ -434,7 +437,6 @@ export const availability = {
   },
   "tencent/hy4-preview": {
     "novita-ai": "tencent/hy4-preview",
-    "openrouter": "tencent/hy4-preview",
   },
   "xiaomimimo/mimo-v2.6-flash": {
     "deepinfra": "XiaomiMiMo/MiMo-V2.6-Flash",
@@ -519,7 +521,7 @@ export const availability = {
     "zhipuai": { id: "glm-5.3", narrows: { context: 1000000 } },
   },
   "zai-org/glm-5.3-flash": {
-    "baseten": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["video"] } },
+    "baseten": "zai-org/GLM-5.3-Flash",
     "deepinfra": "zai-org/GLM-5.3-Flash",
     "friendli": "zai-org/GLM-5.3-Flash",
     "huggingface": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["video"] } },
@@ -537,6 +539,19 @@ export const availability = {
     "openrouter": "z-ai/glm-5.3-flashx",
     "vercel": { id: "zai/glm-5.3-flashx", narrows: { context: 1000000, drops: ["video"] } },
     "zhipuai": { id: "glm-5.3-flashx", narrows: { context: 1000000 } },
+  },
+  "zai-org/glm-5.4": {
+    "alibaba": "glm-5.4",
+    "amazon-bedrock": { id: "us.zai.glm-5.4", narrows: { context: 1000000 } },
+    "baseten": "zai-org/GLM-5.4",
+    "deepinfra": { id: "zai-org/GLM-5.4", narrows: { context: 1000000 } },
+    "friendli": "zai-org/GLM-5.4",
+    "huggingface": { id: "zai-org/GLM-5.4", narrows: { drops: ["image", "video"] } },
+    "nebius": { id: "zai-org/GLM-5.4", narrows: { drops: ["image", "video"] } },
+    "novita-ai": "zai-org/glm-5.4",
+    "openrouter": "z-ai/glm-5.4",
+    "vercel": { id: "zai/glm-5.4", narrows: { drops: ["video"] } },
+    "zhipuai": { id: "glm-5.4", narrows: { context: 1000000 } },
   },
 } as const satisfies AvailabilityMap;
 

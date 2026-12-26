@@ -25,6 +25,7 @@ export const models = {
     openWeights: true,
     releaseDate: "2026-07-16",
     lastUpdated: "2026-07-16",
+    status: "deprecated",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1048576, output: 1048576 },
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
@@ -41,6 +42,7 @@ export const models = {
     openWeights: true,
     releaseDate: "2026-07-16",
     lastUpdated: "2026-07-16",
+    status: "deprecated",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
@@ -77,9 +79,25 @@ export const models = {
     limit: { context: 1048576, output: 1048576 },
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
   },
+  "k3.2-flash": {
+    id: "k3.2-flash",
+    name: "Kimi K3.2 Flash",
+    family: "kimi-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: false,
+    releaseDate: "2026-12-22",
+    lastUpdated: "2026-12-22",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1048576, output: 1048576 },
+    cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+  },
   "kimi-for-coding": {
     id: "kimi-for-coding",
-    name: "kimi-for-coding",
+    name: "Kimi K2.8 Preview",
     family: "kimi",
     attachment: true,
     reasoning: true,
@@ -112,7 +130,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type KimiCodePlanGlobalModelId = keyof typeof models;
-export type KimiCodePlanGlobalTextModelId = "k3" | "k3-256k" | "k3.1-pro" | "k3.1-pro-highspeed" | "kimi-for-coding" | "kimi-for-coding-highspeed";
+export type KimiCodePlanGlobalTextModelId = "k3" | "k3-256k" | "k3.1-pro" | "k3.1-pro-highspeed" | "k3.2-flash" | "kimi-for-coding" | "kimi-for-coding-highspeed";
 export type KimiCodePlanGlobalImageModelId = never;
 export type KimiCodePlanGlobalAudioModelId = never;
 export type KimiCodePlanGlobalVideoModelId = never;

@@ -26,7 +26,7 @@ export const models = {
     lastUpdated: "2026-03-18",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 196608, output: 131072 },
-    cost: { input: 0.3, output: 1.2, cacheRead: 0.06 },
+    cost: { input: 0.21, output: 0.84, cacheRead: 0.042 },
   },
   "MiniMaxAI/MiniMax-M3": {
     id: "MiniMaxAI/MiniMax-M3",
@@ -41,7 +41,7 @@ export const models = {
     lastUpdated: "2026-06-01",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1048576, output: 524288 },
-    cost: { input: 0.6, output: 2.4, cacheRead: 0.12 },
+    cost: { input: 0.24, output: 0.96, cacheRead: 0.048 },
   },
   "Qwen/Qwen3.7-Max": {
     id: "Qwen/Qwen3.7-Max",
@@ -55,7 +55,7 @@ export const models = {
     releaseDate: "2026-05-21",
     lastUpdated: "2026-05-21",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1000000, output: 131072 },
+    limit: { context: 262144, output: 131072 },
     cost: { input: 2.5, output: 7.5, cacheRead: 0.25, cacheWrite: 3.125 },
   },
   "Qwen/Qwen3.8-Flash": {
@@ -185,7 +185,7 @@ export const models = {
     lastUpdated: "2026-04-24",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1048576, output: 384000 },
-    cost: { input: 1.392, output: 2.784, cacheRead: 0.116 },
+    cost: { input: 0.957, output: 1.914, cacheRead: 0.07975 },
   },
   "moonshotai/Kimi-K2.6": {
     id: "moonshotai/Kimi-K2.6",
@@ -267,7 +267,7 @@ export const models = {
     lastUpdated: "2026-04-07",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 202752, output: 131072 },
-    cost: { input: 0.98, output: 3.08, cacheRead: 0.182 },
+    cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
   },
   "zai-org/GLM-5.2-FP8": {
     id: "zai-org/GLM-5.2-FP8",
@@ -279,11 +279,11 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1000000, output: 131072 },
-    cost: { input: 0.979, output: 3.08, cacheRead: 0.182 },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
   },
 } as const satisfies Record<string, ModelInfo>;
 

@@ -63,6 +63,23 @@ export const models = {
     limit: { context: 1048576, output: 393216 },
     cost: { input: 0.3, output: 0.6, cacheRead: 0.02 },
   },
+  "deepseek-ai/deepseek-v4.1-flash-1214": {
+    id: "deepseek-ai/deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
+    limit: { context: 1048576, output: 393216 },
+    cost: { input: 0.3, output: 0.6, cacheRead: 0.02 },
+  },
   "google/gemma-4-31b-it": {
     id: "google/gemma-4-31b-it",
     name: "Gemma 4 31B IT",
@@ -129,22 +146,6 @@ export const models = {
     limit: { context: 1048576, output: 1048576 },
     cost: { input: 2, output: 10, cacheRead: 0.2 },
   },
-  "motif-technologies/motif-3": {
-    id: "motif-technologies/motif-3",
-    name: "Motif 3",
-    family: "motif",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-08-07",
-    lastUpdated: "2026-08-07",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 262144, output: 262144 },
-    cost: { input: 0.5, output: 2, cacheRead: 0.2 },
-  },
   "openai/gpt-oss-120b": {
     id: "openai/gpt-oss-120b",
     name: "GPT OSS 120B",
@@ -210,10 +211,26 @@ export const models = {
     limit: { context: 1048550, output: 131072 },
     cost: { input: 0.15, output: 0.5, cacheRead: 0.03 },
   },
+  "zai-org/glm-5.4": {
+    id: "zai-org/glm-5.4",
+    name: "GLM-5.4",
+    family: "glm",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-11-23",
+    lastUpdated: "2026-11-23",
+    modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.84, output: 2.8, cacheRead: 0.154 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type AiandModelId = keyof typeof models;
-export type AiandTextModelId = "amazon-fmr/ergo" | "deepseek-ai/deepseek-v4-pro-0813" | "deepseek-ai/deepseek-v4.1-flash-1017" | "google/gemma-4-31b-it" | "meta/muse-spark-open" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "motif-technologies/motif-3" | "openai/gpt-oss-120b" | "qwen/qwen3.8-27b" | "zai-org/glm-5.3" | "zai-org/glm-5.3-flash";
+export type AiandTextModelId = "amazon-fmr/ergo" | "deepseek-ai/deepseek-v4-pro-0813" | "deepseek-ai/deepseek-v4.1-flash-1017" | "deepseek-ai/deepseek-v4.1-flash-1214" | "google/gemma-4-31b-it" | "meta/muse-spark-open" | "moonshotai/kimi-k3" | "moonshotai/kimi-k3.1-pro" | "openai/gpt-oss-120b" | "qwen/qwen3.8-27b" | "zai-org/glm-5.3" | "zai-org/glm-5.3-flash" | "zai-org/glm-5.4";
 export type AiandImageModelId = never;
 export type AiandAudioModelId = never;
 export type AiandVideoModelId = never;

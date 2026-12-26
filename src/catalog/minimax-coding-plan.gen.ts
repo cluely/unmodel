@@ -8,11 +8,28 @@ export const provider = {
   id: "minimax-coding-plan",
   name: "MiniMax Token Plan (minimax.io)",
   env: ["MINIMAX_API_KEY"],
-  doc: "https://platform.minimax.io/docs/token-plan/intro",
+  doc: "https://platform.minimax.io/docs/m-plan/intro",
   api: "https://api.minimax.io/anthropic/v1",
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "DeepSeek-Flash": {
+    id: "DeepSeek-Flash",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: false,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 393216 },
+    cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+  },
   "MiniMax-M2": {
     id: "MiniMax-M2",
     name: "MiniMax-M2",
@@ -117,7 +134,7 @@ export const models = {
     reasoning: true,
     toolCall: true,
     structuredOutput: false,
-    temperature: true,
+    temperature: false,
     openWeights: true,
     releaseDate: "2026-06-01",
     lastUpdated: "2026-06-25",
@@ -134,7 +151,7 @@ export const models = {
     reasoning: true,
     toolCall: true,
     structuredOutput: false,
-    temperature: true,
+    temperature: false,
     openWeights: true,
     releaseDate: "2026-10-19",
     lastUpdated: "2026-10-19",
@@ -149,7 +166,7 @@ export const models = {
     attachment: true,
     reasoning: true,
     toolCall: true,
-    temperature: true,
+    temperature: false,
     openWeights: false,
     releaseDate: "2026-09-27",
     lastUpdated: "2026-09-27",
@@ -170,14 +187,14 @@ export const models = {
     openWeights: false,
     releaseDate: "2026-12-03",
     lastUpdated: "2026-12-03",
-    modalities: { input: ["text", "image"], output: ["text"] },
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1000000, output: 262144 },
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type MinimaxCodingPlanModelId = keyof typeof models;
-export type MinimaxCodingPlanTextModelId = "MiniMax-M2" | "MiniMax-M2.1" | "MiniMax-M2.5" | "MiniMax-M2.5-highspeed" | "MiniMax-M2.7" | "MiniMax-M2.7-highspeed" | "MiniMax-M3" | "MiniMax-M3.1-Flash" | "MiniMax-M3.1-Flash-Preview" | "MiniMax-M4";
+export type MinimaxCodingPlanTextModelId = "DeepSeek-Flash" | "MiniMax-M2" | "MiniMax-M2.1" | "MiniMax-M2.5" | "MiniMax-M2.5-highspeed" | "MiniMax-M2.7" | "MiniMax-M2.7-highspeed" | "MiniMax-M3" | "MiniMax-M3.1-Flash" | "MiniMax-M3.1-Flash-Preview" | "MiniMax-M4";
 export type MinimaxCodingPlanImageModelId = never;
 export type MinimaxCodingPlanAudioModelId = never;
 export type MinimaxCodingPlanVideoModelId = never;

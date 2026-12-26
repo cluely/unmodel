@@ -13,6 +13,24 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "hf:Amazon-FMR/Ergo": {
+    id: "hf:Amazon-FMR/Ergo",
+    name: "Amazon Ergo",
+    family: "ergo",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2026-05",
+    releaseDate: "2026-12-01",
+    lastUpdated: "2026-12-01",
+    status: "beta",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 524288, output: 65536 },
+    cost: { input: 1, output: 3, cacheRead: 0.03 },
+  },
   "hf:Qwen/Qwen3.8-27B": {
     id: "hf:Qwen/Qwen3.8-27B",
     name: "Qwen3.8 27B",
@@ -26,12 +44,12 @@ export const models = {
     releaseDate: "2026-08-14",
     lastUpdated: "2026-08-14",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 262144, output: 131072 },
-    cost: { input: 0.45, output: 3.6, cacheRead: 0.45 },
+    limit: { context: 262144, output: 65536 },
+    cost: { input: 0.45, output: 2.2, cacheRead: 0.09 },
   },
-  "hf:deepseek-ai/DeepSeek-V4.1-Flash-1017": {
-    id: "hf:deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    name: "DeepSeek V4.1 Flash 1017",
+  "hf:deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+    id: "hf:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
     family: "deepseek-flash",
     attachment: true,
     reasoning: true,
@@ -40,8 +58,8 @@ export const models = {
     temperature: true,
     openWeights: true,
     knowledge: "2025-05",
-    releaseDate: "2026-10-17",
-    lastUpdated: "2026-10-17",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 524288, output: 65536 },
     cost: { input: 0.6, output: 1.2, cacheRead: 0.03 },
@@ -69,6 +87,7 @@ export const models = {
     attachment: false,
     reasoning: true,
     toolCall: true,
+    structuredOutput: true,
     temperature: true,
     openWeights: true,
     knowledge: "2024-06",
@@ -78,6 +97,24 @@ export const models = {
     limit: { context: 131072, output: 65536 },
     cost: { input: 0.1, output: 0.1, cacheRead: 0.02 },
   },
+  "hf:thinkingmachines/Inkling-2-Mini": {
+    id: "hf:thinkingmachines/Inkling-2-Mini",
+    name: "Inkling 2 Mini",
+    family: "inkling-mini",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2026-09",
+    releaseDate: "2026-11-20",
+    lastUpdated: "2026-11-20",
+    status: "beta",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1024000, output: 65536 },
+    cost: { input: 0.08, output: 0.4, cacheRead: 0.02 },
+  },
   "hf:zai-org/GLM-4.7-Flash": {
     id: "hf:zai-org/GLM-4.7-Flash",
     name: "GLM-4.7-Flash",
@@ -85,6 +122,7 @@ export const models = {
     attachment: false,
     reasoning: true,
     toolCall: true,
+    structuredOutput: true,
     temperature: true,
     openWeights: true,
     knowledge: "2025-04",
@@ -106,6 +144,7 @@ export const models = {
     openWeights: true,
     releaseDate: "2026-08-14",
     lastUpdated: "2026-08-14",
+    status: "beta",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 524288, output: 65536 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
@@ -129,7 +168,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type SyntheticModelId = keyof typeof models;
-export type SyntheticTextModelId = "hf:Qwen/Qwen3.8-27B" | "hf:deepseek-ai/DeepSeek-V4.1-Flash-1017" | "hf:moonshotai/Kimi-K3.1-Pro" | "hf:openai/gpt-oss-120b" | "hf:zai-org/GLM-4.7-Flash" | "hf:zai-org/GLM-5.3" | "hf:zai-org/GLM-5.3-Flash";
+export type SyntheticTextModelId = "hf:Amazon-FMR/Ergo" | "hf:Qwen/Qwen3.8-27B" | "hf:deepseek-ai/DeepSeek-V4.1-Flash-1214" | "hf:moonshotai/Kimi-K3.1-Pro" | "hf:openai/gpt-oss-120b" | "hf:thinkingmachines/Inkling-2-Mini" | "hf:zai-org/GLM-4.7-Flash" | "hf:zai-org/GLM-5.3" | "hf:zai-org/GLM-5.3-Flash";
 export type SyntheticImageModelId = never;
 export type SyntheticAudioModelId = never;
 export type SyntheticVideoModelId = never;

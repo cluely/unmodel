@@ -27,7 +27,7 @@ export const availability = {
   },
   "MiniMaxAI/MiniMax-M3": {
     "deepinfra": { id: "MiniMaxAI/MiniMax-M3", narrows: { context: 524288 } },
-    "fireworks-ai": { id: "accounts/fireworks/models/minimax-m3", narrows: { context: 512000, drops: ["image"] } },
+    "fireworks-ai": { id: "accounts/fireworks/models/minimax-m3", narrows: { context: 512000 } },
     "huggingface": "MiniMaxAI/MiniMax-M3",
     "minimax": { id: "MiniMax-M3", narrows: { context: 1000000 } },
     "nebius": { id: "MiniMaxAI/MiniMax-M3", narrows: { drops: ["image"] } },
@@ -163,6 +163,7 @@ export const availability = {
   },
   "deepseek-ai/DeepSeek-V4-Flash-0731": {
     "alibaba": "deepseek-v4-flash-0731",
+    "azure": "deepseek-v4-flash-0731",
     "baseten": "deepseek-ai/DeepSeek-V4-Flash-0731",
     "deepinfra": "deepseek-ai/DeepSeek-V4-Flash-0731",
     "huggingface": "deepseek-ai/DeepSeek-V4-Flash-0731",
@@ -198,7 +199,6 @@ export const availability = {
     "novita-ai": "deepseek/deepseek-v4-pro-0813",
     "openrouter": "deepseek/deepseek-v4-pro-0813",
     "siliconflow": "deepseek-ai/DeepSeek-V4-Pro-0813",
-    "togetherai": "deepseek-ai/DeepSeek-V4-Pro-0813",
     "vercel": "deepseek/deepseek-v4-pro-0813",
   },
   "google/gemma-4-12B-it": {
@@ -222,7 +222,7 @@ export const availability = {
     "huggingface": "google/gemma-4-31B-it",
     "openrouter": "google/gemma-4-31b-it",
     "siliconflow": "google/gemma-4-31B-it",
-    "vercel": "google/gemma-4-31b-it",
+    "vercel": { id: "google/gemma-4-31b-it", narrows: { context: 256000 } },
   },
   "inclusionAI/Ling-flash-2.0": {
     "siliconflow": "inclusionAI/Ling-flash-2.0",
@@ -244,7 +244,6 @@ export const availability = {
     "novita-ai": "moonshotai/kimi-k2.7-code",
     "openrouter": "moonshotai/kimi-k2.7-code",
     "siliconflow": "moonshotai/Kimi-K2.7-Code",
-    "vercel": { id: "moonshotai/kimi-k2.7-code", narrows: { context: 256000 } },
   },
   "moonshotai/Kimi-K3": {
     "alibaba": "kimi-k3",
@@ -277,7 +276,6 @@ export const availability = {
   },
   "tencent/Hy3": {
     "novita-ai": "tencent/hy3",
-    "openrouter": "tencent/hy3",
     "siliconflow": "tencent/Hy3",
     "vercel": "tencent/hy3",
   },

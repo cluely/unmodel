@@ -13,53 +13,6 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
-  "deepseek/deepseek-v4-pro-0813": {
-    id: "deepseek/deepseek-v4-pro-0813",
-    name: "DeepSeek V4 Pro 0813",
-    family: "deepseek-pro",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-08-13",
-    lastUpdated: "2026-08-22",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
-    cost: { input: 1.2, output: 3.8, cacheRead: 0.044 },
-  },
-  "deepseek/deepseek-v4.1-flash-1017": {
-    id: "deepseek/deepseek-v4.1-flash-1017",
-    name: "DeepSeek V4.1 Flash 1017",
-    family: "deepseek-flash",
-    attachment: true,
-    reasoning: false,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2025-05",
-    releaseDate: "2026-10-17",
-    lastUpdated: "2026-10-17",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
-    cost: { input: 0.25, output: 1.1, cacheRead: 0.006 },
-  },
-  "deepseek/deepseek-v4.1-flash-1017-thinking": {
-    id: "deepseek/deepseek-v4.1-flash-1017-thinking",
-    name: "DeepSeek V4.1 Flash 1017",
-    family: "deepseek-flash",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    knowledge: "2025-05",
-    releaseDate: "2026-10-17",
-    lastUpdated: "2026-10-17",
-    modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 1000000, output: 384000 },
-    cost: { input: 0.25, output: 1.1, cacheRead: 0.006 },
-  },
   "google/gemma-4-12b-it": {
     id: "google/gemma-4-12b-it",
     name: "Gemma 4 12B IT",
@@ -69,6 +22,7 @@ export const models = {
     toolCall: true,
     temperature: true,
     openWeights: true,
+    knowledge: "2025-01",
     releaseDate: "2026-06-09",
     lastUpdated: "2026-06-09",
     modalities: { input: ["text"], output: ["text"] },
@@ -122,40 +76,10 @@ export const models = {
     limit: { context: 8192, output: 4096 },
     cost: { input: 0.09027, output: 0.10863, cacheRead: 0.045135 },
   },
-  "z-ai/glm-5.3": {
-    id: "z-ai/glm-5.3",
-    name: "GLM-5.3",
-    family: "glm",
-    attachment: false,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-08-14",
-    lastUpdated: "2026-08-14",
-    modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 1000000, output: 131072 },
-    cost: { input: 1.3, output: 4.25, cacheRead: 0.26 },
-  },
-  "z-ai/glm-5.3-flash": {
-    id: "z-ai/glm-5.3-flash",
-    name: "GLM-5.3-Flash",
-    family: "glm-flash",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-08-26",
-    lastUpdated: "2026-08-26",
-    modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
-    limit: { context: 1000000, output: 131072 },
-    cost: { input: 0.15, output: 0.5, cacheRead: 0.03 },
-  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type KitaniModelId = keyof typeof models;
-export type KitaniTextModelId = "deepseek/deepseek-v4-pro-0813" | "deepseek/deepseek-v4.1-flash-1017" | "deepseek/deepseek-v4.1-flash-1017-thinking" | "google/gemma-4-12b-it" | "meta-llama/llama-3.1-8b-instruct" | "mistralai/ministral-8b-2512" | "mistralai/mistral-nemo-instruct-2407" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash";
+export type KitaniTextModelId = "google/gemma-4-12b-it" | "meta-llama/llama-3.1-8b-instruct" | "mistralai/ministral-8b-2512" | "mistralai/mistral-nemo-instruct-2407";
 export type KitaniImageModelId = never;
 export type KitaniAudioModelId = never;
 export type KitaniVideoModelId = never;

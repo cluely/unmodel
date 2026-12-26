@@ -26,7 +26,7 @@ export const availability = {
     "moonshotai": "kimi-k2.6",
     "novita-ai": "moonshotai/kimi-k2.6",
     "openrouter": { id: "moonshotai/kimi-k2.6", narrows: { drops: ["video"] } },
-    "vercel": { id: "moonshotai/kimi-k2.6", narrows: { context: 262000, drops: ["video"] } },
+    "vercel": { id: "moonshotai/kimi-k2.6", narrows: { drops: ["video"] } },
   },
   "kimi-k2.7-code": {
     "azure": { id: "kimi-k2.7-code", narrows: { drops: ["video"] } },
@@ -35,15 +35,13 @@ export const availability = {
     "novita-ai": "moonshotai/kimi-k2.7-code",
     "openrouter": { id: "moonshotai/kimi-k2.7-code", narrows: { drops: ["video"] } },
     "siliconflow": { id: "moonshotai/Kimi-K2.7-Code", narrows: { drops: ["video"] } },
-    "vercel": { id: "moonshotai/kimi-k2.7-code", narrows: { context: 256000, drops: ["video"] } },
   },
   "kimi-k2.7-code-highspeed": {
     "moonshotai": "kimi-k2.7-code-highspeed",
-    "vercel": { id: "moonshotai/kimi-k2.7-code-highspeed", narrows: { drops: ["video"] } },
   },
   "kimi-k3": {
     "alibaba": { id: "kimi-k3", narrows: { drops: ["video"] } },
-    "baseten": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
+    "baseten": "moonshotai/Kimi-K3",
     "deepinfra": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
     "fireworks-ai": { id: "accounts/fireworks/models/kimi-k3", narrows: { drops: ["video"] } },
     "huggingface": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
@@ -58,7 +56,7 @@ export const availability = {
   "kimi-k3.1-pro": {
     "alibaba": { id: "kimi-k3.1-pro", narrows: { drops: ["video"] } },
     "azure": { id: "kimi-k3.1-pro", narrows: { drops: ["video"] } },
-    "baseten": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
+    "baseten": "moonshotai/Kimi-K3.1-Pro",
     "deepinfra": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
     "huggingface": { id: "moonshotai/Kimi-K3.1-Pro", narrows: { drops: ["video"] } },
     "moonshotai": "kimi-k3.1-pro",

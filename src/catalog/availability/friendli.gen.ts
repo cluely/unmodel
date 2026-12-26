@@ -26,7 +26,7 @@ export const availability = {
     "huggingface": "google/gemma-4-31B-it",
     "openrouter": "google/gemma-4-31b-it",
     "siliconflow": "google/gemma-4-31B-it",
-    "vercel": "google/gemma-4-31b-it",
+    "vercel": { id: "google/gemma-4-31b-it", narrows: { context: 256000 } },
   },
   "zai-org/GLM-5.2": {
     "alibaba": { id: "glm-5.2", narrows: { context: 1000000 } },
@@ -62,7 +62,7 @@ export const availability = {
     "zhipuai": { id: "glm-5.3", narrows: { context: 1000000 } },
   },
   "zai-org/GLM-5.3-Flash": {
-    "baseten": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["video"] } },
+    "baseten": "zai-org/GLM-5.3-Flash",
     "deepinfra": "zai-org/GLM-5.3-Flash",
     "friendli": "zai-org/GLM-5.3-Flash",
     "huggingface": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["video"] } },
@@ -76,11 +76,14 @@ export const availability = {
     "zhipuai": { id: "glm-5.3-flash", narrows: { context: 1000000 } },
   },
   "zai-org/GLM-5.4": {
-    "alibaba": { id: "glm-5.4", narrows: { drops: ["video"] } },
+    "alibaba": "glm-5.4",
     "amazon-bedrock": { id: "us.zai.glm-5.4", narrows: { context: 1000000 } },
     "baseten": "zai-org/GLM-5.4",
+    "deepinfra": { id: "zai-org/GLM-5.4", narrows: { context: 1000000 } },
     "friendli": "zai-org/GLM-5.4",
+    "huggingface": { id: "zai-org/GLM-5.4", narrows: { drops: ["image", "video"] } },
     "nebius": { id: "zai-org/GLM-5.4", narrows: { drops: ["image", "video"] } },
+    "novita-ai": "zai-org/glm-5.4",
     "openrouter": "z-ai/glm-5.4",
     "vercel": { id: "zai/glm-5.4", narrows: { drops: ["video"] } },
     "zhipuai": { id: "glm-5.4", narrows: { context: 1000000 } },

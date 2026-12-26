@@ -13,6 +13,22 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "deepseek-v4.1-flash": {
+    id: "deepseek-v4.1-flash",
+    name: "DeepSeek V4.1 Flash",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-09-10",
+    lastUpdated: "2026-09-10",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 384000 },
+  },
   "step-3.5-flash": {
     id: "step-3.5-flash",
     name: "Step 3.5 Flash",
@@ -38,7 +54,7 @@ export const models = {
     toolCall: true,
     structuredOutput: true,
     temperature: true,
-    openWeights: true,
+    openWeights: false,
     knowledge: "2025-01",
     releaseDate: "2026-04-02",
     lastUpdated: "2026-04-02",
@@ -76,25 +92,10 @@ export const models = {
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 1000000, output: 65536, input: 1000000 },
   },
-  "step-5-preview": {
-    id: "step-5-preview",
-    name: "Step 5 Preview",
-    family: "step",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: true,
-    openWeights: true,
-    releaseDate: "2026-09-16",
-    lastUpdated: "2026-09-20",
-    modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1000000, output: 65536, input: 1000000 },
-  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type StepfunAiStepPlanModelId = keyof typeof models;
-export type StepfunAiStepPlanTextModelId = "step-3.5-flash" | "step-3.5-flash-2603" | "step-3.7-flash" | "step-5" | "step-5-preview";
+export type StepfunAiStepPlanTextModelId = "deepseek-v4.1-flash" | "step-3.5-flash" | "step-3.5-flash-2603" | "step-3.7-flash" | "step-5";
 export type StepfunAiStepPlanImageModelId = never;
 export type StepfunAiStepPlanAudioModelId = never;
 export type StepfunAiStepPlanVideoModelId = never;

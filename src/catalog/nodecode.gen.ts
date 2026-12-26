@@ -25,7 +25,7 @@ export const models = {
     openWeights: true,
     knowledge: "2025-05",
     releaseDate: "2026-10-19",
-    lastUpdated: "2026-10-19",
+    lastUpdated: "2026-12-14",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 131072 },
     cost: { input: 0.33, output: 1.32, cacheRead: 0.009 },

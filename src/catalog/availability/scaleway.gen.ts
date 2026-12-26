@@ -21,6 +21,7 @@ import type { AvailabilityMap } from "../../core/translate/availability-types";
 export const availability = {
   "deepseek-v4-flash-0731": {
     "alibaba": "deepseek-v4-flash-0731",
+    "azure": "deepseek-v4-flash-0731",
     "baseten": "deepseek-ai/DeepSeek-V4-Flash-0731",
     "deepinfra": "deepseek-ai/DeepSeek-V4-Flash-0731",
     "huggingface": "deepseek-ai/DeepSeek-V4-Flash-0731",
@@ -30,19 +31,17 @@ export const availability = {
     "siliconflow": "deepseek-ai/DeepSeek-V4-Flash-0731",
     "vercel": "deepseek/deepseek-v4-flash-0731",
   },
-  "deepseek-v4.1-flash-1017": {
-    "baseten": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "cloudflare-workers-ai": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
-    "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "google-vertex": { id: "deepseek-ai/deepseek-v4.1-flash-1017-maas", endpoint: "google-vertex.chatMaas" },
-    "huggingface": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "mistral": "deepseek-v4-1-flash-1017",
-    "nebius": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "novita-ai": "deepseek/deepseek-v4.1-flash-1017",
-    "openrouter": "deepseek/deepseek-v4.1-flash-1017",
-    "scaleway": "deepseek-v4.1-flash-1017",
-    "togetherai": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "vercel": "deepseek/deepseek-v4.1-flash-1017",
+  "deepseek-v4.1-flash-1214": {
+    "alibaba": "deepseek-v4.1-flash-1214",
+    "baseten": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "cloudflare-workers-ai": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "huggingface": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "novita-ai": "deepseek/deepseek-v4.1-flash-1214",
+    "openrouter": "deepseek/deepseek-v4.1-flash-1214",
+    "scaleway": "deepseek-v4.1-flash-1214",
+    "togetherai": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "vercel": "deepseek/deepseek-v4.1-flash-1214",
   },
   "gemma-4-26b-a4b-it": {
     "cloudflare-workers-ai": "@cf/google/gemma-4-26b-a4b-it",
@@ -100,7 +99,6 @@ export const availability = {
     "nebius": "openai/gpt-oss-120b",
     "openrouter": "openai/gpt-oss-120b",
     "scaleway": "gpt-oss-120b",
-    "togetherai": "openai/gpt-oss-120b",
     "vercel": "openai/gpt-oss-120b",
   },
   "llama-3.3-70b-instruct": {
@@ -151,7 +149,6 @@ export const availability = {
     "vercel": { id: "alibaba/qwen3.8-27b", narrows: { drops: ["video"] } },
   },
   "whisper-large-v3": {
-    "nvidia": "openai/whisper-large-v3",
     "scaleway": "whisper-large-v3",
   },
 } as const satisfies AvailabilityMap;

@@ -108,6 +108,7 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: false,
+    knowledge: "2026-03",
     releaseDate: "2026-09-02",
     lastUpdated: "2026-09-02",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
@@ -248,7 +249,7 @@ export const models = {
     lastUpdated: "2026-11-17",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 2, output: 10 },
+    cost: { input: 2, output: 10, cacheRead: 0.4, cacheWrite: 2 },
   },
   "gpt-6.2-sol": {
     id: "gpt-6.2-sol",
@@ -265,7 +266,24 @@ export const models = {
     lastUpdated: "2026-11-17",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1050000, output: 128000, input: 922000 },
-    cost: { input: 0.5, output: 2.5 },
+    cost: { input: 0.5, output: 2.5, cacheRead: 0.1, cacheWrite: 0.5 },
+  },
+  "gpt-6.3-astra": {
+    id: "gpt-6.3-astra",
+    name: "GPT-6.3 Astra",
+    family: "gpt-astra",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: false,
+    knowledge: "2026-05-18",
+    releaseDate: "2026-12-11",
+    lastUpdated: "2026-12-11",
+    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
+    limit: { context: 1050000, output: 128000, input: 922000 },
+    cost: { input: 2, output: 10, cacheRead: 0.4, cacheWrite: 2.5 },
   },
   "grok-4.7": {
     id: "grok-4.7",
@@ -319,7 +337,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type AigrowModelId = keyof typeof models;
-export type AigrowTextModelId = "claude-fable-5.1" | "claude-fable-5.2" | "claude-haiku-5.5" | "claude-opus-5.5" | "claude-sonnet-5.5" | "gemini-3.8-flash" | "gemini-4-argon" | "gemini-4-hydrogen" | "gemini-4-neon" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-sol" | "grok-4.7" | "kimi-k3.1-pro" | "qwen3.8-max";
+export type AigrowTextModelId = "claude-fable-5.1" | "claude-fable-5.2" | "claude-haiku-5.5" | "claude-opus-5.5" | "claude-sonnet-5.5" | "gemini-3.8-flash" | "gemini-4-argon" | "gemini-4-hydrogen" | "gemini-4-neon" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-sol" | "gpt-6.3-astra" | "grok-4.7" | "kimi-k3.1-pro" | "qwen3.8-max";
 export type AigrowImageModelId = never;
 export type AigrowAudioModelId = never;
 export type AigrowVideoModelId = never;

@@ -22,6 +22,7 @@ export const availability = {
   "solar-mini-4-5": {
     "openrouter": "upstage/solar-mini-4-5",
     "upstage": "solar-mini-4-5",
+    "vercel": "upstage/solar-mini-4.5",
   },
   "solar-mini4": {
     "upstage": "solar-mini4",

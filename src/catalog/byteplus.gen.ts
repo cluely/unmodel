@@ -47,6 +47,23 @@ export const models = {
     limit: { context: 1000000, output: 384000 },
     cost: { input: 0.15, output: 0.6, cacheRead: 0.003 },
   },
+  "deepseek-v4-1-flash-261214": {
+    id: "deepseek-v4-1-flash-261214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
+    cost: { input: 0.15, output: 0.6, cacheRead: 0.003 },
+  },
   "deepseek-v4-1-flash-economy-261017": {
     id: "deepseek-v4-1-flash-economy-261017",
     name: "DeepSeek V4.1 Flash 1017",
@@ -62,6 +79,23 @@ export const models = {
     lastUpdated: "2026-10-17",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 384000 },
+    cost: { input: 0.12, output: 0.48, cacheRead: 0.002 },
+  },
+  "deepseek-v4-1-flash-economy-261214": {
+    id: "deepseek-v4-1-flash-economy-261214",
+    name: "DeepSeek V4.1 Flash 1214 Economy",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
+    limit: { context: 1048576, output: 393216, input: 1048576 },
     cost: { input: 0.12, output: 0.48, cacheRead: 0.002 },
   },
   "deepseek-v4-flash-260425": {
@@ -155,8 +189,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
@@ -175,6 +209,22 @@ export const models = {
     modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 0.15, output: 0.5, cacheRead: 0.03 },
+  },
+  "glm-5-4-261123": {
+    id: "glm-5-4-261123",
+    name: "GLM-5.4",
+    family: "glm",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-11-23",
+    lastUpdated: "2026-11-23",
+    modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
+    limit: { context: 1048576, output: 131072, input: 1048576 },
+    cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
   },
   "seed-2-0-code-preview-260328": {
     id: "seed-2-0-code-preview-260328",
@@ -241,7 +291,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type ByteplusModelId = keyof typeof models;
-export type ByteplusTextModelId = "deepseek-v4-1-flash-260910" | "deepseek-v4-1-flash-261017" | "deepseek-v4-1-flash-economy-261017" | "deepseek-v4-flash-260425" | "deepseek-v4-flash-ga-260731" | "deepseek-v4-pro-260425" | "deepseek-v4-pro-ga-260813" | "dola-seed-2-1-turbo-260628" | "glm-5-2-260617" | "glm-5-3-flash-260828" | "seed-2-0-code-preview-260328" | "seed-2-0-lite-260428" | "seed-2-0-mini-260428" | "seed-2-0-pro-260328";
+export type ByteplusTextModelId = "deepseek-v4-1-flash-260910" | "deepseek-v4-1-flash-261017" | "deepseek-v4-1-flash-261214" | "deepseek-v4-1-flash-economy-261017" | "deepseek-v4-1-flash-economy-261214" | "deepseek-v4-flash-260425" | "deepseek-v4-flash-ga-260731" | "deepseek-v4-pro-260425" | "deepseek-v4-pro-ga-260813" | "dola-seed-2-1-turbo-260628" | "glm-5-2-260617" | "glm-5-3-flash-260828" | "glm-5-4-261123" | "seed-2-0-code-preview-260328" | "seed-2-0-lite-260428" | "seed-2-0-mini-260428" | "seed-2-0-pro-260328";
 export type ByteplusImageModelId = never;
 export type ByteplusAudioModelId = never;
 export type ByteplusVideoModelId = never;

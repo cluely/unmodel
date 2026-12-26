@@ -13,6 +13,22 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "anthropic/claude-haiku-4.5": {
+    id: "anthropic/claude-haiku-4.5",
+    name: "Claude Haiku 4.5",
+    family: "claude-haiku",
+    attachment: true,
+    reasoning: false,
+    toolCall: true,
+    temperature: true,
+    openWeights: false,
+    knowledge: "2025-02-28",
+    releaseDate: "2025-10-15",
+    lastUpdated: "2025-10-15",
+    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
+    limit: { context: 200000, output: 8192 },
+    cost: { input: 1.15, output: 5.75 },
+  },
   "openai/gpt-4o-mini": {
     id: "openai/gpt-4o-mini",
     name: "GPT-4o mini",
@@ -27,12 +43,12 @@ export const models = {
     lastUpdated: "2024-07-18",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 128000, output: 16384 },
-    cost: { input: 0.162, output: 0.648 },
+    cost: { input: 0.1725, output: 0.69 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type TherouterModelId = keyof typeof models;
-export type TherouterTextModelId = "openai/gpt-4o-mini";
+export type TherouterTextModelId = "anthropic/claude-haiku-4.5" | "openai/gpt-4o-mini";
 export type TherouterImageModelId = never;
 export type TherouterAudioModelId = never;
 export type TherouterVideoModelId = never;

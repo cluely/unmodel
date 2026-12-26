@@ -27,7 +27,23 @@ export const models = {
     lastUpdated: "2026-10-17",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 393216 },
-    cost: { input: 0.15, output: 0.6, cacheRead: 0.006 },
+    cost: { input: 0.3, output: 1.2, cacheRead: 0.012 },
+  },
+  "deepseek-4-1-flash-1214": {
+    id: "deepseek-4-1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.3, output: 1.2, cacheRead: 0.012 },
   },
   "glm-5-4": {
     id: "glm-5-4",
@@ -37,7 +53,7 @@ export const models = {
     reasoning: true,
     toolCall: true,
     temperature: true,
-    openWeights: false,
+    openWeights: true,
     releaseDate: "2026-11-23",
     lastUpdated: "2026-11-23",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -56,13 +72,13 @@ export const models = {
     releaseDate: "2026-10-23",
     lastUpdated: "2026-10-23",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 1048576, output: 1048576 },
+    limit: { context: 1048576, output: 131072 },
     cost: { input: 2, output: 10, cacheRead: 0.2 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type VerdaModelId = keyof typeof models;
-export type VerdaTextModelId = "deepseek-4-1-flash-1017" | "glm-5-4" | "kimi-k3-1-pro";
+export type VerdaTextModelId = "deepseek-4-1-flash-1017" | "deepseek-4-1-flash-1214" | "glm-5-4" | "kimi-k3-1-pro";
 export type VerdaImageModelId = never;
 export type VerdaAudioModelId = never;
 export type VerdaVideoModelId = never;

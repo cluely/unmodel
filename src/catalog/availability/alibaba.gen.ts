@@ -54,6 +54,7 @@ export const availability = {
   },
   "deepseek-v4-flash-0731": {
     "alibaba": "deepseek-v4-flash-0731",
+    "azure": "deepseek-v4-flash-0731",
     "baseten": "deepseek-ai/DeepSeek-V4-Flash-0731",
     "deepinfra": "deepseek-ai/DeepSeek-V4-Flash-0731",
     "huggingface": "deepseek-ai/DeepSeek-V4-Flash-0731",
@@ -62,6 +63,18 @@ export const availability = {
     "scaleway": { id: "deepseek-v4-flash-0731", narrows: { context: 256000 } },
     "siliconflow": "deepseek-ai/DeepSeek-V4-Flash-0731",
     "vercel": "deepseek/deepseek-v4-flash-0731",
+  },
+  "deepseek-v4.1-flash-1214": {
+    "alibaba": "deepseek-v4.1-flash-1214",
+    "baseten": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "cloudflare-workers-ai": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "huggingface": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "novita-ai": "deepseek/deepseek-v4.1-flash-1214",
+    "openrouter": "deepseek/deepseek-v4.1-flash-1214",
+    "scaleway": { id: "deepseek-v4.1-flash-1214", narrows: { context: 256000 } },
+    "togetherai": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "vercel": "deepseek/deepseek-v4.1-flash-1214",
   },
   "glm-5.2": {
     "alibaba": "glm-5.2",
@@ -79,6 +92,9 @@ export const availability = {
     "vercel": "zai/glm-5.2",
     "zhipuai": "glm-5.2",
   },
+  "glm-5.2-fast-preview": {
+    "alibaba": "glm-5.2-fast-preview",
+  },
   "glm-5.3-prime": {
     "alibaba": "glm-5.3-prime",
     "openrouter": "z-ai/glm-5.3-prime",
@@ -87,10 +103,13 @@ export const availability = {
     "alibaba": "glm-5.4",
     "amazon-bedrock": { id: "us.zai.glm-5.4", narrows: { context: 1000000 } },
     "baseten": "zai-org/GLM-5.4",
+    "deepinfra": { id: "zai-org/GLM-5.4", narrows: { context: 1000000 } },
     "friendli": "zai-org/GLM-5.4",
-    "nebius": { id: "zai-org/GLM-5.4", narrows: { drops: ["image"] } },
+    "huggingface": { id: "zai-org/GLM-5.4", narrows: { drops: ["image", "video"] } },
+    "nebius": { id: "zai-org/GLM-5.4", narrows: { drops: ["image", "video"] } },
+    "novita-ai": "zai-org/glm-5.4",
     "openrouter": "z-ai/glm-5.4",
-    "vercel": "zai/glm-5.4",
+    "vercel": { id: "zai/glm-5.4", narrows: { drops: ["video"] } },
     "zhipuai": { id: "glm-5.4", narrows: { context: 1000000 } },
   },
   "kimi-k3": {
@@ -127,16 +146,16 @@ export const availability = {
   "kimi/kimi-k3": {
     "alibaba": "kimi/kimi-k3",
     "baseten": "moonshotai/Kimi-K3",
-    "deepinfra": "moonshotai/Kimi-K3",
-    "fireworks-ai": "accounts/fireworks/models/kimi-k3",
-    "huggingface": "moonshotai/Kimi-K3",
+    "deepinfra": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
+    "fireworks-ai": { id: "accounts/fireworks/models/kimi-k3", narrows: { drops: ["video"] } },
+    "huggingface": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
     "moonshotai": "kimi-k3",
-    "nebius": { id: "moonshotai/Kimi-K3", narrows: { context: 1024000 } },
+    "nebius": { id: "moonshotai/Kimi-K3", narrows: { context: 1024000, drops: ["video"] } },
     "novita-ai": "moonshotai/kimi-k3",
     "openrouter": "moonshotai/kimi-k3",
-    "siliconflow": "moonshotai/Kimi-K3",
-    "togetherai": "moonshotai/Kimi-K3",
-    "vercel": { id: "moonshotai/kimi-k3", narrows: { context: 1000000 } },
+    "siliconflow": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
+    "togetherai": { id: "moonshotai/Kimi-K3", narrows: { drops: ["video"] } },
+    "vercel": { id: "moonshotai/kimi-k3", narrows: { context: 1000000, drops: ["video"] } },
   },
   "mindlab/macaron-v1-tall": {
     "alibaba": "mindlab/macaron-v1-tall",
@@ -148,8 +167,14 @@ export const availability = {
   "mindlab/macaron-v1.1-venti": {
     "alibaba": "mindlab/macaron-v1.1-venti",
   },
+  "mindlab/macaron-v1.1-venti-max": {
+    "alibaba": "mindlab/macaron-v1.1-venti-max",
+  },
   "mindlab/macaron-v1.1-venti-pro": {
     "alibaba": "mindlab/macaron-v1.1-venti-pro",
+  },
+  "mindlab/macaron-v1.1-venti-ultra": {
+    "alibaba": "mindlab/macaron-v1.1-venti-ultra",
   },
   "qwen-flash": {
     "alibaba": "qwen-flash",
@@ -270,7 +295,6 @@ export const availability = {
   "qwen3.6-plus": {
     "alibaba": "qwen3.6-plus",
     "openrouter": "qwen/qwen3.6-plus",
-    "togetherai": { id: "Qwen/Qwen3.6-Plus", narrows: { drops: ["image", "video"] } },
     "vercel": { id: "alibaba/qwen3.6-plus", narrows: { drops: ["video"] } },
   },
   "qwen3.7-flash": {
@@ -283,13 +307,11 @@ export const availability = {
     "deepinfra": { id: "Qwen/Qwen3.7-Max", narrows: { context: 256000 } },
     "novita-ai": "qwen/qwen3.7-max",
     "openrouter": "qwen/qwen3.7-max",
-    "togetherai": "Qwen/Qwen3.7-Max",
     "vercel": { id: "alibaba/qwen3.7-max", narrows: { context: 991000 } },
   },
   "qwen3.7-plus": {
     "alibaba": "qwen3.7-plus",
     "openrouter": { id: "qwen/qwen3.7-plus", narrows: { drops: ["video"] } },
-    "togetherai": { id: "Qwen/Qwen3.7-Plus", narrows: { drops: ["image", "video"] } },
     "vercel": { id: "alibaba/qwen3.7-plus", narrows: { drops: ["video"] } },
   },
   "qwen3.8-flash": {
@@ -297,7 +319,6 @@ export const availability = {
     "deepinfra": "Qwen/Qwen3.8-Flash",
     "novita-ai": "qwen/qwen3.8-flash",
     "openrouter": "qwen/qwen3.8-flash",
-    "togetherai": "Qwen/Qwen3.8-Flash",
     "vercel": { id: "alibaba/qwen3.8-flash", narrows: { context: 991000, drops: ["video"] } },
   },
   "qwen3.8-max": {
@@ -313,18 +334,19 @@ export const availability = {
   },
   "qwen4-35b-a3b": {
     "alibaba": "qwen4-35b-a3b",
+    "deepinfra": "Qwen/Qwen4-35B-A3B",
     "huggingface": { id: "Qwen/Qwen4-35B-A3B", narrows: { drops: ["video"] } },
     "novita-ai": "qwen/qwen4-35b-a3b",
+    "nvidia": { id: "qwen/qwen4-35b-a3b", narrows: { drops: ["video"] } },
     "openrouter": "qwen/qwen4-35b-a3b",
     "vercel": { id: "alibaba/qwen4-35b-a3b", narrows: { drops: ["video"] } },
   },
   "qwen4-max": {
     "alibaba": "qwen4-max",
     "deepinfra": { id: "Qwen/Qwen4-Max", narrows: { drops: ["pdf"] } },
-    "fireworks-ai": { id: "accounts/fireworks/models/qwen4-max", narrows: { context: 262144, drops: ["video", "pdf"] } },
+    "fireworks-ai": { id: "accounts/fireworks/models/qwen4-max", narrows: { drops: ["video", "pdf"] } },
     "novita-ai": { id: "qwen/qwen4-max", narrows: { drops: ["pdf"] } },
     "openrouter": { id: "qwen/qwen4-max", narrows: { drops: ["pdf"] } },
-    "togetherai": "Qwen/Qwen4-Max",
     "vercel": { id: "alibaba/qwen4-max", narrows: { drops: ["video", "pdf"] } },
   },
 } as const satisfies AvailabilityMap;

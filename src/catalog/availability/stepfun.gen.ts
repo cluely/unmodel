@@ -19,6 +19,18 @@ import type { AvailabilityMap } from "../../core/translate/availability-types";
  * warn without loading the target provider's catalog.
  */
 export const availability = {
+  "deepseek-v4.1-flash": {
+    "azure": { id: "deepseek-v4.1-flash", narrows: { drops: ["image", "video"] } },
+    "baseten": { id: "deepseek-ai/DeepSeek-V4.1-Flash", narrows: { drops: ["video"] } },
+    "deepinfra": { id: "deepseek-ai/DeepSeek-V4.1-Flash", narrows: { drops: ["video"] } },
+    "google-vertex": { id: "deepseek-ai/deepseek-v4.1-flash-maas", endpoint: "google-vertex.chatMaas", narrows: { drops: ["video"] } },
+    "huggingface": { id: "deepseek-ai/DeepSeek-V4.1-Flash", narrows: { drops: ["video"] } },
+    "novita-ai": { id: "deepseek/deepseek-v4.1-flash", narrows: { drops: ["video"] } },
+    "openrouter": { id: "deepseek/deepseek-v4.1-flash", narrows: { drops: ["video"] } },
+    "stepfun": "deepseek-v4.1-flash",
+    "togetherai": { id: "deepseek-ai/DeepSeek-V4.1-Flash", narrows: { drops: ["video"] } },
+    "vercel": { id: "deepseek/deepseek-v4.1-flash", narrows: { drops: ["video"] } },
+  },
   "step-1o-turbo-vision": {
     "stepfun": "step-1o-turbo-vision",
   },
@@ -52,6 +64,9 @@ export const availability = {
   },
   "stepaudio-2.5-chat": {
     "stepfun": "stepaudio-2.5-chat",
+  },
+  "stepaudio-3-chat": {
+    "stepfun": "stepaudio-3-chat",
   },
 } as const satisfies AvailabilityMap;
 

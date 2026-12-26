@@ -22,12 +22,6 @@ export const availability = {
   "allam-2-7b": {
     "groq": "allam-2-7b",
   },
-  "llama-3.1-8b-instant": {
-    "groq": "llama-3.1-8b-instant",
-  },
-  "llama-3.3-70b-versatile": {
-    "groq": "llama-3.3-70b-versatile",
-  },
   "meta-llama/llama-prompt-guard-2-22m": {
     "groq": "meta-llama/llama-prompt-guard-2-22m",
   },
@@ -46,7 +40,6 @@ export const availability = {
     "nebius": "openai/gpt-oss-120b",
     "openrouter": "openai/gpt-oss-120b",
     "scaleway": { id: "gpt-oss-120b", narrows: { context: 128000 } },
-    "togetherai": "openai/gpt-oss-120b",
     "vercel": "openai/gpt-oss-120b",
   },
   "openai/gpt-oss-20b": {

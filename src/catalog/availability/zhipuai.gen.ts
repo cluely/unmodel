@@ -20,7 +20,6 @@ import type { AvailabilityMap } from "../../core/translate/availability-types";
  */
 export const availability = {
   "glm-4.5": {
-    "openrouter": "z-ai/glm-4.5",
     "vercel": { id: "zai/glm-4.5", narrows: { context: 128000 } },
     "zhipuai": "glm-4.5",
   },
@@ -34,7 +33,6 @@ export const availability = {
     "zhipuai": "glm-4.5-flash",
   },
   "glm-4.5v": {
-    "openrouter": { id: "z-ai/glm-4.5v", narrows: { drops: ["video"] } },
     "vercel": { id: "zai/glm-4.5v", narrows: { drops: ["video"] } },
     "zhipuai": "glm-4.5v",
   },
@@ -122,7 +120,7 @@ export const availability = {
     "zhipuai": "glm-5.3",
   },
   "glm-5.3-flash": {
-    "baseten": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["video", "pdf"] } },
+    "baseten": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["pdf"] } },
     "deepinfra": "zai-org/GLM-5.3-Flash",
     "friendli": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["pdf"] } },
     "huggingface": { id: "zai-org/GLM-5.3-Flash", narrows: { drops: ["video", "pdf"] } },
@@ -147,11 +145,14 @@ export const availability = {
     "zhipuai": "glm-5.3-flashx-legal",
   },
   "glm-5.4": {
-    "alibaba": { id: "glm-5.4", narrows: { drops: ["video", "pdf"] } },
+    "alibaba": { id: "glm-5.4", narrows: { drops: ["pdf"] } },
     "amazon-bedrock": { id: "us.zai.glm-5.4", narrows: { drops: ["pdf"] } },
     "baseten": { id: "zai-org/GLM-5.4", narrows: { drops: ["pdf"] } },
+    "deepinfra": { id: "zai-org/GLM-5.4", narrows: { drops: ["pdf"] } },
     "friendli": { id: "zai-org/GLM-5.4", narrows: { drops: ["pdf"] } },
+    "huggingface": { id: "zai-org/GLM-5.4", narrows: { drops: ["image", "video", "pdf"] } },
     "nebius": { id: "zai-org/GLM-5.4", narrows: { drops: ["image", "video", "pdf"] } },
+    "novita-ai": { id: "zai-org/glm-5.4", narrows: { drops: ["pdf"] } },
     "openrouter": { id: "z-ai/glm-5.4", narrows: { drops: ["pdf"] } },
     "vercel": { id: "zai/glm-5.4", narrows: { drops: ["video", "pdf"] } },
     "zhipuai": "glm-5.4",

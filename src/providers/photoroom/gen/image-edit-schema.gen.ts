@@ -40,6 +40,7 @@ export const PHOTOROOM_EDIT_FIELD_SCHEMAS = {
   "beautify.onSubjectMismatch": z.enum(["ignore", "error"], { error: "must be one of \"ignore\", \"error\"" }),
   "beautify.seed": numeric(number),
   colorSpace: z.enum(["original", "sRGB"], { error: "must be one of \"original\", \"sRGB\"" }),
+  "contentCredentials.mode": z.enum(["auto", "always"], { error: "must be one of \"auto\", \"always\"" }),
   "describeAnyChange.mode": z.enum(["ai.auto"], { error: "must be one of \"ai.auto\"" }),
   "describeAnyChange.prompt": string.min(1, { error: "must not be empty" }),
   "describeAnyChange.seed": numeric(number),

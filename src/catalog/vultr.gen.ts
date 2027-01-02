@@ -154,10 +154,26 @@ export const models = {
     limit: { context: 262144, output: 131072 },
     cost: { input: 0.1, output: 0.2 },
   },
+  "qwen4-35b-a3b": {
+    id: "qwen4-35b-a3b",
+    name: "Qwen4 35B-A3B",
+    family: "qwen",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-12-04",
+    lastUpdated: "2026-12-04",
+    modalities: { input: ["text", "image", "video", "pdf"], output: ["text"] },
+    limit: { context: 1048576, output: 262144 },
+    cost: { input: 0.06, output: 0.36, cacheRead: 0.03 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type VultrModelId = keyof typeof models;
-export type VultrTextModelId = "deepseek-v4.1-flash" | "glm-5.3" | "glm-5.3-flash" | "mimo-v2.6-flash-rl" | "mimo-v2.6-pro-rl" | "nemotron-3-nano-omni-30b-a3b-reasoning" | "nemotron-3.5-content-safety" | "qwen3.8-27b" | "qwen3.8-flash-next";
+export type VultrTextModelId = "deepseek-v4.1-flash" | "glm-5.3" | "glm-5.3-flash" | "mimo-v2.6-flash-rl" | "mimo-v2.6-pro-rl" | "nemotron-3-nano-omni-30b-a3b-reasoning" | "nemotron-3.5-content-safety" | "qwen3.8-27b" | "qwen3.8-flash-next" | "qwen4-35b-a3b";
 export type VultrImageModelId = never;
 export type VultrAudioModelId = never;
 export type VultrVideoModelId = never;

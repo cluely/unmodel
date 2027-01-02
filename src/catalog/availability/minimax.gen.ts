@@ -19,6 +19,10 @@ import type { AvailabilityMap } from "../../core/translate/availability-types";
  * warn without loading the target provider's catalog.
  */
 export const availability = {
+  "DeepSeek-Flash": {
+    "deepseek": "deepseek-flash",
+    "minimax": "DeepSeek-Flash",
+  },
   "MiniMax-M2": {
     "amazon-bedrock": { id: "minimax.minimax-m2", narrows: { context: 204608 } },
     "minimax": "MiniMax-M2",
@@ -44,7 +48,6 @@ export const availability = {
     "minimax": "MiniMax-M2.7",
     "novita-ai": "minimax/minimax-m2.7",
     "openrouter": { id: "minimax/minimax-m2.7", narrows: { context: 196608 } },
-    "vercel": "minimax/minimax-m2.7",
   },
   "MiniMax-M2.7-highspeed": {
     "minimax": "MiniMax-M2.7-highspeed",
@@ -52,7 +55,7 @@ export const availability = {
   },
   "MiniMax-M3": {
     "deepinfra": { id: "MiniMaxAI/MiniMax-M3", narrows: { context: 524288 } },
-    "fireworks-ai": { id: "accounts/fireworks/models/minimax-m3", narrows: { context: 512000, drops: ["image", "video"] } },
+    "fireworks-ai": { id: "accounts/fireworks/models/minimax-m3", narrows: { context: 512000 } },
     "huggingface": { id: "MiniMaxAI/MiniMax-M3", narrows: { drops: ["video"] } },
     "minimax": "MiniMax-M3",
     "nebius": { id: "MiniMaxAI/MiniMax-M3", narrows: { drops: ["image", "video"] } },
@@ -72,9 +75,13 @@ export const availability = {
     "vercel": { id: "minimax/minimax-m3.1-flash", narrows: { drops: ["video"] } },
   },
   "MiniMax-M4": {
+    "fireworks-ai": { id: "accounts/fireworks/models/minimax-m4", narrows: { drops: ["video"] } },
     "minimax": "MiniMax-M4",
     "openrouter": "minimax/minimax-m4",
-    "vercel": "minimax/minimax-m4",
+    "vercel": { id: "minimax/minimax-m4", narrows: { drops: ["video"] } },
+  },
+  "MiniMax-M4-Highspeed": {
+    "minimax": "MiniMax-M4-Highspeed",
   },
 } as const satisfies AvailabilityMap;
 

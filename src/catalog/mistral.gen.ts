@@ -75,9 +75,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    knowledge: "2025-06",
-    releaseDate: "2025-03-17",
-    lastUpdated: "2025-03-20",
+    releaseDate: "2026-04-28",
+    lastUpdated: "2026-04-28",
     status: "deprecated",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
@@ -178,6 +177,40 @@ export const models = {
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 262144, output: 262144 },
     cost: { input: 0.15, output: 0.15, cacheRead: 0.015 },
+  },
+  "mistral-5-flash": {
+    id: "mistral-5-flash",
+    name: "Mistral 5 Flash",
+    family: "mistral-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-12-17",
+    lastUpdated: "2026-12-17",
+    status: "beta",
+    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
+    limit: { context: 1048576, output: 256000 },
+    cost: { input: 0.21, output: 0.6, cacheRead: 0.025 },
+  },
+  "mistral-5-nano": {
+    id: "mistral-5-nano",
+    name: "Mistral 5 Nano",
+    family: "mistral-nano",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-12-17",
+    lastUpdated: "2026-12-17",
+    status: "beta",
+    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
+    limit: { context: 1048576, output: 256000 },
+    cost: { input: 0.105, output: 0.3, cacheRead: 0.0125 },
   },
   "mistral-embed": {
     id: "mistral-embed",
@@ -356,7 +389,7 @@ export const models = {
     lastUpdated: "2025-07-15",
     modalities: { input: ["text", "audio", "pdf"], output: ["text"] },
     limit: { context: 32768, output: 32000 },
-    cost: { input: 0.1, output: 0.3 },
+    cost: { input: 0.1, output: 0.3, cacheRead: 0.01 },
   },
   "voxtral-small-latest": {
     id: "voxtral-small-latest",
@@ -372,7 +405,7 @@ export const models = {
     lastUpdated: "2025-07-15",
     modalities: { input: ["text", "audio", "pdf"], output: ["text"] },
     limit: { context: 32768, output: 32000 },
-    cost: { input: 0.1, output: 0.3 },
+    cost: { input: 0.1, output: 0.3, cacheRead: 0.01 },
   },
   "zai-glm-5-3": {
     id: "zai-glm-5-3",
@@ -415,17 +448,17 @@ export const models = {
     toolCall: true,
     structuredOutput: true,
     temperature: true,
-    openWeights: false,
+    openWeights: true,
     releaseDate: "2026-11-23",
     lastUpdated: "2026-11-23",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1048576, output: 128000 },
-    cost: { input: 1.4, output: 4.4, cacheRead: 0.14 },
+    cost: { input: 1.4, output: 4.4, cacheRead: 0.18 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type MistralModelId = keyof typeof models;
-export type MistralTextModelId = "codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | "ministral-3b-latest" | "ministral-8b-2512" | "ministral-8b-latest" | "mistral-embed" | "mistral-large-2512" | "mistral-large-4" | "mistral-large-latest" | "mistral-medium-2604" | "mistral-medium-latest" | "mistral-small-2603" | "mistral-small-latest" | "voxtral-mini-latest" | "voxtral-small-2507" | "voxtral-small-latest" | "zai-glm-5-3" | "zai-glm-5-3-flash" | "zai-glm-5-4";
+export type MistralTextModelId = "codestral-2508" | "codestral-latest" | "deepseek-v4-1-flash-1017" | "magistral-medium-latest" | "ministral-14b-2512" | "ministral-14b-latest" | "ministral-3b-2512" | "ministral-3b-latest" | "ministral-8b-2512" | "ministral-8b-latest" | "mistral-5-flash" | "mistral-5-nano" | "mistral-embed" | "mistral-large-2512" | "mistral-large-4" | "mistral-large-latest" | "mistral-medium-2604" | "mistral-medium-latest" | "mistral-small-2603" | "mistral-small-latest" | "voxtral-mini-latest" | "voxtral-small-2507" | "voxtral-small-latest" | "zai-glm-5-3" | "zai-glm-5-3-flash" | "zai-glm-5-4";
 export type MistralImageModelId = never;
 export type MistralAudioModelId = "voxtral-mini-tts-latest";
 export type MistralVideoModelId = never;

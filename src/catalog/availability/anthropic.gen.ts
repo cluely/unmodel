@@ -97,6 +97,12 @@ export const availability = {
     "openrouter": "anthropic/claude-opus-5.5",
     "vercel": "anthropic/claude-opus-5.5",
   },
+  "claude-opus-5-6": {
+    "amazon-bedrock": "us.anthropic.claude-opus-5-6",
+    "anthropic": "claude-opus-5-6",
+    "openrouter": "anthropic/claude-opus-5.6",
+    "vercel": "anthropic/claude-opus-5.6",
+  },
   "claude-sonnet-4-6": {
     "amazon-bedrock": "anthropic.claude-sonnet-4-6",
     "anthropic": "claude-sonnet-4-6",
@@ -114,6 +120,12 @@ export const availability = {
     "anthropic": "claude-sonnet-5-5",
     "openrouter": "anthropic/claude-sonnet-5.5",
     "vercel": "anthropic/claude-sonnet-5.5",
+  },
+  "claude-sonnet-5-6": {
+    "amazon-bedrock": "us.anthropic.claude-sonnet-5-6",
+    "anthropic": "claude-sonnet-5-6",
+    "openrouter": "anthropic/claude-sonnet-5.6",
+    "vercel": "anthropic/claude-sonnet-5.6",
   },
 } as const satisfies AvailabilityMap;
 

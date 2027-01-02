@@ -236,6 +236,7 @@ import * as reflectionGen from "./reflection.gen";
 import * as refuselessGen from "./refuseless.gen";
 import * as regoloAiGen from "./regolo-ai.gen";
 import * as requestyGen from "./requesty.gen";
+import * as respanGen from "./respan.gen";
 import * as routingRunGen from "./routing-run.gen";
 import * as ruapiGen from "./ruapi.gen";
 import * as runcrateGen from "./runcrate.gen";
@@ -572,6 +573,7 @@ export type ProviderId =
   | "refuseless"
   | "regolo-ai"
   | "requesty"
+  | "respan"
   | "routing-run"
   | "ruapi"
   | "runcrate"
@@ -916,6 +918,7 @@ export const catalogTyped = {
   "refuseless": refuselessGen,
   "regolo-ai": regoloAiGen,
   "requesty": requestyGen,
+  "respan": respanGen,
   "routing-run": routingRunGen,
   "ruapi": ruapiGen,
   "runcrate": runcrateGen,

@@ -13,6 +13,23 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
+  "deepseek-v4.1-flash": {
+    id: "deepseek-v4.1-flash",
+    name: "DeepSeek V4.1 Flash",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-09-10",
+    lastUpdated: "2026-09-10",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1000000, output: 384000 },
+    cost: { input: 0.14898, output: 0.59591, cacheRead: 0.0029796 },
+  },
   "step-1o-turbo-vision": {
     id: "step-1o-turbo-vision",
     name: "Step-1o Turbo Vision",
@@ -54,7 +71,7 @@ export const models = {
     toolCall: true,
     structuredOutput: true,
     temperature: true,
-    openWeights: true,
+    openWeights: false,
     knowledge: "2025-01",
     releaseDate: "2026-04-02",
     lastUpdated: "2026-04-02",
@@ -122,6 +139,7 @@ export const models = {
     openWeights: false,
     releaseDate: "2026-03-01",
     lastUpdated: "2026-07-02",
+    status: "deprecated",
     modalities: { input: ["text"], output: ["audio"] },
     limit: { context: 0, output: 0 },
   },
@@ -168,10 +186,25 @@ export const models = {
     modalities: { input: ["text"], output: ["audio"] },
     limit: { context: 0, output: 0 },
   },
+  "stepaudio-3-chat": {
+    id: "stepaudio-3-chat",
+    name: "StepAudio 3 Chat",
+    family: "step-audio",
+    attachment: true,
+    reasoning: false,
+    toolCall: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-18",
+    lastUpdated: "2026-12-18",
+    modalities: { input: ["text", "audio"], output: ["text"] },
+    limit: { context: 0, output: 0 },
+    cost: { input: 0.4022, output: 3.2772, cacheRead: 0.10427 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type StepfunModelId = keyof typeof models;
-export type StepfunTextModelId = "step-1o-turbo-vision" | "step-3.5-flash" | "step-3.5-flash-2603" | "step-3.7-flash" | "step-5" | "step-5-preview" | "stepaudio-2.5-asr" | "stepaudio-2.5-chat";
+export type StepfunTextModelId = "deepseek-v4.1-flash" | "step-1o-turbo-vision" | "step-3.5-flash" | "step-3.5-flash-2603" | "step-3.7-flash" | "step-5" | "step-5-preview" | "stepaudio-2.5-asr" | "stepaudio-2.5-chat" | "stepaudio-3-chat";
 export type StepfunImageModelId = never;
 export type StepfunAudioModelId = "step-tts-2" | "stepaudio-2.5-tts";
 export type StepfunVideoModelId = never;

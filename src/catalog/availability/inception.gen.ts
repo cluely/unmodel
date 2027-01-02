@@ -27,7 +27,6 @@ export const availability = {
   },
   "mercury-3": {
     "inception": "mercury-3",
-    "vercel": "inception/mercury-3",
   },
   "mercury-edit-2": {
     "inception": "mercury-edit-2",

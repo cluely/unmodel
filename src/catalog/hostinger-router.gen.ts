@@ -28,7 +28,7 @@ export const models = {
     lastUpdated: "2026-06-09",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 13.2, output: 66, cacheRead: 1.32, cacheWrite: 16.5 },
+    cost: { input: 12, output: 60, cacheRead: 1.2, cacheWrite: 15 },
   },
   "claude-haiku-4.5": {
     id: "claude-haiku-4.5",
@@ -45,7 +45,7 @@ export const models = {
     lastUpdated: "2025-10-15",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 200000, output: 64000 },
-    cost: { input: 1.32, output: 6.6, cacheRead: 0.132, cacheWrite: 1.65 },
+    cost: { input: 1.2, output: 6, cacheRead: 0.12, cacheWrite: 1.5 },
   },
   "claude-opus-5": {
     id: "claude-opus-5",
@@ -62,7 +62,7 @@ export const models = {
     lastUpdated: "2026-07-24",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 6.6, output: 33, cacheRead: 0.66, cacheWrite: 8.25 },
+    cost: { input: 6, output: 30, cacheRead: 0.6, cacheWrite: 7.5 },
   },
   "claude-sonnet-4.6": {
     id: "claude-sonnet-4.6",
@@ -78,7 +78,7 @@ export const models = {
     releaseDate: "2026-02-17",
     lastUpdated: "2026-03-13",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
-    limit: { context: 1000000, output: 128000 },
+    limit: { context: 1000000, output: 64000 },
     cost: { input: 3.6, output: 18, cacheRead: 0.36, cacheWrite: 4.5 },
   },
   "claude-sonnet-5": {
@@ -96,7 +96,7 @@ export const models = {
     lastUpdated: "2026-06-30",
     modalities: { input: ["text", "image", "pdf"], output: ["text"] },
     limit: { context: 1000000, output: 128000 },
-    cost: { input: 2.64, output: 13.2, cacheRead: 0.264, cacheWrite: 3.3 },
+    cost: { input: 2.4, output: 12, cacheRead: 0.24, cacheWrite: 3 },
   },
   "deepseek-v4.1-flash": {
     id: "deepseek-v4.1-flash",
@@ -128,8 +128,8 @@ export const models = {
     releaseDate: "2026-07-16",
     lastUpdated: "2026-07-16",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1048576, output: 1048576 },
-    cost: { input: 3.96, output: 19.8, cacheRead: 0.9, cacheWrite: 4.95 },
+    limit: { context: 1048576, output: 128000 },
+    cost: { input: 3.6, output: 18, cacheRead: 0.36, cacheWrite: 4.5 },
   },
 } as const satisfies Record<string, ModelInfo>;
 

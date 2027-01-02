@@ -38,6 +38,7 @@ export const models = {
     toolCall: true,
     temperature: true,
     openWeights: false,
+    knowledge: "2026-03",
     releaseDate: "2026-09-02",
     lastUpdated: "2026-09-02",
     modalities: { input: ["text", "image", "video", "audio", "pdf"], output: ["text"] },

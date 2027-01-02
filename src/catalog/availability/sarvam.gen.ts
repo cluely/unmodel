@@ -25,6 +25,9 @@ export const availability = {
   "deepseekv4.1-flash-1017-interactive": {
     "sarvam": "deepseekv4.1-flash-1017-interactive",
   },
+  "deepseekv4.1-flash-1214": {
+    "sarvam": "deepseekv4.1-flash-1214",
+  },
   "gemma4": {
     "sarvam": "gemma4",
   },
@@ -33,6 +36,9 @@ export const availability = {
   },
   "glm5.3-flash": {
     "sarvam": "glm5.3-flash",
+  },
+  "qwen38-27b": {
+    "sarvam": "qwen38-27b",
   },
   "sarvam-105b": {
     "sarvam": "sarvam-105b",

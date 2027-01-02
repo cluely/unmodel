@@ -27,7 +27,7 @@ export const models = {
     lastUpdated: "2025-09-02",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 30000, output: 30000 },
-    cost: { input: 0.46, output: 2.42 },
+    cost: { input: 1.08, output: 3.68 },
   },
   "brick-v1-beta": {
     id: "brick-v1-beta",
@@ -43,7 +43,7 @@ export const models = {
     status: "beta",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 100000, output: 15000 },
-    cost: { input: 0, output: 0 },
+    cost: { input: 0.11, output: 0.22 },
   },
   "deepseek-ocr-2": {
     id: "deepseek-ocr-2",
@@ -59,6 +59,23 @@ export const models = {
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 4000, output: 4000 },
     cost: { input: 0, output: 0 },
+  },
+  "deepseek-v4.1-flash": {
+    id: "deepseek-v4.1-flash",
+    name: "DeepSeek V4.1 Flash",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-09-10",
+    lastUpdated: "2026-09-10",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 750000, output: 96000 },
+    cost: { input: 0.49, output: 1.95 },
   },
   "faster-whisper-large-v3": {
     id: "faster-whisper-large-v3",
@@ -90,7 +107,7 @@ export const models = {
     lastUpdated: "2026-04-02",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 100000, output: 100000 },
-    cost: { input: 0.46, output: 2.42 },
+    cost: { input: 0.43, output: 0.65 },
   },
   "glm5.2": {
     id: "glm5.2",
@@ -102,11 +119,28 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
+    status: "deprecated",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 96000, output: 96000 },
-    cost: { input: 2.31, output: 6 },
+    cost: { input: 2.49, output: 7.47 },
+  },
+  "glm5.3": {
+    id: "glm5.3",
+    name: "GLM-5.3",
+    family: "glm",
+    attachment: false,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-08-14",
+    lastUpdated: "2026-08-14",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 750000, output: 96000 },
+    cost: { input: 2.49, output: 7.47 },
   },
   "gpt-oss-120b": {
     id: "gpt-oss-120b",
@@ -122,7 +156,7 @@ export const models = {
     lastUpdated: "2025-08-05",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 128000, output: 16384 },
-    cost: { input: 1.1215, output: 4.7103 },
+    cost: { input: 0.22, output: 0.76 },
   },
   "gpt-oss-20b": {
     id: "gpt-oss-20b",
@@ -138,7 +172,7 @@ export const models = {
     lastUpdated: "2025-08-05",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 128000, output: 16384 },
-    cost: { input: 0.11215, output: 0.47103 },
+    cost: { input: 0.11, output: 0.22 },
   },
   "mistral-small-4-119b": {
     id: "mistral-small-4-119b",
@@ -154,7 +188,7 @@ export const models = {
     lastUpdated: "2026-03-16",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 256000, output: 16384 },
-    cost: { input: 0.56075, output: 2.35515 },
+    cost: { input: 0.22, output: 0.76 },
   },
   "qwen-image": {
     id: "qwen-image",
@@ -214,7 +248,7 @@ export const models = {
     lastUpdated: "2026-02-23",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 16384 },
-    cost: { input: 1.1215, output: 4.7103 },
+    cost: { input: 0.65, output: 3.68 },
   },
   "qwen3.5-9b": {
     id: "qwen3.5-9b",
@@ -229,7 +263,7 @@ export const models = {
     lastUpdated: "2026-02-23",
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 262144, output: 8192 },
-    cost: { input: 0.078505, output: 0.392525 },
+    cost: { input: 0.11, output: 0.22 },
   },
   "qwen3.8-27b": {
     id: "qwen3.8-27b",
@@ -245,12 +279,12 @@ export const models = {
     lastUpdated: "2026-08-14",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 120000, output: 120000 },
-    cost: { input: 0.58, output: 2.42 },
+    cost: { input: 0.54, output: 3.68 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type RegoloAiModelId = keyof typeof models;
-export type RegoloAiTextModelId = "apertus-70b" | "brick-v1-beta" | "deepseek-ocr-2" | "faster-whisper-large-v3" | "gemma4-31b" | "glm5.2" | "gpt-oss-120b" | "gpt-oss-20b" | "mistral-small-4-119b" | "qwen3-embedding-8b" | "qwen3-reranker-4b" | "qwen3.5-122b" | "qwen3.5-9b" | "qwen3.8-27b";
+export type RegoloAiTextModelId = "apertus-70b" | "brick-v1-beta" | "deepseek-ocr-2" | "deepseek-v4.1-flash" | "faster-whisper-large-v3" | "gemma4-31b" | "glm5.2" | "glm5.3" | "gpt-oss-120b" | "gpt-oss-20b" | "mistral-small-4-119b" | "qwen3-embedding-8b" | "qwen3-reranker-4b" | "qwen3.5-122b" | "qwen3.5-9b" | "qwen3.8-27b";
 export type RegoloAiImageModelId = "qwen-image";
 export type RegoloAiAudioModelId = never;
 export type RegoloAiVideoModelId = never;

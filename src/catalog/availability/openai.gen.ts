@@ -51,30 +51,6 @@ export const availability = {
     "openrouter": "openai/gpt-4o-mini",
     "vercel": "openai/gpt-4o-mini",
   },
-  "gpt-5": {
-    "azure": "gpt-5",
-    "openai": "gpt-5",
-    "openrouter": "openai/gpt-5",
-    "vercel": "openai/gpt-5",
-  },
-  "gpt-5-mini": {
-    "azure": "gpt-5-mini",
-    "openai": "gpt-5-mini",
-    "openrouter": "openai/gpt-5-mini",
-    "vercel": "openai/gpt-5-mini",
-  },
-  "gpt-5-nano": {
-    "azure": "gpt-5-nano",
-    "openai": "gpt-5-nano",
-    "openrouter": "openai/gpt-5-nano",
-    "vercel": "openai/gpt-5-nano",
-  },
-  "gpt-5-pro": {
-    "azure": "gpt-5-pro",
-    "openai": "gpt-5-pro",
-    "openrouter": "openai/gpt-5-pro",
-    "vercel": "openai/gpt-5-pro",
-  },
   "gpt-5.1": {
     "azure": "gpt-5.1",
     "openai": "gpt-5.1",
@@ -89,6 +65,7 @@ export const availability = {
   "gpt-5.2-pro": {
     "openai": "gpt-5.2-pro",
     "openrouter": "openai/gpt-5.2-pro",
+    "vercel": "openai/gpt-5.2-pro",
   },
   "gpt-5.3-codex": {
     "azure": "gpt-5.3-codex",
@@ -174,6 +151,9 @@ export const availability = {
     "openrouter": "openai/gpt-6-luna",
     "vercel": "openai/gpt-6-luna",
   },
+  "gpt-6-luna-healthcare": {
+    "openai": "gpt-6-luna-healthcare",
+  },
   "gpt-6-sol": {
     "amazon-bedrock": "openai.gpt-6-sol",
     "azure": "gpt-6-sol",
@@ -199,6 +179,9 @@ export const availability = {
     "openrouter": "openai/gpt-6.1-terra",
     "vercel": "openai/gpt-6.1-terra",
   },
+  "gpt-6.1-terra-healthcare": {
+    "openai": "gpt-6.1-terra-healthcare",
+  },
   "gpt-6.2-astra": {
     "amazon-bedrock": { id: "openai.gpt-6.2-astra", narrows: { drops: ["pdf"] } },
     "azure": "gpt-6.2-astra",
@@ -221,21 +204,21 @@ export const availability = {
   "gpt-6.2-sol-healthcare": {
     "openai": "gpt-6.2-sol-healthcare",
   },
+  "gpt-6.3-astra": {
+    "amazon-bedrock": { id: "openai.gpt-6.3-astra", narrows: { drops: ["pdf", "audio"] } },
+    "azure": { id: "gpt-6.3-astra", narrows: { drops: ["audio"] } },
+    "openai": "gpt-6.3-astra",
+    "openrouter": "openai/gpt-6.3-astra",
+    "vercel": { id: "openai/gpt-6.3-astra", narrows: { drops: ["audio"] } },
+  },
+  "gpt-6.3-astra-healthcare": {
+    "openai": "gpt-6.3-astra-healthcare",
+  },
   "gpt-daybreak-blue-latest": {
     "openai": "gpt-daybreak-blue-latest",
   },
   "gpt-daybreak-red-latest": {
     "openai": "gpt-daybreak-red-latest",
-  },
-  "o3": {
-    "openai": "o3",
-    "openrouter": "openai/o3",
-    "vercel": "openai/o3",
-  },
-  "o3-pro": {
-    "openai": "o3-pro",
-    "openrouter": "openai/o3-pro",
-    "vercel": "openai/o3-pro",
   },
 } as const satisfies AvailabilityMap;
 

@@ -75,6 +75,23 @@ export const models = {
     limit: { context: 1000000, output: 384000 },
     cost: { input: 1.32, output: 3.96, cacheRead: 0.043956 },
   },
+  "deepseek/deepseek-v4.1-flash-1214:free": {
+    id: "deepseek/deepseek-v4.1-flash-1214:free",
+    name: "DeepSeek V4.1 Flash 1214 (free)",
+    family: "deepseek-flash-free",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 384000 },
+    cost: { input: 0, output: 0 },
+  },
   "moonshotai/kimi-k3": {
     id: "moonshotai/kimi-k3",
     name: "Kimi K3",
@@ -171,7 +188,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type SandbaseModelId = keyof typeof models;
-export type SandbaseTextModelId = "alibaba/qwen3.7-max" | "alibaba/qwen3.7-plus" | "deepseek/deepseek-v4-flash" | "deepseek/deepseek-v4-pro" | "moonshotai/kimi-k3" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash";
+export type SandbaseTextModelId = "alibaba/qwen3.7-max" | "alibaba/qwen3.7-plus" | "deepseek/deepseek-v4-flash" | "deepseek/deepseek-v4-pro" | "deepseek/deepseek-v4.1-flash-1214:free" | "moonshotai/kimi-k3" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash";
 export type SandbaseImageModelId = never;
 export type SandbaseAudioModelId = never;
 export type SandbaseVideoModelId = never;

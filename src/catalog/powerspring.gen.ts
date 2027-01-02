@@ -40,6 +40,7 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
+    knowledge: "2025-01",
     releaseDate: "2026-04-02",
     lastUpdated: "2026-04-02",
     modalities: { input: ["text", "image"], output: ["text"] },
@@ -129,10 +130,26 @@ export const models = {
     limit: { context: 1000000, output: 500000 },
     cost: { input: 0.1044414, output: 0.41660514, cacheRead: 0.04177656 },
   },
+  "qwen4-35b-a3b": {
+    id: "qwen4-35b-a3b",
+    name: "Qwen4 35B-A3B",
+    family: "qwen",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-12-04",
+    lastUpdated: "2026-12-04",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 65536 },
+    cost: { input: 0.05686254, output: 0.34697754, cacheRead: 0.00348138 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type PowerspringModelId = keyof typeof models;
-export type PowerspringTextModelId = "deepseek-v4.1-flash" | "gemma-4-26b-a4b" | "gemma-4-31b" | "glm-5.3-flash" | "gpt-oss-120b" | "gpt-oss-20b" | "qwen3.8-27b";
+export type PowerspringTextModelId = "deepseek-v4.1-flash" | "gemma-4-26b-a4b" | "gemma-4-31b" | "glm-5.3-flash" | "gpt-oss-120b" | "gpt-oss-20b" | "qwen3.8-27b" | "qwen4-35b-a3b";
 export type PowerspringImageModelId = never;
 export type PowerspringAudioModelId = never;
 export type PowerspringVideoModelId = never;

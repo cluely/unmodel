@@ -44,6 +44,22 @@ export const models = {
     limit: { context: 1048576, output: 384000 },
     cost: { input: 0.17, output: 1.2, cacheRead: 0.02 },
   },
+  "deepseek/deepseek-v4.1-flash-1214": {
+    id: "deepseek/deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 384000 },
+    cost: { input: 0.3, output: 1.2, cacheRead: 0.006 },
+  },
   "google/gemma-4-31b-it": {
     id: "google/gemma-4-31b-it",
     name: "Gemma 4 31B IT",
@@ -140,7 +156,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type ModularModelId = keyof typeof models;
-export type ModularTextModelId = "MiniMaxAI/MiniMax-M3.1-Flash" | "deepseek/deepseek-v4.1-flash-1017" | "google/gemma-4-31b-it" | "meta-models/Muse-Glimmer-30B" | "minimax/minimax-m3" | "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B" | "qwen/qwen3.8-27b" | "zai-org/glm-5.3";
+export type ModularTextModelId = "MiniMaxAI/MiniMax-M3.1-Flash" | "deepseek/deepseek-v4.1-flash-1017" | "deepseek/deepseek-v4.1-flash-1214" | "google/gemma-4-31b-it" | "meta-models/Muse-Glimmer-30B" | "minimax/minimax-m3" | "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B" | "qwen/qwen3.8-27b" | "zai-org/glm-5.3";
 export type ModularImageModelId = never;
 export type ModularAudioModelId = never;
 export type ModularVideoModelId = never;

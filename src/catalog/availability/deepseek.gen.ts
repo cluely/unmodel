@@ -21,6 +21,7 @@ import type { AvailabilityMap } from "../../core/translate/availability-types";
 export const availability = {
   "deepseek-flash": {
     "deepseek": "deepseek-flash",
+    "minimax": { id: "DeepSeek-Flash", narrows: { context: 1000000 } },
   },
   "deepseek-v4-flash": {
     "azure": { id: "deepseek-v4-flash", narrows: { context: 1000000, drops: ["image"] } },

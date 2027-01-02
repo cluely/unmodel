@@ -28,6 +28,38 @@ export const models = {
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 1000000, output: 1000000 },
   },
+  "fugu-max": {
+    id: "fugu-max",
+    name: "Fugu Max v2",
+    family: "fugu-max",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: false,
+    releaseDate: "2026-12-15",
+    lastUpdated: "2026-12-15",
+    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
+    limit: { context: 1000000, output: 1000000 },
+    cost: { input: 1, output: 4.5, cacheRead: 0.1 },
+  },
+  "fugu-max-v2.0": {
+    id: "fugu-max-v2.0",
+    name: "Fugu Max v2",
+    family: "fugu-max",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: false,
+    releaseDate: "2026-12-15",
+    lastUpdated: "2026-12-15",
+    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
+    limit: { context: 1000000, output: 1000000 },
+    cost: { input: 1, output: 4.5, cacheRead: 0.1 },
+  },
   "fugu-ultra": {
     id: "fugu-ultra",
     name: "Fugu Ultra",
@@ -79,7 +111,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type SakanaModelId = keyof typeof models;
-export type SakanaTextModelId = "fugu" | "fugu-ultra" | "fugu-ultra-20260615" | "sakana-namazu";
+export type SakanaTextModelId = "fugu" | "fugu-max" | "fugu-max-v2.0" | "fugu-ultra" | "fugu-ultra-20260615" | "sakana-namazu";
 export type SakanaImageModelId = never;
 export type SakanaAudioModelId = never;
 export type SakanaVideoModelId = never;

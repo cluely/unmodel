@@ -45,6 +45,38 @@ export const models = {
     limit: { context: 1048576, output: 131072 },
     cost: { input: 0.33, output: 1.3, cacheRead: 0.033 },
   },
+  "deepseek/deepseek-v4.1-flash-1017": {
+    id: "deepseek/deepseek-v4.1-flash-1017",
+    name: "DeepSeek V4.1 Flash 1017",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-10-17",
+    lastUpdated: "2026-10-17",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.33, output: 1.3, cacheRead: 0.033 },
+  },
+  "deepseek/deepseek-v4.1-flash-1214": {
+    id: "deepseek/deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.33, output: 1.3, cacheRead: 0.033 },
+  },
   "minimax/minimax-m3.1-flash": {
     id: "minimax/minimax-m3.1-flash",
     name: "MiniMax-M3.1-Flash",
@@ -151,10 +183,26 @@ export const models = {
     limit: { context: 1048576, output: 65536 },
     cost: { input: 0.2, output: 0.5, cacheRead: 0.05 },
   },
+  "z-ai/glm-5.4": {
+    id: "z-ai/glm-5.4",
+    name: "GLM-5.4",
+    family: "glm",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-11-23",
+    lastUpdated: "2026-11-23",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 1.4, output: 4.4, cacheRead: 0.3 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type LyceumModelId = keyof typeof models;
-export type LyceumTextModelId = "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4.1-flash" | "minimax/minimax-m3.1-flash" | "moonshotai/kimi-k2.7-code" | "moonshotai/kimi-k3.1-pro" | "qwen/qwen3.8-2.4t-a95b" | "qwen/qwen3.8-27b" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash";
+export type LyceumTextModelId = "deepseek/deepseek-v4-flash-0731" | "deepseek/deepseek-v4.1-flash" | "deepseek/deepseek-v4.1-flash-1017" | "deepseek/deepseek-v4.1-flash-1214" | "minimax/minimax-m3.1-flash" | "moonshotai/kimi-k2.7-code" | "moonshotai/kimi-k3.1-pro" | "qwen/qwen3.8-2.4t-a95b" | "qwen/qwen3.8-27b" | "z-ai/glm-5.3" | "z-ai/glm-5.3-flash" | "z-ai/glm-5.4";
 export type LyceumImageModelId = never;
 export type LyceumAudioModelId = never;
 export type LyceumVideoModelId = never;

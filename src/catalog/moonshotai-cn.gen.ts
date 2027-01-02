@@ -115,10 +115,26 @@ export const models = {
     limit: { context: 1048576, output: 1048576 },
     cost: { input: 3.8874, output: 20.3342, cacheRead: 0.1944, cacheWrite: 3.8874 },
   },
+  "kimi-k3.2-flash": {
+    id: "kimi-k3.2-flash",
+    name: "Kimi K3.2 Flash",
+    family: "kimi-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: false,
+    releaseDate: "2026-12-22",
+    lastUpdated: "2026-12-22",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1048576, output: 1048576 },
+    cost: { input: 0.2991, output: 1.1966, cacheRead: 0.006, cacheWrite: 0.2991 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type MoonshotaiCnModelId = keyof typeof models;
-export type MoonshotaiCnTextModelId = "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k2.7-code-highspeed" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-highspeed";
+export type MoonshotaiCnTextModelId = "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k2.7-code-highspeed" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-highspeed" | "kimi-k3.2-flash";
 export type MoonshotaiCnImageModelId = never;
 export type MoonshotaiCnAudioModelId = never;
 export type MoonshotaiCnVideoModelId = never;

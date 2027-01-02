@@ -13,60 +13,6 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
-  "kimi-k2.6": {
-    id: "kimi-k2.6",
-    name: "Kimi K2.6",
-    family: "kimi",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: false,
-    openWeights: true,
-    knowledge: "2025-01",
-    releaseDate: "2026-04-20",
-    lastUpdated: "2026-04-20",
-    status: "deprecated",
-    modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 262144, output: 262144 },
-    cost: { input: 0.95, output: 4, cacheRead: 0.16 },
-  },
-  "kimi-k2.7-code": {
-    id: "kimi-k2.7-code",
-    name: "Kimi K2.7 Code",
-    family: "kimi-code",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: false,
-    openWeights: true,
-    knowledge: "2025-01",
-    releaseDate: "2026-06-12",
-    lastUpdated: "2026-06-12",
-    status: "deprecated",
-    modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 262144, output: 262144 },
-    cost: { input: 0.95, output: 4, cacheRead: 0.19 },
-  },
-  "kimi-k2.7-code-highspeed": {
-    id: "kimi-k2.7-code-highspeed",
-    name: "Kimi K2.7 Code HighSpeed",
-    family: "kimi-code",
-    attachment: true,
-    reasoning: true,
-    toolCall: true,
-    structuredOutput: true,
-    temperature: false,
-    openWeights: true,
-    knowledge: "2025-01",
-    releaseDate: "2026-06-12",
-    lastUpdated: "2026-06-12",
-    status: "deprecated",
-    modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 262144, output: 262144 },
-    cost: { input: 1.9, output: 8, cacheRead: 0.38 },
-  },
   "kimi-k3": {
     id: "kimi-k3",
     name: "Kimi K3",
@@ -115,10 +61,26 @@ export const models = {
     limit: { context: 1048576, output: 1048576 },
     cost: { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 4 },
   },
+  "kimi-k3.2-flash": {
+    id: "kimi-k3.2-flash",
+    name: "Kimi K3.2 Flash",
+    family: "kimi-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: false,
+    releaseDate: "2026-12-22",
+    lastUpdated: "2026-12-22",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1048576, output: 1048576 },
+    cost: { input: 0.3, output: 1.2, cacheRead: 0.006, cacheWrite: 0.3 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type MoonshotaiModelId = keyof typeof models;
-export type MoonshotaiTextModelId = "kimi-k2.6" | "kimi-k2.7-code" | "kimi-k2.7-code-highspeed" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-highspeed";
+export type MoonshotaiTextModelId = "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-highspeed" | "kimi-k3.2-flash";
 export type MoonshotaiImageModelId = never;
 export type MoonshotaiAudioModelId = never;
 export type MoonshotaiVideoModelId = never;

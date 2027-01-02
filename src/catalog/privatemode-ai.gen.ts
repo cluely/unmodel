@@ -29,6 +29,24 @@ export const models = {
     limit: { context: 8192, output: 8192 },
     cost: { input: 0.8897, output: 1.4675, cacheRead: 0.0924 },
   },
+  "deepseek-v4.1-flash": {
+    id: "deepseek-v4.1-flash",
+    name: "DeepSeek V4.1 Flash",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    status: "beta",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1000000, output: 384000 },
+    cost: { input: 0.2311, output: 0.9244, cacheRead: 0.0116 },
+  },
   "glm-5.3": {
     id: "glm-5.3",
     name: "GLM-5.3",
@@ -159,7 +177,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type PrivatemodeAiModelId = keyof typeof models;
-export type PrivatemodeAiTextModelId = "deepseek-ocr-2" | "glm-5.3" | "glm-5.3-flash" | "glm-flash-latest" | "glm-latest" | "gpt-oss-120b" | "qwen3-embedding-4b" | "voxtral-mini-3b" | "whisper-large-v3";
+export type PrivatemodeAiTextModelId = "deepseek-ocr-2" | "deepseek-v4.1-flash" | "glm-5.3" | "glm-5.3-flash" | "glm-flash-latest" | "glm-latest" | "gpt-oss-120b" | "qwen3-embedding-4b" | "voxtral-mini-3b" | "whisper-large-v3";
 export type PrivatemodeAiImageModelId = never;
 export type PrivatemodeAiAudioModelId = never;
 export type PrivatemodeAiVideoModelId = never;

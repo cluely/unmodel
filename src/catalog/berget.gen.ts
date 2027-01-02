@@ -27,7 +27,7 @@ export const models = {
     releaseDate: "2026-04-02",
     lastUpdated: "2026-04-02",
     modalities: { input: ["audio", "image", "text", "video"], output: ["text"] },
-    limit: { context: 128000, output: 8192 },
+    limit: { context: 262144, output: 8192 },
     cost: { input: 0.280375, output: 0.56075 },
   },
   "mistralai/Mistral-Small-3.2-24B-Instruct-2506": {
@@ -44,7 +44,7 @@ export const models = {
     releaseDate: "2025-06-20",
     lastUpdated: "2025-06-20",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 32000, output: 8192 },
+    limit: { context: 32768, output: 16384 },
     cost: { input: 0.33645, output: 0.33645 },
   },
   "moonshotai/Kimi-K3.1-Pro": {
@@ -76,7 +76,7 @@ export const models = {
     releaseDate: "2026-08-26",
     lastUpdated: "2026-08-26",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 1048576, output: 16384 },
+    limit: { context: 1048576, output: 32768 },
     cost: { input: 0.29, output: 0.58 },
   },
 } as const satisfies Record<string, ModelInfo>;

@@ -29,6 +29,24 @@ export const models = {
     limit: { context: 131072, output: 40960 },
     cost: { input: 0.35, output: 0.75, cacheRead: 0.35 },
   },
+  "inkling-2-small": {
+    id: "inkling-2-small",
+    name: "Inkling 2 Small",
+    family: "inkling-small",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2026-09",
+    releaseDate: "2026-11-05",
+    lastUpdated: "2026-11-12",
+    status: "beta",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 262144, output: 40960 },
+    cost: { input: 0.19, output: 1.5, cacheRead: 0.19 },
+  },
   "qwen-3.8-27b": {
     id: "qwen-3.8-27b",
     name: "Qwen3.8 27B",
@@ -48,7 +66,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type CerebrasModelId = keyof typeof models;
-export type CerebrasTextModelId = "gpt-oss-120b" | "qwen-3.8-27b";
+export type CerebrasTextModelId = "gpt-oss-120b" | "inkling-2-small" | "qwen-3.8-27b";
 export type CerebrasImageModelId = never;
 export type CerebrasAudioModelId = never;
 export type CerebrasVideoModelId = never;

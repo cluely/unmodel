@@ -75,6 +75,22 @@ export const models = {
     limit: { context: 1000000, output: 131072 },
     cost: { input: 0.165, output: 0.55, cacheRead: 0.033 },
   },
+  "kimi-k3.1-pro": {
+    id: "kimi-k3.1-pro",
+    name: "Kimi K3.1 Pro",
+    family: "kimi-pro",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: true,
+    releaseDate: "2026-10-23",
+    lastUpdated: "2026-10-23",
+    modalities: { input: ["text", "image", "video"], output: ["text"] },
+    limit: { context: 1048576, output: 1048576 },
+    cost: { input: 2.4, output: 9.9, cacheRead: 0.25 },
+  },
   "mistral-large-4": {
     id: "mistral-large-4",
     name: "Mistral Large 4",
@@ -94,7 +110,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type CloudcodeModelId = keyof typeof models;
-export type CloudcodeTextModelId = "deepseek-v4-pro" | "deepseek-v4.1-flash" | "glm-5.3" | "glm-5.3-flash" | "mistral-large-4";
+export type CloudcodeTextModelId = "deepseek-v4-pro" | "deepseek-v4.1-flash" | "glm-5.3" | "glm-5.3-flash" | "kimi-k3.1-pro" | "mistral-large-4";
 export type CloudcodeImageModelId = never;
 export type CloudcodeAudioModelId = never;
 export type CloudcodeVideoModelId = never;

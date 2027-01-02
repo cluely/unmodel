@@ -28,6 +28,21 @@ export const models = {
     limit: { context: 198000, output: 131072 },
     cost: { input: 0.35, output: 1.5 },
   },
+  "bytedance-seed-2-0-code": {
+    id: "bytedance-seed-2-0-code",
+    name: "Seed 2.0 Code",
+    family: "seed-code",
+    attachment: false,
+    reasoning: false,
+    toolCall: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-02-14",
+    lastUpdated: "2026-02-14",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 128000, output: 128000 },
+    cost: { input: 1.42, output: 2.83 },
+  },
   "deepseek-v4-flash:web": {
     id: "deepseek-v4-flash:web",
     name: "DeepSeek V4 Flash (Web)",
@@ -59,6 +74,37 @@ export const models = {
     modalities: { input: ["text", "image"], output: ["text"] },
     limit: { context: 256000, output: 32768 },
     cost: { input: 0.15, output: 0.4 },
+  },
+  "glm-5.2:web": {
+    id: "glm-5.2:web",
+    name: "GLM-5.2 (Web)",
+    family: "glm",
+    attachment: false,
+    reasoning: false,
+    toolCall: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 200000, output: 131072 },
+    cost: { input: 1.25, output: 4.4 },
+  },
+  "gpt-5-4-mini": {
+    id: "gpt-5-4-mini",
+    name: "GPT-5.4 mini",
+    family: "gpt-mini",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: false,
+    knowledge: "2025-08-31",
+    releaseDate: "2026-03-17",
+    lastUpdated: "2026-03-17",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 128000, output: 128000, input: 128000 },
+    cost: { input: 0.75, output: 4.5 },
   },
   "gpt-5-6-luna": {
     id: "gpt-5-6-luna",
@@ -138,6 +184,22 @@ export const models = {
     limit: { context: 256000, output: 65536 },
     cost: { input: 0.7, output: 2.8 },
   },
+  "venice-uncensored": {
+    id: "venice-uncensored",
+    name: "Venice Uncensored",
+    family: "dolphin",
+    attachment: false,
+    reasoning: false,
+    toolCall: false,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2024-04-30",
+    releaseDate: "2025-07-09",
+    lastUpdated: "2025-07-09",
+    modalities: { input: ["text"], output: ["text"] },
+    limit: { context: 32000, output: 8192 },
+    cost: { input: 0.2, output: 0.9 },
+  },
   "z-ai-glm-5-3-flash": {
     id: "z-ai-glm-5-3-flash",
     name: "GLM 5.3 Flash",
@@ -156,7 +218,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type MoneoModelId = keyof typeof models;
-export type MoneoTextModelId = "MiniMax-M2.7:web" | "deepseek-v4-flash:web" | "gemma-4-31b:web" | "gpt-5-6-luna" | "gpt-oss-120b" | "kimi-k2.7-code:web" | "qwen3-235b:web" | "qwen3-coder-480b-a35b-instruct" | "z-ai-glm-5-3-flash";
+export type MoneoTextModelId = "MiniMax-M2.7:web" | "bytedance-seed-2-0-code" | "deepseek-v4-flash:web" | "gemma-4-31b:web" | "glm-5.2:web" | "gpt-5-4-mini" | "gpt-5-6-luna" | "gpt-oss-120b" | "kimi-k2.7-code:web" | "qwen3-235b:web" | "qwen3-coder-480b-a35b-instruct" | "venice-uncensored" | "z-ai-glm-5-3-flash";
 export type MoneoImageModelId = never;
 export type MoneoAudioModelId = never;
 export type MoneoVideoModelId = never;

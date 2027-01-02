@@ -85,7 +85,7 @@ export const models = {
     toolCall: true,
     structuredOutput: true,
     temperature: true,
-    openWeights: false,
+    openWeights: true,
     releaseDate: "2026-11-05",
     lastUpdated: "2026-11-05",
     modalities: { input: ["text", "image", "video"], output: ["text"] },

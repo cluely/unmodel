@@ -26,7 +26,7 @@ export const models = {
     releaseDate: "2025-08-05",
     lastUpdated: "2025-08-05",
     modalities: { input: ["text"], output: ["text"] },
-    limit: { context: 131072, output: 131072 },
+    limit: { context: 131072, output: 32768 },
     cost: { input: 0.1, output: 0.5, cacheRead: 0.1 },
   },
   "qwen/qwen3.5-397b-a17b": {
@@ -56,6 +56,7 @@ export const models = {
     openWeights: true,
     releaseDate: "2026-04-17",
     lastUpdated: "2026-04-17",
+    status: "deprecated",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
     limit: { context: 262144, output: 32768 },
     cost: { input: 0.2, output: 1.4, cacheRead: 0.05 },
@@ -73,7 +74,7 @@ export const models = {
     releaseDate: "2026-08-14",
     lastUpdated: "2026-08-14",
     modalities: { input: ["text", "image", "video"], output: ["text"] },
-    limit: { context: 131072, output: 131072 },
+    limit: { context: 131072, output: 32768 },
     cost: { input: 0.2, output: 2.5, cacheRead: 0.05 },
   },
 } as const satisfies Record<string, ModelInfo>;

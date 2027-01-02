@@ -13,25 +13,42 @@ export const provider = {
 } as const satisfies ProviderInfo;
 
 export const models = {
-  "nvidia/nemotron-3.5-super-vl": {
-    id: "nvidia/nemotron-3.5-super-vl",
-    name: "Nemotron 3.5 Super VL 120B A12B",
-    family: "nemotron-super",
+  "deepseek/deepseek-v4.1-flash-1214": {
+    id: "deepseek/deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
     attachment: true,
     reasoning: true,
     toolCall: true,
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-10-15",
-    lastUpdated: "2026-10-15",
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 262144, output: 235929 },
-    cost: { input: 0.15, output: 0.45, cacheRead: 0.015 },
+    limit: { context: 1048576, output: 393216 },
+    cost: { input: 0.15, output: 0.6, cacheRead: 0.003 },
+  },
+  "fortytwo/laser-blue": {
+    id: "fortytwo/laser-blue",
+    name: "Laser Blue",
+    family: "laser-blue",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-24",
+    lastUpdated: "2026-12-24",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 393216 },
+    cost: { input: 0.225, output: 0.9, cacheRead: 0.004 },
   },
   "qwen/qwen3.8-27b": {
     id: "qwen/qwen3.8-27b",
-    name: "Qwen3.8 27B",
+    name: "Qwen3.8 27B (Qwen4 35B-A3B alias)",
     family: "qwen",
     attachment: true,
     reasoning: true,
@@ -39,16 +56,33 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-08-14",
-    lastUpdated: "2026-08-14",
+    releaseDate: "2026-12-04",
+    lastUpdated: "2026-12-04",
+    status: "deprecated",
     modalities: { input: ["text", "image"], output: ["text"] },
-    limit: { context: 262144, output: 235929 },
-    cost: { input: 0.425, output: 2.55, cacheRead: 0.085 },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.06, output: 0.36, cacheRead: 0.003 },
+  },
+  "qwen/qwen4-35b-a3b": {
+    id: "qwen/qwen4-35b-a3b",
+    name: "Qwen4 35B-A3B",
+    family: "qwen",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-12-04",
+    lastUpdated: "2026-12-04",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 0.06, output: 0.36, cacheRead: 0.003 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
 export type FortytwoModelId = keyof typeof models;
-export type FortytwoTextModelId = "nvidia/nemotron-3.5-super-vl" | "qwen/qwen3.8-27b";
+export type FortytwoTextModelId = "deepseek/deepseek-v4.1-flash-1214" | "fortytwo/laser-blue" | "qwen/qwen3.8-27b" | "qwen/qwen4-35b-a3b";
 export type FortytwoImageModelId = never;
 export type FortytwoAudioModelId = never;
 export type FortytwoVideoModelId = never;

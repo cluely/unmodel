@@ -31,7 +31,7 @@ export const availability = {
   },
   "gemini-2.5-flash-image": {
     "google": "gemini-2.5-flash-image",
-    "google-vertex": "gemini-2.5-flash-image",
+    "google-vertex": { id: "gemini-2.5-flash-image", narrows: { context: 32768 } },
     "openrouter": { id: "google/gemini-2.5-flash-image", narrows: { context: 32768 } },
     "vercel": { id: "google/gemini-2.5-flash-image", narrows: { context: 32768 } },
   },
@@ -138,7 +138,7 @@ export const availability = {
     "google": "gemini-4-neon",
     "google-vertex": "gemini-4-neon",
     "openrouter": "google/gemini-4-neon",
-    "vercel": { id: "google/gemini-4-neon", narrows: { context: 1000000, drops: ["video", "audio"] } },
+    "vercel": { id: "google/gemini-4-neon", narrows: { drops: ["video", "audio"] } },
   },
   "gemini-flash-latest": {
     "google": "gemini-flash-latest",
@@ -146,6 +146,12 @@ export const availability = {
   },
   "gemini-flash-lite-latest": {
     "google": "gemini-flash-lite-latest",
+  },
+  "gemini-helium": {
+    "google": "gemini-helium",
+    "google-vertex": "gemini-helium",
+    "openrouter": "google/gemini-helium",
+    "vercel": { id: "google/gemini-helium", narrows: { drops: ["video", "audio"] } },
   },
   "gemini-pro-latest": {
     "google": "gemini-pro-latest",
@@ -169,7 +175,7 @@ export const availability = {
     "huggingface": "google/gemma-4-31B-it",
     "openrouter": "google/gemma-4-31b-it",
     "siliconflow": "google/gemma-4-31B-it",
-    "vercel": "google/gemma-4-31b-it",
+    "vercel": { id: "google/gemma-4-31b-it", narrows: { context: 256000 } },
   },
 } as const satisfies AvailabilityMap;
 

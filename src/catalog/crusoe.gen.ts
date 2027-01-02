@@ -78,6 +78,23 @@ export const models = {
     limit: { context: 1000000, output: 384000 },
     cost: { input: 0.29, output: 1.2, cacheRead: 0.007 },
   },
+  "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+    id: "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    family: "deepseek-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: true,
+    knowledge: "2025-05",
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 384000 },
+    cost: { input: 0.29, output: 1.2, cacheRead: 0.007 },
+  },
   "google/gemma-4-31b-it": {
     id: "google/gemma-4-31b-it",
     name: "Gemma 4 31B IT",
@@ -288,8 +305,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     status: "deprecated",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
@@ -298,7 +315,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type CrusoeModelId = keyof typeof models;
-export type CrusoeTextModelId = "Qwen/Qwen3-235B-A22B-Instruct-2507" | "Qwen/Qwen3.8-27B" | "deepseek-ai/DeepSeek-V3-0324" | "deepseek-ai/DeepSeek-V4.1-Flash" | "google/gemma-4-31b-it" | "meta-llama/Llama-3.3-70B-Instruct" | "moonshotai/Kimi-K2.6" | "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B" | "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B" | "nvidia/NVIDIA-Nemotron-3.5-Super-VL" | "nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B" | "nvidia/Nemotron-3.5-Lightning-30B-A3B" | "openai/gpt-oss-120b" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash" | "zai/GLM-5.1" | "zai/GLM-5.2";
+export type CrusoeTextModelId = "Qwen/Qwen3-235B-A22B-Instruct-2507" | "Qwen/Qwen3.8-27B" | "deepseek-ai/DeepSeek-V3-0324" | "deepseek-ai/DeepSeek-V4.1-Flash" | "deepseek-ai/DeepSeek-V4.1-Flash-1214" | "google/gemma-4-31b-it" | "meta-llama/Llama-3.3-70B-Instruct" | "moonshotai/Kimi-K2.6" | "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B" | "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B" | "nvidia/NVIDIA-Nemotron-3.5-Super-VL" | "nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B" | "nvidia/Nemotron-3.5-Lightning-30B-A3B" | "openai/gpt-oss-120b" | "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash" | "zai/GLM-5.1" | "zai/GLM-5.2";
 export type CrusoeImageModelId = never;
 export type CrusoeAudioModelId = never;
 export type CrusoeVideoModelId = never;

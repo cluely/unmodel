@@ -20,6 +20,7 @@ import type { AvailabilityMap } from "../../core/translate/availability-types";
  */
 export const availability = {
   "deepseek-ai/deepseek-v4.1-flash-1017-maas": {
+    "azure": "deepseek-v4.1-flash-1017",
     "baseten": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "cloudflare-workers-ai": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
     "deepinfra": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -29,7 +30,6 @@ export const availability = {
     "nebius": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "novita-ai": "deepseek/deepseek-v4.1-flash-1017",
     "openrouter": "deepseek/deepseek-v4.1-flash-1017",
-    "scaleway": { id: "deepseek-v4.1-flash-1017", narrows: { context: 256000 } },
     "togetherai": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "vercel": "deepseek/deepseek-v4.1-flash-1017",
   },
@@ -41,14 +41,15 @@ export const availability = {
     "huggingface": "deepseek-ai/DeepSeek-V4.1-Flash",
     "novita-ai": "deepseek/deepseek-v4.1-flash",
     "openrouter": "deepseek/deepseek-v4.1-flash",
+    "stepfun": "deepseek-v4.1-flash",
     "togetherai": "deepseek-ai/DeepSeek-V4.1-Flash",
     "vercel": "deepseek/deepseek-v4.1-flash",
   },
   "gemini-2.5-flash-image": {
     "google": { id: "gemini-2.5-flash-image", narrows: { drops: ["pdf"] } },
     "google-vertex": "gemini-2.5-flash-image",
-    "openrouter": { id: "google/gemini-2.5-flash-image", narrows: { context: 32768, drops: ["pdf"] } },
-    "vercel": { id: "google/gemini-2.5-flash-image", narrows: { context: 32768, drops: ["pdf"] } },
+    "openrouter": { id: "google/gemini-2.5-flash-image", narrows: { drops: ["pdf"] } },
+    "vercel": { id: "google/gemini-2.5-flash-image", narrows: { drops: ["pdf"] } },
   },
   "gemini-3-flash-preview": {
     "google": "gemini-3-flash-preview",
@@ -141,7 +142,13 @@ export const availability = {
     "google": "gemini-4-neon",
     "google-vertex": "gemini-4-neon",
     "openrouter": "google/gemini-4-neon",
-    "vercel": { id: "google/gemini-4-neon", narrows: { context: 1000000, drops: ["video", "audio"] } },
+    "vercel": { id: "google/gemini-4-neon", narrows: { drops: ["video", "audio"] } },
+  },
+  "gemini-helium": {
+    "google": "gemini-helium",
+    "google-vertex": "gemini-helium",
+    "openrouter": "google/gemini-helium",
+    "vercel": { id: "google/gemini-helium", narrows: { drops: ["video", "audio"] } },
   },
   "gemini-nano-banana-2.1": {
     "google-vertex": "gemini-nano-banana-2.1",
@@ -178,7 +185,6 @@ export const availability = {
     "nebius": "openai/gpt-oss-120b",
     "openrouter": "openai/gpt-oss-120b",
     "scaleway": { id: "gpt-oss-120b", narrows: { context: 128000 } },
-    "togetherai": "openai/gpt-oss-120b",
     "vercel": "openai/gpt-oss-120b",
   },
   "xai/grok-4.20-non-reasoning": {
@@ -191,6 +197,7 @@ export const availability = {
   },
   "xai/grok-4.3": {
     "amazon-bedrock": "xai.grok-4.3",
+    "azure": { id: "grok-4.3", narrows: { drops: ["image"] } },
     "google-vertex": { id: "xai/grok-4.3", endpoint: "google-vertex.chatMaas" },
     "openrouter": "x-ai/grok-4.3",
     "vercel": "spacexai/grok-4.3",
@@ -216,7 +223,6 @@ export const availability = {
     "alibaba": "glm-5.2",
     "baseten": "zai-org/GLM-5.2",
     "deepinfra": "zai-org/GLM-5.2",
-    "friendli": "zai-org/GLM-5.2",
     "google-vertex": { id: "zai-org/glm-5.2-maas", endpoint: "google-vertex.chatMaas" },
     "huggingface": "zai-org/GLM-5.2",
     "nebius": "zai-org/GLM-5.2",

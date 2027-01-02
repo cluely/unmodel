@@ -30,10 +30,27 @@ export const models = {
     limit: { context: 4194304, output: 4194304 },
     cost: { input: 0.1, output: 0.5, cacheRead: 0.01 },
   },
+  "subq-savant-1.5": {
+    id: "subq-savant-1.5",
+    name: "SubQ Savant 1.5",
+    family: "subq-savant",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: false,
+    openWeights: false,
+    releaseDate: "2026-12-21",
+    lastUpdated: "2026-12-21",
+    status: "beta",
+    modalities: { input: ["text", "image", "pdf"], output: ["text"] },
+    limit: { context: 4194304, output: 4194304 },
+    cost: { input: 0.1, output: 0.5, cacheRead: 0.01 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type SubqModelId = keyof typeof models;
-export type SubqTextModelId = "subq-savant-1.4";
+export type SubqTextModelId = "subq-savant-1.4" | "subq-savant-1.5";
 export type SubqImageModelId = never;
 export type SubqAudioModelId = never;
 export type SubqVideoModelId = never;

@@ -113,6 +113,21 @@ export const models = {
     limit: { context: 1000000, output: 131072 },
     cost: { input: 0.13, output: 0.4, cacheRead: 0.024 },
   },
+  "GLM-5.4": {
+    id: "GLM-5.4",
+    name: "GLM-5.4",
+    family: "glm",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    temperature: true,
+    openWeights: true,
+    releaseDate: "2026-11-23",
+    lastUpdated: "2026-11-23",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 131072 },
+    cost: { input: 1.4, output: 4.4, cacheRead: 0.26 },
+  },
   "Kimi-K2.7-Code": {
     id: "Kimi-K2.7-Code",
     name: "Kimi K2.7 Code",
@@ -214,7 +229,7 @@ export const models = {
 } as const satisfies Record<string, ModelInfo>;
 
 export type ScxAiModelId = keyof typeof models;
-export type ScxAiTextModelId = "DeepSeek-V4-flash" | "DeepSeek-V4-pro" | "DeepSeek-V4.1-flash" | "DeepSeek-V4.1-flash-1017" | "GLM-5.3" | "GLM-5.3-Flash" | "Kimi-K2.7-Code" | "Kimi-K3" | "Kimi-K3.1-Pro" | "MiniMax-M2.7" | "Qwen3.8-Max" | "gpt-oss-120b";
+export type ScxAiTextModelId = "DeepSeek-V4-flash" | "DeepSeek-V4-pro" | "DeepSeek-V4.1-flash" | "DeepSeek-V4.1-flash-1017" | "GLM-5.3" | "GLM-5.3-Flash" | "GLM-5.4" | "Kimi-K2.7-Code" | "Kimi-K3" | "Kimi-K3.1-Pro" | "MiniMax-M2.7" | "Qwen3.8-Max" | "gpt-oss-120b";
 export type ScxAiImageModelId = never;
 export type ScxAiAudioModelId = never;
 export type ScxAiVideoModelId = never;

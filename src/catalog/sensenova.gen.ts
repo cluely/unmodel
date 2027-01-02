@@ -73,8 +73,8 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
-    releaseDate: "2026-06-13",
-    lastUpdated: "2026-06-13",
+    releaseDate: "2026-06-16",
+    lastUpdated: "2026-06-16",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 1000000, output: 131072 },
     cost: { input: 0, output: 0, cacheRead: 0 },
@@ -110,10 +110,26 @@ export const models = {
     limit: { context: 262144, output: 65536 },
     cost: { input: 0, output: 0, cacheRead: 0 },
   },
+  "sensenova-6.9-flash": {
+    id: "sensenova-6.9-flash",
+    name: "SenseNova 6.9 Flash",
+    family: "sensenova-flash",
+    attachment: true,
+    reasoning: true,
+    toolCall: true,
+    structuredOutput: true,
+    temperature: true,
+    openWeights: false,
+    releaseDate: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    modalities: { input: ["text", "image"], output: ["text"] },
+    limit: { context: 1048576, output: 393216 },
+    cost: { input: 0.15, output: 0.6, cacheRead: 0.015 },
+  },
 } as const satisfies Record<string, ModelInfo>;
 
 export type SensenovaModelId = keyof typeof models;
-export type SensenovaTextModelId = "deepseek-flash" | "deepseek-v4-flash" | "deepseek-v4-pro" | "glm-5.2" | "kimi-k3" | "sensenova-6.8-flash-lite";
+export type SensenovaTextModelId = "deepseek-flash" | "deepseek-v4-flash" | "deepseek-v4-pro" | "glm-5.2" | "kimi-k3" | "sensenova-6.8-flash-lite" | "sensenova-6.9-flash";
 export type SensenovaImageModelId = never;
 export type SensenovaAudioModelId = never;
 export type SensenovaVideoModelId = never;

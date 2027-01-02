@@ -27,6 +27,9 @@ export const availability = {
     "longcat": "LongCat-2.5",
     "vercel": { id: "meituan/longcat-2.5", narrows: { drops: ["video"] } },
   },
+  "LongCat-2.6-Flash-Preview": {
+    "longcat": "LongCat-2.6-Flash-Preview",
+  },
 } as const satisfies AvailabilityMap;
 
 export type LongcatAvailability = typeof availability;

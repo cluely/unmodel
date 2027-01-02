@@ -40,6 +40,7 @@ export const models = {
     structuredOutput: true,
     temperature: true,
     openWeights: true,
+    knowledge: "2025-01",
     releaseDate: "2026-04-02",
     lastUpdated: "2026-04-02",
     modalities: { input: ["text"], output: ["text"] },
@@ -300,7 +301,7 @@ export const models = {
     lastUpdated: "2026-01-22",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 32768, output: 16384 },
-    cost: { input: 0, output: 0 },
+    cost: { input: 0.01, output: 0 },
   },
   "qwen3guard-gen-8b": {
     id: "qwen3guard-gen-8b",
@@ -314,7 +315,7 @@ export const models = {
     lastUpdated: "2026-01-22",
     modalities: { input: ["text"], output: ["text"] },
     limit: { context: 32768, output: 16384 },
-    cost: { input: 0, output: 0 },
+    cost: { input: 0.12, output: 0 },
   },
 } as const satisfies Record<string, ModelInfo>;
 
